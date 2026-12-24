@@ -13,7 +13,7 @@
  *   <bz-breadcrumb-trail items='[{"label":"Home","href":"/"},{"label":"Electronics","href":"/electronics"},{"label":"Wireless Headphones"}]'></bz-breadcrumb-trail>
  */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const DEFAULTS = [{ label: 'Home', href: '#' }, { label: 'Category', href: '#' }, { label: 'Product' }];
+const DEFAULTS = [{ label: 'Home', href: '/' }, { label: 'Category', href: '/category' }, { label: 'Product' }];
 
 class BzBreadcrumbTrail extends HTMLElement {
   static get observedAttributes() { return ['items']; }
@@ -41,6 +41,7 @@ class BzBreadcrumbTrail extends HTMLElement {
       a{color:var(--bz-text-muted,#64748b);text-decoration:none;padding:3px 4px;border-radius:6px;transition:color .15s ease,background .15s ease;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
       a:hover{color:var(--bz-primary,#0f766e);background:var(--bz-surface-muted,#f1f5f9);text-decoration:underline}
       a:focus-visible{outline:2px solid var(--bz-primary,#0f766e);outline-offset:1px}
+      .crumb{color:var(--bz-text-muted,#64748b);padding:3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
       .current{color:var(--bz-text,#0f172a);font-weight:650;padding:3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
       .sep{color:var(--bz-text-muted,#64748b);opacity:.65;margin:0 2px;font-size:12px;user-select:none}
       @media (max-width:480px){a,.current{max-width:120px}}
@@ -55,7 +56,7 @@ class BzBreadcrumbTrail extends HTMLElement {
             ? `<span class="current" aria-current="page">${label}</span>`
             : (it && it.href
               ? `<a href="${esc(it.href)}">${label}</a>`
-              : `<a href="#">${label}</a>`);
+              : `<span class="crumb">${label}</span>`);
           return `<li>${inner}${last ? '' : '<span class="sep" aria-hidden="true">›</span>'}</li>`;
         }).join('')}
       </ol>

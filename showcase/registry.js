@@ -109,8 +109,8 @@ export const COMPONENTS = [
     events: [],
     snippet: `<bz-market-footer brand="Bazaar" note="© 2026 Bazaar. Cash on delivery across Bangladesh."
   columns='[
-    {"title":"Shop","links":[{"label":"Flash sale","href":"#"},{"label":"New arrivals","href":"#"}]},
-    {"title":"Help","links":[{"label":"Track order","href":"#"},{"label":"Returns","href":"#"}]}
+    {"title":"Shop","links":[{"label":"Flash sale","href":"/flash-sale"},{"label":"New arrivals","href":"/new-arrivals"}]},
+    {"title":"Help","links":[{"label":"Track order","href":"/track-order"},{"label":"Returns","href":"/returns"}]}
   ]'></bz-market-footer>`,
   },
 
@@ -225,7 +225,7 @@ export const COMPONENTS = [
     ],
     snippet: `<bz-promo-banner heading="Eid Sale — up to 60% off"
   subheading="Extra 10% with code BAZAAR10. Cash on delivery available."
-  cta-label="Shop the sale" href="#sale" dismissible></bz-promo-banner>`,
+  cta-label="Shop the sale" href="/sale" dismissible></bz-promo-banner>`,
   },
 
   // ------------------------------------------------------------- Product

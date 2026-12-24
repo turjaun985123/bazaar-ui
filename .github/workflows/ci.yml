@@ -19,3 +19,34 @@ jobs:
 
       - name: Validate components, registry, and showcase references
         run: node --experimental-vm-modules tools/validate.mjs
+
+  browser-check:
+    name: Browser check (mobile + desktop)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Playwright is a devDependency for this check only; the components
+      # and showcase themselves have zero dependencies and no build step.
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Exercise the showcase in a real browser
+        run: node tools/browser-check.mjs
+
+      - name: Upload viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-check-screenshots
+          path: artifacts/browser-check
+          if-no-files-found: warn

@@ -5,7 +5,7 @@
  * Attributes:
  *   brand    Brand name (default "Bazaar")
  *   note     Bottom-bar note (default: copyright line with the brand)
- *   columns  JSON array of { title, links: [{ label, href }] }
+ *   columns  JSON array of { title, links: [{ label, href? }] } (no href = plain text)
  * Properties:
  *   columns  Same array as the attribute; setting it re-renders.
  * Slots:
@@ -19,17 +19,17 @@
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DEFAULTS = [
   { title: 'Shop', links: [
-    { label: 'Electronics', href: '#' }, { label: 'Fashion', href: '#' },
-    { label: 'Home & Living', href: '#' }, { label: 'Grocery', href: '#' },
-    { label: 'Flash Sale', href: '#' }] },
+    { label: 'Electronics', href: '/electronics' }, { label: 'Fashion', href: '/fashion' },
+    { label: 'Home & Living', href: '/home-living' }, { label: 'Grocery', href: '/grocery' },
+    { label: 'Flash Sale', href: '/flash-sale' }] },
   { title: 'Help', links: [
-    { label: 'Track Your Order', href: '#' }, { label: 'Returns & Refunds', href: '#' },
-    { label: 'Shipping Info', href: '#' }, { label: 'Payment Options', href: '#' },
-    { label: 'Contact Support', href: '#' }] },
+    { label: 'Track Your Order', href: '/track-order' }, { label: 'Returns & Refunds', href: '/returns' },
+    { label: 'Shipping Info', href: '/shipping' }, { label: 'Payment Options', href: '/payment-options' },
+    { label: 'Contact Support', href: '/support' }] },
   { title: 'Company', links: [
-    { label: 'About Us', href: '#' }, { label: 'Careers', href: '#' },
-    { label: 'Sell on Bazaar', href: '#' }, { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' }] },
+    { label: 'About Us', href: '/about' }, { label: 'Careers', href: '/careers' },
+    { label: 'Sell on Bazaar', href: '/sell' }, { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' }] },
 ];
 
 class BzMarketFooter extends HTMLElement {
@@ -67,6 +67,7 @@ class BzMarketFooter extends HTMLElement {
       a{color:var(--bz-text-muted,#64748b);text-decoration:none;font-size:14px;border-radius:4px;transition:color .15s ease}
       a:hover{color:var(--bz-primary,#0f766e);text-decoration:underline}
       a:focus-visible{outline:2px solid var(--bz-primary,#0f766e);outline-offset:2px}
+      .plain{color:var(--bz-text-muted,#64748b);font-size:14px}
       .extra{margin-top:24px}
       .extra:empty{display:none}
       .bottom{margin-top:28px;padding-top:16px;border-top:1px solid var(--bz-border,#e2e8f0);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:12.5px;color:var(--bz-text-muted,#64748b)}
@@ -85,7 +86,9 @@ class BzMarketFooter extends HTMLElement {
             <nav aria-label="${esc(col && col.title)}">
               <h3>${esc(col && col.title)}</h3>
               <ul>${(col && Array.isArray(col.links) ? col.links : []).map((link) =>
-                `<li><a href="${esc((link && link.href) || '#')}">${esc(link && link.label)}</a></li>`).join('')}
+                `<li>${link && link.href
+                  ? `<a href="${esc(link.href)}">${esc(link.label)}</a>`
+                  : `<span class="plain">${esc(link && link.label)}</span>`}</li>`).join('')}
               </ul>
             </nav>`).join('')}
         </div>

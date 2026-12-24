@@ -92,6 +92,13 @@ function renderCart() {
   for (const header of document.querySelectorAll('bz-market-header')) {
     header.setAttribute('cart-count', String(count));
   }
+  // Every cart badge on the page reads the same cart state — including the
+  // mobile bottom nav demo, whose Cart badge is live, not seeded.
+  for (const nav of document.querySelectorAll('bz-mobile-bottom-nav')) {
+    nav.items = nav.items.map((item) => (item && item.label === 'Cart'
+      ? { ...item, badge: count }
+      : item));
+  }
   if (!drawer) return;
   drawer.setAttribute('subtotal', String(subtotal));
   if (!cart.size) {
@@ -234,18 +241,18 @@ const DEMOS = {
 
   'bz-breadcrumb-trail': () => wrap('', `
     <bz-breadcrumb-trail items='${jsonAttr([
-      { label: 'Home', href: '#' },
-      { label: 'Electronics', href: '#' },
-      { label: 'Audio', href: '#' },
+      { label: 'Home', href: '#top' },
+      { label: 'Electronics', href: '#bz-category-rail' },
+      { label: 'Audio', href: '#bz-product-card' },
       { label: 'Wireless Earbuds Pro' },
     ])}'></bz-breadcrumb-trail>`),
 
   'bz-mobile-bottom-nav': () => wrap('demo-narrow', `
-    <p class="demo-note">Shown inside a phone-width frame; in production it pins to the bottom of the screen.</p>
+    <p class="demo-note">Shown inside a phone-width frame; in production it pins to the bottom of the screen. Its Cart badge is live — add a product and watch it count.</p>
     <bz-mobile-bottom-nav active="Home" items='${jsonAttr([
       { label: 'Home', icon: '🏠' },
       { label: 'Categories', icon: '🧭' },
-      { label: 'Cart', icon: '🛒', badge: 2 },
+      { label: 'Cart', icon: '🛒' },
       { label: 'Account', icon: '👤' },
     ])}'></bz-mobile-bottom-nav>`),
 
@@ -254,14 +261,16 @@ const DEMOS = {
       note="© 2026 Bazaar. Cash on delivery across Bangladesh."
       columns='${jsonAttr([
         { title: 'Shop', links: [
-          { label: 'Flash sale', href: '#' }, { label: 'New arrivals', href: '#' },
-          { label: 'Best sellers', href: '#' }] },
+          { label: 'Flash sale', href: '#bz-flash-sale-countdown' },
+          { label: 'New arrivals', href: '#bz-product-card' },
+          { label: 'Best sellers', href: '#bz-rating-stars' }] },
         { title: 'Help', links: [
-          { label: 'Track order', href: '#' }, { label: 'Returns', href: '#' },
-          { label: 'Delivery charges', href: '#' }] },
+          { label: 'Track order', href: '#bz-order-timeline' },
+          { label: 'Returns', href: '#bz-empty-state' },
+          { label: 'Delivery charges', href: '#bz-delivery-options' }] },
         { title: 'Company', links: [
-          { label: 'About us', href: '#' }, { label: 'Sell on Bazaar', href: '#' },
-          { label: 'Careers', href: '#' }] },
+          { label: 'About us', href: '#top' }, { label: 'Sell on Bazaar', href: '#bz-seller-card' },
+          { label: 'Careers' }] },
       ])}'></bz-market-footer>`),
 
   'bz-search-bar': () => {

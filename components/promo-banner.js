@@ -6,7 +6,7 @@
  *   heading      Main headline (default "Big savings, every day")
  *   subheading   Supporting line under the headline
  *   cta-label    Call-to-action button label (default "Shop now")
- *   href         Call-to-action link target (default "#")
+ *   href         Call-to-action link target (omit for a button that only emits bz-promo-cta)
  *   dismissible  Boolean attribute; presence shows a dismiss button
  * Slots:
  *   (default) Custom heading-area content; overrides heading/subheading.
@@ -18,7 +18,7 @@
  *   <script type="module" src="./components/promo-banner.js"></script>
  *   <bz-promo-banner heading="Winter Sale — up to 60% off"
  *     subheading="On fashion, electronics and more. Limited time only."
- *     cta-label="Shop the sale" href="#" dismissible></bz-promo-banner>
+ *     cta-label="Shop the sale" href="/sale" dismissible></bz-promo-banner>
  */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -34,7 +34,7 @@ class BzPromoBanner extends HTMLElement {
     const heading = this.getAttribute('heading') || 'Big savings, every day';
     const subheading = this.getAttribute('subheading') || '';
     const cta = this.getAttribute('cta-label') || 'Shop now';
-    const href = this.getAttribute('href') || '#';
+    const href = this.getAttribute('href') || '';
     const dismissible = this.hasAttribute('dismissible');
     this.shadowRoot.innerHTML = `
     <style>
@@ -49,7 +49,7 @@ class BzPromoBanner extends HTMLElement {
       h2{margin:0;font-size:clamp(21px,3.4vw,30px);font-weight:850;letter-spacing:-.02em;line-height:1.15}
       p{margin:7px 0 0;font-size:15px;line-height:1.5;opacity:.92;max-width:52ch}
       ::slotted(*){color:var(--bz-on-primary,#fff)}
-      .cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--bz-surface,#fff);color:var(--bz-primary,#0f766e);font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.2);transition:transform .15s ease,box-shadow .15s ease}
+      .cta{border:0;font:inherit;cursor:pointer;position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--bz-surface,#fff);color:var(--bz-primary,#0f766e);font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.2);transition:transform .15s ease,box-shadow .15s ease}
       .cta:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(15,23,42,.24)}
       .cta:focus-visible,.dismiss:focus-visible{outline:2px solid var(--bz-on-primary,#fff);outline-offset:3px}
       .dismiss{position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:var(--bz-on-primary,#fff);font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease}
@@ -64,7 +64,9 @@ class BzPromoBanner extends HTMLElement {
           ${subheading ? `<p>${esc(subheading)}</p>` : ''}
         </slot>
       </div>
-      <a class="cta" href="${esc(href)}">${esc(cta)}<span aria-hidden="true">→</span></a>
+      ${href
+        ? `<a class="cta" href="${esc(href)}">${esc(cta)}<span aria-hidden="true">→</span></a>`
+        : `<button type="button" class="cta">${esc(cta)}<span aria-hidden="true">→</span></button>`}
       ${dismissible ? '<button type="button" class="dismiss" aria-label="Dismiss promotion">✕</button>' : ''}
     </section>`;
     this.shadowRoot.querySelector('.cta').addEventListener('click', () => this.emit('bz-promo-cta'));

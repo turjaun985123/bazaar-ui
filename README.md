@@ -198,14 +198,34 @@ custom elements, shadow DOM, and ES modules.
 components/     one self-contained .js file per component (the library)
 index.html      showcase page, loading components as a consumer would
 showcase/       registry, styles, and demo wiring for the showcase
-tools/          validate.mjs — structural checks, run in CI
+tools/          validate.mjs + browser-check.mjs — checks, run in CI
+package.json    dev-only Playwright pin for the CI browser check
 ```
 
 `node --experimental-vm-modules tools/validate.mjs` verifies that every
 component parses as an ES module, registers exactly one `bz-` tag matching
 its file name, imports nothing, and is listed in the registry, this README,
-and the showcase. CI runs it on every push and pull request; the showcase
-deploys to GitHub Pages from `main` only after validation passes.
+and the showcase.
+
+## Verification
+
+CI runs two jobs on every push and pull request:
+
+- **Validate** — the structural checks above.
+- **Browser check** — `tools/browser-check.mjs` serves the showcase on
+  localhost and drives headless Chromium (Playwright) at 390×844 and
+  1440×900, asserting zero console errors, page errors, and failed
+  requests; no horizontal overflow at either width; zero dead links
+  (`href="#"`) and zero broken in-page anchors, including inside shadow
+  DOM; cart badges starting empty and reading 1 after add-to-cart, with a
+  toast; the cart drawer opening and closing; the dark-mode toggle
+  flipping both ways; and component search filtering. Mobile and desktop
+  screenshots are uploaded as CI artifacts.
+
+Playwright is a **devDependency for CI only** (`package.json`): the
+components and the showcase remain zero-dependency with no build step, and
+consumers never install anything. The showcase deploys to GitHub Pages
+from `main` only after validation passes.
 
 ## Roadmap
 
