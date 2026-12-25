@@ -140,8 +140,12 @@ background:var(--_bg);color:var(--_text);font-family:var(--_font);line-height:1.
 .bz-pot-scen{display:grid;gap:var(--bz-space-4);margin-block-start:var(--bz-space-5)}
 .bz-pot-scen button{display:flex;flex-wrap:wrap;gap:var(--bz-space-2) var(--bz-space-6);align-items:baseline;text-align:start;min-block-size:44px;padding:calc(var(--bz-space-4) + var(--bz-space-1)) calc(var(--bz-space-5) + var(--bz-space-1));border:1px solid var(--_border);border-radius:var(--bz-radius-md,12px);background:var(--_surface);color:var(--_text);font:inherit;cursor:pointer}
 .bz-pot-scen button strong{color:var(--_primary-text)}
-.bz-pot-pairs{display:grid;gap:var(--bz-space-6);margin-block-start:var(--bz-space-5)}
-.bz-pot-pair{border:1px solid var(--_border);border-inline-start:3px solid var(--_success);border-radius:var(--bz-radius-md,12px);background:var(--_surface);padding:var(--bz-space-6)}
+/* minmax(0,1fr), not the implicit auto column: an auto column is
+   sized by the widest pre line's max-content (430px at a 390px
+   viewport), stretching the document to 462px (BZC-GEO-001). The
+   pair may shrink and its pre scrolls internally instead. */
+.bz-pot-pairs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--bz-space-6);margin-block-start:var(--bz-space-5)}
+.bz-pot-pair{min-inline-size:0;border:1px solid var(--_border);border-inline-start:3px solid var(--_success);border-radius:var(--bz-radius-md,12px);background:var(--_surface);padding:var(--bz-space-6)}
 .bz-pot-pair.dont{border-inline-start-color:var(--_danger)}
 .bz-pot-pair h3{display:flex;align-items:center;gap:var(--bz-space-4)}
 .bz-pot-pair.do h3{color:var(--_success-text)}.bz-pot-pair.dont h3{color:var(--_danger-text)}

@@ -3478,6 +3478,18 @@
         "groupKind",
         "label",
         "query"
+      ],
+      "steps": [
+        {
+          "action": "keyboard",
+          "target": "Search products, brands and shops",
+          "key": "ArrowDown"
+        },
+        {
+          "action": "keyboard",
+          "target": "Search products, brands and shops",
+          "key": "Enter"
+        }
       ]
     },
     {

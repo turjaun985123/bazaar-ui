@@ -4883,17 +4883,17 @@
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 398,
+     "line": 402,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1056,
+     "line": 1060,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1058,
+     "line": 1062,
      "via": "logEvent"
     },
     {
@@ -7932,12 +7932,12 @@
    "listeners": [
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1030,
+     "line": 1034,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1031,
+     "line": 1035,
      "via": "logEvent"
     }
    ],
@@ -8061,27 +8061,27 @@
    "listeners": [
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 387,
+     "line": 391,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 996,
+     "line": 1000,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1002,
+     "line": 1006,
      "via": "logEvent"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1013,
+     "line": 1017,
      "via": "logEvent"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1025,
+     "line": 1029,
      "via": "logEvent"
     }
    ],
@@ -8424,17 +8424,17 @@
    "listeners": [
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 394,
+     "line": 398,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1035,
+     "line": 1039,
      "via": "addEventListener"
     },
     {
      "file": "showcase/pages/pattern-order-tracking.js",
-     "line": 1043,
+     "line": 1047,
      "via": "logEvent"
     }
    ],
