@@ -1,0 +1,5588 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-quantity-stepper",
+  "slug": "quantity-stepper",
+  "name": {
+    "en": "Quantity Stepper",
+    "bn": "পরিমাণ"
+  },
+  "group": "product",
+  "order": 60,
+  "specFamily": "quantity-stepper",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "quantity-stepper.js",
+  "spec": "docs/redesign/design/component-quantity-stepper.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Controlled integer quantity control with honest bounds and binding limit reasons.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "One quantity control for detail buy box, cart line and added-state card. Value and min are required host facts; absent max means no host-known cap. Nothing is silently clamped or snapped: out-of-range, off-grid and invalid entries are stated with the binding reason. Requests are controlled with a pending state, zero removes only on host opt-in, and limit buttons stay focusable with reasons.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "quantity",
+      "stepper",
+      "cart quantity",
+      "pack quantity"
+    ],
+    "bn": [
+      "পরিমাণ"
+    ],
+    "banglish": [
+      "quantity stepper",
+      "poriman"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "entity-id",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Line identity echoed first and unlocalised in every event detail; never rendered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "line-7",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "generic quantity templates",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Context name (product or line name) composed into whole accessible-name templates; absent uses generic noun templates.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Cotton Panjabi",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "label"
+    },
+    {
+      "name": "value",
+      "type": "integer",
+      "role": "state",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-owned committed quantity. Required; absent or invalid renders unavailable, never a substitute number. Setting it never emits an event.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "value"
+    },
+    {
+      "name": "min",
+      "type": "integer",
+      "role": "state",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Smallest committable quantity, host-supplied only. Required; zero only for explicit count-selector use.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "1",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "min"
+    },
+    {
+      "name": "max",
+      "type": "integer",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Largest committable quantity before grid derivation. Absent means no host-known cap: plus stays enabled and no maximum hint renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "5",
+      "invalidBehaviour": "data-error",
+      "stringKey": null,
+      "legacyName": "max"
+    },
+    {
+      "name": "step",
+      "type": "integer",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": 1,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Grid increment; above one is the pack or case-quantity grid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "6",
+      "invalidBehaviour": "data-error",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "min-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "minimum-order",
+        "pack",
+        "seller"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Closed vocabulary naming which minimum binds; absent or unknown renders generic bound wording, never a guessed reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "pack",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "max-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "stock",
+        "per-order",
+        "per-customer",
+        "seller",
+        "promotion"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Closed vocabulary naming which maximum binds; the named reason must be the binding limit, so a per-order cap never renders as a stock claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "per-order",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "zero-action",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "none",
+        "rationale": null
+      },
+      "enumValues": [
+        "none",
+        "remove"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Remove opt-in for cart and card surfaces at value one with minimum one; treated as none in detail size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "remove",
+      "invalidBehaviour": "data-error",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "cart",
+        "rationale": null
+      },
+      "enumValues": [
+        "card",
+        "cart",
+        "detail"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Geometry and hint placement only; never selects zero semantics, bounds or commit behaviour.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "detail",
+      "invalidBehaviour": "data-error",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unit-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Detail-size unit suffix text; presentational, its fact is in the input accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "pcs",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "confirm",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "sync",
+        "rationale": null
+      },
+      "enumValues": [
+        "sync",
+        "async"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Async reserves the pending spinner slot in card and cart sizes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "async",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "A change request awaits host resolution; set synchronously in the change handler with pending-value and pending-seq.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pending-value",
+      "type": "integer",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Requested value shown, muted with spinner and aria-busy, while pending; never presented as confirmed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pending-seq",
+      "type": "integer",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Sequence of the pending request; stale resolutions below the latest issued sequence are ignored for paint.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "4",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host rejection reason (string key or literal) shown after rollback until the next successful request or host clear.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only 2 left now",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole control inert with native disabled semantics; does not submit. Host states the reason beside it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Value display that submits and is copyable; no stepping buttons.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Form field name for form association; committed value only submits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "quantity",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "latn",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Display digit system for value, hints and accessible names; entry accepts Latin, Bengali, Arabic-Indic and fullwidth digits always. Latin default beside money.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "max-digits",
+      "type": "integer",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": 7,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 9
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Entry length guard; never truncates a committed value display.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "7",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Locale override; bn renders labelled English fallback while Bangla is unreviewed unless host strings are supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Reduce collapses paint transitions and makes the pending spinner a static arc.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Explicit theme; does not override host-set --bz-* tokens on ancestors (apply ruling R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-quantity",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the quantity template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity",
+      "invalidBehaviour": "ignore",
+      "stringKey": "quantity",
+      "legacyName": null
+    },
+    {
+      "name": "label-bn-fallback",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the bnFallback template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bangla translation is in review; showing English.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "bnFallback",
+      "legacyName": null
+    },
+    {
+      "name": "label-group",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the group template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity for {label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "group",
+      "legacyName": null
+    },
+    {
+      "name": "label-group-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the groupGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity",
+      "invalidBehaviour": "ignore",
+      "stringKey": "groupGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-decrease",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the decrease template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Decrease quantity of {label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "decrease",
+      "legacyName": null
+    },
+    {
+      "name": "label-decrease-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the decreaseGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Decrease quantity",
+      "invalidBehaviour": "ignore",
+      "stringKey": "decreaseGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-increase",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the increase template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Increase quantity of {label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "increase",
+      "legacyName": null
+    },
+    {
+      "name": "label-increase-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the increaseGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Increase quantity",
+      "invalidBehaviour": "ignore",
+      "stringKey": "increaseGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-remove",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the remove template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Remove {label} from cart",
+      "invalidBehaviour": "ignore",
+      "stringKey": "remove",
+      "legacyName": null
+    },
+    {
+      "name": "label-remove-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the removeGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Remove from cart",
+      "invalidBehaviour": "ignore",
+      "stringKey": "removeGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-input-unit",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the inputUnit template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity for {label}, in {unit}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "inputUnit",
+      "legacyName": null
+    },
+    {
+      "name": "label-input-unit-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the inputUnitGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity, in {unit}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "inputUnitGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-input-pending",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the inputPending template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity for {label}, updating",
+      "invalidBehaviour": "ignore",
+      "stringKey": "inputPending",
+      "legacyName": null
+    },
+    {
+      "name": "label-input-pending-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the inputPendingGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity, updating",
+      "invalidBehaviour": "ignore",
+      "stringKey": "inputPendingGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the unavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-unavailable-group",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the unavailableGroup template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity for {label} unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unavailableGroup",
+      "legacyName": null
+    },
+    {
+      "name": "label-unavailable-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the unavailableGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unavailableGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-max-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the maxStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {max} available",
+      "invalidBehaviour": "ignore",
+      "stringKey": "maxStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-max-per-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the maxPerOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Limit {max} per order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "maxPerOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-max-per-customer",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the maxPerCustomer template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Limit {max} per customer",
+      "invalidBehaviour": "ignore",
+      "stringKey": "maxPerCustomer",
+      "legacyName": null
+    },
+    {
+      "name": "label-max-seller",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the maxSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Seller limit {max}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "maxSeller",
+      "legacyName": null
+    },
+    {
+      "name": "label-max-promotion",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the maxPromotion template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Offer applies up to {max}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "maxPromotion",
+      "legacyName": null
+    },
+    {
+      "name": "label-max-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the maxGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Maximum {max}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "maxGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-min-minimum-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the minMinimumOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum order {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "minMinimumOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-min-pack",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the minPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sold in packs of {step}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "minPack",
+      "legacyName": null
+    },
+    {
+      "name": "label-min-seller",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the minSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Seller minimum {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "minSeller",
+      "legacyName": null
+    },
+    {
+      "name": "label-min-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the minGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "minGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-not-number",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errNotNumber template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Enter a whole number",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errNotNumber",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-below-min",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errBelowMin template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum is {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errBelowMin",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-below-minimum-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errBelowMinimumOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum order {min} - enter {min} or more",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errBelowMinimumOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-below-pack",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errBelowPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sold in packs of {step} - enter {min} or more",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errBelowPack",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-below-seller",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errBelowSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Seller minimum {min} - enter {min} or more",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errBelowSeller",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-above-max",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errAboveMax template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Maximum is {max}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errAboveMax",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-above-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errAboveStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {max} available - enter {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errAboveStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-above-per-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errAbovePerOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Limit {max} per order - enter {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errAbovePerOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-above-per-customer",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errAbovePerCustomer template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Limit {max} per customer - enter {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errAbovePerCustomer",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-above-seller",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errAboveSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Seller limit {max} - enter {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errAboveSeller",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-above-promotion",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errAbovePromotion template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Offer applies up to {max} - enter {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errAbovePromotion",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-off-grid",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errOffGrid template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Order in multiples of {step}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errOffGrid",
+      "legacyName": null
+    },
+    {
+      "name": "label-err-off-grid-pack",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the errOffGridPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sold in packs of {step} - order in multiples of {step}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "errOffGridPack",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-above-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnAboveStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {max} available now - reduce quantity to {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnAboveStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-above-per-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnAbovePerOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Limit is now {max} per order - reduce quantity to {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnAbovePerOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-above-per-customer",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnAbovePerCustomer template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Limit is now {max} per customer - reduce quantity to {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnAbovePerCustomer",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-above-seller",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnAboveSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Seller limit is now {max} - reduce quantity to {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnAboveSeller",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-above-promotion",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnAbovePromotion template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Offer now applies up to {max} - reduce quantity to {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnAbovePromotion",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-above-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnAboveGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Maximum is now {max} - reduce quantity to {max} or less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnAboveGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-below-minimum-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnBelowMinimumOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum order is now {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnBelowMinimumOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-below-pack",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnBelowPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Now sold in packs of {step} - minimum is {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnBelowPack",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-below-seller",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnBelowSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Seller minimum is now {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnBelowSeller",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-below-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnBelowGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum is now {min}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnBelowGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-off-grid",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnOffGrid template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Now sold in packs of {step} - choose {below} or {above}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnOffGrid",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-off-grid-below",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnOffGridBelow template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Now sold in packs of {step} - choose {below}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnOffGridBelow",
+      "legacyName": null
+    },
+    {
+      "name": "label-warn-off-grid-above",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the warnOffGridAbove template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Now sold in packs of {step} - choose {above}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "warnOffGridAbove",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-qty",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceQty template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity {value}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceQty",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-qty-bound",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceQtyBound template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity {value}. {reason}.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceQtyBound",
+      "legacyName": null
+    },
+    {
+      "name": "label-updating",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the updating template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Updating quantity to {value}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "updating",
+      "legacyName": null
+    },
+    {
+      "name": "label-updating-reason",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the updatingReason template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Updating quantity",
+      "invalidBehaviour": "ignore",
+      "stringKey": "updatingReason",
+      "legacyName": null
+    },
+    {
+      "name": "label-back-to",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the backTo template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity back to {value}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "backTo",
+      "legacyName": null
+    },
+    {
+      "name": "label-rejected",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the rejected template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity back to {value}. {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "rejected",
+      "legacyName": null
+    },
+    {
+      "name": "label-reject-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the rejectGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Quantity could not be updated",
+      "invalidBehaviour": "ignore",
+      "stringKey": "rejectGeneric",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "entityId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "entity-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Line identity echoed first and unlocalised in every event detail; never rendered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "generic quantity templates",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Context name (product or line name) composed into whole accessible-name templates; absent uses generic noun templates.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-owned committed quantity. Required; absent or invalid renders unavailable, never a substitute number. Setting it never emits an event.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "min",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "min",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Smallest committable quantity, host-supplied only. Required; zero only for explicit count-selector use.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "max",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "max",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Largest committable quantity before grid derivation. Absent means no host-known cap: plus stays enabled and no maximum hint renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "step",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "step",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": 1,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Grid increment; above one is the pack or case-quantity grid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "minReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "min-reason",
+      "enumValues": [
+        "minimum-order",
+        "pack",
+        "seller"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed vocabulary naming which minimum binds; absent or unknown renders generic bound wording, never a guessed reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "maxReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "max-reason",
+      "enumValues": [
+        "stock",
+        "per-order",
+        "per-customer",
+        "seller",
+        "promotion"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed vocabulary naming which maximum binds; the named reason must be the binding limit, so a per-order cap never renders as a stock claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "zeroAction",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "zero-action",
+      "enumValues": [
+        "none",
+        "remove"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "none",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Remove opt-in for cart and card surfaces at value one with minimum one; treated as none in detail size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "size",
+      "enumValues": [
+        "card",
+        "cart",
+        "detail"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "cart",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Geometry and hint placement only; never selects zero semantics, bounds or commit behaviour.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unitLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unit-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Detail-size unit suffix text; presentational, its fact is in the input accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirm",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "confirm",
+      "enumValues": [
+        "sync",
+        "async"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "sync",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Async reserves the pending spinner slot in card and cart sizes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "A change request awaits host resolution; set synchronously in the change handler with pending-value and pending-seq.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pendingValue",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "pending-value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Requested value shown, muted with spinner and aria-busy, while pending; never presented as confirmed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pendingSeq",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "pending-seq",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sequence of the pending request; stale resolutions below the latest issued sequence are ignored for paint.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host rejection reason (string key or literal) shown after rollback until the next successful request or host clear.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole control inert with native disabled semantics; does not submit. Host states the reason beside it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "readonly",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Value display that submits and is copyable; no stepping buttons.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Form field name for form association; committed value only submits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "latn",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Display digit system for value, hints and accessible names; entry accepts Latin, Bengali, Arabic-Indic and fullwidth digits always. Latin default beside money.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "maxDigits",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "max-digits",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": 7,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Entry length guard; never truncates a committed value display.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; bn renders labelled English fallback while Bangla is unreviewed unless host strings are supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses paint transitions and makes the pending spinner a static arc.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme; does not override host-set --bz-* tokens on ancestors (apply ruling R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelQuantity",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-quantity",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelQuantity template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBnFallback",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-bn-fallback",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelBnFallback template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelGroup",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-group",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelGroup template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelGroupGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-group-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelGroupGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDecrease",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-decrease",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelDecrease template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDecreaseGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-decrease-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelDecreaseGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelIncrease",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-increase",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelIncrease template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelIncreaseGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-increase-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelIncreaseGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRemove",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-remove",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelRemove template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRemoveGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-remove-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelRemoveGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInputUnit",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-input-unit",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelInputUnit template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInputUnitGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-input-unit-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelInputUnitGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInputPending",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-input-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelInputPending template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInputPendingGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-input-pending-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelInputPendingGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnavailableGroup",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unavailable-group",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelUnavailableGroup template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnavailableGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unavailable-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelUnavailableGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMaxStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-max-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMaxStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMaxPerOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-max-per-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMaxPerOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMaxPerCustomer",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-max-per-customer",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMaxPerCustomer template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMaxSeller",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-max-seller",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMaxSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMaxPromotion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-max-promotion",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMaxPromotion template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMaxGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-max-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMaxGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMinMinimumOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-min-minimum-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMinMinimumOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMinPack",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-min-pack",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMinPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMinSeller",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-min-seller",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMinSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMinGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-min-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelMinGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrNotNumber",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-not-number",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrNotNumber template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrBelowMin",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-below-min",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrBelowMin template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrBelowMinimumOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-below-minimum-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrBelowMinimumOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrBelowPack",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-below-pack",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrBelowPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrBelowSeller",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-below-seller",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrBelowSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrAboveMax",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-above-max",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrAboveMax template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrAboveStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-above-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrAboveStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrAbovePerOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-above-per-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrAbovePerOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrAbovePerCustomer",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-above-per-customer",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrAbovePerCustomer template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrAboveSeller",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-above-seller",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrAboveSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrAbovePromotion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-above-promotion",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrAbovePromotion template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrOffGrid",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-off-grid",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrOffGrid template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrOffGridPack",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-err-off-grid-pack",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelErrOffGridPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnAboveStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-above-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnAboveStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnAbovePerOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-above-per-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnAbovePerOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnAbovePerCustomer",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-above-per-customer",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnAbovePerCustomer template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnAboveSeller",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-above-seller",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnAboveSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnAbovePromotion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-above-promotion",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnAbovePromotion template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnAboveGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-above-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnAboveGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnBelowMinimumOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-below-minimum-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnBelowMinimumOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnBelowPack",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-below-pack",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnBelowPack template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnBelowSeller",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-below-seller",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnBelowSeller template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnBelowGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-below-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnBelowGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnOffGrid",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-off-grid",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnOffGrid template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnOffGridBelow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-off-grid-below",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnOffGridBelow template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWarnOffGridAbove",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-warn-off-grid-above",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelWarnOffGridAbove template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceQty",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-qty",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelAnnounceQty template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceQtyBound",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-qty-bound",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelAnnounceQtyBound template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUpdating",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-updating",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelUpdating template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUpdatingReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-updating-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelUpdatingReason template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBackTo",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-back-to",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelBackTo template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRejected",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-rejected",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelRejected template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRejectGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-reject-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the labelRejectGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale template object overriding catalog strings by key; placeholder sets must match. Supplying reviewed strings suppresses the Bangla fallback label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "atMin",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived: display value at or below the minimum.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "atMax",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived: display value at or above the effective maximum.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "effectiveMax",
+      "type": "integer",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived largest grid value at or below max; null when unbounded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "validity",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "valid",
+        "entry-invalid",
+        "above-max",
+        "below-min",
+        "off-grid",
+        "unavailable",
+        "data-error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived: valid, entry-invalid, above-max, below-min, off-grid, unavailable or data-error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focus",
+      "description": {
+        "en": "Delegates focus to the value input.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "stepUp",
+      "description": {
+        "en": "Issues the same request as the increment button, obeying bounds and pending rules.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "stepDown",
+      "description": {
+        "en": "Issues the same request as the decrement button, including the remove event path where armed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "hint",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "text",
+      "description": {
+        "en": "Host supplementary hint in the hint row position when no message or limit hint occupies it; never replaces a limit reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Static text; no tab stop.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-quantity-change",
+      "description": {
+        "en": "User requests a new quantity. Host commits by echoing value, accepts asynchronously by setting pending synchronously, or vetoes by doing nothing and paint reverts. No-op requests are suppressed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Line identity from entity-id, echoed first and unlocalised.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested quantity; on-grid and inside bounds, never clamped.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Last committed or pending value the request steps from.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "increment",
+            "decrement",
+            "entry",
+            "repeat"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "How the request was made.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "seq",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Monotonic per-instance request sequence starting at one.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-quantity-limit",
+      "description": {
+        "en": "User activates a limit button or steps against a bound by arrow key. Emits only this event, never a change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Line identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "bound",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "min",
+            "max"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Which bound binds.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Display value at the bound.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "limit",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Raw host bound.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "effectiveLimit",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Derived committable bound on the step grid.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            "stock",
+            "per-order",
+            "per-customer",
+            "seller",
+            "promotion",
+            "minimum-order",
+            "pack"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Binding reason or null when the host supplied none.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-quantity-invalid",
+      "description": {
+        "en": "Entry commit attempt fails parsing or bounds; typed text is retained for correction and no change event fires.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Line identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "not_a_number",
+            "below_min",
+            "above_max",
+            "off_grid"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Structured entry error code.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "attempted",
+          "type": "integer",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Parsed integer, or null for not_a_number.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-quantity-remove",
+      "description": {
+        "en": "Trash activation or typed zero in a remove context. Cancelable; never preceded by a change to zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Host cancels or ignores: the stepper remains exactly as it was; removal execution and undo are the host's.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Line identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Committed quantity before removal.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "decrement",
+            "entry"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Trash button or typed zero.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "quantity",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Quantity",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "bnFallback",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Bangla translation is in review; showing English.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "group",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity for {label}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "groupGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Quantity",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "decrease",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Decrease quantity of {label}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "decreaseGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Decrease quantity",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "increase",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Increase quantity of {label}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "increaseGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Increase quantity",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "remove",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Remove {label} from cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "removeGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Remove from cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "inputUnit",
+      "placeholders": [
+        "label",
+        "unit"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity for {label}, in {unit}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "inputUnitGeneric",
+      "placeholders": [
+        "unit"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity, in {unit}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "inputPending",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity for {label}, updating",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "inputPendingGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Quantity, updating",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Quantity unavailable",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "unavailableGroup",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity for {label} unavailable",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "unavailableGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Quantity unavailable",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "maxStock",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Only {max} available",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "maxPerOrder",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Limit {max} per order",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "maxPerCustomer",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Limit {max} per customer",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "maxSeller",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Seller limit {max}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "maxPromotion",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Offer applies up to {max}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "maxGeneric",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Maximum {max}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "minMinimumOrder",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Minimum order {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "minPack",
+      "placeholders": [
+        "step"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Sold in packs of {step}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "minSeller",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Seller minimum {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "minGeneric",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Minimum {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errNotNumber",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter a whole number",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errBelowMin",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Minimum is {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errBelowMinimumOrder",
+      "placeholders": [
+        "min",
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Minimum order {min} - enter {min} or more",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errBelowPack",
+      "placeholders": [
+        "step",
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Sold in packs of {step} - enter {min} or more",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errBelowSeller",
+      "placeholders": [
+        "min",
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Seller minimum {min} - enter {min} or more",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errAboveMax",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Maximum is {max}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errAboveStock",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Only {max} available - enter {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errAbovePerOrder",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Limit {max} per order - enter {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errAbovePerCustomer",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Limit {max} per customer - enter {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errAboveSeller",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Seller limit {max} - enter {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errAbovePromotion",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Offer applies up to {max} - enter {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errOffGrid",
+      "placeholders": [
+        "step"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Order in multiples of {step}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errOffGridPack",
+      "placeholders": [
+        "step",
+        "step"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Sold in packs of {step} - order in multiples of {step}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnAboveStock",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Only {max} available now - reduce quantity to {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnAbovePerOrder",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Limit is now {max} per order - reduce quantity to {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnAbovePerCustomer",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Limit is now {max} per customer - reduce quantity to {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnAboveSeller",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Seller limit is now {max} - reduce quantity to {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnAbovePromotion",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Offer now applies up to {max} - reduce quantity to {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnAboveGeneric",
+      "placeholders": [
+        "max",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Maximum is now {max} - reduce quantity to {max} or less",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnBelowMinimumOrder",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Minimum order is now {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnBelowPack",
+      "placeholders": [
+        "step",
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Now sold in packs of {step} - minimum is {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnBelowSeller",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Seller minimum is now {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnBelowGeneric",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Minimum is now {min}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnOffGrid",
+      "placeholders": [
+        "step",
+        "below",
+        "above"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Now sold in packs of {step} - choose {below} or {above}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnOffGridBelow",
+      "placeholders": [
+        "step",
+        "below"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Now sold in packs of {step} - choose {below}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "warnOffGridAbove",
+      "placeholders": [
+        "step",
+        "above"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Now sold in packs of {step} - choose {above}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "announceQty",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity {value}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "announceQtyBound",
+      "placeholders": [
+        "value",
+        "reason"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity {value}. {reason}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "updating",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Updating quantity to {value}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "updatingReason",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Updating quantity",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "backTo",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity back to {value}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rejected",
+      "placeholders": [
+        "value",
+        "reason"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Quantity back to {value}. {reason}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rejectGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Quantity could not be updated",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "not_a_number",
+      "consequence": {
+        "en": "Typed text retained, aria-invalid wired, no change event.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "below_min",
+      "consequence": {
+        "en": "Minimum and binding reason stated; typed text retained.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "above_max",
+      "consequence": {
+        "en": "Maximum and binding reason stated; typed text retained.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "off_grid",
+      "consequence": {
+        "en": "Step multiple or pack template stated; never rounded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "min-above-max",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code; no orderable number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "bound-negative",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "bound-not-integer",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "step-invalid",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "unknown-size",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "unknown-zero-action",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "remove-with-minimum",
+      "consequence": {
+        "en": "Unavailable treatment with data-error code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "zero-remove-in-detail",
+      "consequence": {
+        "en": "Treated as zero-action none; code exposed in data-error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Frame background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Input segment, readonly and unavailable fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled frame fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Value text, button icons, visible label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Hint text, limit icons, pending value, unavailable text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Segment dividers, disabled border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Frame border, unavailable dashed border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Button hover and active fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Button icon on hover fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Entry-invalid border and inset line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error text, remove hover icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Remove hover fill only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning",
+      "role": {
+        "en": "Outside-bounds border and inset line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Warning and rejection text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner band of double focus ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer band of double focus ring, focused frame border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Frame and button outer corners",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Unit gap 4px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Label and hint gaps 6px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Host-action clearance 8px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px frame floor for card and cart",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "48px detail frame reference",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Type stack with Bangla faces",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "120ms paint transitions",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Easing for paint transitions",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "plus",
+      "usage": {
+        "en": "Increment button, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "minus",
+      "usage": {
+        "en": "Decrement button, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "trash",
+      "usage": {
+        "en": "Remove-armed decrement at one in remove contexts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Entry error message row",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Bounds warning and rejection rows",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Pending spinner in the input segment",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Cart line, interior value",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "quantity-stepper-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "detail",
+      "label": {
+        "en": "Detail buy box with binding limit hint",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "quantity-stepper-detail",
+      "presetId": "detail"
+    },
+    {
+      "id": "at-max",
+      "label": {
+        "en": "At maximum with binding reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "quantity-stepper-at-max",
+      "presetId": "at-max"
+    },
+    {
+      "id": "pack-grid",
+      "label": {
+        "en": "Pack grid with effective maximum",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "quantity-stepper-pack-grid",
+      "presetId": "pack-grid"
+    },
+    {
+      "id": "remove-armed",
+      "label": {
+        "en": "Remove armed at one in cart context",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "quantity-stepper-remove-armed",
+      "presetId": "remove-armed"
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Pending host confirmation",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "quantity-stepper-pending",
+      "presetId": "pending"
+    },
+    {
+      "id": "rejected",
+      "label": {
+        "en": "Rejected request rolled back with reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "quantity-stepper-rejected",
+      "presetId": "rejected"
+    },
+    {
+      "id": "entry-invalid",
+      "label": {
+        "en": "Invalid entry retained for correction",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "quantity-stepper-entry-invalid",
+      "presetId": "entry-invalid"
+    },
+    {
+      "id": "above-max",
+      "label": {
+        "en": "Bounds moved under committed value",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "quantity-stepper-above-max",
+      "presetId": "above-max"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Absent value or minimum",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "quantity-stepper-unavailable",
+      "presetId": "unavailable"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right-to-left layout",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "quantity-stepper-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Cart line, interior value",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "detail",
+      "label": {
+        "en": "Detail buy box with binding limit hint",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-detail",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "at-max",
+      "label": {
+        "en": "At maximum with binding reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-at-max",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pack-grid",
+      "label": {
+        "en": "Pack grid with effective maximum",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-pack-grid",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "remove-armed",
+      "label": {
+        "en": "Remove armed at one in cart context",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-remove-armed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Pending host confirmation",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rejected",
+      "label": {
+        "en": "Rejected request rolled back with reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-rejected",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "entry-invalid",
+      "label": {
+        "en": "Invalid entry retained for correction",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-entry-invalid",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "above-max",
+      "label": {
+        "en": "Bounds moved under committed value",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-above-max",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Absent value or minimum",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "quantity-stepper-unavailable",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "detail",
+    "attributes": [
+      {
+        "name": "entity-id",
+        "value": "line-7"
+      },
+      {
+        "name": "label",
+        "value": "Cotton Panjabi"
+      },
+      {
+        "name": "value",
+        "value": "2"
+      },
+      {
+        "name": "min",
+        "value": "1"
+      },
+      {
+        "name": "max",
+        "value": "5"
+      },
+      {
+        "name": "max-reason",
+        "value": "per-order"
+      },
+      {
+        "name": "size",
+        "value": "detail"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-quantity-change",
+      "target": "value",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "step-up",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "increment",
+      "expectEvent": "bz-quantity-change",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue",
+        "source",
+        "seq"
+      ]
+    },
+    {
+      "id": "hit-limit",
+      "presetId": "at-max",
+      "action": "activate",
+      "target": "increment",
+      "expectEvent": "bz-quantity-limit",
+      "expectDetailKeys": [
+        "entityId",
+        "bound",
+        "value",
+        "limit",
+        "effectiveLimit",
+        "reason"
+      ]
+    },
+    {
+      "id": "type-invalid",
+      "presetId": "typical",
+      "action": "type",
+      "target": "input",
+      "expectEvent": "bz-quantity-invalid",
+      "expectDetailKeys": [
+        "entityId",
+        "code",
+        "attempted"
+      ]
+    },
+    {
+      "id": "remove-at-one",
+      "presetId": "remove-armed",
+      "action": "activate",
+      "target": "decrement",
+      "expectEvent": "bz-quantity-remove",
+      "expectDetailKeys": [
+        "entityId",
+        "previousValue",
+        "source"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "state-the-minimum",
+      "rule": {
+        "en": "Always supply value and min from host data; a surface that cannot state its minimum does not get a stepper.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "quantity-stepper-typical",
+      "dontScenarioId": "quantity-stepper-unavailable",
+      "consequence": {
+        "en": "An invented minimum is an offer the seller never made.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "name-the-binding-limit",
+      "rule": {
+        "en": "Pass the reason that actually produced max or min; a per-order cap must never render as a stock claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "quantity-stepper-at-max",
+      "dontScenarioId": "quantity-stepper-above-max",
+      "consequence": {
+        "en": "A false stock claim misleads the buyer about availability.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "pending-is-not-confirmed",
+      "rule": {
+        "en": "While pending, adjacent totals keep committed money with a pending indicator or label pending money as updating.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "quantity-stepper-pending",
+      "dontScenarioId": "quantity-stepper-rejected",
+      "consequence": {
+        "en": "Pending money presented as settled is a host defect.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "A stepper renders only with host value and min; absent data renders unavailable with no invented number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "value",
+        "min"
+      ]
+    },
+    {
+      "claim": {
+        "en": "A maximum hint renders only from a host max, naming the binding reason; absent max renders no cap.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "max",
+        "max-reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "A stock-reason hint is the host available-to-promise for the scoped offer; the component never decrements or pools stock.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "max",
+        "max-reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Pending value is labelled updating with spinner and aria-busy until the host confirms or rejects.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "pending",
+        "pending-value",
+        "pending-seq"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Removal renders only where the host opted in with zero-action remove at minimum one outside detail.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "zero-action",
+        "min",
+        "size"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Group with whole-template name; three native controls in DOM order, no spinbutton role.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab minus, input, plus; Enter commits and stays; arrows and page keys step in the input; Escape reverts uncommitted text then propagates.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Whole host templates per control; limit reasons are descriptions, names stay stable across bounds.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "Polite debounced settled value and updating wording; assertive only for rejected rollback; nothing on load or removal.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Buttons 44px card and cart, 48px detail; frame grows with text zoom, targets never shrink.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Paint transitions only; spinner static under reduced motion; no shake, pop or digit roll.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Field and Button system colours, Highlight focus, GrayText limit icons with reason text in CanvasText, dashed unavailable preserved.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties, decrement at inline-start, icons never flip, value input is a left-to-right island.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog is unreviewed (BN_REVIEWED=false); bn locale renders labelled English fallback until native-speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed strings through the strings property or label-* attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size 46037 bytes, 13048 gzip, 913 lines: above the design s tier target, reported honestly under apply ruling R-01 (completeness first, tiers are targets not gates).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (apply ruling R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Scenario IDs in states and presets are coined by this applier seat (quantity-stepper-*) pending showcase fixture registration; runtime behaviour is unverified until CI.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "info-circle is declared from the spec icon registry but not painted in this revision; hint rows are text-only and message rows use error-cross or warning-triangle.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-cart-line-item",
+    "bz-cart-drawer",
+    "bz-product-card"
+  ],
+  "preview": {
+    "schematic": "stepper-row",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 400,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "value": "value",
+      "min": "min",
+      "max": "max",
+      "label": "label"
+    },
+    "events": {
+      "bz-quantity-change": "bz-quantity-change"
+    },
+    "category": "Product"
+  },
+  "parts": [
+    {
+      "name": "frame",
+      "description": {
+        "en": "Stepper frame grouping decrement, input and increment controls",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "decrement",
+      "description": {
+        "en": "Decrement button",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "input",
+      "description": {
+        "en": "Quantity text input",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "increment",
+      "description": {
+        "en": "Increment button",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "message",
+      "description": {
+        "en": "Status and error message line below the frame",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hint",
+      "description": {
+        "en": "Minimum and maximum hint row below the frame",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ]
+}

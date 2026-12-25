@@ -1,0 +1,6393 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-phone-field",
+  "slug": "phone-field",
+  "name": {
+    "en": "Phone Field",
+    "bn": "ফোন নম্বর"
+  },
+  "group": "forms",
+  "order": 15,
+  "specFamily": "phone-field",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "phone-field.js",
+  "spec": "docs/redesign/design/component-phone-field.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Purpose-aware Bangladeshi phone entry with canonical E.164 commit.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Delivery, OTP, account, payout, contact, alternate and lookup purposes decide allowed kinds, copy, autocomplete and masking. Digit folding, paste choice, landline and 096 refusal, possible-not-valid international entry, and Class D containment are built in; reachability and registration checks stay host-side. Bangla is unreviewed and renders labelled English fallback.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "mobile number",
+      "phone number",
+      "delivery phone",
+      "order lookup phone"
+    ],
+    "bn": [
+      "মোবাইল নম্বর"
+    ],
+    "banglish": [
+      "mobile number",
+      "phone number"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "purpose",
+      "type": "enum",
+      "role": "config",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "delivery",
+        "otp",
+        "account",
+        "payout",
+        "contact",
+        "alternate",
+        "lookup"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Closed purpose deciding allowed kinds, label, hint, autocomplete and masking. Absent or invalid renders unavailable; never guessed. Lookup is BD mobile only with enumeration-generic host results and no delivery copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "delivery",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Form field name. Form value is canonical E.164 when valid, empty otherwise; the form value is a Class D carrier and must never be logged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "phone",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only. Absent means optional and the label states (optional).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Native disabled; value does not submit and the field is skipped by validation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Value selectable and copyable, submits, never shows an error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "masked",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Masked display with readonly only; ignored while editable. Real digits are not in the DOM text while masked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "international",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Enables the country select for account and contact only; ignored on BD-only purposes. Without a host countries list the field stays in BD mode with an info notice.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Selected ISO 3166 alpha-2 country identity; must exist in the countries property or renders unselected. No guessed default country.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "BD",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": null
+      },
+      "enumValues": [
+        "compact",
+        "default",
+        "large"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Shell height: compact 44px, default 48px, large 52px, always floored at 44px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible label override; empty falls back to the purpose default, never to no label. Payout is never labelled phone by default copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Mobile number",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Hint override; empty string deliberately suppresses the hint row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "01XXX XXXXXX",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Shape pattern only, never a plausible subscriber number. In international mode the default is empty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "01XXX XXXXXX",
+      "invalidBehaviour": "ignore",
+      "stringKey": "placeholder",
+      "legacyName": null
+    },
+    {
+      "name": "autocomplete",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "tel-national",
+        "username",
+        "off"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Closed set honoured for account only (username when the number is the credential); other purposes use the purpose-matrix token and ignore overrides.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "check-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "unchecked",
+        "rationale": null
+      },
+      "enumValues": [
+        "unchecked",
+        "checking",
+        "matched",
+        "mismatch",
+        "unavailable"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host async check result rendering; never changes format validity. Editing the number resets matched or mismatch rendering to unchecked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "check-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host result text for matched or mismatch, rendered as text never HTML. For account and lookup it must stay enumeration-generic in unauthenticated flows.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "external-error-code",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "required",
+        "phone_invalid_characters",
+        "phone_country_required",
+        "phone_trunk_after_country",
+        "phone_landline_not_allowed",
+        "phone_ip_not_allowed",
+        "phone_short_code",
+        "phone_international_not_allowed",
+        "phone_bad_third_digit",
+        "phone_wrong_length",
+        "phone_not_registered",
+        "phone_already_registered",
+        "phone_rate_limited",
+        "phone_name_mismatch"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-injected structured error from the closed catalog; clears on the next value-changing input. Unknown codes render nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "external-warning-code",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "warn_alternate_same",
+        "warn_unverified_number",
+        "warn_landline_contact"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-injected warning from the closed catalog; never blocks submit and never sets aria-invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "confirming",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-set confirmation beat for otp and account change; renders only with a valid value, input readonly while shown.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "confirm-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Send code",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Primary button label in the confirmation beat.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host prefill in flight: spinner, disabled input, aria-busy, no skeleton digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "entity-id",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host identity echoed first in every event payload; never the number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "delivery-phone",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "enterkeyhint",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host form-position hint forwarded to the input; the component sets none itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla unreviewed falls back labelled. Value digits always Latin.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host language tag observed for locale resolution; bn renders labelled English fallback while the Bangla catalog is unreviewed. Value digits always Latin.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Accepted for grammar parity; phone digits are Class C and always Latin tabular under every setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses motion and stops the spinner; can only add reduction over the OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "bn-fallback",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for bn-fallback: Bangla translation is in review; showing English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "bn-fallback",
+      "legacyName": null
+    },
+    {
+      "name": "optional",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for optional: (optional)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "optional",
+      "legacyName": null
+    },
+    {
+      "name": "unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for unavailable: This field is unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "international-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for international-unavailable: International entry is unavailable here. Enter a Bangladeshi number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "international-unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-delivery",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-delivery: Mobile number for delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-delivery",
+      "legacyName": null
+    },
+    {
+      "name": "label-otp",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-otp: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-otp",
+      "legacyName": null
+    },
+    {
+      "name": "label-account",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-account: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-account",
+      "legacyName": null
+    },
+    {
+      "name": "label-payout",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-payout: Mobile banking account number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-payout",
+      "legacyName": null
+    },
+    {
+      "name": "label-contact",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-contact: Phone number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-contact",
+      "legacyName": null
+    },
+    {
+      "name": "label-alternate",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-alternate: Alternate mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-alternate",
+      "legacyName": null
+    },
+    {
+      "name": "label-lookup",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-lookup: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-lookup",
+      "legacyName": null
+    },
+    {
+      "name": "label-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for label-generic: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-generic",
+      "legacyName": null
+    },
+    {
+      "name": "hint-delivery",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-delivery: 11 digits starting with 01. The rider will call this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-delivery",
+      "legacyName": null
+    },
+    {
+      "name": "hint-otp",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-otp: 11 digits starting with 01. We will send a code to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-otp",
+      "legacyName": null
+    },
+    {
+      "name": "hint-account",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-account: 11 digits starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-account",
+      "legacyName": null
+    },
+    {
+      "name": "hint-payout",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-payout: The number registered with your mobile banking account.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-payout",
+      "legacyName": null
+    },
+    {
+      "name": "hint-contact",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-contact: Mobile or landline, with area code for landline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-contact",
+      "legacyName": null
+    },
+    {
+      "name": "hint-alternate",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-alternate: 11 digits starting with 01. Used only if the rider cannot reach the first number. Never used for codes or payment.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-alternate",
+      "legacyName": null
+    },
+    {
+      "name": "hint-lookup",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-lookup: 11 digits starting with 01. Use the number given with the order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-lookup",
+      "legacyName": null
+    },
+    {
+      "name": "hint-international",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for hint-international: Select the country, then enter the number. Check the country code and number carefully.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "hint-international",
+      "legacyName": null
+    },
+    {
+      "name": "select-country",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for select-country: Select country",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "select-country",
+      "legacyName": null
+    },
+    {
+      "name": "country-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for country-label: Country",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "country-label",
+      "legacyName": null
+    },
+    {
+      "name": "confirm-heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for confirm-heading: Check this number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "confirm-heading",
+      "legacyName": null
+    },
+    {
+      "name": "confirm-body-otp",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for confirm-body-otp: A code will be sent by SMS to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "confirm-body-otp",
+      "legacyName": null
+    },
+    {
+      "name": "confirm-body-account",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for confirm-body-account: Your account number will change to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "confirm-body-account",
+      "legacyName": null
+    },
+    {
+      "name": "confirm-body-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for confirm-body-generic: Check every digit before you continue.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "confirm-body-generic",
+      "legacyName": null
+    },
+    {
+      "name": "confirm-send",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for confirm-send: Send code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "confirm-send",
+      "legacyName": null
+    },
+    {
+      "name": "confirm-edit",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for confirm-edit: Edit number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "confirm-edit",
+      "legacyName": null
+    },
+    {
+      "name": "paste-heading-one",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-heading-one: Use this number from the pasted text?",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-heading-one",
+      "legacyName": null
+    },
+    {
+      "name": "paste-heading-many",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-heading-many: Which number should we use?",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-heading-many",
+      "legacyName": null
+    },
+    {
+      "name": "paste-found-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-found-count: {count} numbers were found. The first 3 are shown; type any other number yourself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-found-count",
+      "legacyName": null
+    },
+    {
+      "name": "paste-cancel",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-cancel: Cancel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-cancel",
+      "legacyName": null
+    },
+    {
+      "name": "paste-none",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-none: No phone number was found in the pasted text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-none",
+      "legacyName": null
+    },
+    {
+      "name": "paste-available",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-available: A choice from the pasted text is available below the field.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-available",
+      "legacyName": null
+    },
+    {
+      "name": "paste-inserted",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-inserted: Number inserted: {number}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-inserted",
+      "legacyName": null
+    },
+    {
+      "name": "paste-refused",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for paste-refused: {kind} cannot be used here.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "paste-refused",
+      "legacyName": null
+    },
+    {
+      "name": "kind-mobile",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for kind-mobile: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kind-mobile",
+      "legacyName": null
+    },
+    {
+      "name": "kind-landline",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for kind-landline: Landline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kind-landline",
+      "legacyName": null
+    },
+    {
+      "name": "kind-ip-phone",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for kind-ip-phone: IP phone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kind-ip-phone",
+      "legacyName": null
+    },
+    {
+      "name": "kind-international",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for kind-international: International number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kind-international",
+      "legacyName": null
+    },
+    {
+      "name": "kind-short-code",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for kind-short-code: Service number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kind-short-code",
+      "legacyName": null
+    },
+    {
+      "name": "check-matched",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for check-matched: Number checked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "check-matched",
+      "legacyName": null
+    },
+    {
+      "name": "check-mismatch",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for check-mismatch: Check this number and try again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "check-mismatch",
+      "legacyName": null
+    },
+    {
+      "name": "error-required",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-required: {label} is required.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-required",
+      "legacyName": null
+    },
+    {
+      "name": "error-invalid-characters",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-invalid-characters: {label} must use digits only, starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-invalid-characters",
+      "legacyName": null
+    },
+    {
+      "name": "error-country-required",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-country-required: Select the country for this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-country-required",
+      "legacyName": null
+    },
+    {
+      "name": "error-trunk-after-country",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-trunk-after-country: Remove the 0 after +880. {label} should read +880 1XXX XXXXXX.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-trunk-after-country",
+      "legacyName": null
+    },
+    {
+      "name": "error-landline-delivery",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-landline-delivery: This looks like a landline. Delivery needs a mobile number starting with 01 so the rider can call you.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-landline-delivery",
+      "legacyName": null
+    },
+    {
+      "name": "error-landline",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-landline: This looks like a landline. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-landline",
+      "legacyName": null
+    },
+    {
+      "name": "error-landline-payout",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-landline-payout: This looks like a landline. Enter the mobile banking account number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-landline-payout",
+      "legacyName": null
+    },
+    {
+      "name": "error-ip-not-allowed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-ip-not-allowed: Numbers starting 096 are internet phone numbers and cannot receive {smsOrCalls}. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-ip-not-allowed",
+      "legacyName": null
+    },
+    {
+      "name": "ip-reason-sms",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for ip-reason-sms: text messages",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "ip-reason-sms",
+      "legacyName": null
+    },
+    {
+      "name": "ip-reason-calls",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for ip-reason-calls: rider calls",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "ip-reason-calls",
+      "legacyName": null
+    },
+    {
+      "name": "ip-reason-payout",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for ip-reason-payout: mobile banking",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "ip-reason-payout",
+      "legacyName": null
+    },
+    {
+      "name": "error-short-code",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-short-code: This is a service or helpline number. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-short-code",
+      "legacyName": null
+    },
+    {
+      "name": "error-international-delivery",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-international-delivery: Delivery needs a Bangladeshi mobile number starting with 01. International numbers cannot receive rider calls.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-international-delivery",
+      "legacyName": null
+    },
+    {
+      "name": "error-international-not-allowed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-international-not-allowed: {label} must be a Bangladeshi mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-international-not-allowed",
+      "legacyName": null
+    },
+    {
+      "name": "error-bad-third-digit",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-bad-third-digit: Mobile numbers start 013 to 019. Check the third digit of {label}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-bad-third-digit",
+      "legacyName": null
+    },
+    {
+      "name": "error-wrong-length-short",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-wrong-length-short: {label} must be 11 digits starting with 01. It is currently {count} digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-wrong-length-short",
+      "legacyName": null
+    },
+    {
+      "name": "error-wrong-length-long",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-wrong-length-long: {label} must be 11 digits starting with 01. Remove the extra digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-wrong-length-long",
+      "legacyName": null
+    },
+    {
+      "name": "error-wrong-length-range",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-wrong-length-range: {label} must be {min} to {max} digits for the selected country. It is currently {count} digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-wrong-length-range",
+      "legacyName": null
+    },
+    {
+      "name": "error-not-registered",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-not-registered: We could not continue with this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-not-registered",
+      "legacyName": null
+    },
+    {
+      "name": "error-already-registered",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-already-registered: We could not continue with this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-already-registered",
+      "legacyName": null
+    },
+    {
+      "name": "error-rate-limited",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-rate-limited: Too many attempts for this number. Wait a while before trying again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-rate-limited",
+      "legacyName": null
+    },
+    {
+      "name": "error-name-mismatch",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for error-name-mismatch: The name does not match this account number. Check the number and try again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "error-name-mismatch",
+      "legacyName": null
+    },
+    {
+      "name": "warn-alternate-same",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for warn-alternate-same: This is the same as the first number. Add a different number, or leave this empty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "warn-alternate-same",
+      "legacyName": null
+    },
+    {
+      "name": "warn-unverified-number",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for warn-unverified-number: We could not check this number. You can continue; we will confirm by SMS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "warn-unverified-number",
+      "legacyName": null
+    },
+    {
+      "name": "warn-landline-contact",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for warn-landline-contact: Landline numbers cannot receive text messages.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "warn-landline-contact",
+      "legacyName": null
+    },
+    {
+      "name": "announce-fixed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for announce-fixed: {label} fixed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "announce-fixed",
+      "legacyName": null
+    },
+    {
+      "name": "announce-country",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for announce-country: Country changed to {name} ({dialCode}).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "announce-country",
+      "legacyName": null
+    },
+    {
+      "name": "masked-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog string override for masked-name: {label}, ending in {ending}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "masked-name",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "purpose",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "purpose",
+      "enumValues": [
+        "delivery",
+        "otp",
+        "account",
+        "payout",
+        "contact",
+        "alternate",
+        "lookup"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed purpose deciding allowed kinds, label, hint, autocomplete and masking. Absent or invalid renders unavailable; never guessed. Lookup is BD mobile only with enumeration-generic host results and no delivery copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Form field name. Form value is canonical E.164 when valid, empty otherwise; the form value is a Class D carrier and must never be logged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only. Absent means optional and the label states (optional).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Native disabled; value does not submit and the field is skipped by validation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "readonly",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Value selectable and copyable, submits, never shows an error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "masked",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "masked",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Masked display with readonly only; ignored while editable. Real digits are not in the DOM text while masked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "international",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "international",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Enables the country select for account and contact only; ignored on BD-only purposes. Without a host countries list the field stays in BD mode with an info notice.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "country",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Selected ISO 3166 alpha-2 country identity; must exist in the countries property or renders unselected. No guessed default country.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "size",
+      "enumValues": [
+        "compact",
+        "default",
+        "large"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Shell height: compact 44px, default 48px, large 52px, always floored at 44px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible label override; empty falls back to the purpose default, never to no label. Payout is never labelled phone by default copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Hint override; empty string deliberately suppresses the hint row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "placeholder",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "01XXX XXXXXX",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Shape pattern only, never a plausible subscriber number. In international mode the default is empty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "autocomplete",
+      "enumValues": [
+        "tel-national",
+        "username",
+        "off"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed set honoured for account only (username when the number is the credential); other purposes use the purpose-matrix token and ignore overrides.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "checkState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "check-state",
+      "enumValues": [
+        "unchecked",
+        "checking",
+        "matched",
+        "mismatch",
+        "unavailable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "unchecked",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host async check result rendering; never changes format validity. Editing the number resets matched or mismatch rendering to unchecked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "checkLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "check-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host result text for matched or mismatch, rendered as text never HTML. For account and lookup it must stay enumeration-generic in unauthenticated flows.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "externalErrorCode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "external-error-code",
+      "enumValues": [
+        "required",
+        "phone_invalid_characters",
+        "phone_country_required",
+        "phone_trunk_after_country",
+        "phone_landline_not_allowed",
+        "phone_ip_not_allowed",
+        "phone_short_code",
+        "phone_international_not_allowed",
+        "phone_bad_third_digit",
+        "phone_wrong_length",
+        "phone_not_registered",
+        "phone_already_registered",
+        "phone_rate_limited",
+        "phone_name_mismatch"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-injected structured error from the closed catalog; clears on the next value-changing input. Unknown codes render nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "externalWarningCode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "external-warning-code",
+      "enumValues": [
+        "warn_alternate_same",
+        "warn_unverified_number",
+        "warn_landline_contact"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-injected warning from the closed catalog; never blocks submit and never sets aria-invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirming",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "confirming",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-set confirmation beat for otp and account change; renders only with a valid value, input readonly while shown.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Send code",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Primary button label in the confirmation beat.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host prefill in flight: spinner, disabled input, aria-busy, no skeleton digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "entity-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host identity echoed first in every event payload; never the number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "enterkeyhint",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "enterkeyhint",
+      "enumValues": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host form-position hint forwarded to the input; the component sets none itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla unreviewed falls back labelled. Value digits always Latin.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "lang",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host language tag observed for locale resolution; bn renders labelled English fallback while the Bangla catalog is unreviewed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Accepted for grammar parity; phone digits are Class C and always Latin tabular under every setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses motion and stops the spinner; can only add reduction over the OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "bnFallback",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "bn-fallback",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for bn-fallback: Bangla translation is in review; showing English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "optional",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "optional",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for optional: (optional)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for unavailable: This field is unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "internationalUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "international-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for international-unavailable: International entry is unavailable here. Enter a Bangladeshi number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDelivery",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-delivery",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-delivery: Mobile number for delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOtp",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-otp",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-otp: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAccount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-account",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-account: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPayout",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-payout",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-payout: Mobile banking account number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelContact",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-contact",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-contact: Phone number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAlternate",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-alternate",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-alternate: Alternate mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelLookup",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-lookup",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-lookup: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for label-generic: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintDelivery",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-delivery",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-delivery: 11 digits starting with 01. The rider will call this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintOtp",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-otp",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-otp: 11 digits starting with 01. We will send a code to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintAccount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-account",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-account: 11 digits starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintPayout",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-payout",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-payout: The number registered with your mobile banking account.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintContact",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-contact",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-contact: Mobile or landline, with area code for landline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintAlternate",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-alternate",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-alternate: 11 digits starting with 01. Used only if the rider cannot reach the first number. Never used for codes or payment.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintLookup",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-lookup",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-lookup: 11 digits starting with 01. Use the number given with the order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintInternational",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint-international",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for hint-international: Select the country, then enter the number. Check the country code and number carefully.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "selectCountry",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "select-country",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for select-country: Select country",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "country-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for country-label: Country",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for confirm-heading: Check this number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmBodyOtp",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-body-otp",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for confirm-body-otp: A code will be sent by SMS to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmBodyAccount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-body-account",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for confirm-body-account: Your account number will change to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmBodyGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-body-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for confirm-body-generic: Check every digit before you continue.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmSend",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-send",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for confirm-send: Send code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "confirmEdit",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "confirm-edit",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for confirm-edit: Edit number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteHeadingOne",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-heading-one",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-heading-one: Use this number from the pasted text?",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteHeadingMany",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-heading-many",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-heading-many: Which number should we use?",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteFoundCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-found-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-found-count: {count} numbers were found. The first 3 are shown; type any other number yourself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteCancel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-cancel",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-cancel: Cancel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteNone",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-none",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-none: No phone number was found in the pasted text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteAvailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-available",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-available: A choice from the pasted text is available below the field.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteInserted",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-inserted",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-inserted: Number inserted: {number}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pasteRefused",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paste-refused",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for paste-refused: {kind} cannot be used here.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kindMobile",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "kind-mobile",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for kind-mobile: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kindLandline",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "kind-landline",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for kind-landline: Landline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kindIpPhone",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "kind-ip-phone",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for kind-ip-phone: IP phone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kindInternational",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "kind-international",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for kind-international: International number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kindShortCode",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "kind-short-code",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for kind-short-code: Service number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "checkMatched",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "check-matched",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for check-matched: Number checked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "checkMismatch",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "check-mismatch",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for check-mismatch: Check this number and try again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorRequired",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-required: {label} is required.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorInvalidCharacters",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-invalid-characters",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-invalid-characters: {label} must use digits only, starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorCountryRequired",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-country-required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-country-required: Select the country for this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorTrunkAfterCountry",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-trunk-after-country",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-trunk-after-country: Remove the 0 after +880. {label} should read +880 1XXX XXXXXX.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorLandlineDelivery",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-landline-delivery",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-landline-delivery: This looks like a landline. Delivery needs a mobile number starting with 01 so the rider can call you.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorLandline",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-landline",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-landline: This looks like a landline. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorLandlinePayout",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-landline-payout",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-landline-payout: This looks like a landline. Enter the mobile banking account number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorIpNotAllowed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-ip-not-allowed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-ip-not-allowed: Numbers starting 096 are internet phone numbers and cannot receive {smsOrCalls}. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "ipReasonSms",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "ip-reason-sms",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for ip-reason-sms: text messages",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "ipReasonCalls",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "ip-reason-calls",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for ip-reason-calls: rider calls",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "ipReasonPayout",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "ip-reason-payout",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for ip-reason-payout: mobile banking",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorShortCode",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-short-code",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-short-code: This is a service or helpline number. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorInternationalDelivery",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-international-delivery",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-international-delivery: Delivery needs a Bangladeshi mobile number starting with 01. International numbers cannot receive rider calls.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorInternationalNotAllowed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-international-not-allowed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-international-not-allowed: {label} must be a Bangladeshi mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorBadThirdDigit",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-bad-third-digit",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-bad-third-digit: Mobile numbers start 013 to 019. Check the third digit of {label}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorWrongLengthShort",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-wrong-length-short",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-wrong-length-short: {label} must be 11 digits starting with 01. It is currently {count} digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorWrongLengthLong",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-wrong-length-long",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-wrong-length-long: {label} must be 11 digits starting with 01. Remove the extra digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorWrongLengthRange",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-wrong-length-range",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-wrong-length-range: {label} must be {min} to {max} digits for the selected country. It is currently {count} digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorNotRegistered",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-not-registered",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-not-registered: We could not continue with this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorAlreadyRegistered",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-already-registered",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-already-registered: We could not continue with this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorRateLimited",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-rate-limited",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-rate-limited: Too many attempts for this number. Wait a while before trying again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorNameMismatch",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-name-mismatch",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for error-name-mismatch: The name does not match this account number. Check the number and try again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "warnAlternateSame",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "warn-alternate-same",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for warn-alternate-same: This is the same as the first number. Add a different number, or leave this empty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "warnUnverifiedNumber",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "warn-unverified-number",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for warn-unverified-number: We could not check this number. You can continue; we will confirm by SMS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "warnLandlineContact",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "warn-landline-contact",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for warn-landline-contact: Landline numbers cannot receive text messages.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "announceFixed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "announce-fixed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for announce-fixed: {label} fixed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "announceCountry",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "announce-country",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for announce-country: Country changed to {name} ({dialCode}).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "maskedName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "masked-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog string override for masked-name: {label}, ending in {ending}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "access": "write-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "class-d",
+      "description": {
+        "en": "Host-supplied number in any accepted form. Write-only Class D sink: never an attribute, never reflected, persisted or logged. The getter returns empty; the number leaves only in bz-phone-change and the form value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countries",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "ISO 3166 alpha-2 identity, never displayed as a flag.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Country name shown as text with the dial code.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "dialCode",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Dial code such as +880.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "minLength",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Optional national length lower bound.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "maxLength",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Optional national length upper bound.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-owned country list for international mode. Absent or empty renders BD mode with an info notice; no list is baked in and no default country is guessed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Partial catalog override merged per key; placeholder-mismatched overrides are rejected per key. Attribute overrides win over this catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "validity",
+      "type": "object",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "valid",
+            "type": "boolean",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Format validity including host external error.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "First failed rule code or null.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Classified kind or null; contains no digits.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only validity snapshot with no digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "canonicalValue",
+      "type": "string",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "class-d",
+      "description": {
+        "en": "Canonical E.164 string or null, ratified read access for the host that supplied the value. Class D: never log, persist in attributes, or place in a URL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Focus the input, or the country select when phone_country_required is the current error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "validate",
+      "signature": "validate()",
+      "returns": "object",
+      "sensitivity": "public",
+      "description": {
+        "en": "Submit-style validation and commit; returns {valid, code, kind} with no digits. The value leaves only through bz-phone-change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "reset",
+      "signature": "reset()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Restore the host baseline value and pristine state; emits nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "select",
+      "signature": "select()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Select the editing buffer.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "help",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host disclosure content below the message row; must not contain a second phone input.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions follow the field controls in tab order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-phone-input",
+      "description": {
+        "en": "Every buffer-changing input, including paste-choice insertion. Counts only, no digits, safe to log. Never fires for host-set values or reset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-phone-change"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "purpose",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "delivery",
+            "otp",
+            "account",
+            "payout",
+            "contact",
+            "alternate",
+            "lookup"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed purpose.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "digitCount",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Folded digit count.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "complete",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Whether the buffer is a complete accepted number.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-phone-change",
+      "description": {
+        "en": "Commit on blur, submit or validate with a changed canonical value. Class D value last, never-log, no previousValue. Hosts must not log, persist in attributes or URLs, or analyse it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-phone-input"
+        ],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "purpose",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "delivery",
+            "otp",
+            "account",
+            "payout",
+            "contact",
+            "alternate",
+            "lookup"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed purpose.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "bd-mobile",
+            "bd-landline",
+            "bd-ip-phone",
+            "bd-short-code",
+            "international",
+            "unknown",
+            null
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Classified kind or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "valid",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Format validity at commit.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "First failed rule code or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Canonical E.164 value or null. Never log.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-phone-confirm",
+      "description": {
+        "en": "Confirmation beat primary action, or paste-choice resolution under source paste (event-manifest rename of bz-phone-paste-choice). Carries no digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-phone-input"
+        ],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "purpose",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "delivery",
+            "otp",
+            "account",
+            "payout",
+            "contact",
+            "alternate",
+            "lookup"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed purpose.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "confirmation",
+            "paste"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Confirmation beat or paste panel.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "outcome",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "used",
+            "cancelled",
+            "none-found"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Used, cancelled, or none found in pasted text.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-phone-edit",
+      "description": {
+        "en": "Confirmation beat Edit number activated; panel removed, focus returns to the input with the value selected.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "purpose",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "delivery",
+            "otp",
+            "account",
+            "payout",
+            "contact",
+            "alternate",
+            "lookup"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed purpose.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "bn-fallback",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Bangla translation is in review; showing English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "optional",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: (optional)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This field is unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "international-unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: International entry is unavailable here. Enter a Bangladeshi number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile number for delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-otp",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-account",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-payout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile banking account number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-contact",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Phone number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-alternate",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Alternate mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-lookup",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-generic",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 11 digits starting with 01. The rider will call this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-otp",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 11 digits starting with 01. We will send a code to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-account",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 11 digits starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-payout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The number registered with your mobile banking account.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-contact",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile or landline, with area code for landline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-alternate",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 11 digits starting with 01. Used only if the rider cannot reach the first number. Never used for codes or payment.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-lookup",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 11 digits starting with 01. Use the number given with the order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hint-international",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Select the country, then enter the number. Check the country code and number carefully.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "placeholder",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 01XXX XXXXXX",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "select-country",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Select country",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "country-label",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Country",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "confirm-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Check this number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "confirm-body-otp",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: A code will be sent by SMS to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "confirm-body-account",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your account number will change to this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "confirm-body-generic",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Check every digit before you continue.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "confirm-send",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Send code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "confirm-edit",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Edit number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-heading-one",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Use this number from the pasted text?",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-heading-many",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Which number should we use?",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-found-count",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} numbers were found. The first 3 are shown; type any other number yourself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-cancel",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Cancel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-none",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: No phone number was found in the pasted text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-available",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: A choice from the pasted text is available below the field.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-inserted",
+      "placeholders": [
+        "number"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Number inserted: {number}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "paste-refused",
+      "placeholders": [
+        "kind"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {kind} cannot be used here.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kind-mobile",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Mobile number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kind-landline",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Landline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kind-ip-phone",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: IP phone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kind-international",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: International number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kind-short-code",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Service number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "check-matched",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Number checked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "check-mismatch",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Check this number and try again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-required",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} is required.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-invalid-characters",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} must use digits only, starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-country-required",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Select the country for this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-trunk-after-country",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Remove the 0 after +880. {label} should read +880 1XXX XXXXXX.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-landline-delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This looks like a landline. Delivery needs a mobile number starting with 01 so the rider can call you.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-landline",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This looks like a landline. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-landline-payout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This looks like a landline. Enter the mobile banking account number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-ip-not-allowed",
+      "placeholders": [
+        "smsOrCalls"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Numbers starting 096 are internet phone numbers and cannot receive {smsOrCalls}. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ip-reason-sms",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: text messages",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ip-reason-calls",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: rider calls",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ip-reason-payout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: mobile banking",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-short-code",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This is a service or helpline number. Enter a mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-international-delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Delivery needs a Bangladeshi mobile number starting with 01. International numbers cannot receive rider calls.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-international-not-allowed",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} must be a Bangladeshi mobile number starting with 01.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-bad-third-digit",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Mobile numbers start 013 to 019. Check the third digit of {label}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-wrong-length-short",
+      "placeholders": [
+        "label",
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} must be 11 digits starting with 01. It is currently {count} digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-wrong-length-long",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} must be 11 digits starting with 01. Remove the extra digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-wrong-length-range",
+      "placeholders": [
+        "label",
+        "min",
+        "max",
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} must be {min} to {max} digits for the selected country. It is currently {count} digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-not-registered",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We could not continue with this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-already-registered",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We could not continue with this number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-rate-limited",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Too many attempts for this number. Wait a while before trying again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-name-mismatch",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The name does not match this account number. Check the number and try again.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warn-alternate-same",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This is the same as the first number. Add a different number, or leave this empty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warn-unverified-number",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We could not check this number. You can continue; we will confirm by SMS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warn-landline-contact",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Landline numbers cannot receive text messages.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announce-fixed",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label} fixed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announce-country",
+      "placeholders": [
+        "name",
+        "dialCode"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Country changed to {name} ({dialCode}).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "masked-name",
+      "placeholders": [
+        "label",
+        "ending"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {label}, ending in {ending}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "required",
+      "consequence": {
+        "en": "Blocks submit until filled; shown at submit or dirtied-and-emptied blur.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_invalid_characters",
+      "consequence": {
+        "en": "Letters or stray symbols; typed input preserved.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_country_required",
+      "consequence": {
+        "en": "International digits with no country chosen; focus goes to the select.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_trunk_after_country",
+      "consequence": {
+        "en": "Trunk 0 kept after +880; copy names the fix. Regression code for the inverted validator.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_landline_not_allowed",
+      "consequence": {
+        "en": "Landline refused outside contact, with purpose-specific copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_ip_not_allowed",
+      "consequence": {
+        "en": "096 IP-phone refused for every purpose with the reason named.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_short_code",
+      "consequence": {
+        "en": "Service, helpline or toll-free number refused for every purpose.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_international_not_allowed",
+      "consequence": {
+        "en": "International shape in a BD-only purpose; value preserved, country code never stripped.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_bad_third_digit",
+      "consequence": {
+        "en": "010, 011 or 012 prefix; copy names the third digit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_wrong_length",
+      "consequence": {
+        "en": "Too short or too long, with the current count or the selected-country range.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_not_registered",
+      "consequence": {
+        "en": "Host result rendered enumeration-generically; never reveals registration.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_already_registered",
+      "consequence": {
+        "en": "Host result rendered enumeration-generically.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_rate_limited",
+      "consequence": {
+        "en": "Host rate limit; wait copy, no attempt count invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "phone_name_mismatch",
+      "consequence": {
+        "en": "Host account-name mismatch, chiefly payout.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "warn_alternate_same",
+      "consequence": {
+        "en": "Warning only; alternate equals the first number. Never blocks submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "warn_unverified_number",
+      "consequence": {
+        "en": "Warning only; host check unavailable and the flow may proceed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "warn_landline_contact",
+      "consequence": {
+        "en": "Warning only; accepted contact landline cannot receive text messages.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Shell and candidate background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled shell and refused candidate fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Panel and readonly background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Label and value text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Hint, adornment and optional marker",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Divider and panel border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Shell border at rest",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Confirmation primary fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": {
+        "en": "Confirmation primary hover fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Ghost button and panel icon text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Text on primary fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success",
+      "role": {
+        "en": "Valid check icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Matched message text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning",
+      "role": {
+        "en": "Warning status icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Warning message text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Invalid border and focus ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error message and required marker",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-info-text",
+      "role": {
+        "en": "Info message icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring and focused border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Component font stack",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Shell, panel and button radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Default shell height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "Compact shell height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-lg",
+      "role": {
+        "en": "Large shell height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Border and background transition",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Transition easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Validating spinner period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Token --bz-space-1 used by this component.",
+        "bn": "টোকেন --bz-space-1 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Token --bz-space-2 used by this component.",
+        "bn": "টোকেন --bz-space-2 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Token --bz-space-3 used by this component.",
+        "bn": "টোকেন --bz-space-3 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Token --bz-space-4 used by this component.",
+        "bn": "টোকেন --bz-space-4 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Token --bz-space-5 used by this component.",
+        "bn": "টোকেন --bz-space-5 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Token --bz-space-6 used by this component.",
+        "bn": "টোকেন --bz-space-6 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Token --bz-space-8 used by this component.",
+        "bn": "টোকেন --bz-space-8 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Token --bz-ease-linear used by this component.",
+        "bn": "টোকেন --bz-ease-linear এই কাজে ব্যবহৃত হয়।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Valid status and matched message",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error message, R3 octagon outline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Warning status and message",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Neutral notice message",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Country select disclosure",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "phone",
+      "usage": {
+        "en": "Confirmation panel heading only, never inside the shell",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Checking and loading status",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "delivery-empty",
+      "label": {
+        "en": "Delivery, empty",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "phone-field-delivery-empty",
+      "presetId": "delivery-empty"
+    },
+    {
+      "id": "otp-confirming",
+      "label": {
+        "en": "OTP confirmation beat",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-otp-confirming",
+      "presetId": "otp-confirming"
+    },
+    {
+      "id": "landline-refused",
+      "label": {
+        "en": "Landline refused for delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-landline-refused",
+      "presetId": "landline-refused"
+    },
+    {
+      "id": "ip-phone-refused",
+      "label": {
+        "en": "096 IP-phone refused",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-ip-phone-refused",
+      "presetId": "ip-phone-refused"
+    },
+    {
+      "id": "paste-choice",
+      "label": {
+        "en": "Paste choice from prose",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-paste-choice",
+      "presetId": "paste-choice"
+    },
+    {
+      "id": "masked-readonly",
+      "label": {
+        "en": "Masked readonly payout number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-masked-readonly",
+      "presetId": "masked-readonly"
+    },
+    {
+      "id": "international-account",
+      "label": {
+        "en": "International account entry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-international-account",
+      "presetId": "international-account"
+    },
+    {
+      "id": "lookup-empty",
+      "label": {
+        "en": "Order lookup, empty",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-lookup-empty",
+      "presetId": "lookup-empty"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "No purpose, unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "phone-field-unavailable",
+      "presetId": "unavailable"
+    }
+  ],
+  "presets": [
+    {
+      "id": "delivery-empty",
+      "label": {
+        "en": "Delivery, empty",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-delivery-empty",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "otp-confirming",
+      "label": {
+        "en": "OTP confirmation beat",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-otp-confirming",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Simulated confirmation; no code is sent.",
+          "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+        }
+      }
+    },
+    {
+      "id": "landline-refused",
+      "label": {
+        "en": "Landline refused for delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-landline-refused",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "ip-phone-refused",
+      "label": {
+        "en": "096 IP-phone refused",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-ip-phone-refused",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "paste-choice",
+      "label": {
+        "en": "Paste choice from prose",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-paste-choice",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "masked-readonly",
+      "label": {
+        "en": "Masked readonly payout number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-masked-readonly",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "international-account",
+      "label": {
+        "en": "International account entry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-international-account",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "lookup-empty",
+      "label": {
+        "en": "Order lookup, empty",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-lookup-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "No purpose, unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "phone-field-unavailable",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "delivery-empty",
+    "attributes": [
+      {
+        "name": "purpose",
+        "value": "delivery"
+      },
+      {
+        "name": "name",
+        "value": "phone"
+      },
+      {
+        "name": "required",
+        "value": ""
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-phone-change",
+      "target": "value",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "type-number",
+      "presetId": "delivery-empty",
+      "action": "type",
+      "target": "input",
+      "expectEvent": "bz-phone-input",
+      "expectDetailKeys": [
+        "entityId",
+        "purpose",
+        "digitCount",
+        "complete"
+      ]
+    },
+    {
+      "id": "blur-commit",
+      "presetId": "delivery-empty",
+      "action": "blur",
+      "target": "input",
+      "expectEvent": "bz-phone-change",
+      "expectDetailKeys": [
+        "entityId",
+        "purpose",
+        "kind",
+        "valid",
+        "code",
+        "value"
+      ]
+    },
+    {
+      "id": "paste-prose",
+      "presetId": "paste-choice",
+      "action": "paste",
+      "target": "input",
+      "expectEvent": "bz-phone-confirm",
+      "expectDetailKeys": [
+        "entityId",
+        "purpose",
+        "source",
+        "outcome"
+      ]
+    },
+    {
+      "id": "confirm-send",
+      "presetId": "otp-confirming",
+      "action": "click",
+      "target": "confirm-send",
+      "expectEvent": "bz-phone-confirm",
+      "expectDetailKeys": [
+        "entityId",
+        "purpose",
+        "source",
+        "outcome"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "property-in-event-out",
+      "rule": {
+        "en": "Pass the number through the value property and read it only from bz-phone-change or the form value; never put it in attributes, URLs, analytics or logs.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "phone-field-delivery-empty",
+      "dontScenarioId": "phone-field-unavailable",
+      "consequence": {
+        "en": "Attributes and logs leak Class D data to page source, replay tools and analytics.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "purpose-is-the-contract",
+      "rule": {
+        "en": "Choose the purpose that matches the journey; never reuse an alternate or lookup value for codes or payment.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "phone-field-lookup-empty",
+      "dontScenarioId": "phone-field-delivery-empty",
+      "consequence": {
+        "en": "A guessed or reused purpose applies the wrong allowed kinds and breaks the hint promise.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "enumeration-generic",
+      "rule": {
+        "en": "Keep account and lookup host results generic until the person proves control of the number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "phone-field-lookup-empty",
+      "dontScenarioId": "phone-field-otp-confirming",
+      "consequence": {
+        "en": "Specific registration answers let strangers probe which numbers have accounts or orders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No operator is inferred from prefix; 013 to 019 are treated identically.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "purpose"
+      ]
+    },
+    {
+      "claim": {
+        "en": "International numbers are possible-not-valid; no copy calls them valid or verified.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "international",
+        "countries"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Absent purpose renders unavailable; no country, number or purpose is guessed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "purpose",
+        "country"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Unchecked, checking and failed-to-check numbers render neutral, never invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "check-state"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Real label above the control, hint and message wired by aria-describedby, LTR digit island inside Bangla and RTL pages.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab reaches the country select then input, then panel buttons; Escape cancels the paste panel from inside it; Enter follows native form submission.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Visible label is the accessible name; the +880 adornment is hidden from assistive tech and the hint carries the expectation. Masked values announce the ending digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite live region: paste choice, inserted number, no number found, country change, and fixed-after-submit. No per-keystroke announcements.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Shell at least 44px, panel and candidate buttons at least 44px, value text 16px at every viewport.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion collapses transitions and stops the spinner; no shake, pop or flying elements.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Forced-colors block maps shell, panel, invalid weight cue and focus outline to system colours; forced-color-adjust none is never used.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Control row stays LTR with tabular Latin digits; message icon flips with page direction; no icon in the closed set flips.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l is breached under ruling R-01: measured size is reported in the applier report and the manifest carries no sub-cap (S-02 fields are null). Completeness was kept over the design tier.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Built-in Bangla is unreviewed (BN_REVIEWED=false), so Bangla locale renders labelled English fallback with lang en.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through string attributes or the strings property.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "International validation is possibility only, tightened only by host-supplied per-country length ranges; the server must validate for real.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "validate() returns no value and value is write-only, tightening the component spec under Class D containment; canonicalValue remains the ratified read path.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Paste resolution emits bz-phone-confirm with source paste per the event manifest rename, including cancelled and none-found outcomes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "The buffer survives disconnect so DOM moves do not lose a typed number; it is memory-only and never persisted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Hosts that need clearing on removal set value to empty before disconnecting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Scenario ids are coined for the demo-data modules and do not yet resolve in the repository; demos must use masked forms and empty inputs.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Runtime behaviour is unverified by the applier seat: no local builds, tests or servers were run; CI and live browser checks are the judge.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-address-form",
+    "bz-otp-input",
+    "bz-order-lookup"
+  ],
+  "preview": {
+    "schematic": "form-fields",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 480,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "value": null
+    },
+    "events": {
+      "bz-phone-paste-choice": "bz-phone-confirm"
+    },
+    "category": "Forms & Verification"
+  }
+}

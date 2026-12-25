@@ -1,0 +1,1578 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-error-summary",
+  "slug": "error-summary",
+  "name": {
+    "en": "Error Summary",
+    "bn": "ত্রুটি সারসংক্ষেপ"
+  },
+  "group": "forms",
+  "order": 60,
+  "specFamily": "error-summary-alert",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "error-summary.js",
+  "spec": "docs/redesign/design/component-error-summary-alert.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Focusable index of everything blocking submission: one identical-wording link per field error plus one labelled line per section error.",
+      "bn": "জমা আটকানো সব সমস্যার তালিকা, প্রতিটি ক্ষেত্রে যাওয়ার লিংকসহ।"
+    },
+    "body": {
+      "en": "Host computes the error list from the same state that renders field messages; the summary owns count, ordering presentation, link activation and live-repair patching. It validates nothing, invents no errors, holds no field values, and offers no dismiss, timer, toast or retry surface, so pay-again over an unknown outcome is unrepresentable here.",
+      "bn": "হোস্ট ত্রুটির তালিকা দেয়; সারসংক্ষেপ গণনা, লিংক ও মেরামতের হালনাগাদ সামলায়।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "error summary",
+      "validation",
+      "form errors",
+      "checkout errors"
+    ],
+    "bn": [
+      "ত্রুটি",
+      "সারসংক্ষেপ"
+    ],
+    "banglish": [
+      "bhul",
+      "error summary"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "action-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Optional form-level next-action line (copy slot 3), host words rendered as text; absent renders nothing, no instruction is invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Fix each one, then tap Place order again.",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance heading template for one problem; may carry {count}; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-many-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance heading template for many problems; must carry {count}; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "all-fixed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Polite all-fixed announcement words; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "field-section-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visually-hidden destination suffix template for field links; must carry {section}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "section-link-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visually-hidden destination suffix template for section links; must carry {section}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Real heading element level for outline honesty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "attempt",
+      "type": "int",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host increments per qualifying submit attempt; with focus-on-render, a changed attempt focuses the summary while errors exist.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "1",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "focus-on-render",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Presence-only: focus summary on attempt change, or on empty-to-non-empty transition when attempt is absent. Repair patches never refocus.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Template language; else ancestor lang, document lang, then English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "latn",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Heading count numerals; Latin by default, Bengali only when host sets beng.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; summary appearance and repair removal are instant cuts in both modes, no full mode exists.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "action-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Optional form-level next-action line (copy slot 3), host words rendered as text; absent renders nothing, no instruction is invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingOneLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-one-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance heading template for one problem; may carry {count}; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingManyLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-many-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance heading template for many problems; must carry {count}; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "allFixedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "all-fixed-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Polite all-fixed announcement words; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fieldSectionLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "field-section-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visually-hidden destination suffix template for field links; must carry {section}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sectionLinkLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "section-link-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visually-hidden destination suffix template for section links; must carry {section}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Real heading element level for outline honesty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "attempt",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "attempt",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host increments per qualifying submit attempt; with focus-on-render, a changed attempt focuses the summary while errors exist.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "focusOnRender",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "focus-on-render",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only: focus summary on attempt change, or on empty-to-non-empty transition when attempt is absent. Repair patches never refocus.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Template language; else ancestor lang, document lang, then English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "latn",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading count numerals; Latin by default, Bengali only when host sets beng.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; summary appearance and repair removal are instant cuts in both modes, no full mode exists.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errors",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "items": {
+          "id": "string, required, unique",
+          "targetKind": "field|section",
+          "fieldId": "string, required for field, unique per kind",
+          "sectionId": "string, required for section, unique per kind",
+          "sectionLabel": "string, optional host section name",
+          "code": "string, optional structured code, echoed in events, never rendered",
+          "message": "string, required, byte-identical to the field message or section alert heading"
+        }
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host error list, property only: entries {id, targetKind field|section, fieldId, sectionId, sectionLabel, code, message}. Message renders verbatim as link text. Absent/null renders nothing; invalid data renders nothing and emits bz-alert-error, never a partial list.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "targets",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Registered focus landings keyed by fieldId/sectionId, property only; called after a non-canceled bz-error-summary-activate. The component never queries sibling DOM.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template catalog keyed label-error-summary-heading-one/heading-many/all-fixed/field-section/section-link; unknown placeholders fall back to built-in English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hasErrors",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "True while at least one valid entry renders; host maintains the document title Error prefix from this plus bz-error-summary-change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "count",
+      "type": "integer",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived rendered problem count, field and section entries alike; never host-supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focusSummary",
+      "signature": "focusSummary()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Focus the summary container and scroll it clear of sticky chrome with instant behaviour; no-op while empty. Host calls it after a qualifying attempt, or uses focus-on-render plus attempt.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [],
+  "events": [
+    {
+      "name": "bz-error-summary-activate",
+      "description": {
+        "en": "A summary link was activated; default fragment navigation is always prevented. Identity only: no message text, no field value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing the event makes the host own the whole landing: expand the collapsed section, then focus the field or section heading. Without a veto, the registered target for fieldId/sectionId is called.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "errorId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host entry id.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "targetKind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "field",
+            "section"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Entry kind.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "fieldId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Field identity for field entries, null for section entries.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "sectionId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Section identity for section entries, null for field entries.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Structured validation code echoed from the entry, null when absent; never rendered.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-error-summary-change",
+      "description": {
+        "en": "Rendered problem count changed once per patch, including live-repair removals; identical lists emit nothing. Host maintains the title prefix from this fact.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "value",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "New rendered count (canonical change value).",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous rendered count.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "count",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Component-spec alias of value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousCount",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Component-spec alias of previousValue.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-alert-error",
+      "description": {
+        "en": "Invalid errors data; whole summary renders nothing, never a partial list. Canonical merged name for the deleted bz-error-summary-error (event manifest section 5.1); alertId is null because the summary is the container, not an alert.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "alertId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Always null from bz-error-summary.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "not-an-array",
+            "invalid-entry",
+            "missing-id",
+            "duplicate-id",
+            "unknown-target-kind",
+            "missing-target",
+            "duplicate-target",
+            "missing-message"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Defect code only, no host text.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label-error-summary-heading-one",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English heading template for one problem; host catalog or heading-one-label may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-summary-heading-many",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English heading template for many problems, lakh-grouped count; host catalog or heading-many-label may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-summary-all-fixed",
+      "placeholders": [],
+      "description": {
+        "en": "Polite announcement when the last entry is repaired; host catalog or all-fixed-label may replace it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-summary-field-section",
+      "placeholders": [
+        "section"
+      ],
+      "description": {
+        "en": "Visually-hidden destination suffix for field links; visible text stays byte-identical to the field message.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-summary-section-link",
+      "placeholders": [
+        "section"
+      ],
+      "description": {
+        "en": "Visually-hidden destination suffix for section links; visible text stays byte-identical to the section alert heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "not-an-array",
+      "consequence": {
+        "en": "errors was not an array; nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "invalid-entry",
+      "consequence": {
+        "en": "An entry was not an object, or sectionLabel/code was not a string; nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "missing-id",
+      "consequence": {
+        "en": "An entry had no usable id; nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "duplicate-id",
+      "consequence": {
+        "en": "Two entries shared an id; nothing renders, never a partial list.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "unknown-target-kind",
+      "consequence": {
+        "en": "targetKind was not field or section; nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "missing-target",
+      "consequence": {
+        "en": "A field entry lacked fieldId or a section entry lacked sectionId; nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "duplicate-target",
+      "consequence": {
+        "en": "The same field or section was listed twice; nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "missing-message",
+      "consequence": {
+        "en": "An entry had no message wording; nothing renders and no wording is invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Action line text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Section-line divider",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Box border, edge bar, heading, icon, section label, link text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Box background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Font stack",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Box radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Box padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-scroll-pad-top",
+      "role": {
+        "en": "Sticky-header scroll clearance",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-scroll-pad-bottom",
+      "role": {
+        "en": "Sticky-bar scroll clearance",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-7",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Heading glyph, octagon outline only, exact canonical body; decorative beside the heading words",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty list renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "error-summary-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "one",
+      "label": {
+        "en": "One field error",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-one",
+      "presetId": "one"
+    },
+    {
+      "id": "many",
+      "label": {
+        "en": "Three field errors, live repair",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-many",
+      "presetId": "many"
+    },
+    {
+      "id": "mixed",
+      "label": {
+        "en": "Field errors plus payment section line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "error-summary-mixed",
+      "presetId": "mixed"
+    },
+    {
+      "id": "invalid",
+      "label": {
+        "en": "Duplicate ids render nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "error-summary-invalid",
+      "presetId": "invalid"
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla host copy, RTL edge bar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "error-summary-bangla-rtl",
+      "presetId": "bangla-rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty list renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "one",
+      "label": {
+        "en": "One field error",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-one",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "many",
+      "label": {
+        "en": "Three field errors, live repair",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-many",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "mixed",
+      "label": {
+        "en": "Field errors plus payment section line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-mixed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "invalid",
+      "label": {
+        "en": "Duplicate ids render nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-invalid",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla host copy, RTL edge bar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-bangla-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "mixed",
+    "attributes": [
+      {
+        "name": "action-label",
+        "value": "Fix each one, then tap Place order again."
+      },
+      {
+        "name": "focus-on-render",
+        "value": ""
+      },
+      {
+        "name": "attempt",
+        "value": "1"
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "errors",
+        "value": [
+          {
+            "id": "mobile",
+            "targetKind": "field",
+            "fieldId": "mobile",
+            "sectionLabel": "Contact",
+            "code": "phone_length",
+            "message": "Mobile number must be 11 digits starting with 01."
+          },
+          {
+            "id": "district",
+            "targetKind": "field",
+            "fieldId": "district",
+            "sectionLabel": "Delivery address",
+            "code": "required",
+            "message": "District is required. Choose a district."
+          },
+          {
+            "id": "payment",
+            "targetKind": "section",
+            "sectionId": "payment",
+            "sectionLabel": "Payment",
+            "message": "Payment did not go through. No money was taken."
+          }
+        ]
+      }
+    ]
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "activate-field-link",
+      "presetId": "mixed",
+      "action": "activate",
+      "target": "mobile",
+      "expectEvent": "bz-error-summary-activate",
+      "expectDetailKeys": [
+        "errorId",
+        "targetKind",
+        "fieldId",
+        "sectionId",
+        "code"
+      ]
+    },
+    {
+      "id": "activate-section-link",
+      "presetId": "mixed",
+      "action": "activate",
+      "target": "payment",
+      "expectEvent": "bz-error-summary-activate",
+      "expectDetailKeys": [
+        "errorId",
+        "targetKind",
+        "fieldId",
+        "sectionId",
+        "code"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "summon-only-on-attempt",
+      "rule": {
+        "en": "Mount empty and supply errors only after a qualifying submit attempt; never on page load, blur, typing, or for warnings alone. Single-field forms skip the summary.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "error-summary-many",
+      "dontScenarioId": "error-summary-empty",
+      "consequence": {
+        "en": "Summoning early punishes typing and steals focus before the buyer has tried to submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "identical-wording-single-source",
+      "rule": {
+        "en": "Supply each message from the same resolved string that renders the field message or section alert heading, four-slot copy included: what happened, effect on order or money, exact next action, reference where one exists.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "error-summary-mixed",
+      "dontScenarioId": "error-summary-one",
+      "consequence": {
+        "en": "Divergent wording makes the summary a second, conflicting error system; a payment line without money state risks a double charge.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "repair-ends-with-empty-array",
+      "rule": {
+        "en": "Patch the list as fields are fixed and end repair with errors = []; reserve errors = null for host reset or successful submit so the all-fixed announcement fires only for repair.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "error-summary-many",
+      "dontScenarioId": "error-summary-empty",
+      "consequence": {
+        "en": "Resetting with [] after success double-announces over the success confirmation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No error, heading claim, count or instruction is invented: absent list renders nothing, count derives from the list, action line renders only from host words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "errors",
+        "action-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Invalid data renders nothing and emits a code; a partial list that understates what blocks submission is unrepresentable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "errors"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No dismiss, timeout, toast, retry or pay-again control exists in any state; errors persist until the host list says they are fixed, and an unknown payment outcome can only be stated as a section line to the payment alert.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "errors"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Host messages render as text, never markup, and byte-identical to the field or section wording the host supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "errors"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Real heading at host level 2 or 3, real list, real links with fragment hrefs; container tabindex -1 is never a tab stop; no role alert, focus landing is the announcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab reaches each link in page order, Enter activates, Space keeps link semantics; no roving tabindex, no trap, no Escape handling.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Link names start with the visible identical wording; a visually-hidden destination suffix follows only where sectionLabel is supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One channel per event: focus landing on qualifying attempt, silent live repair, one polite all-fixed announcement on the repair transition only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Link rows are at least 44px block at every width and text scale; messages never truncate or ellipsise.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas background, 2px CanvasText border with 6px inline-start edge bar, CanvasText text and icon, LinkText underlined links, 3px Highlight focus outline; no forced-color-adjust none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; edge bar is inline-start, list aligns start, error-cross never flips, section label uppercase and letter-spacing reset for Bangla and Arabic-script languages.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Appearance and repair removal are instant cuts in both motion modes; no shake, pulse or slide exists to reduce.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier s target breached per apply-ruling R-01: measured 22639 bytes raw, 7924 bytes gzip (level 9) against the 2600-byte gzip target; validation, patch-in-place repair, focus contract, strings and alias block cannot fit the tier in readable single-file source. Completeness first; no minification to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement (R-01).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla built-in templates are absent until native-speaker review (BN_REVIEWED=false); built-in heading, suffix and all-fixed strings render labelled English (lang=en) unless the host supplies strings or label attributes. Host messages keep the host language.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Alias block follows R-02 private-alias form: explicit theme does not override host-set --bz-* tokens on ancestors. Canonical token values remain binding; raw hex lives only in alias fallbacks.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Invalid-data event uses the canonical merged name bz-alert-error with alertId null, per event manifest section 5.1, superseding the component spec name bz-error-summary-error. Change detail carries canonical value/previousValue plus the spec count/previousCount aliases.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "The component cannot distinguish repair from host reset by itself: errors = [] after a non-empty list is the repair-complete signal that announces all-fixed; hosts must reset with errors = null on navigation or successful submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Follow the repair-ends-with-empty-array guidance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "A link with neither a canceling host handler nor a registered target does nothing beyond emitting the activate event; the component never fishes sibling DOM or shadow roots.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Register targets or cancel bz-error-summary-activate and own the expand-then-focus landing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Section-only lists render if the host supplies them, although composition law says a summary needs at least one field error; the validator flags such fixtures. Runtime is unverified until CI browser checks run.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-toast-stack",
+    "bz-empty-state",
+    "bz-address-form"
+  ],
+  "preview": {
+    "schematic": "message-stack",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 560,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {},
+    "events": {
+      "bz-error-summary-error": "bz-alert-error"
+    },
+    "category": "Feedback & State"
+  }
+}

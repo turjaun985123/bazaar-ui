@@ -35,7 +35,7 @@ shadows on scrolling lists are rationed for low-end devices.
 | Token | Value | Role |
 |---|---|---|
 | `--bz-radius-xs` | `4px` | Micro geometry: checkbox box, histogram bars, skeleton text bars, inner nested media at minimum, progress track ends when not pill |
-| `--bz-radius-sm` | `8px` | Small controls and thumbnails: inputs inside dense rows, OTP cells, stepper buttons, variant swatch tiles, thumbnails ≤ 96px, menu items, toast icon tile |
+| `--bz-radius-sm` | `8px` | Small controls and thumbnails: inputs inside dense rows, OTP cells, stepper buttons, variant swatch tiles, thumbnails <= 96px, menu items, toast icon tile |
 | `--bz-radius-md` | `12px` | Default container: cards, inputs, buttons (rectangular), select, coupon box, review/seller cards. Identical to legacy `--bz-radius` |
 | `--bz-radius-lg` | `16px` | Large containers: gallery stage, promo banner, filter panel, dropdown/menu panel, popover, dialog on desktop |
 | `--bz-radius-xl` | `20px` | Hero surfaces only: empty-state panel, express-checkout panel, showcase hero card. Maximum one `--bz-radius-xl` surface per viewport |
@@ -85,12 +85,12 @@ Rules:
 | Toggle | preference switches | track `--bz-radius-pill`, thumb `--bz-radius-round` |
 | Cards | product-card, review-card, seller-card, cart-line-item (when carded), qa-item (when carded), price-summary panel | `--bz-radius-md` |
 | Large panels | filter-panel (desktop rail), image-gallery stage, promo-banner, express-checkout panel | `--bz-radius-lg`; empty-state `--bz-radius-xl` |
-| Menus / dropdowns | sort-select menu, search suggestions, account menu, overflow menu | panel `--bz-radius-lg`, items `--bz-radius-sm` with 4px panel padding (nested formula §8.2: 16 − 4 = 12 would give md; items deliberately use sm because item height ≤ 44px makes md read as a pill — this is the one documented exception to the nested formula) |
+| Menus / dropdowns | sort-select menu, search suggestions, account menu, overflow menu | panel `--bz-radius-lg`, items `--bz-radius-sm` with 4px panel padding (nested formula §8.2: 16 − 4 = 12 would give md; items deliberately use sm because item height <= 44px makes md read as a pill — this is the one documented exception to the nested formula) |
 | Sheets | mobile filter sheet, variant sheet, preferences sheet, address sheet | top corners `--bz-radius-sheet`, bottom corners `0` (flush to viewport edge, safe-area padding inside) |
-| Drawers | cart-drawer, mobile nav drawer | leading corners `--bz-radius-sheet`, trailing corners `0`; full-height drawer at ≥ 768px container keeps sheet radius on leading edge only |
-| Dialogs | confirm dialog, OTP dialog, image lightbox frame | `--bz-radius-lg` all corners on desktop; on a ≤ 480px viewport a dialog that docks to the bottom becomes a sheet (`--bz-radius-sheet` top, `0` bottom) — same component, container-query switch, radius snaps |
+| Drawers | cart-drawer, mobile nav drawer | leading corners `--bz-radius-sheet`, trailing corners `0`; full-height drawer at >= 768px container keeps sheet radius on leading edge only |
+| Dialogs | confirm dialog, OTP dialog, image lightbox frame | `--bz-radius-lg` all corners on desktop; on a <= 480px viewport a dialog that docks to the bottom becomes a sheet (`--bz-radius-sheet` top, `0` bottom) — same component, container-query switch, radius snaps |
 | Toasts | toast-stack items | `--bz-radius-md` (they are cards that happen to float; pill toasts are banned because multi-line Bangla text in a pill clips its own padding) |
-| Thumbnails | cart-line thumb, gallery thumb strip, review photo thumb, seller logo tile | ≤ 96px: `--bz-radius-sm`; > 96px: `--bz-radius-md` |
+| Thumbnails | cart-line thumb, gallery thumb strip, review photo thumb, seller logo tile | <= 96px: `--bz-radius-sm`; > 96px: `--bz-radius-md` |
 | Media in card | product-card image, promo image | §8: top corners `--bz-radius-md`, bottom `0` when full-bleed; all corners `--bz-radius-sm` when inset with padding |
 | Avatars / discs | seller avatar, reviewer avatar, swatch disc, timeline node | `--bz-radius-round` |
 | Skeleton | skeleton-card shapes | exactly the radius of the content replaced (§9) |
@@ -103,8 +103,8 @@ Rules:
 Any surface that touches a viewport edge loses radius on that edge:
 sheets (bottom `0`), drawers (trailing `0`), sticky header/nav (`0`),
 full-screen gallery/lightbox (`0` everywhere), and a card that becomes
-full-width edge-to-edge in a ≤ 360px container keeps `--bz-radius-md`
-only if it also keeps ≥ 12px page gutter; if the gutter goes to `0`,
+full-width edge-to-edge in a <= 360px container keeps `--bz-radius-md`
+only if it also keeps >= 12px page gutter; if the gutter goes to `0`,
 radius goes to `0` and separation switches to border-only (§3). Rounded
 corners floating against a screen edge with page colour showing through
 the notch is a defect, not a style.
@@ -129,7 +129,7 @@ Rules:
   pairing rule.
 - Border colour tokens (owned by the colour seat; consumed here):
   `--bz-border` (decorative separation, no contrast floor beyond
-  visibility), `--bz-border-strong` (≥ 3:1 against adjacent surfaces;
+  visibility), `--bz-border-strong` (>= 3:1 against adjacent surfaces;
   mandatory wherever the border is the only thing identifying a control
   boundary — inputs, checkboxes, radios, stepper, unselected variant
   tiles), `--bz-primary` (selected), semantic text tokens (error edge
@@ -160,7 +160,7 @@ is visual noise and a performance cost.
 | Situation | Primary | Support | Forbidden |
 |---|---|---|---|
 | Card on page background, in a repeating list/grid (product grid, reviews, cart lines, QA) | Hairline border (`--bz-border`) on `--bz-surface` | Surface tier step if page is `--bz-bg` and card is `--bz-surface` | Any shadow (§10 rationing); surface tier alone with no border in light mode (white card on rice-paper bg is under 1.2:1 — invisible edge) |
-| Single feature card / hero / promo on page | Shadow elevation 1 | Hairline border | Elevation ≥ 2 (it is not floating, it is placed) |
+| Single feature card / hero / promo on page | Shadow elevation 1 | Hairline border | Elevation >= 2 (it is not floating, it is placed) |
 | Panel nested inside a card (price breakdown inset, delivery estimate inset, coupon applied state) | Surface tier (`--bz-surface-muted` inset on `--bz-surface`) | None | Border + shadow both; shadow inside a card (nothing inside a card floats above the card) |
 | Input / control boundary | `--bz-border-strong` hairline | Inset surface tier (`--bz-surface-inset` in dark, white in light) | Shadow (a shadowed input reads as a button); border in `--bz-border` only |
 | Sticky chrome over scrolling content (header, bottom nav, sticky CTA bar) | Shadow elevation 2 on the content-facing edge only | Hairline border on same edge | `backdrop-filter` (banned everywhere, Phase 1); translucent surface (solid only, so text over photos stays readable); shadow on the viewport-flush edge |
@@ -173,10 +173,10 @@ is visual noise and a performance cost.
 | Disabled surface | Surface tier flattening (shadow removed, border stays) | Reduced-contrast text + `aria-disabled` semantics | Opacity on the whole component (kills text contrast unpredictably over arbitrary backgrounds) |
 
 Decision order when designing a new surface: (1) Does it overlap
-arbitrary scrolling content? → shadow at its elevation level + border.
-(2) Is it one of many repeating items? → border only. (3) Is it nested
-inside another surface? → tier only. (4) Is it a single placed feature?
-→ elevation 1 + border. If none apply, it is page content: no
+arbitrary scrolling content? -> shadow at its elevation level + border.
+(2) Is it one of many repeating items? -> border only. (3) Is it nested
+inside another surface? -> tier only. (4) Is it a single placed feature?
+-> elevation 1 + border. If none apply, it is page content: no
 separation at all.
 
 Dark-mode inversion: in dark, surface tier is primary everywhere
@@ -291,7 +291,7 @@ alone on a dark page is nearly invisible:
 ## 5. Hover and active elevation
 
 Motion law (Phase 1): transform/opacity only; shadow animation banned;
-paint feedback instant or ≤ 150ms and never on large surfaces;
+paint feedback instant or <= 150ms and never on large surfaces;
 reduced-motion end-state parity. Elevation change on hover is therefore
 implemented without animating `box-shadow`:
 
@@ -300,10 +300,10 @@ implemented without animating `box-shadow`:
   behind it pre-painted with `--bz-shadow-2` at `opacity: 0`. On hover
   (pointer: fine only) the surface translates `translateY(-2px)` and the
   shadow layer fades to `opacity: 1`, both over the hover duration token
-  (≤ 150ms, ease-out). The shadow itself never interpolates; only
+  (<= 150ms, ease-out). The shadow itself never interpolates; only
   opacity and transform move, both compositor-cheap.
 - **List/grid cards (level 0) do not elevate on hover.** Product cards
-  in a grid get border-colour change (`--bz-border` →
+  in a grid get border-colour change (`--bz-border` ->
   `--bz-border-strong`) and media treatment (§8.4) on hover, no
   translation, no shadow. Rationale: a grid where every card lifts is
   motion noise, the shadow layers for 20+ cards are exactly the
@@ -314,7 +314,7 @@ implemented without animating `box-shadow`:
 - **Buttons** never change elevation on hover or active. Hover is fill
   colour; active is `transform: translateY(1px)` for rectangular/pill
   buttons and `scale(0.97)` for icon-only circular buttons, duration
-  ≤ 100ms, no shadow change. A button that grows a shadow on hover
+  <= 100ms, no shadow change. A button that grows a shadow on hover
   reads as a card.
 - **Chips** (filter/category): hover is border-colour + surface tier;
   active/selected is §6. No translation — chips sit in rails where a
@@ -395,7 +395,7 @@ policy.
   recoloured. It composes over any elevation level: a focused button
   inside a level-4 dialog shows dialog shadow + focus ring, both.
 - Containers that clip (`overflow: hidden` on media wrappers, rails)
-  must leave ≥ 4px clearance for the ring of any focusable child, or
+  must leave >= 4px clearance for the ring of any focusable child, or
   the child moves its ring inset (seat 7 exception list). A clipped
   focus ring is a defect equal to no focus ring.
 - Focus never changes elevation, radius, or border width. The ring is
@@ -428,9 +428,9 @@ outer radius − padding, floored at `--bz-radius-xs`:
 --_media-radius: max(var(--bz-radius-xs), calc(var(--bz-radius-md) - 8px));
 ```
 
-Worked cases: card md (12) with 8px media inset → media radius 4 (xs).
-Gallery stage lg (16) with 4px inset thumb rail → thumbs 12 would be
-md, but thumbs ≤ 96px take sm (8) per §1.2 — the size rule wins over
+Worked cases: card md (12) with 8px media inset -> media radius 4 (xs).
+Gallery stage lg (16) with 4px inset thumb rail -> thumbs 12 would be
+md, but thumbs <= 96px take sm (8) per §1.2 — the size rule wins over
 the formula when they disagree, because a small element with a large
 radius reads as a pill. Menu items (§1.2) are the other documented
 exception. Every other nesting uses the formula, written once in the
@@ -451,7 +451,7 @@ sheets/drawers, and it mirrors logically in RTL.
 ### 8.4 Hover and loading
 
 - Hover zoom on product media: `transform: scale(1.04)` on the img
-  inside the clipping wrapper, ≤ 200ms, pointer-fine only, removed
+  inside the clipping wrapper, <= 200ms, pointer-fine only, removed
   under reduced motion. The wrapper radius never changes; the image
   scaling under a fixed rounded clip is the whole effect. No shadow is
   added to media on hover.
@@ -615,9 +615,9 @@ expensive paint in this system.
   alias blocks); `--bz-radius-sheet`, the sticky pair, and levels 1–4
   are load-bearing and cut last. Legacy `--bz-radius` and `--bz-shadow`
   remain defined (md / level 3) and do not count as new.
-- Every current raw value maps: `4px`→xs, `5/6px`→xs or sm by §1.2
-  family, `8px`→sm, `9/10px`→md (inputs/cards) or sm (dense), `12px`→md,
-  `999px`→pill, `50%`→round, `calc(radius − 4px)`→§8.2 formula or sm.
+- Every current raw value maps: `4px`->xs, `5/6px`->xs or sm by §1.2
+  family, `8px`->sm, `9/10px`->md (inputs/cards) or sm (dense), `12px`->md,
+  `999px`->pill, `50%`->round, `calc(radius − 4px)`->§8.2 formula or sm.
   Coloured glows delete outright. The 13 shadow values map to levels
   1–4 / sticky by surface role (§4.2), not by nearest alpha.
 - Alias-block literals carry light values; the dark media-query override

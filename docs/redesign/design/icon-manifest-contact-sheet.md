@@ -194,7 +194,7 @@ component do not false-fail, while any real path change does:
 
 1. Trim leading/trailing whitespace.
 2. Collapse every whitespace run to one space.
-3. Remove the space in ` />` → `/>` and any space between `>` and `<`.
+3. Remove the space in ` />` -> `/>` and any space between `>` and `<`.
 4. Nothing else is normalised: attribute order, number spelling, and
    command choices are significant. `M3.2 4.2` and `M3.20 4.2` hash
    differently — deliberately, because section 4.1 already fixes one

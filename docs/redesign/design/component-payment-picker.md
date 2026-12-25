@@ -1199,7 +1199,7 @@ never demonstrating it.
 ### 12.4 Parsers and validation
 
 Integer poisha parser: accepts JSON numbers that are safe integers
-≥ 0 and attribute strings matching `^[0-9]+$`; rejects floats,
+>= 0 and attribute strings matching `^[0-9]+$`; rejects floats,
 negatives, exponent forms, and grouped strings. Datetime parser:
 ISO 8601 with offset required; naive datetimes are invalid (clock
 honesty). Enum parsers: exact match against the closed set;
@@ -1226,9 +1226,9 @@ Checked on every data update, per method, in integer poisha:
    where due now, else 0 with `firstInstalmentNote` mandatory).
 3. COD: `parcelDues` sum to `dueOnDeliveryPoisha` where supplied.
 4. Wallet: `appliedPoisha + remainderPoisha = totalPoisha` and
-   `appliedPoisha ≤ balancePoisha`.
+   `appliedPoisha <= balancePoisha`.
 5. EMI: `extraCostPoisha = totalPayablePoisha − cashPricePoisha`
-   and `extraCostPoisha ≥ 0`; `instalmentPoisha ×
+   and `extraCostPoisha >= 0`; `instalmentPoisha ×
    instalmentCount` must equal `totalPayablePoisha` or the
    schedule must reconcile exactly with a differing final
    instalment stated in `instalmentSchedule` (rounding remainder
@@ -1512,9 +1512,9 @@ Interaction and accessibility:
 17. Focus ring: 2px inner + 3px outer visible around the focused
     card in light, dark, and forced-colors emulation; ring is not
     clipped by the checkout column at 360px container.
-18. Targets: every card ≥ 64px block and full column inline;
-    breakdown button, status actions, terms links ≥ 44px block;
-    pending-unknown primary ≥ 48px. Measured in fixtures at
+18. Targets: every card >= 64px block and full column inline;
+    breakdown button, status actions, terms links >= 44px block;
+    pending-unknown primary >= 48px. Measured in fixtures at
     360px and 1280px containers.
 19. Announcements: fee change on selected method produces exactly
     one polite announcement with was/now; pending-unknown

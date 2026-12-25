@@ -1,0 +1,3766 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-address-form",
+  "slug": "address-form",
+  "name": {
+    "en": "Address Form",
+    "bn": "ঠিকানার ফর্ম"
+  },
+  "group": "forms",
+  "order": 10,
+  "specFamily": "address-form-book",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "address-form.js",
+  "spec": "docs/redesign/design/component-address-form-book.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Collects one Bangladesh delivery address the rider can actually find.",
+      "bn": "রাইডার সত্যিই খুঁজে পাবেন এমন একটি বাংলাদেশি ডেলিভারি ঠিকানা সংগ্রহ করে।"
+    },
+    "body": {
+      "en": "Use it at checkout or in an address book to create, edit, or show one address, with embedded division and district data and host-supplied upazila, union, and area lists. It validates branch by branch, never invents locality or zone facts, and returns Class D values only through the cancelable submit event.",
+      "bn": "চেকআউটে বা ঠিকানা বইয়ে একটি ঠিকানা তৈরি, সম্পাদনা বা দেখাতে ব্যবহার করুন। শাখা অনুযায়ী যাচাই করে, এলাকা বা জোনের তথ্য বানায় না, Class D মান কেবল জমা ঘটনায় ফেরায়।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "delivery address",
+      "checkout form",
+      "district",
+      "upazila"
+    ],
+    "bn": [
+      "ঠিকানা",
+      "জেলা",
+      "উপজেলা"
+    ],
+    "banglish": [
+      "thikana",
+      "jela",
+      "upazila"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": "create",
+        "rationale": {
+          "en": "An absent mode means a new address; edit and readonly are host assertions about an existing record.",
+          "bn": "mode না থাকলে নতুন ঠিকানা; edit ও readonly বিদ্যমান রেকর্ডের বিষয়ে হোস্টের ঘোষণা।"
+        }
+      },
+      "enumValues": [
+        "create",
+        "edit",
+        "readonly"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Create, edit, or readonly summary. An invalid value renders an empty readonly surface, never an editable guess.",
+        "bn": "তৈরি, সম্পাদনা বা শুধু-দেখা সারাংশ। ভুল মান হলে খালি পৃষ্ঠ দেখায়, সম্পাদনাযোগ্য অনুমান নয়।"
+      },
+      "example": "edit",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "BCP-47 locale; the primary subtag selects English or Bangla, otherwise the nearest lang ancestor, then the document language, then English.",
+        "bn": "BCP-47 লোকেল; প্রাথমিক অংশ ইংরেজি বা বাংলা বাছে, নইলে কাছের lang, তারপর নথির ভাষা, তারপর ইংরেজি।"
+      },
+      "example": "bn-BD",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit script for prose counts. Phone, postal code, and the character counter always stay Latin.",
+        "bn": "গদ্যের সংখ্যার লিপি। ফোন, পোস্টাল কোড ও অক্ষর গণনা সবসময় ল্যাটিন থাকে।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Colour scheme. System follows the operating system; light and dark pin the scheme and win over host token overrides.",
+        "bn": "রঙের ধরন। system অপারেটিং সিস্টেম মানে; light ও dark ধরন স্থির করে।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "allow-save-choice",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Shows the save-this-address checkbox. Absent means no save choice is offered and submit reports saveChoice false.",
+        "bn": "ঠিকানা সংরক্ষণের চেকবক্স দেখায়। না থাকলে সংরক্ষণের পছন্দ দেওয়া হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "save-scope",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "device",
+        "account"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Where saving would store the address. Absent or invalid renders generic save copy with no scope claim; device also shows the shared-device sentence.",
+        "bn": "সংরক্ষণ কোথায় হবে। না থাকলে বা ভুল হলে সাধারণ লেখা দেখায়, কোনো দাবি নয়।"
+      },
+      "example": "device",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "allow-default-choice",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Shows the make-default checkbox with its first-address scope hint. Absent means no default choice is offered.",
+        "bn": "ডিফল্ট করার চেকবক্স ও প্রথম ঠিকানার পরিধির ইঙ্গিত দেখায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "default-label-kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "home",
+        "office",
+        "other"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host policy label kind applied only when the shopper picks none. It never preselects a chip.",
+        "bn": "ক্রেতা কিছু না বাছলে প্রযোজ্য হোস্ট নীতির ধরন। কখনো আগাম বাছাই করে না।"
+      },
+      "example": "home",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "require-upazila",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Blocks submit until an upazila is selected, including when locality data failed to load.",
+        "bn": "উপজেলা বাছাই না হওয়া পর্যন্ত জমা আটকায়, তথ্য লোড ব্যর্থ হলেও।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "block-on-pending",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "While the zone state is pending, a submit attempt focuses the zone strip and announces the wait instead of submitting.",
+        "bn": "জোন অপেক্ষমাণ থাকলে জমার চেষ্টা জোনে ফোকাস করে অপেক্ষা জানায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hide-actions",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Hides the actions row for hosts that drive submission from their own chrome via requestSubmit.",
+        "bn": "হোস্ট নিজের বোতাম থেকে জমা চালালে কাজের সারি লুকায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Disables the whole form while keeping values readable. The readonly Edit button is disabled too.",
+        "bn": "পুরো ফর্ম নিষ্ক্রিয় করে, মান পড়া যায়। শুধু-দেখা অবস্থার সম্পাদনা বোতামও নিষ্ক্রিয় হয়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host sentence shown only while disabled, explaining why the form cannot be used.",
+        "bn": "নিষ্ক্রিয় থাকাকালীন দেখানো হোস্টের বাক্য, কেন ফর্ম ব্যবহার করা যাচ্ছে না।"
+      },
+      "example": "Checkout is closed for maintenance.",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "form-value-detail",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Opt-in: also places label text, alternate phone, village, house, landmark, and instructions into the form value. Without it only identity and locality ids are submitted with a form.",
+        "bn": "ঐচ্ছিক: বিস্তারিত ঠিকানার ক্ষেত্রগুলোও ফর্ম মানে রাখে। ছাড়া শুধু পরিচয় ও এলাকার আইডি যায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "masking",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": "masked",
+        "rationale": {
+          "en": "A delivery phone is Class D data; readonly summaries mask it unless the host explicitly opts out.",
+          "bn": "ডেলিভারি ফোন Class D তথ্য; হোস্ট স্পষ্টভাবে না বললে সারাংশে আড়াল থাকে।"
+        }
+      },
+      "enumValues": [
+        "masked",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Readonly phone masking. Any value other than none keeps the masked form with a Show and Hide reveal.",
+        "bn": "শুধু-দেখা ফোন আড়াল। none ছাড়া যেকোনো মানে আড়াল থাকে, দেখান ও লুকান থাকে।"
+      },
+      "example": "none",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "submit-pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host is processing a submit: the button shows a spinner, keeps its label, and further submits are ignored.",
+        "bn": "হোস্ট জমা প্রক্রিয়া করছে: বোতামে ঘূর্ণি দেখায়, নাম থাকে, পরের জমা উপেক্ষা হয়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "submit-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Submit button label. Wins over the strings catalog and the built-in default.",
+        "bn": "জমা বোতামের নাম। স্ট্রিং ক্যাটালগ ও অন্তর্নির্মিত লেখার ওপরে জেতে।"
+      },
+      "example": "Save address",
+      "invalidBehaviour": "ignore",
+      "stringKey": "address.submit",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "mode",
+      "enumValues": [
+        "create",
+        "edit",
+        "readonly"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": "create",
+        "rationale": {
+          "en": "An absent mode means a new address.",
+          "bn": "mode না থাকলে নতুন ঠিকানা।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the mode attribute; an invalid attribute value reads back as invalid.",
+        "bn": "mode অ্যাট্রিবিউটের প্রতিরূপ; ভুল মান invalid হিসেবে ফেরে।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the locale attribute exactly; resolution happens at render.",
+        "bn": "locale অ্যাট্রিবিউটের হুবহু প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the numerals attribute.",
+        "bn": "numerals অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the theme attribute; absent or invalid reads back as system.",
+        "bn": "theme অ্যাট্রিবিউটের প্রতিরূপ; না থাকলে system।"
+      }
+    },
+    {
+      "name": "allowSaveChoice",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "allow-save-choice",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the allow-save-choice attribute.",
+        "bn": "allow-save-choice অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "saveScope",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "save-scope",
+      "enumValues": [
+        "device",
+        "account"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the save-scope attribute.",
+        "bn": "save-scope অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "allowDefaultChoice",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "allow-default-choice",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the allow-default-choice attribute.",
+        "bn": "allow-default-choice অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "defaultLabelKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "default-label-kind",
+      "enumValues": [
+        "home",
+        "office",
+        "other"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the default-label-kind attribute.",
+        "bn": "default-label-kind অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "requireUpazila",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "require-upazila",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the require-upazila attribute.",
+        "bn": "require-upazila অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "blockOnPending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "block-on-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the block-on-pending attribute.",
+        "bn": "block-on-pending অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "hideActions",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "hide-actions",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the hide-actions attribute.",
+        "bn": "hide-actions অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the disabled attribute.",
+        "bn": "disabled অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the disabled-reason attribute.",
+        "bn": "disabled-reason অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "formValueDetail",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "form-value-detail",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the form-value-detail attribute.",
+        "bn": "form-value-detail অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "masking",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "masking",
+      "enumValues": [
+        "masked",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": "masked",
+        "rationale": {
+          "en": "Class D phones mask by default.",
+          "bn": "Class D ফোন ডিফল্টে আড়াল থাকে।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the masking attribute.",
+        "bn": "masking অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "submitPending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "submit-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the submit-pending attribute.",
+        "bn": "submit-pending অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "submit-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors the submit-label attribute.",
+        "bn": "submit-label অ্যাট্রিবিউটের প্রতিরূপ।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "object",
+      "access": "write-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "entityId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host record identity, echoed in submit and edit-request events. Null for a new address.",
+              "bn": "হোস্ট রেকর্ডের পরিচয়; নতুন ঠিকানায় null।"
+            }
+          },
+          {
+            "name": "labelKind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "home",
+              "office",
+              "other"
+            ],
+            "sensitivity": "class-d",
+            "description": {
+              "en": "home, office, or other. No chip is preselected unless the host value or default-label-kind policy supplies one.",
+              "bn": "home, office বা other। হোস্ট মান বা নীতি ছাড়া আগাম বাছাই নয়।"
+            }
+          },
+          {
+            "name": "labelText",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Free label for the other kind, at most 40 graphemes.",
+              "bn": "other ধরনের মুক্ত নাম, সর্বোচ্চ ৪০ গ্রাফিম।"
+            }
+          },
+          {
+            "name": "recipientName",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Person who receives the parcel, 2 to 80 graphemes; a single word is valid.",
+              "bn": "পার্সেল গ্রহণকারী, ২ থেকে ৮০ গ্রাফিম; এক শব্দও চলবে।"
+            }
+          },
+          {
+            "name": "phone",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Mobile number. Accepts national, trunkless, 880, and +880 forms in Latin, Bengali, Arabic-Indic, or fullwidth digits; submit emits canonical +880 form.",
+              "bn": "মোবাইল নম্বর। নানা রূপ ও অঙ্কলিপি গ্রহণ করে; জমায় +880 রূপ যায়।"
+            }
+          },
+          {
+            "name": "alternatePhone",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Optional second mobile number, same rules as phone; null on submit when empty.",
+              "bn": "ঐচ্ছিক দ্বিতীয় মোবাইল; খালি হলে জমায় null।"
+            }
+          },
+          {
+            "name": "alternateRelation",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "self",
+              "family",
+              "neighbour",
+              "guard",
+              "other"
+            ],
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Whose number the alternate is; null on submit when no alternate is given.",
+              "bn": "বিকল্প নম্বরটি কার; না থাকলে null।"
+            }
+          },
+          {
+            "name": "divisionId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Embedded division id such as div-dhaka, derived from the district on submit.",
+              "bn": "অন্তর্নির্মিত বিভাগ আইডি, জেলা থেকে নির্ণীত।"
+            }
+          },
+          {
+            "name": "districtId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Embedded district id such as dist-dhaka from the 64-district dataset.",
+              "bn": "৬৪ জেলার তথ্য থেকে জেলার আইডি।"
+            }
+          },
+          {
+            "name": "upazilaId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-supplied upazila id, or null when no host list or provider supplied one.",
+              "bn": "হোস্টের দেওয়া উপজেলা আইডি, নইলে null।"
+            }
+          },
+          {
+            "name": "unionId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-supplied union id in the rural branch, or null.",
+              "bn": "গ্রামীণ শাখায় হোস্টের ইউনিয়ন আইডি, নইলে null।"
+            }
+          },
+          {
+            "name": "areaId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-supplied area id in the city branch, or null.",
+              "bn": "শহুরে শাখায় হোস্টের এলাকা আইডি, নইলে null।"
+            }
+          },
+          {
+            "name": "localityKind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "city-area",
+              "pourashava",
+              "rural-union",
+              "unknown"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "city-area, pourashava, rural-union, or unknown; drives which detail fields are required.",
+              "bn": "city-area, pourashava, rural-union বা unknown; কোন ক্ষেত্র লাগবে তা ঠিক করে।"
+            }
+          },
+          {
+            "name": "villagePara",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Village or para, required in the rural branch.",
+              "bn": "গ্রাম বা পাড়া, গ্রামীণ শাখায় আবশ্যক।"
+            }
+          },
+          {
+            "name": "houseRoad",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "House, holding, road, block, or sector detail.",
+              "bn": "বাসা, হোল্ডিং, রোড, ব্লক বা সেক্টরের বিবরণ।"
+            }
+          },
+          {
+            "name": "landmark",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Nearby recognisable place that helps the rider.",
+              "bn": "রাইডারকে সাহায্য করা কাছের পরিচিত জায়গা।"
+            }
+          },
+          {
+            "name": "postalCode",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Optional 4-digit postal code; null on submit when empty, never a blocker.",
+              "bn": "ঐচ্ছিক ৪ অঙ্কের পোস্টাল কোড; খালি হলে null, কখনো বাধা নয়।"
+            }
+          },
+          {
+            "name": "instructions",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Delivery instructions, at most 200 graphemes, with a live counter.",
+              "bn": "ডেলিভারি নির্দেশনা, সর্বোচ্চ ২০০ গ্রাফিম, সরাসরি গণনাসহ।"
+            }
+          },
+          {
+            "name": "isDefault",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host assertion that this address is already the default; renders the badge and a checked disabled choice.",
+              "bn": "এটি ইতিমধ্যে ডিফল্ট বলে হোস্টের ঘোষণা।"
+            }
+          },
+          {
+            "name": "saveChoice",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Initial save checkbox state from the host; never silently defaulted.",
+              "bn": "হোস্টের দেওয়া সংরক্ষণ চেকবক্সের প্রাথমিক অবস্থা।"
+            }
+          },
+          {
+            "name": "makeDefault",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Initial make-default checkbox state from the host.",
+              "bn": "হোস্টের দেওয়া ডিফল্ট চেকবক্সের প্রাথমিক অবস্থা।"
+            }
+          },
+          {
+            "name": "datasetVersion",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Locality dataset version echoed on submit, currently 1.",
+              "bn": "এলাকা তথ্যের সংস্করণ, বর্তমানে 1।"
+            }
+          },
+          {
+            "name": "localityResolution",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "resolved",
+              "unresolved"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "resolved when the locality chain is complete, unresolved when host data could not confirm it.",
+              "bn": "এলাকার শৃঙ্খল পূর্ণ হলে resolved, নইলে unresolved।"
+            }
+          },
+          {
+            "name": "snapshot",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "English and Bangla display names for division, district, upazila, union, and area, so saved addresses survive dataset changes.",
+              "bn": "বিভাগ থেকে এলাকা পর্যন্ত ইংরেজি ও বাংলা নামের ছবি।"
+            }
+          }
+        ],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "class-d",
+      "description": {
+        "en": "Address record in. Write-only by design: Class D values leave only through the cancelable bz-address-submit event, never through a getter, attribute, or storage. Setting it while the shopper has edits patches untouched fields and holds the rest pending until applyValue or reset.",
+        "bn": "ঠিকানার রেকর্ড ভেতরে। শুধু লেখা যায়: Class D মান কেবল bz-address-submit ঘটনায় বের হয়। সম্পাদনা চলাকালে অছোঁয়া ক্ষেত্র বদলায়, বাকি applyValue পর্যন্ত অপেক্ষা করে।"
+      }
+    },
+    {
+      "name": "zone",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "state",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "pending",
+              "serviceable",
+              "pickup-only",
+              "not-serviceable"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "pending, serviceable, pickup-only, or not-serviceable. Any other value renders no strip.",
+              "bn": "pending, serviceable, pickup-only বা not-serviceable।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host zone sentence, rendered escaped and verbatim.",
+              "bn": "হোস্টের জোন বাক্য, হুবহু দেখায়।"
+            }
+          },
+          {
+            "name": "etaText",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host delivery estimate text; the component computes no estimate.",
+              "bn": "হোস্টের ডেলিভারি সময়ের লেখা; উপাদান হিসাব করে না।"
+            }
+          },
+          {
+            "name": "chargeText",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host charge text rendered verbatim and bidi-isolated; the component computes no charge.",
+              "bn": "হোস্টের চার্জের লেখা হুবহু; উপাদান হিসাব করে না।"
+            }
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host reason for pickup-only or not-serviceable, also listed in the error summary.",
+              "bn": "pickup-only বা not-serviceable-এর হোস্ট কারণ।"
+            }
+          }
+        ],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host delivery-zone verdict for the chosen locality. Absent or invalid renders no strip and makes no service claim.",
+        "bn": "বাছাই করা এলাকার জন্য হোস্টের ডেলিভারি জোন রায়। না থাকলে কোনো দাবি নয়।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Flat host catalog keyed address.* merged per key over built-in defaults. Placeholder-mismatched templates are rejected per key; host Bangla renders as supplied and the host asserts its review.",
+        "bn": "address.* কীসহ হোস্ট ক্যাটালগ। স্থানধারক না মিললে সেই কী বাদ যায়।"
+      }
+    },
+    {
+      "name": "upazilas",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable host locality id echoed in events and submit.",
+              "bn": "স্থির হোস্ট এলাকা আইডি।"
+            }
+          },
+          {
+            "name": "nameEn",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "English display name; falls back to the id when absent.",
+              "bn": "ইংরেজি নাম; না থাকলে আইডি।"
+            }
+          },
+          {
+            "name": "nameBn",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Bangla display name; falls back to the English name.",
+              "bn": "বাংলা নাম; না থাকলে ইংরেজি নাম।"
+            }
+          },
+          {
+            "name": "districtId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Owning district id; required on provider search results so the cascade can be set.",
+              "bn": "মালিক জেলার আইডি; অনুসন্ধান ফলে আবশ্যক।"
+            }
+          },
+          {
+            "name": "localityKind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "city-area",
+              "pourashava",
+              "rural-union",
+              "unknown"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Branch this entry implies: city-area, pourashava, or rural-union.",
+              "bn": "এই এন্ট্রির শাখা।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host upazila entries for the current parent. The host updates them on bz-address-change; when localityProvider is set the provider reload wins on cascade. An empty loaded list hides the field instead of showing a dead control.",
+        "bn": "বর্তমান পিতার জন্য হোস্টের upazila তালিকা। খালি তালিকা হলে ক্ষেত্র লুকায়।"
+      }
+    },
+    {
+      "name": "unions",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable host locality id echoed in events and submit.",
+              "bn": "স্থির হোস্ট এলাকা আইডি।"
+            }
+          },
+          {
+            "name": "nameEn",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "English display name; falls back to the id when absent.",
+              "bn": "ইংরেজি নাম; না থাকলে আইডি।"
+            }
+          },
+          {
+            "name": "nameBn",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Bangla display name; falls back to the English name.",
+              "bn": "বাংলা নাম; না থাকলে ইংরেজি নাম।"
+            }
+          },
+          {
+            "name": "districtId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Owning district id; required on provider search results so the cascade can be set.",
+              "bn": "মালিক জেলার আইডি; অনুসন্ধান ফলে আবশ্যক।"
+            }
+          },
+          {
+            "name": "localityKind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "city-area",
+              "pourashava",
+              "rural-union",
+              "unknown"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Branch this entry implies: city-area, pourashava, or rural-union.",
+              "bn": "এই এন্ট্রির শাখা।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host union entries for the current parent. The host updates them on bz-address-change; when localityProvider is set the provider reload wins on cascade. An empty loaded list hides the field instead of showing a dead control.",
+        "bn": "বর্তমান পিতার জন্য হোস্টের union তালিকা। খালি তালিকা হলে ক্ষেত্র লুকায়।"
+      }
+    },
+    {
+      "name": "areas",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable host locality id echoed in events and submit.",
+              "bn": "স্থির হোস্ট এলাকা আইডি।"
+            }
+          },
+          {
+            "name": "nameEn",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "English display name; falls back to the id when absent.",
+              "bn": "ইংরেজি নাম; না থাকলে আইডি।"
+            }
+          },
+          {
+            "name": "nameBn",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Bangla display name; falls back to the English name.",
+              "bn": "বাংলা নাম; না থাকলে ইংরেজি নাম।"
+            }
+          },
+          {
+            "name": "districtId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Owning district id; required on provider search results so the cascade can be set.",
+              "bn": "মালিক জেলার আইডি; অনুসন্ধান ফলে আবশ্যক।"
+            }
+          },
+          {
+            "name": "localityKind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "city-area",
+              "pourashava",
+              "rural-union",
+              "unknown"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Branch this entry implies: city-area, pourashava, or rural-union.",
+              "bn": "এই এন্ট্রির শাখা।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host area entries for the current parent. The host updates them on bz-address-change; when localityProvider is set the provider reload wins on cascade. An empty loaded list hides the field instead of showing a dead control.",
+        "bn": "বর্তমান পিতার জন্য হোস্টের area তালিকা। খালি তালিকা হলে ক্ষেত্র লুকায়।"
+      }
+    },
+    {
+      "name": "localityProvider",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "level",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "upazila",
+              "union",
+              "area"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Request level passed to the provider: upazila, union, or area.",
+              "bn": "প্রোভাইডারকে দেওয়া স্তর।"
+            }
+          },
+          {
+            "name": "parentId",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Parent locality id, or null for finder search.",
+              "bn": "পিতা এলাকার আইডি, অনুসন্ধানে null।"
+            }
+          },
+          {
+            "name": "query",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Finder search text, or null for cascade loads. Search results must carry districtId.",
+              "bn": "অনুসন্ধানের লেখা, ক্যাসকেডে null।"
+            }
+          }
+        ],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Async host function called as localityProvider({level, parentId, query}) returning locality entries. The manifest schema has no function type, so it is declared object with the request shape; stale responses are ignored and failure never marks the shopper invalid.",
+        "bn": "অ্যাসিঙ্ক হোস্ট ফাংশন। স্কিমায় ফাংশন ধরন নেই বলে object ঘোষিত; পুরনো উত্তর উপেক্ষা হয়।"
+      }
+    },
+    {
+      "name": "postalPrefixes",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "prefix",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Accepted postal-code prefix for the chosen district.",
+              "bn": "বাছাই করা জেলার গ্রহণযোগ্য পোস্টাল উপসর্গ।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host postal prefixes for a soft mismatch warning only; a mismatch never blocks submit.",
+        "bn": "নরম সতর্কতার জন্য হোস্ট পোস্টাল উপসর্গ; কখনো জমা আটকায় না।"
+      }
+    },
+    {
+      "name": "dirty",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "True when any field or save/default choice differs from the host baseline.",
+        "bn": "কোনো ক্ষেত্র হোস্ট ভিত্তি থেকে আলাদা হলে true।"
+      }
+    },
+    {
+      "name": "validity",
+      "type": "object",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "valid",
+            "type": "boolean",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "True when no blocking errors exist.",
+              "bn": "বাধাদানকারী ত্রুটি না থাকলে true।"
+            }
+          },
+          {
+            "name": "errors",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Blocking errors as field, code, and params; never typed values.",
+              "bn": "ক্ষেত্র, কোড ও প্যারামিটার হিসেবে ত্রুটি; লেখা মান নয়।"
+            }
+          },
+          {
+            "name": "warnings",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Non-blocking warnings as field, code, and params.",
+              "bn": "বাধাহীন সতর্কতা।"
+            }
+          }
+        ],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Current validation result in codes only, safe to log.",
+        "bn": "শুধু কোডে বর্তমান যাচাই ফল, লগে নিরাপদ।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "validate",
+      "signature": "validate()",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Reveal every error and warning and return validity without moving focus.",
+        "bn": "সব ত্রুটি ও সতর্কতা দেখিয়ে ফোকাস না সরিয়ে বৈধতা ফেরায়।"
+      }
+    },
+    {
+      "name": "requestSubmit",
+      "signature": "requestSubmit()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Run full submit semantics: error summary focus and bz-address-invalid, or the cancelable bz-address-submit.",
+        "bn": "পূর্ণ জমা আচরণ চালায়।"
+      }
+    },
+    {
+      "name": "reset",
+      "signature": "reset()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Restore the host baseline value and choices, clearing reveal and submit state.",
+        "bn": "হোস্ট ভিত্তি মান ও পছন্দ ফিরিয়ে আনে।"
+      }
+    },
+    {
+      "name": "focusFirstError",
+      "signature": "focusFirstError()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Move focus to the first currently invalid control.",
+        "bn": "প্রথম অবৈধ নিয়ন্ত্রণে ফোকাস নেয়।"
+      }
+    },
+    {
+      "name": "applyValue",
+      "signature": "applyValue()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Force a host value held pending because the shopper had edits.",
+        "bn": "সম্পাদনার কারণে অপেক্ষমাণ হোস্ট মান জোর করে প্রয়োগ করে।"
+      }
+    },
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Focus the recipient field, or the Edit button in readonly mode.",
+        "bn": "প্রাপক ক্ষেত্রে, শুধু-দেখা অবস্থায় সম্পাদনা বোতামে ফোকাস করে।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "map-pin",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; the form is complete without a map.",
+        "bn": "কিছুই দেখায় না; মানচিত্র ছাড়াই ফর্ম পূর্ণ।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Optional host map pin supplement below the detail fields. Coordinates never enter the address model or any event.",
+        "bn": "বিবরণ ক্ষেত্রের নিচে ঐচ্ছিক হোস্ট মানচিত্র পিন। স্থানাঙ্ক মডেলে বা ঘটনায় যায় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted map controls join the tab order after the detail fields; the form never requires them.",
+        "bn": "মানচিত্র নিয়ন্ত্রণ বিবরণের পরে ট্যাব ক্রমে যোগ হয়।"
+      }
+    },
+    {
+      "name": "zone-recovery",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders inside the zone strip.",
+        "bn": "জোন ফালির ভেতরে কিছুই দেখায় না।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Host recovery action inside the zone strip, such as a pickup-point link, shown only while a zone renders.",
+        "bn": "জোন ফালির ভেতরে হোস্টের পুনরুদ্ধার কাজ।"
+      },
+      "keyboardNote": {
+        "en": "Slotted action joins the tab order inside the zone strip.",
+        "bn": "স্লটের কাজ জোন ফালির ভেতরে ট্যাব ক্রমে যোগ হয়।"
+      }
+    },
+    {
+      "name": "actions-extra",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders beside the submit button.",
+        "bn": "জমা বোতামের পাশে কিছুই দেখায় না।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Host extra actions such as Cancel. There is no built-in cancel button or event, because the canonical event registry has no address-cancel event.",
+        "bn": "বাতিলের মতো হোস্টের অতিরিক্ত কাজ। অন্তর্নির্মিত বাতিল বোতাম বা ঘটনা নেই।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions join the tab order after the submit button.",
+        "bn": "স্লটের কাজ জমা বোতামের পরে ট্যাব ক্রমে যোগ হয়।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-address-change",
+      "description": {
+        "en": "Locality selection changed. Identity only: division, district, upazila, union, and area ids plus locality kind, with the previous tuple. No typed address or phone data ever rides this event.",
+        "bn": "এলাকা বাছাই বদলেছে। শুধু আইডি ও ধরন; লেখা ঠিকানা বা ফোন কখনো নয়।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "divisionId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Chosen division id, or null.",
+            "bn": "বাছাই করা division আইডি, নইলে null।"
+          }
+        },
+        {
+          "key": "districtId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Chosen district id, or null.",
+            "bn": "বাছাই করা district আইডি, নইলে null।"
+          }
+        },
+        {
+          "key": "upazilaId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Chosen upazila id, or null.",
+            "bn": "বাছাই করা upazila আইডি, নইলে null।"
+          }
+        },
+        {
+          "key": "unionId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Chosen union id, or null.",
+            "bn": "বাছাই করা union আইডি, নইলে null।"
+          }
+        },
+        {
+          "key": "areaId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Chosen area id, or null.",
+            "bn": "বাছাই করা area আইডি, নইলে null।"
+          }
+        },
+        {
+          "key": "localityKind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "city-area",
+            "pourashava",
+            "rural-union",
+            "unknown"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Branch implied by the current selection.",
+            "bn": "বর্তমান বাছাইয়ের শাখা।"
+          }
+        },
+        {
+          "key": "previous",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous locality tuple with the same keys, for host zone re-resolution.",
+            "bn": "আগের এলাকা টাপল।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-address-submit",
+      "description": {
+        "en": "Valid submit. The only event that carries Class D address and phone data; hosts must never log it. Cancelable so the host can veto persistence while keeping the form state.",
+        "bn": "বৈধ জমা। Class D তথ্য বহনকারী একমাত্র ঘটনা; লগ করা যাবে না।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default vetoes host persistence; the form keeps its values and dirty state.",
+        "bn": "ডিফল্ট আটকালে হোস্ট সংরক্ষণ বাতিল হয়; ফর্মের মান থাকে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host record identity, or null for a new address.",
+            "bn": "হোস্ট রেকর্ডের পরিচয়, নতুন হলে null।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Complete address record: label, recipient, canonical +880 phones, locality ids and kind, detail fields, postal code, instructions, dataset version, locality resolution, and bilingual name snapshot.",
+            "bn": "পূর্ণ ঠিকানার রেকর্ড।"
+          }
+        },
+        {
+          "key": "saveChoice",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Save checkbox state, false when no save choice was offered.",
+            "bn": "সংরক্ষণ চেকবক্সের অবস্থা।"
+          }
+        },
+        {
+          "key": "makeDefault",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Make-default state, false when no default choice was offered.",
+            "bn": "ডিফল্ট করার অবস্থা।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-address-invalid",
+      "description": {
+        "en": "Submit attempted with blocking errors. Codes and params only; typed values never ride this event.",
+        "bn": "বাধাদানকারী ত্রুটিসহ জমার চেষ্টা। শুধু কোড ও প্যারামিটার।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "errors",
+          "type": "array",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Blocking errors as field, code, and params, identical in wording to the summary and field messages.",
+            "bn": "ক্ষেত্র, কোড ও প্যারামিটার হিসেবে ত্রুটি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-address-dirty-change",
+      "description": {
+        "en": "Dirty state flipped against the host baseline, including save and default choices.",
+        "bn": "হোস্ট ভিত্তির বিপরীতে dirty অবস্থা বদলেছে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "dirty",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "New dirty state.",
+            "bn": "নতুন dirty অবস্থা।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-address-edit-request",
+      "description": {
+        "en": "Edit activated on the readonly summary. Identity only; the host decides whether to switch mode.",
+        "bn": "শুধু-দেখা সারাংশে সম্পাদনা সক্রিয় হয়েছে। শুধু পরিচয়।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host record identity, or null.",
+            "bn": "হোস্ট রেকর্ডের পরিচয়, নইলে null।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "address.type",
+      "placeholders": [],
+      "description": {
+        "en": "Template for type: Address type",
+        "bn": "টেমপ্লেট: type"
+      }
+    },
+    {
+      "key": "address.home",
+      "placeholders": [],
+      "description": {
+        "en": "Template for home: Home",
+        "bn": "টেমপ্লেট: home"
+      }
+    },
+    {
+      "key": "address.office",
+      "placeholders": [],
+      "description": {
+        "en": "Template for office: Office",
+        "bn": "টেমপ্লেট: office"
+      }
+    },
+    {
+      "key": "address.other",
+      "placeholders": [],
+      "description": {
+        "en": "Template for other: Other",
+        "bn": "টেমপ্লেট: other"
+      }
+    },
+    {
+      "key": "address.labelText",
+      "placeholders": [],
+      "description": {
+        "en": "Template for labelText: Label for this address",
+        "bn": "টেমপ্লেট: labelText"
+      }
+    },
+    {
+      "key": "address.recipient",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recipient: Recipient name",
+        "bn": "টেমপ্লেট: recipient"
+      }
+    },
+    {
+      "key": "address.recipientHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recipientHint: The person who will receive the parcel.",
+        "bn": "টেমপ্লেট: recipientHint"
+      }
+    },
+    {
+      "key": "address.phone",
+      "placeholders": [],
+      "description": {
+        "en": "Template for phone: Mobile number",
+        "bn": "টেমপ্লেট: phone"
+      }
+    },
+    {
+      "key": "address.phoneHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for phoneHint: 11 digits starting with 01. The rider calls this number.",
+        "bn": "টেমপ্লেট: phoneHint"
+      }
+    },
+    {
+      "key": "address.addAlternate",
+      "placeholders": [],
+      "description": {
+        "en": "Template for addAlternate: Add another number",
+        "bn": "টেমপ্লেট: addAlternate"
+      }
+    },
+    {
+      "key": "address.alternate",
+      "placeholders": [],
+      "description": {
+        "en": "Template for alternate: Alternate mobile number",
+        "bn": "টেমপ্লেট: alternate"
+      }
+    },
+    {
+      "key": "address.alternateHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for alternateHint: Used only if the first number does not answer. Never for codes or payment.",
+        "bn": "টেমপ্লেট: alternateHint"
+      }
+    },
+    {
+      "key": "address.relation",
+      "placeholders": [],
+      "description": {
+        "en": "Template for relation: Whose number is this?",
+        "bn": "টেমপ্লেট: relation"
+      }
+    },
+    {
+      "key": "address.relSelf",
+      "placeholders": [],
+      "description": {
+        "en": "Template for relSelf: Mine",
+        "bn": "টেমপ্লেট: relSelf"
+      }
+    },
+    {
+      "key": "address.relFamily",
+      "placeholders": [],
+      "description": {
+        "en": "Template for relFamily: Family",
+        "bn": "টেমপ্লেট: relFamily"
+      }
+    },
+    {
+      "key": "address.relNeighbour",
+      "placeholders": [],
+      "description": {
+        "en": "Template for relNeighbour: Neighbour",
+        "bn": "টেমপ্লেট: relNeighbour"
+      }
+    },
+    {
+      "key": "address.relGuard",
+      "placeholders": [],
+      "description": {
+        "en": "Template for relGuard: Guard",
+        "bn": "টেমপ্লেট: relGuard"
+      }
+    },
+    {
+      "key": "address.relOther",
+      "placeholders": [],
+      "description": {
+        "en": "Template for relOther: Someone else",
+        "bn": "টেমপ্লেট: relOther"
+      }
+    },
+    {
+      "key": "address.removeAlternate",
+      "placeholders": [],
+      "description": {
+        "en": "Template for removeAlternate: Remove alternate number",
+        "bn": "টেমপ্লেট: removeAlternate"
+      }
+    },
+    {
+      "key": "address.find",
+      "placeholders": [],
+      "description": {
+        "en": "Template for find: Find your area",
+        "bn": "টেমপ্লেট: find"
+      }
+    },
+    {
+      "key": "address.findHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for findHint: Type district or upazila — Bangla or English.",
+        "bn": "টেমপ্লেট: findHint"
+      }
+    },
+    {
+      "key": "address.clearSearch",
+      "placeholders": [],
+      "description": {
+        "en": "Template for clearSearch: Clear area search",
+        "bn": "টেমপ্লেট: clearSearch"
+      }
+    },
+    {
+      "key": "address.division",
+      "placeholders": [],
+      "description": {
+        "en": "Template for division: Division",
+        "bn": "টেমপ্লেট: division"
+      }
+    },
+    {
+      "key": "address.district",
+      "placeholders": [],
+      "description": {
+        "en": "Template for district: District",
+        "bn": "টেমপ্লেট: district"
+      }
+    },
+    {
+      "key": "address.upazila",
+      "placeholders": [],
+      "description": {
+        "en": "Template for upazila: Upazila / Thana",
+        "bn": "টেমপ্লেট: upazila"
+      }
+    },
+    {
+      "key": "address.union",
+      "placeholders": [],
+      "description": {
+        "en": "Template for union: Union",
+        "bn": "টেমপ্লেট: union"
+      }
+    },
+    {
+      "key": "address.area",
+      "placeholders": [],
+      "description": {
+        "en": "Template for area: Area",
+        "bn": "টেমপ্লেট: area"
+      }
+    },
+    {
+      "key": "address.selectDivision",
+      "placeholders": [],
+      "description": {
+        "en": "Template for selectDivision: Select division",
+        "bn": "টেমপ্লেট: selectDivision"
+      }
+    },
+    {
+      "key": "address.selectDistrict",
+      "placeholders": [],
+      "description": {
+        "en": "Template for selectDistrict: Select district",
+        "bn": "টেমপ্লেট: selectDistrict"
+      }
+    },
+    {
+      "key": "address.selectUpazila",
+      "placeholders": [],
+      "description": {
+        "en": "Template for selectUpazila: Select upazila",
+        "bn": "টেমপ্লেট: selectUpazila"
+      }
+    },
+    {
+      "key": "address.selectUnion",
+      "placeholders": [],
+      "description": {
+        "en": "Template for selectUnion: Select union",
+        "bn": "টেমপ্লেট: selectUnion"
+      }
+    },
+    {
+      "key": "address.selectArea",
+      "placeholders": [],
+      "description": {
+        "en": "Template for selectArea: Select area",
+        "bn": "টেমপ্লেট: selectArea"
+      }
+    },
+    {
+      "key": "address.loading",
+      "placeholders": [],
+      "description": {
+        "en": "Template for loading: Loading areas...",
+        "bn": "টেমপ্লেট: loading"
+      }
+    },
+    {
+      "key": "address.loadFailed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for loadFailed: We could not load the area list. You can still continue.",
+        "bn": "টেমপ্লেট: loadFailed"
+      }
+    },
+    {
+      "key": "address.retry",
+      "placeholders": [],
+      "description": {
+        "en": "Template for retry: Retry",
+        "bn": "টেমপ্লেট: retry"
+      }
+    },
+    {
+      "key": "address.village",
+      "placeholders": [],
+      "description": {
+        "en": "Template for village: Village / Para",
+        "bn": "টেমপ্লেট: village"
+      }
+    },
+    {
+      "key": "address.house",
+      "placeholders": [],
+      "description": {
+        "en": "Template for house: House / Road / Block",
+        "bn": "টেমপ্লেট: house"
+      }
+    },
+    {
+      "key": "address.houseOptional",
+      "placeholders": [],
+      "description": {
+        "en": "Template for houseOptional: House / holding (if any)",
+        "bn": "টেমপ্লেট: houseOptional"
+      }
+    },
+    {
+      "key": "address.landmark",
+      "placeholders": [],
+      "description": {
+        "en": "Template for landmark: Nearest landmark",
+        "bn": "টেমপ্লেট: landmark"
+      }
+    },
+    {
+      "key": "address.landmarkHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for landmarkHint: School, mosque, market, bridge — what the rider should ask for.",
+        "bn": "টেমপ্লেট: landmarkHint"
+      }
+    },
+    {
+      "key": "address.postal",
+      "placeholders": [],
+      "description": {
+        "en": "Template for postal: Postal code",
+        "bn": "টেমপ্লেট: postal"
+      }
+    },
+    {
+      "key": "address.postalHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for postalHint: Optional. Leave blank if you do not know it.",
+        "bn": "টেমপ্লেট: postalHint"
+      }
+    },
+    {
+      "key": "address.instructions",
+      "placeholders": [],
+      "description": {
+        "en": "Template for instructions: Delivery instructions",
+        "bn": "টেমপ্লেট: instructions"
+      }
+    },
+    {
+      "key": "address.optional",
+      "placeholders": [],
+      "description": {
+        "en": "Template for optional: (optional)",
+        "bn": "টেমপ্লেট: optional"
+      }
+    },
+    {
+      "key": "address.requiredNote",
+      "placeholders": [],
+      "description": {
+        "en": "Template for requiredNote: Fields marked * are required.",
+        "bn": "টেমপ্লেট: requiredNote"
+      }
+    },
+    {
+      "key": "address.submit",
+      "placeholders": [],
+      "description": {
+        "en": "Template for submit: Save address",
+        "bn": "টেমপ্লেট: submit"
+      }
+    },
+    {
+      "key": "address.edit",
+      "placeholders": [],
+      "description": {
+        "en": "Template for edit: Edit",
+        "bn": "টেমপ্লেট: edit"
+      }
+    },
+    {
+      "key": "address.saveDevice",
+      "placeholders": [],
+      "description": {
+        "en": "Template for saveDevice: Save this address on this device",
+        "bn": "টেমপ্লেট: saveDevice"
+      }
+    },
+    {
+      "key": "address.saveAccount",
+      "placeholders": [],
+      "description": {
+        "en": "Template for saveAccount: Save to my account",
+        "bn": "টেমপ্লেট: saveAccount"
+      }
+    },
+    {
+      "key": "address.saveGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Template for saveGeneric: Save this address",
+        "bn": "টেমপ্লেট: saveGeneric"
+      }
+    },
+    {
+      "key": "address.sharedDevice",
+      "placeholders": [],
+      "description": {
+        "en": "Template for sharedDevice: Anyone using this device can see saved addresses.",
+        "bn": "টেমপ্লেট: sharedDevice"
+      }
+    },
+    {
+      "key": "address.makeDefault",
+      "placeholders": [],
+      "description": {
+        "en": "Template for makeDefault: Make this my default address",
+        "bn": "টেমপ্লেট: makeDefault"
+      }
+    },
+    {
+      "key": "address.makeDefaultHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for makeDefaultHint: This will be preselected for future orders. You can change it any time.",
+        "bn": "টেমপ্লেট: makeDefaultHint"
+      }
+    },
+    {
+      "key": "address.isDefault",
+      "placeholders": [],
+      "description": {
+        "en": "Template for isDefault: This is your default address",
+        "bn": "টেমপ্লেট: isDefault"
+      }
+    },
+    {
+      "key": "address.zonePending",
+      "placeholders": [],
+      "description": {
+        "en": "Template for zonePending: Checking delivery for this area...",
+        "bn": "টেমপ্লেট: zonePending"
+      }
+    },
+    {
+      "key": "address.summaryOne",
+      "placeholders": [],
+      "description": {
+        "en": "Template for summaryOne: There is 1 problem",
+        "bn": "টেমপ্লেট: summaryOne"
+      }
+    },
+    {
+      "key": "address.summaryOther",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for summaryOther: There are {count} problems",
+        "bn": "টেমপ্লেট: summaryOther"
+      }
+    },
+    {
+      "key": "address.allFixed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for allFixed: All problems fixed. You can continue.",
+        "bn": "টেমপ্লেট: allFixed"
+      }
+    },
+    {
+      "key": "address.reselect",
+      "placeholders": [
+        "saved"
+      ],
+      "description": {
+        "en": "Template for reselect: Saved as: {saved}. Please re-select the district.",
+        "bn": "টেমপ্লেট: reselect"
+      }
+    },
+    {
+      "key": "address.show",
+      "placeholders": [],
+      "description": {
+        "en": "Template for show: Show",
+        "bn": "টেমপ্লেট: show"
+      }
+    },
+    {
+      "key": "address.hide",
+      "placeholders": [],
+      "description": {
+        "en": "Template for hide: Hide",
+        "bn": "টেমপ্লেট: hide"
+      }
+    },
+    {
+      "key": "address.results",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for results: {count} areas found",
+        "bn": "টেমপ্লেট: results"
+      }
+    },
+    {
+      "key": "address.cleared",
+      "placeholders": [
+        "level"
+      ],
+      "description": {
+        "en": "Template for cleared: {level} cleared — please select again.",
+        "bn": "টেমপ্লেট: cleared"
+      }
+    },
+    {
+      "key": "address.selected",
+      "placeholders": [
+        "path"
+      ],
+      "description": {
+        "en": "Template for selected: Selected: {path}",
+        "bn": "টেমপ্লেট: selected"
+      }
+    },
+    {
+      "key": "address.zoneUpdated",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Template for zoneUpdated: Delivery area updated: {label}",
+        "bn": "টেমপ্লেট: zoneUpdated"
+      }
+    },
+    {
+      "key": "address.fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Template for fallbackNote: Bangla text is not available yet; showing English.",
+        "bn": "টেমপ্লেট: fallbackNote"
+      }
+    },
+    {
+      "key": "address.kindCity",
+      "placeholders": [],
+      "description": {
+        "en": "Template for kindCity: city area",
+        "bn": "টেমপ্লেট: kindCity"
+      }
+    },
+    {
+      "key": "address.kindPourashava",
+      "placeholders": [],
+      "description": {
+        "en": "Template for kindPourashava: pourashava",
+        "bn": "টেমপ্লেট: kindPourashava"
+      }
+    },
+    {
+      "key": "address.kindRural",
+      "placeholders": [],
+      "description": {
+        "en": "Template for kindRural: rural union",
+        "bn": "টেমপ্লেট: kindRural"
+      }
+    },
+    {
+      "key": "address.errRequired",
+      "placeholders": [
+        "field"
+      ],
+      "description": {
+        "en": "Template for errRequired: {field} is required.",
+        "bn": "টেমপ্লেট: errRequired"
+      }
+    },
+    {
+      "key": "address.errTooShort",
+      "placeholders": [
+        "field",
+        "min"
+      ],
+      "description": {
+        "en": "Template for errTooShort: {field} must be at least {min} characters.",
+        "bn": "টেমপ্লেট: errTooShort"
+      }
+    },
+    {
+      "key": "address.errTooLong",
+      "placeholders": [
+        "field",
+        "max"
+      ],
+      "description": {
+        "en": "Template for errTooLong: {field} must be at most {max} characters.",
+        "bn": "টেমপ্লেট: errTooLong"
+      }
+    },
+    {
+      "key": "address.errPhoneLength",
+      "placeholders": [
+        "field"
+      ],
+      "description": {
+        "en": "Template for errPhoneLength: {field} must be 11 digits starting with 01.",
+        "bn": "টেমপ্লেট: errPhoneLength"
+      }
+    },
+    {
+      "key": "address.errPhonePrefix",
+      "placeholders": [
+        "field"
+      ],
+      "description": {
+        "en": "Template for errPhonePrefix: {field} must start with 01 and a digit from 3 to 9.",
+        "bn": "টেমপ্লেট: errPhonePrefix"
+      }
+    },
+    {
+      "key": "address.errPhoneLandline",
+      "placeholders": [
+        "field"
+      ],
+      "description": {
+        "en": "Template for errPhoneLandline: {field} looks like a landline. Delivery needs a mobile number.",
+        "bn": "টেমপ্লেট: errPhoneLandline"
+      }
+    },
+    {
+      "key": "address.errPhoneIp",
+      "placeholders": [
+        "field"
+      ],
+      "description": {
+        "en": "Template for errPhoneIp: {field} is an IP-phone number. Delivery needs a mobile number.",
+        "bn": "টেমপ্লেট: errPhoneIp"
+      }
+    },
+    {
+      "key": "address.errNotSelected",
+      "placeholders": [
+        "level"
+      ],
+      "description": {
+        "en": "Template for errNotSelected: Select {level}.",
+        "bn": "টেমপ্লেট: errNotSelected"
+      }
+    },
+    {
+      "key": "address.errIncDetail",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errIncDetail: Add house or road detail, or a landmark.",
+        "bn": "টেমপ্লেট: errIncDetail"
+      }
+    },
+    {
+      "key": "address.errIncVillage",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errIncVillage: Add your village or para.",
+        "bn": "টেমপ্লেট: errIncVillage"
+      }
+    },
+    {
+      "key": "address.errIncArea",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errIncArea: Select your area, or add house detail below.",
+        "bn": "টেমপ্লেট: errIncArea"
+      }
+    },
+    {
+      "key": "address.errPostal",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errPostal: Postal code must be 4 digits.",
+        "bn": "টেমপ্লেট: errPostal"
+      }
+    },
+    {
+      "key": "address.warnHouse",
+      "placeholders": [],
+      "description": {
+        "en": "Template for warnHouse: No house number — the rider may call you to find the house.",
+        "bn": "টেমপ্লেট: warnHouse"
+      }
+    },
+    {
+      "key": "address.warnLandmark",
+      "placeholders": [],
+      "description": {
+        "en": "Template for warnLandmark: Add a landmark so the rider can find the village.",
+        "bn": "টেমপ্লেট: warnLandmark"
+      }
+    },
+    {
+      "key": "address.warnPostal",
+      "placeholders": [],
+      "description": {
+        "en": "Template for warnPostal: This code is usually for another district — check it, or leave it blank.",
+        "bn": "টেমপ্লেট: warnPostal"
+      }
+    },
+    {
+      "key": "address.warnAlternate",
+      "placeholders": [],
+      "description": {
+        "en": "Template for warnAlternate: This is the same as the first number.",
+        "bn": "টেমপ্লেট: warnAlternate"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "required",
+      "consequence": {
+        "en": "Blocks submit until the field is filled.",
+        "bn": "ক্ষেত্র পূরণ না হওয়া পর্যন্ত জমা আটকায়।"
+      }
+    },
+    {
+      "code": "selection_required",
+      "consequence": {
+        "en": "Blocks submit until a label kind is chosen or host policy supplies one.",
+        "bn": "ধরন বাছাই বা হোস্ট নীতি না হওয়া পর্যন্ত জমা আটকায়।"
+      }
+    },
+    {
+      "code": "too_short",
+      "consequence": {
+        "en": "Blocks submit until the value reaches the minimum grapheme count.",
+        "bn": "ন্যূনতম গ্রাফিম না হওয়া পর্যন্ত জমা আটকায়।"
+      }
+    },
+    {
+      "code": "too_long",
+      "consequence": {
+        "en": "Blocks submit until the value fits the maximum grapheme count.",
+        "bn": "সর্বোচ্চ গ্রাফিমে না নামা পর্যন্ত জমা আটকায়।"
+      }
+    },
+    {
+      "code": "phone_wrong_length",
+      "consequence": {
+        "en": "Blocks submit; the mobile number is not 11 digits.",
+        "bn": "জমা আটকায়; মোবাইল নম্বর ১১ অঙ্কের নয়।"
+      }
+    },
+    {
+      "code": "phone_bad_prefix",
+      "consequence": {
+        "en": "Blocks submit; the prefix is not a mobile prefix.",
+        "bn": "জমা আটকায়; উপসর্গ মোবাইলের নয়।"
+      }
+    },
+    {
+      "code": "phone_landline",
+      "consequence": {
+        "en": "Blocks submit; landline numbers cannot receive rider calls.",
+        "bn": "জমা আটকায়; ল্যান্ডলাইনে রাইডার কল পৌঁছায় না।"
+      }
+    },
+    {
+      "code": "phone_ip_number",
+      "consequence": {
+        "en": "Blocks submit; IP numbers cannot receive rider calls.",
+        "bn": "জমা আটকায়; আইপি নম্বরে রাইডার কল পৌঁছায় না।"
+      }
+    },
+    {
+      "code": "not_selected",
+      "consequence": {
+        "en": "Blocks submit until the named locality level is selected.",
+        "bn": "নামকরা এলাকা স্তর বাছাই না হওয়া পর্যন্ত জমা আটকায়।"
+      }
+    },
+    {
+      "code": "address_incomplete",
+      "consequence": {
+        "en": "Blocks submit until the branch detail the rider needs is present.",
+        "bn": "শাখার প্রয়োজনীয় বিবরণ না থাকলে জমা আটকায়।"
+      }
+    },
+    {
+      "code": "postal_format",
+      "consequence": {
+        "en": "Blocks submit until the optional postal code is four digits or cleared.",
+        "bn": "পোস্টাল কোড চার অঙ্ক বা খালি না হলে জমা আটকায়।"
+      }
+    },
+    {
+      "code": "warn_no_house_number",
+      "consequence": {
+        "en": "Warning only; submit proceeds.",
+        "bn": "শুধু সতর্কতা; জমা এগোয়।"
+      }
+    },
+    {
+      "code": "warn_no_landmark",
+      "consequence": {
+        "en": "Warning only; submit proceeds.",
+        "bn": "শুধু সতর্কতা; জমা এগোয়।"
+      }
+    },
+    {
+      "code": "warn_postal_mismatch",
+      "consequence": {
+        "en": "Warning only; submit proceeds.",
+        "bn": "শুধু সতর্কতা; জমা এগোয়।"
+      }
+    },
+    {
+      "code": "warn_alternate_same",
+      "consequence": {
+        "en": "Warning only; submit proceeds.",
+        "bn": "শুধু সতর্কতা; জমা এগোয়।"
+      }
+    },
+    {
+      "code": "unknown_check_failed",
+      "consequence": {
+        "en": "Locality data could not be checked; submit proceeds unresolved unless require-upazila is set.",
+        "bn": "এলাকা তথ্য যাচাই হয়নি; require-upazila না থাকলে জমা এগোয়।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Control and card borders",
+        "bn": "নিয়ন্ত্রণ ও কার্ডের সীমানা"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Control height",
+        "bn": "নিয়ন্ত্রণের উচ্চতা"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Invalid border and summary border",
+        "bn": "অবৈধ সীমানা ও সারাংশের সীমানা"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error message and summary text",
+        "bn": "ত্রুটি বার্তা ও সারাংশের লেখা"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error summary and not-serviceable zone fill",
+        "bn": "ত্রুটি সারাংশ ও জোনের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring",
+        "bn": "ভেতরের ফোকাস বলয়"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring",
+        "bn": "বাইরের ফোকাস বলয়"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Component font stack",
+        "bn": "উপাদানের ফন্ট"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Text on the primary fill",
+        "bn": "প্রধান ভরাটের ওপর লেখা"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Submit button and checked choice fill",
+        "bn": "জমা বোতাম ও বাছাই করা পছন্দের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Selected chip, tag, and serviceable-zone fill",
+        "bn": "বাছাই করা চিপ ও জোনের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Ghost button and badge text",
+        "bn": "ভূত বোতাম ও ব্যাজের লেখা"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Control and card corner radius",
+        "bn": "নিয়ন্ত্রণ ও কার্ডের কোণ"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Chip and badge corner radius",
+        "bn": "চিপ ও ব্যাজের কোণ"
+      }
+    },
+    {
+      "name": "--bz-success",
+      "role": {
+        "en": "Valid phone check mark",
+        "bn": "বৈধ ফোনের টিক চিহ্ন"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Form and control background",
+        "bn": "ফর্ম ও নিয়ন্ত্রণের পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Disabled and pending-zone inset background",
+        "bn": "নিষ্ক্রিয় ও অপেক্ষমাণ জোনের পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Primary text",
+        "bn": "প্রধান লেখা"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Hints, notes, and secondary text",
+        "bn": "ইঙ্গিত ও গৌণ লেখা"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Warning message text",
+        "bn": "সতর্ক বার্তার লেখা"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Pickup-only zone fill",
+        "bn": "পিকআপ-মাত্র জোনের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-10",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-11",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-12",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-14",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-z-popover",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Spacing, stacking and spinner-motion token aliased in the component.",
+        "bn": "ব্যবধান ও গতির টোকেন।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "briefcase",
+      "usage": {
+        "en": "Office label chip",
+        "bn": "অফিস চিপ"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Selected chip and checked choice mark",
+        "bn": "বাছাই করা চিহ্ন"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Valid phone and default badge",
+        "bn": "বৈধ ফোন ও ডিফল্ট ব্যাজ"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Select disclosure",
+        "bn": "সিলেক্টের প্রকাশ"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Pending zone",
+        "bn": "অপেক্ষমাণ জোন"
+      }
+    },
+    {
+      "key": "close",
+      "usage": {
+        "en": "Clear search and remove alternate",
+        "bn": "অনুসন্ধান মোছা ও বিকল্প সরানো"
+      }
+    },
+    {
+      "key": "edit",
+      "usage": {
+        "en": "Readonly Edit button",
+        "bn": "সম্পাদনা বোতাম"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error message",
+        "bn": "ত্রুটি বার্তা"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Fallback for an unknown icon key",
+        "bn": "অজানা আইকনের বিকল্প"
+      }
+    },
+    {
+      "key": "home",
+      "usage": {
+        "en": "Home label chip",
+        "bn": "বাসা চিপ"
+      }
+    },
+    {
+      "key": "pin",
+      "usage": {
+        "en": "Other label chip and locality path",
+        "bn": "অন্যান্য চিপ ও এলাকার পথ"
+      }
+    },
+    {
+      "key": "plus",
+      "usage": {
+        "en": "Add alternate number",
+        "bn": "বিকল্প নম্বর যোগ"
+      }
+    },
+    {
+      "key": "search",
+      "usage": {
+        "en": "Locality finder",
+        "bn": "এলাকা খোঁজা"
+      }
+    },
+    {
+      "key": "store",
+      "usage": {
+        "en": "Pickup-only zone",
+        "bn": "পিকআপ-মাত্র জোন"
+      }
+    },
+    {
+      "key": "truck",
+      "usage": {
+        "en": "Serviceable zone, flips in RTL",
+        "bn": "সেবাযোগ্য জোন, RTL-এ উল্টায়"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Warning message and not-serviceable zone",
+        "bn": "সতর্ক বার্তা ও জোন"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "create-empty",
+      "label": {
+        "en": "New address, empty",
+        "bn": "নতুন ঠিকানা, খালি"
+      },
+      "kind": "empty",
+      "scenarioId": "address-form-create-empty",
+      "presetId": "create-empty"
+    },
+    {
+      "id": "city-zone",
+      "label": {
+        "en": "City address with serviceable zone",
+        "bn": "সেবাযোগ্য জোনসহ শহুরে ঠিকানা"
+      },
+      "kind": "typical",
+      "scenarioId": "address-form-city-zone",
+      "presetId": "city-zone"
+    },
+    {
+      "id": "rural-branch",
+      "label": {
+        "en": "Rural union branch",
+        "bn": "গ্রামীণ ইউনিয়ন শাখা"
+      },
+      "kind": "edge",
+      "scenarioId": "address-form-rural-branch",
+      "presetId": "rural-branch"
+    },
+    {
+      "id": "submit-failed",
+      "label": {
+        "en": "Submit failed with error summary",
+        "bn": "ত্রুটি সারাংশসহ জমা ব্যর্থ"
+      },
+      "kind": "error",
+      "scenarioId": "address-form-submit-failed",
+      "presetId": "submit-failed"
+    },
+    {
+      "id": "provider-failed",
+      "label": {
+        "en": "Locality provider failed",
+        "bn": "এলাকা প্রোভাইডার ব্যর্থ"
+      },
+      "kind": "error",
+      "scenarioId": "address-form-provider-failed",
+      "presetId": "provider-failed"
+    },
+    {
+      "id": "loading-locality",
+      "label": {
+        "en": "Locality list loading",
+        "bn": "এলাকা তালিকা লোড হচ্ছে"
+      },
+      "kind": "loading",
+      "scenarioId": "address-form-loading-locality",
+      "presetId": "loading-locality"
+    },
+    {
+      "id": "readonly-summary",
+      "label": {
+        "en": "Readonly summary, masked phone",
+        "bn": "শুধু-দেখা সারাংশ, আড়াল ফোন"
+      },
+      "kind": "typical",
+      "scenarioId": "address-form-readonly-summary",
+      "presetId": "readonly-summary"
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long names and instructions",
+        "bn": "লম্বা নাম ও নির্দেশনা"
+      },
+      "kind": "long-text",
+      "scenarioId": "address-form-long-text",
+      "presetId": "long-text"
+    }
+  ],
+  "presets": [
+    {
+      "id": "create-empty",
+      "label": {
+        "en": "New address, empty",
+        "bn": "নতুন ঠিকানা, খালি"
+      },
+      "scenarioId": "address-form-create-empty",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "city-zone",
+      "label": {
+        "en": "City address with serviceable zone",
+        "bn": "সেবাযোগ্য জোনসহ শহুরে ঠিকানা"
+      },
+      "scenarioId": "address-form-city-zone",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rural-branch",
+      "label": {
+        "en": "Rural union branch",
+        "bn": "গ্রামীণ ইউনিয়ন শাখা"
+      },
+      "scenarioId": "address-form-rural-branch",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "submit-failed",
+      "label": {
+        "en": "Submit failed with error summary",
+        "bn": "ত্রুটি সারাংশসহ জমা ব্যর্থ"
+      },
+      "scenarioId": "address-form-submit-failed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "provider-failed",
+      "label": {
+        "en": "Locality provider failed",
+        "bn": "এলাকা প্রোভাইডার ব্যর্থ"
+      },
+      "scenarioId": "address-form-provider-failed",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 800,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated locality provider; no network is called.",
+          "bn": "অনুকরণ করা এলাকা প্রোভাইডার; নেটওয়ার্ক ডাকা হয় না।"
+        }
+      }
+    },
+    {
+      "id": "loading-locality",
+      "label": {
+        "en": "Locality list loading",
+        "bn": "এলাকা তালিকা লোড হচ্ছে"
+      },
+      "scenarioId": "address-form-loading-locality",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 800,
+        "canFail": false,
+        "caption": {
+          "en": "Simulated locality provider; no network is called.",
+          "bn": "অনুকরণ করা এলাকা প্রোভাইডার; নেটওয়ার্ক ডাকা হয় না।"
+        }
+      }
+    },
+    {
+      "id": "readonly-summary",
+      "label": {
+        "en": "Readonly summary, masked phone",
+        "bn": "শুধু-দেখা সারাংশ, আড়াল ফোন"
+      },
+      "scenarioId": "address-form-readonly-summary",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long names and instructions",
+        "bn": "লম্বা নাম ও নির্দেশনা"
+      },
+      "scenarioId": "address-form-long-text",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "create-empty",
+    "attributes": [
+      {
+        "name": "allow-save-choice",
+        "value": ""
+      },
+      {
+        "name": "save-scope",
+        "value": "device"
+      },
+      {
+        "name": "allow-default-choice",
+        "value": ""
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "select-district",
+      "presetId": "create-empty",
+      "action": "select",
+      "target": "address.district",
+      "expectEvent": "bz-address-change",
+      "expectDetailKeys": [
+        "divisionId",
+        "districtId",
+        "upazilaId",
+        "unionId",
+        "areaId",
+        "localityKind",
+        "previous"
+      ]
+    },
+    {
+      "id": "submit-valid",
+      "presetId": "city-zone",
+      "action": "submit",
+      "target": "address.submit",
+      "expectEvent": "bz-address-submit",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "saveChoice",
+        "makeDefault"
+      ]
+    },
+    {
+      "id": "submit-empty",
+      "presetId": "create-empty",
+      "action": "submit",
+      "target": "address.submit",
+      "expectEvent": "bz-address-invalid",
+      "expectDetailKeys": [
+        "errors"
+      ]
+    },
+    {
+      "id": "type-recipient",
+      "presetId": "create-empty",
+      "action": "type",
+      "target": "address.recipient",
+      "expectEvent": "bz-address-dirty-change",
+      "expectDetailKeys": [
+        "dirty"
+      ]
+    },
+    {
+      "id": "edit-readonly",
+      "presetId": "readonly-summary",
+      "action": "activate",
+      "target": "address.edit",
+      "expectEvent": "bz-address-edit-request",
+      "expectDetailKeys": [
+        "entityId"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "property-in-event-out",
+      "rule": {
+        "en": "Pass address and phone values through the value property and read them only from bz-address-submit; never put them in attributes, URLs, or logs.",
+        "bn": "ঠিকানা ও ফোন value প্রপার্টি দিয়ে দিন এবং কেবল bz-address-submit থেকে পড়ুন।"
+      },
+      "doScenarioId": "address-form-city-zone",
+      "dontScenarioId": "address-form-create-empty",
+      "consequence": {
+        "en": "Attributes and logs leak Class D data to anyone who can view page source or analytics.",
+        "bn": "অ্যাট্রিবিউট ও লগ Class D তথ্য ফাঁস করে।"
+      }
+    },
+    {
+      "id": "host-owns-locality-depth",
+      "rule": {
+        "en": "Supply upazila, union, and area lists or a localityProvider, and resolve the zone on bz-address-change; without them the form submits locality unresolved rather than guessing.",
+        "bn": "উপজেলা, ইউনিয়ন ও এলাকার তালিকা বা প্রোভাইডার দিন এবং জোন নির্ণয় করুন।"
+      },
+      "doScenarioId": "address-form-rural-branch",
+      "dontScenarioId": "address-form-provider-failed",
+      "consequence": {
+        "en": "Guessed locality sends riders to the wrong union and misprices delivery.",
+        "bn": "অনুমান করা এলাকা রাইডারকে ভুল ইউনিয়নে পাঠায়।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No locality, zone, charge, or estimate is fabricated: absent host data renders no claim, and charge and estimate text render verbatim.",
+        "bn": "কোনো এলাকা, জোন, চার্জ বা সময় বানানো হয় না।"
+      },
+      "gate": [
+        "zone",
+        "localityProvider"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No label kind, save choice, or default choice is preselected or silently defaulted; consent starts unchecked unless the host value asserts it.",
+        "bn": "কোনো ধরন বা সম্মতি আগাম বাছাই হয় না।"
+      },
+      "gate": [
+        "default-label-kind",
+        "allow-save-choice",
+        "allow-default-choice"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Class D address and phone data never appear in attributes, storage, URLs, toasts, or per-keystroke events; they leave only through bz-address-submit.",
+        "bn": "Class D তথ্য অ্যাট্রিবিউট, সংরক্ষণ বা প্রতি-কী ঘটনায় যায় না।"
+      },
+      "gate": [
+        "value",
+        "bz-address-submit"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Post-spec additions submit-pending and disabled-reason, plus system attributes theme, numerals, and masking, are declared here rather than hidden.",
+        "bn": "পরবর্তী সংযোজনগুলো এখানে ঘোষিত, লুকানো নয়।"
+      },
+      "gate": [
+        "submit-pending",
+        "disabled-reason",
+        "theme",
+        "numerals",
+        "masking"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Real labels, fieldset and legend for the label kind, native selects as the cascade source of truth, and an error summary whose links focus the identical field messages.",
+        "bn": "আসল লেবেল, ফিল্ডসেট ও লেজেন্ড, নেটিভ সিলেক্ট এবং ত্রুটি সারাংশ।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Every control is a Tab stop; the finder is a combobox with ArrowDown, ArrowUp, Enter, and Escape; summary links and the zone strip are focusable. The error summary and zone strip carry tabindex=\"-1\" as programmatic-focus targets on submit failure and pending-zone block; neither is a tab stop.",
+        "bn": "সব নিয়ন্ত্রণ Tab-এ পৌঁছায়; খোঁজা কম্বোবক্স।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Icon-only clear search carries an accessible name; decorative icons are aria-hidden; required and optional are words, not colour alone.",
+        "bn": "আইকন-মাত্র বোতামের নাম আছে; আবশ্যক ও ঐচ্ছিক শব্দে বোঝানো।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "Finder result counts, cascade clears, selection paths, zone changes, and all-fixed repairs announce politely; errors wait for blur or submit.",
+        "bn": "ফলাফল, মোছা, বাছাই ও জোন বদল ভদ্রভাবে জানায়।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Chips, ghost buttons, and summary links are 44px targets; finder rows are 48px; the submit button is 52px.",
+        "bn": "চিপ ও বোতাম ৪৪px, খোঁজার সারি ৪৮px, জমা ৫২px।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "The pending spinner stops under prefers-reduced-motion and transitions collapse.",
+        "bn": "reduced-motion-এ ঘূর্ণি থামে।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Forced-colors mode uses system colours, with dashed pickup-only and double not-serviceable zone borders so state is not colour alone.",
+        "bn": "জোরপূর্বক রঙে সিস্টেম রঙ ও সীমানার ধরন দিয়ে অবস্থা বোঝায়।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Layout uses logical properties; phone and postal fields are LTR islands and the truck icon flips in RTL.",
+        "bn": "লজিক্যাল প্রপার্টি; ফোন ও পোস্টাল LTR দ্বীপ।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Measured size 87796 bytes raw, 24153 gzip bytes exceeds the tier l target of 4500 gzip; per coordinator ruling R-01 completeness and correctness come first, tiers are targets, caps re-ratified from the measured corpus. The embedded bilingual strings, 64-district table, finder, provider cascade, branch validation, zone strip, readonly summary, and form association cannot fit the design tier without cutting spec features. No minification or golfing used.",
+        "bn": "আকারের স্তর l ভাঙা হয়েছে; CI আকার গেট লাল থাকবে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are embedded draft and unreviewed, so Bangla locale renders labelled English fallback for component chrome. District and division Bangla names are dataset content and still render.",
+        "bn": "বাংলা লেখা খসড়া, তাই ইংরেজি বিকল্প দেখায়।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property.",
+        "bn": "strings দিয়ে পর্যালোচিত লেখা দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "There is no built-in cancel button or event; cancel belongs in the actions-extra slot because the canonical registry has no address-cancel event.",
+        "bn": "অন্তর্নির্মিত বাতিল বোতাম বা ঘটনা নেই।"
+      },
+      "workaround": {
+        "en": "Place the host cancel action in actions-extra.",
+        "bn": "actions-extra-তে বাতিল রাখুন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Readonly phone reveal is a text Show and Hide button without an eye icon, and phone and info icons are not embedded, to stay near the icon budget.",
+        "bn": "চোখের আইকন ছাড়া লেখা বোতাম।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Upazila, union, and area fields stay hidden until host data or a parent selection makes them relevant, instead of rendering dead cascade fields.",
+        "bn": "হোস্ট তথ্য না থাকলে গভীর ক্ষেত্র লুকানো থাকে।"
+      },
+      "workaround": {
+        "en": "Supply lists or a localityProvider to reveal the cascade.",
+        "bn": "তালিকা বা প্রোভাইডার দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The instructions counter does not announce at 90 percent or at the limit; over-limit is an error on blur and submit.",
+        "bn": "গণনা ৯০ শতাংশে জানায় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "While the error summary is shown the document title gains an Error prefix; a host title change during that window can be overwritten on restore.",
+        "bn": "ত্রুটির সময় শিরোনাম বদলালে ফেরতের সময় হারাতে পারে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "A partial host Bangla catalog can mix host Bangla with English fallback without per-element lang marking.",
+        "bn": "আংশিক ক্যাটালগে ভাষা মিশতে পারে।"
+      },
+      "workaround": {
+        "en": "Supply a complete catalog for the locale.",
+        "bn": "পূর্ণ ক্যাটালগ দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Scenario ids are coined for the demo-data modules and do not yet resolve in the repository; address-book is deferred and not built.",
+        "bn": "দৃশ্যের আইডি এখনো রিপোতে নেই; address-book স্থগিত।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Events dispatch through one helper with literal names at every call site; a strict literal-dispatch extractor may flag the helper instead of the call sites.",
+        "bn": "ঘটনা এক সহায়ক দিয়ে যায়; কঠোর যাচাই আপত্তি করতে পারে।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-otp-input",
+    "bz-delivery-options",
+    "bz-payment-picker",
+    "bz-checkout-section"
+  ],
+  "preview": {
+    "schematic": "form-fields",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 560,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [
+    {
+      "part": "district-table",
+      "capBytes": 1400
+    }
+  ],
+  "legacyNames": {
+    "attributes": {
+      "name": null,
+      "phone": null,
+      "district": null,
+      "address": null,
+      "districts": null
+    },
+    "events": {},
+    "category": "Cart & Checkout"
+  }
+}

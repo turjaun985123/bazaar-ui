@@ -4,25 +4,74 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    name: Validate components
+    name: Validate components and registries
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
+      # Full history: the validator scans commit messages and the
+      # pattern canonical-change protocol over the pushed range from
+      # the event payload (BZV-EMO-COMMIT, BZV-PAT-006, ruling R-29);
+      # a shallow clone makes that range unresolvable and the
+      # validator fails closed instead of passing.
+      - name: Check out repository with full history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # Landed tools run unconditionally: a missing or failing tool is
+      # a red job, never a skip.
       - name: Validate components, registry, and showcase references
         run: node --experimental-vm-modules tools/validate.mjs
 
-  browser-check:
-    name: Browser check (mobile + desktop)
+      - name: Check icon registry drift
+        run: node tools/icon-registry.mjs --check
+
+      # Token, API-manifest, and event-manifest check tools have
+      # landed; they run unconditionally like the validator above.
+      # Any other new tools/*.mjs file is named as unwired so a tool
+      # landing under an unlisted name cannot hide.
+      - name: Check token audit drift
+        run: node tools/token-audit.mjs --check
+
+      - name: Check API manifest drift
+        run: node tools/manifest-check.mjs --check
+
+      - name: Check event manifest drift
+        run: node tools/event-check.mjs --check
+
+      - name: Check numerals snippet replication
+        run: node tools/numerals-check.mjs --check
+
+      - name: Name any unwired check tool
+        shell: bash
+        run: |
+          known=" validate.mjs browser-check.mjs icon-registry.mjs token-audit.mjs manifest-check.mjs event-check.mjs numerals-check.mjs "
+          for tool in tools/*.mjs; do
+            base="$(basename "$tool")"
+            case "$known" in
+              *" $base "*) ;;
+              *) echo "::warning title=Unwired tool::$tool exists but is not wired into CI; if it is a check tool, wire it unconditionally." ;;
+            esac
+          done
+
+  size-report:
+    name: Size report (caps and headroom, R-01 targets)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,8 +81,92 @@ jobs:
         with:
           node-version: 22
 
-      # Playwright is a devDependency for this check only; the components
-      # and showcase themselves have zero dependencies and no build step.
+      # Ruling R-01 (docs/redesign/apply-rulings.md): design size
+      # tiers are targets, not gate failures; per-component caps are
+      # re-ratified from the measured corpus before any enforcement.
+      # This job therefore always prints measured raw/gzip bytes,
+      # tier caps, and headroom for every component plus the library
+      # total, and fails only if measurement itself breaks.
+      - name: Print per-component size, caps, and headroom
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readdirSync, readFileSync, existsSync } from 'node:fs';
+          import { gzipSync } from 'node:zlib';
+          const CAPS = { s: [2600, 7000], m: [3500, 9500], l: [4500, 12000] };
+          const LIBRARY_TARGET_GZIP = 100000;
+          const files = readdirSync('components').filter((f) => f.endsWith('.js')).sort();
+          let totalRaw = 0, totalGzip = 0, over = 0, review = 0, noManifest = 0;
+          const rows = [];
+          for (const file of files) {
+            const slug = file.slice(0, -3);
+            const body = readFileSync('components/' + file);
+            const raw = body.length;
+            const gz = gzipSync(body, { level: 9, mtime: 0 }).length;
+            totalRaw += raw; totalGzip += gz;
+            const manifestPath = 'manifest/components/' + slug + '.json';
+            if (!existsSync(manifestPath)) {
+              noManifest++;
+              rows.push([slug, '-', raw, '-', gz, '-', '-', 'NO-MANIFEST']);
+              continue;
+            }
+            const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+            const tier = manifest.sizeTier;
+            const caps = CAPS[tier];
+            if (!caps) {
+              rows.push([slug, String(tier), raw, '-', gz, '-', '-', 'UNKNOWN-TIER']);
+              continue;
+            }
+            let gzipCap = caps[0];
+            if (typeof manifest.sizeSubCap === 'number' && manifest.sizeSubCap > 0) {
+              gzipCap = Math.min(gzipCap, manifest.sizeSubCap);
+            }
+            const rawCap = caps[1];
+            const gzipHead = gzipCap - gz;
+            const rawHead = rawCap - raw;
+            let state = 'within-target';
+            if (gzipHead < 0 || rawHead < 0) { state = 'OVER-TARGET'; over++; }
+            else if (gzipHead < gzipCap * 0.05 || rawHead < rawCap * 0.05) { state = 'REVIEW headroom under 5 percent'; review++; }
+            rows.push([slug, tier, raw, rawHead, gz, gzipCap, gzipHead, state]);
+          }
+          console.log('BazaarUI size report -- R-01: tiers are targets, not gate failures');
+          console.log('component tier raw rawHeadroom gzip gzipCap gzipHeadroom state');
+          for (const r of rows) console.log(r.join(' '));
+          const largest = [...rows].sort((a, b) => b[4] - a[4]).slice(0, 5);
+          console.log('largest by gzip: ' + largest.map((r) => r[0] + ' ' + r[4]).join(', '));
+          console.log('library total: ' + files.length + ' components, raw ' + totalRaw +
+            ', gzip ' + totalGzip + ', library gzip target ' + LIBRARY_TARGET_GZIP +
+            ', headroom ' + (LIBRARY_TARGET_GZIP - totalGzip));
+          console.log('summary: over-target ' + over + ', review ' + review +
+            ', no-manifest ' + noManifest + ' of ' + files.length);
+          console.log('note: caps re-ratified from measured corpus before enforcement (R-01); this report does not fail on size.');
+          NODE
+
+  # Required job, ruling R-29: BZV-EMO-010 (rendered emoji scan,
+  # light and shadow DOM) and BZV-EXT-RUNTIME (same-origin request
+  # log, external count 0) are delegated to this job. The validator
+  # statically verifies this job runs tools/browser-check.mjs
+  # unconditionally (no job/step if, no continue-on-error) and that
+  # the tool carries those checks; removing or conditioning either
+  # fails the validate job. This job failing fails the workflow.
+  browser-check:
+    name: Browser check (mobile + desktop)
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Playwright is a devDependency for this check only; the
+      # components and showcase themselves have zero dependencies and
+      # no build step. No lockfile is committed yet, so npm ci is not
+      # possible; switch to npm ci when package-lock.json lands.
       - name: Install dev dependencies
         run: npm install --no-audit --no-fund
 

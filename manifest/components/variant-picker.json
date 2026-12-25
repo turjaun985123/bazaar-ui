@@ -1,0 +1,4375 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-variant-picker",
+  "slug": "variant-picker",
+  "name": {
+    "en": "Variant Picker",
+    "bn": "ভ্যারিয়েন্ট বাছাই"
+  },
+  "group": "product",
+  "order": 50,
+  "specFamily": "variant-picker-selector",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "variant-picker.js",
+  "spec": "docs/redesign/design/component-variant-picker-selector.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "One variant axis as honest radio chips with named states.",
+      "bn": "একটি ভ্যারিয়েন্ট অক্ষ, সৎ অবস্থাসহ।"
+    },
+    "body": {
+      "en": "Single-axis primitive only: the host owns any matrix and passes each option state explicitly. Not-made stays selectable and dashed, out-of-stock stays focusable with words, nothing is selected by default, and selection commits only when the host echoes value.",
+      "bn": "একক অক্ষের উপাদান; ম্যাট্রিক্স হোস্টের দায়িত্ব।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "variant",
+      "size",
+      "colour",
+      "swatch"
+    ],
+    "bn": [
+      "আকার",
+      "রঙ"
+    ],
+    "banglish": [
+      "size",
+      "rong"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "axis-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Axis identity echoed first in every event; absent echoes null, never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "size",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-localised axis label. No default label exists; absent renders no legend row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Size",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "label"
+    },
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "text",
+        "rationale": null
+      },
+      "enumValues": [
+        "size",
+        "colour",
+        "capacity",
+        "pack",
+        "text"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Axis kind; size chips take the 48px minimum and centred labels. Unknown kind is a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "size",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "value",
+      "type": "id",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Selected option id, host-controlled. Absent means nothing selected; there is no default selection. Unknown id is a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "m",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "value"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Required axis: marker, aria-required, and re-activating the selected option emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-error",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host sets after a buy attempt to show the required error; never shown on first render by the component itself.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole group inert but readable: roving tabindex preserved, activation emits nothing, reason words shown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible reason for a disabled group; absent renders the generic unavailable words, never a silent dead group.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Updating your cart",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "One host hint between legend and options, wired by aria-describedby; the hint slot is the alternative.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Measurements are garment measurements",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "options",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 64
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of options with host-supplied states; property preferred. Absent or empty renders options unavailable, never a demo list.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "[{\"id\":\"m\",\"label\":\"M\"}]",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "options"
+    },
+    {
+      "name": "states",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON map of option id to state, overriding option.state; property preferred. Unknown ids or states are a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{\"l\":\"out-of-stock\"}",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "low-stock-threshold",
+      "type": "int",
+      "role": "policy",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": "5",
+        "rationale": {
+          "en": "The threshold only derives an only-left label from an exact host count; it asserts no stock fact.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 10
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Exact count at or below this renders only-left words on an available chip; counts are never summed or minimised.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "5",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "mixed-systems",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host declares a size axis mixing systems; without it mixed systems are a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; bn without host strings renders labelled English fallback (BN_REVIEWED=false).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system for counts when explicitly beng; money stays Latin tabular with lakh grouping.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; reduce collapses the 120ms colour transition to 0ms with identical end states.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence via alias block (R-02: host tokens on ancestors win over the theme attribute).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-bn-fallback",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the bnFallback template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bangla translation is in review; showing English.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "bnFallback",
+      "legacyName": null
+    },
+    {
+      "name": "label-group-unlabelled",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the groupUnlabelled template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Variant options",
+      "invalidBehaviour": "ignore",
+      "stringKey": "groupUnlabelled",
+      "legacyName": null
+    },
+    {
+      "name": "label-required-legend",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the requiredLegend template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label} (required)",
+      "invalidBehaviour": "ignore",
+      "stringKey": "requiredLegend",
+      "legacyName": null
+    },
+    {
+      "name": "label-required-word",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the requiredWord template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "required",
+      "invalidBehaviour": "ignore",
+      "stringKey": "requiredWord",
+      "legacyName": null
+    },
+    {
+      "name": "label-chosen-colour",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the chosenColour template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{name} ({family} family)",
+      "invalidBehaviour": "ignore",
+      "stringKey": "chosenColour",
+      "legacyName": null
+    },
+    {
+      "name": "label-out-of-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the outOfStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Out of stock",
+      "invalidBehaviour": "ignore",
+      "stringKey": "outOfStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-discontinued",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the discontinued template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Discontinued",
+      "invalidBehaviour": "ignore",
+      "stringKey": "discontinued",
+      "legacyName": null
+    },
+    {
+      "name": "label-not-made",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the notMade template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Not made",
+      "invalidBehaviour": "ignore",
+      "stringKey": "notMade",
+      "legacyName": null
+    },
+    {
+      "name": "label-not-made-in",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the notMadeIn template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Not made in {other}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "notMadeIn",
+      "legacyName": null
+    },
+    {
+      "name": "label-unknown-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the unknownStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Stock not confirmed",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unknownStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-preorder",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the preorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Preorder",
+      "invalidBehaviour": "ignore",
+      "stringKey": "preorder",
+      "legacyName": null
+    },
+    {
+      "name": "label-backorder",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the backorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Backorder",
+      "invalidBehaviour": "ignore",
+      "stringKey": "backorder",
+      "legacyName": null
+    },
+    {
+      "name": "label-made-to-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the madeToOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Made to order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "madeToOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-orderable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the orderable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Orderable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "orderable",
+      "legacyName": null
+    },
+    {
+      "name": "label-only-left",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the onlyLeft template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {n} left",
+      "invalidBehaviour": "ignore",
+      "stringKey": "onlyLeft",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the priceUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Price unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "priceUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-with-unit",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the priceWithUnit template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{price} · {unitPrice}/{unit}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "priceWithUnit",
+      "legacyName": null
+    },
+    {
+      "name": "label-delta-vs",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the deltaVs template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{delta} vs {base}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deltaVs",
+      "legacyName": null
+    },
+    {
+      "name": "label-delta-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the deltaName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, {delta} compared with {base}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deltaName",
+      "legacyName": null
+    },
+    {
+      "name": "label-option-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the optionName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "optionName",
+      "legacyName": null
+    },
+    {
+      "name": "label-option-name-sub",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the optionNameSub template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, {sublabel}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "optionNameSub",
+      "legacyName": null
+    },
+    {
+      "name": "label-colour-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the colourName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{name}, {family} family",
+      "invalidBehaviour": "ignore",
+      "stringKey": "colourName",
+      "legacyName": null
+    },
+    {
+      "name": "label-colour-name-sub",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the colourNameSub template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{name}, {family} family, {sublabel}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "colourNameSub",
+      "legacyName": null
+    },
+    {
+      "name": "label-state-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the stateName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{name}, {state}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "stateName",
+      "legacyName": null
+    },
+    {
+      "name": "label-state-name-reason",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the stateNameReason template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{name}, {state}: {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "stateNameReason",
+      "legacyName": null
+    },
+    {
+      "name": "label-notify-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the notifyName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{name}, notify available",
+      "invalidBehaviour": "ignore",
+      "stringKey": "notifyName",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-selected",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceSelected template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{axis}: {label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceSelected",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-selected-no-axis",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceSelectedNoAxis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceSelectedNoAxis",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-cleared",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceCleared template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{axis} cleared",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceCleared",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-cleared-no-axis",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceClearedNoAxis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Selection cleared",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceClearedNoAxis",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}: {state}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-unavailable-reason",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the announceUnavailableReason template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}: {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceUnavailableReason",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-error",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the chooseError template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Choose a {axis}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "chooseError",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-error-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the chooseErrorGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Choose an option",
+      "invalidBehaviour": "ignore",
+      "stringKey": "chooseErrorGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-options-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the optionsUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Options unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "optionsUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-data-error-heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the dataErrorHeading template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Options could not be loaded",
+      "invalidBehaviour": "ignore",
+      "stringKey": "dataErrorHeading",
+      "legacyName": null
+    },
+    {
+      "name": "label-data-error-body",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the dataErrorBody template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "These options could not be shown. Check the option data and try again.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "dataErrorBody",
+      "legacyName": null
+    },
+    {
+      "name": "label-group-disabled",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the groupDisabled template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Options are temporarily unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "groupDisabled",
+      "legacyName": null
+    },
+    {
+      "name": "label-approx-colour-hint",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the approxColourHint template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Screen colour may differ from the product",
+      "invalidBehaviour": "ignore",
+      "stringKey": "approxColourHint",
+      "legacyName": null
+    },
+    {
+      "name": "label-free-size-warning",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the freeSizeWarning template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Measurements not provided by the seller",
+      "invalidBehaviour": "ignore",
+      "stringKey": "freeSizeWarning",
+      "legacyName": null
+    },
+    {
+      "name": "label-age-warning",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ageWarning template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Children of the same age differ in size; check the measurements",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ageWarning",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "axisId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "axis-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Axis identity echoed first in every event; absent echoes null, never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-localised axis label. No default label exists; absent renders no legend row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "kind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "size",
+        "colour",
+        "capacity",
+        "pack",
+        "text"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "text",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Axis kind; size chips take the 48px minimum and centred labels. Unknown kind is a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Selected option id, host-controlled. Absent means nothing selected; there is no default selection. Unknown id is a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required axis: marker, aria-required, and re-activating the selected option emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "showError",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "show-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host sets after a buy attempt to show the required error; never shown on first render by the component itself.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole group inert but readable: roving tabindex preserved, activation emits nothing, reason words shown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible reason for a disabled group; absent renders the generic unavailable words, never a silent dead group.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "One host hint between legend and options, wired by aria-describedby; the hint slot is the alternative.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "options",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field id; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field label; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "sublabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field sublabel; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "state",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "available",
+              "orderable",
+              "unknown-stock",
+              "not-made",
+              "out-of-stock",
+              "discontinued"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field state; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field reason; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "otherValue",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field otherValue; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "mode",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "preorder",
+              "backorder",
+              "made-to-order"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field mode; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "modeLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field modeLabel; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field count; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "pricePoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field pricePoisha; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "unitPricePoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field unitPricePoisha; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "unitLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field unitLabel; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "deltaPoisha",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field deltaPoisha; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "deltaBaseLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field deltaBaseLabel; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "notify",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field notify; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "freeReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field freeReason; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field family; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "fancyName",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field fancyName; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "swatch",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field swatch; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "size",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field size; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          }
+        ],
+        "maxItems": 64
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "JSON array of options with host-supplied states; property preferred. Absent or empty renders options unavailable, never a demo list.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "states",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "states",
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "JSON map of option id to state, overriding option.state; property preferred. Unknown ids or states are a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "lowStockThreshold",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "low-stock-threshold",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": 5,
+        "rationale": {
+          "en": "The threshold only derives an only-left label from an exact host count; it asserts no stock fact.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact count at or below this renders only-left words on an available chip; counts are never summed or minimised.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "mixedSystems",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "mixed-systems",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host declares a size axis mixing systems; without it mixed systems are a data error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; bn without host strings renders labelled English fallback (BN_REVIEWED=false).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system for counts when explicitly beng; money stays Latin tabular with lakh grouping.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; reduce collapses the 120ms colour transition to 0ms with identical end states.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence via alias block (R-02: host tokens on ancestors win over the theme attribute).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "labelBnFallback",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-bn-fallback",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the bnFallback template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelGroupUnlabelled",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-group-unlabelled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the groupUnlabelled template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRequiredLegend",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-required-legend",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the requiredLegend template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRequiredWord",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-required-word",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the requiredWord template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChosenColour",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-chosen-colour",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the chosenColour template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOutOfStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-out-of-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the outOfStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDiscontinued",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-discontinued",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the discontinued template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotMade",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-not-made",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the notMade template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotMadeIn",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-not-made-in",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the notMadeIn template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnknownStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unknown-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the unknownStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPreorder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-preorder",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the preorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBackorder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-backorder",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the backorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMadeToOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-made-to-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the madeToOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOrderable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-orderable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the orderable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOnlyLeft",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-only-left",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the onlyLeft template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the priceUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceWithUnit",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-with-unit",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the priceWithUnit template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDeltaVs",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-delta-vs",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the deltaVs template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDeltaName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-delta-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the deltaName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOptionName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-option-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the optionName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOptionNameSub",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-option-name-sub",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the optionNameSub template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelColourName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-colour-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the colourName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelColourNameSub",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-colour-name-sub",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the colourNameSub template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStateName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-state-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the stateName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStateNameReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-state-name-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the stateNameReason template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotifyName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-notify-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the notifyName template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceSelected",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-selected",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the announceSelected template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceSelectedNoAxis",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-selected-no-axis",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the announceSelectedNoAxis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceCleared",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-cleared",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the announceCleared template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceClearedNoAxis",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-cleared-no-axis",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the announceClearedNoAxis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the announceUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceUnavailableReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-unavailable-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the announceUnavailableReason template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the chooseError template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseErrorGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-error-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the chooseErrorGeneric template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOptionsUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-options-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the optionsUnavailable template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDataErrorHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-data-error-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the dataErrorHeading template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDataErrorBody",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-data-error-body",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the dataErrorBody template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelGroupDisabled",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-group-disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the groupDisabled template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelApproxColourHint",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-approx-colour-hint",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the approxColourHint template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelFreeSizeWarning",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-free-size-warning",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the freeSizeWarning template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAgeWarning",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-age-warning",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ageWarning template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string catalog; label-<key> attributes override every string including aria-labels.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "snapshot",
+      "type": "object",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "axisId",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field axisId; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "size",
+              "colour",
+              "capacity",
+              "pack",
+              "text"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field kind; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "value",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field value; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field complete; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "readiness",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "ready",
+              "incomplete",
+              "not-made",
+              "out-of-stock",
+              "discontinued",
+              "unknown-stock",
+              "data-error",
+              "unavailable"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field readiness; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "missingAxes",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field missingAxes; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "errorCodes",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Option field errorCodes; host fact only, absent renders no claim.",
+              "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+            }
+          }
+        ],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived single-axis snapshot; readiness is ready only for a selected available or orderable option.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "errorCodes",
+      "type": "array",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured data-error codes for the current host data; empty when the axis renders chips.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "validate",
+      "signature": "validate()",
+      "returns": "object",
+      "sensitivity": "public",
+      "description": {
+        "en": "Returns the snapshot; when not ready shows the required error where missing, focuses the roving chip and emits bz-variant-invalid.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Focuses the roving chip, or the data-error panel where no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "focusFirstMissing",
+      "signature": "focusFirstMissing()",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Focuses the roving chip when a required selection is missing; the error-summary link target.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "size-guide",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; a dead size-guide trigger is banned.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Host-owned size-guide trigger at the legend inline-end, beside the ruler icon; the picker reserves placement only.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted trigger joins tab order in DOM position and must be a 44px target.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "hint",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders unless the hint attribute supplies text.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "contentKind": "text",
+      "description": {
+        "en": "Host hint between legend and options, wired by aria-describedby.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "keyboardNote": {
+        "en": "Static text; no tab stop.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-variant-change",
+      "description": {
+        "en": "Selection request from pointer or keyboard; host echoes value to commit, no echo reverts paint at end of dispatch. No-op re-selection emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "axisId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key axisId.",
+            "bn": "axisId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value.",
+            "bn": "value বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue.",
+            "bn": "previousValue বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "user"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-variant-invalid",
+      "description": {
+        "en": "validate() called while readiness is not ready; required error shows only for a missing required selection.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "axisId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key axisId.",
+            "bn": "axisId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value.",
+            "bn": "value বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue.",
+            "bn": "previousValue বিবরণ কী।"
+          }
+        },
+        {
+          "key": "readiness",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "incomplete",
+            "not-made",
+            "out-of-stock",
+            "discontinued",
+            "unknown-stock",
+            "data-error",
+            "unavailable"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key readiness.",
+            "bn": "readiness বিবরণ কী।"
+          }
+        },
+        {
+          "key": "missingAxes",
+          "type": "array",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key missingAxes.",
+            "bn": "missingAxes বিবরণ কী।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "bnFallback",
+      "placeholders": [],
+      "description": {
+        "en": "Template for bnFallback: Bangla translation is in review; showing English.",
+        "bn": "bnFallback টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "groupUnlabelled",
+      "placeholders": [],
+      "description": {
+        "en": "Template for groupUnlabelled: Variant options",
+        "bn": "groupUnlabelled টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "requiredLegend",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Template for requiredLegend: {label} (required)",
+        "bn": "requiredLegend টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "requiredWord",
+      "placeholders": [],
+      "description": {
+        "en": "Template for requiredWord: required",
+        "bn": "requiredWord টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chosenColour",
+      "placeholders": [
+        "name",
+        "family"
+      ],
+      "description": {
+        "en": "Template for chosenColour: {name} ({family} family)",
+        "bn": "chosenColour টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "outOfStock",
+      "placeholders": [],
+      "description": {
+        "en": "Template for outOfStock: Out of stock",
+        "bn": "outOfStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "discontinued",
+      "placeholders": [],
+      "description": {
+        "en": "Template for discontinued: Discontinued",
+        "bn": "discontinued টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notMade",
+      "placeholders": [],
+      "description": {
+        "en": "Template for notMade: Not made",
+        "bn": "notMade টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notMadeIn",
+      "placeholders": [
+        "other"
+      ],
+      "description": {
+        "en": "Template for notMadeIn: Not made in {other}",
+        "bn": "notMadeIn টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unknownStock",
+      "placeholders": [],
+      "description": {
+        "en": "Template for unknownStock: Stock not confirmed",
+        "bn": "unknownStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "preorder",
+      "placeholders": [],
+      "description": {
+        "en": "Template for preorder: Preorder",
+        "bn": "preorder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "backorder",
+      "placeholders": [],
+      "description": {
+        "en": "Template for backorder: Backorder",
+        "bn": "backorder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "madeToOrder",
+      "placeholders": [],
+      "description": {
+        "en": "Template for madeToOrder: Made to order",
+        "bn": "madeToOrder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "orderable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for orderable: Orderable",
+        "bn": "orderable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "onlyLeft",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for onlyLeft: Only {n} left",
+        "bn": "onlyLeft টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for priceUnavailable: Price unavailable",
+        "bn": "priceUnavailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceWithUnit",
+      "placeholders": [
+        "price",
+        "unitPrice",
+        "unit"
+      ],
+      "description": {
+        "en": "Template for priceWithUnit: {price} · {unitPrice}/{unit}",
+        "bn": "priceWithUnit টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deltaVs",
+      "placeholders": [
+        "delta",
+        "base"
+      ],
+      "description": {
+        "en": "Template for deltaVs: {delta} vs {base}",
+        "bn": "deltaVs টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deltaName",
+      "placeholders": [
+        "label",
+        "delta",
+        "base"
+      ],
+      "description": {
+        "en": "Template for deltaName: {label}, {delta} compared with {base}",
+        "bn": "deltaName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "optionName",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Template for optionName: {label}",
+        "bn": "optionName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "optionNameSub",
+      "placeholders": [
+        "label",
+        "sublabel"
+      ],
+      "description": {
+        "en": "Template for optionNameSub: {label}, {sublabel}",
+        "bn": "optionNameSub টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "colourName",
+      "placeholders": [
+        "name",
+        "family"
+      ],
+      "description": {
+        "en": "Template for colourName: {name}, {family} family",
+        "bn": "colourName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "colourNameSub",
+      "placeholders": [
+        "name",
+        "family",
+        "sublabel"
+      ],
+      "description": {
+        "en": "Template for colourNameSub: {name}, {family} family, {sublabel}",
+        "bn": "colourNameSub টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stateName",
+      "placeholders": [
+        "name",
+        "state"
+      ],
+      "description": {
+        "en": "Template for stateName: {name}, {state}",
+        "bn": "stateName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stateNameReason",
+      "placeholders": [
+        "name",
+        "state",
+        "reason"
+      ],
+      "description": {
+        "en": "Template for stateNameReason: {name}, {state}: {reason}",
+        "bn": "stateNameReason টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notifyName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for notifyName: {name}, notify available",
+        "bn": "notifyName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announceSelected",
+      "placeholders": [
+        "axis",
+        "label"
+      ],
+      "description": {
+        "en": "Template for announceSelected: {axis}: {label}",
+        "bn": "announceSelected টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announceSelectedNoAxis",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Template for announceSelectedNoAxis: {label}",
+        "bn": "announceSelectedNoAxis টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announceCleared",
+      "placeholders": [
+        "axis"
+      ],
+      "description": {
+        "en": "Template for announceCleared: {axis} cleared",
+        "bn": "announceCleared টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announceClearedNoAxis",
+      "placeholders": [],
+      "description": {
+        "en": "Template for announceClearedNoAxis: Selection cleared",
+        "bn": "announceClearedNoAxis টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announceUnavailable",
+      "placeholders": [
+        "label",
+        "state"
+      ],
+      "description": {
+        "en": "Template for announceUnavailable: {label}: {state}",
+        "bn": "announceUnavailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "announceUnavailableReason",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Template for announceUnavailableReason: {label}: {reason}",
+        "bn": "announceUnavailableReason টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseError",
+      "placeholders": [
+        "axis"
+      ],
+      "description": {
+        "en": "Template for chooseError: Choose a {axis}",
+        "bn": "chooseError টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseErrorGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Template for chooseErrorGeneric: Choose an option",
+        "bn": "chooseErrorGeneric টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "optionsUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for optionsUnavailable: Options unavailable",
+        "bn": "optionsUnavailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dataErrorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Template for dataErrorHeading: Options could not be loaded",
+        "bn": "dataErrorHeading টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dataErrorBody",
+      "placeholders": [],
+      "description": {
+        "en": "Template for dataErrorBody: These options could not be shown. Check the option data and try again.",
+        "bn": "dataErrorBody টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "groupDisabled",
+      "placeholders": [],
+      "description": {
+        "en": "Template for groupDisabled: Options are temporarily unavailable",
+        "bn": "groupDisabled টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "approxColourHint",
+      "placeholders": [],
+      "description": {
+        "en": "Template for approxColourHint: Screen colour may differ from the product",
+        "bn": "approxColourHint টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "freeSizeWarning",
+      "placeholders": [],
+      "description": {
+        "en": "Template for freeSizeWarning: Measurements not provided by the seller",
+        "bn": "freeSizeWarning টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ageWarning",
+      "placeholders": [],
+      "description": {
+        "en": "Template for ageWarning: Children of the same age differ in size; check the measurements",
+        "bn": "ageWarning টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "duplicate-option-id",
+      "consequence": {
+        "en": "Two options share an id; no chips render until the host fixes the axis data.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "unknown-option-ref",
+      "consequence": {
+        "en": "The states map names an option that does not exist; no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "unknown-kind",
+      "consequence": {
+        "en": "Axis kind or size system is outside the closed set; no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "unknown-state",
+      "consequence": {
+        "en": "Option state or orderable mode is outside the closed set; no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "colour-name-missing",
+      "consequence": {
+        "en": "An option has no name, or a fancy colour name without its plain family; no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "price-malformed",
+      "consequence": {
+        "en": "Price, delta or count is not a valid integer; no chips render, never a rounded substitute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "selection-unresolvable",
+      "consequence": {
+        "en": "The controlled value names no option; no nearest-match substitution is made.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "mixed-size-systems",
+      "consequence": {
+        "en": "Size systems mix in one axis without the mixed-systems declaration; no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "options-malformed",
+      "consequence": {
+        "en": "Options or states data is not the declared shape; no chips render.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-font",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-on-danger",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "check",
+      "usage": {
+        "en": "Selected check badge",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Required error, data-error panel, selected-but-unbuyable badge",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Not-made and unknown-stock state words, empty options, axis hints",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "ruler",
+      "usage": {
+        "en": "Size-guide trigger placement, beside host trigger text",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Exact low stock, free-size and age measurement warnings",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Generic fallback for unknown host icon keys",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Size axis, nothing selected",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "variant-picker-size",
+      "presetId": "size"
+    },
+    {
+      "id": "colour",
+      "label": {
+        "en": "Colour axis with named swatches",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "variant-picker-colour",
+      "presetId": "colour"
+    },
+    {
+      "id": "capacity",
+      "label": {
+        "en": "Capacity axis with unit price",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "variant-picker-capacity",
+      "presetId": "capacity"
+    },
+    {
+      "id": "not-made",
+      "label": {
+        "en": "Not-made option, dashed and selectable",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "variant-picker-not-made",
+      "presetId": "size"
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out-of-stock option with reason",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "variant-picker-out-of-stock",
+      "presetId": "size"
+    },
+    {
+      "id": "orderable",
+      "label": {
+        "en": "Preorder option with mode word",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "variant-picker-orderable",
+      "presetId": "capacity"
+    },
+    {
+      "id": "unknown-stock",
+      "label": {
+        "en": "Stock not confirmed option",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "variant-picker-unknown-stock",
+      "presetId": "colour"
+    },
+    {
+      "id": "optional",
+      "label": {
+        "en": "Optional axis that can clear",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "variant-picker-optional",
+      "presetId": "optional"
+    },
+    {
+      "id": "required-error",
+      "label": {
+        "en": "Required error after buy attempt",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "error",
+      "scenarioId": "variant-picker-required-error",
+      "presetId": "size"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No options supplied",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "error",
+      "scenarioId": "variant-picker-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "data-error",
+      "label": {
+        "en": "Malformed option data",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "error",
+      "scenarioId": "variant-picker-data-error",
+      "presetId": "data-error"
+    },
+    {
+      "id": "disabled",
+      "label": {
+        "en": "Disabled group with reason",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "variant-picker-disabled",
+      "presetId": "disabled"
+    }
+  ],
+  "presets": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Size axis, nothing selected",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-size",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "colour",
+      "label": {
+        "en": "Colour axis with named swatches",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-colour",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "capacity",
+      "label": {
+        "en": "Capacity axis with unit price",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-capacity",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "optional",
+      "label": {
+        "en": "Optional axis that can clear",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-optional",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No options supplied",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "data-error",
+      "label": {
+        "en": "Malformed option data",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-data-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "disabled",
+      "label": {
+        "en": "Disabled group with reason",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "variant-picker-disabled",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "size",
+    "attributes": [
+      {
+        "name": "axis-id",
+        "value": "size"
+      },
+      {
+        "name": "label",
+        "value": "Size"
+      },
+      {
+        "name": "kind",
+        "value": "size"
+      },
+      {
+        "name": "required",
+        "value": ""
+      },
+      {
+        "name": "options",
+        "value": "[{\"id\": \"m\", \"label\": \"M\", \"sublabel\": \"Chest 38-40 in\"}, {\"id\": \"l\", \"label\": \"L\", \"state\": \"out-of-stock\", \"reason\": \"Out of stock in L\"}, {\"id\": \"xl\", \"label\": \"XL\", \"state\": \"not-made\", \"otherValue\": \"Deep maroon\"}]"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-variant-change",
+      "target": "value",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "select",
+      "presetId": "size",
+      "action": "activate",
+      "target": "chip-m",
+      "expectEvent": "bz-variant-change",
+      "expectDetailKeys": [
+        "axisId",
+        "value",
+        "previousValue",
+        "source"
+      ]
+    },
+    {
+      "id": "keyboard-select",
+      "presetId": "size",
+      "action": "arrow-right",
+      "target": "chip-m",
+      "expectEvent": "bz-variant-change",
+      "expectDetailKeys": [
+        "axisId",
+        "value",
+        "previousValue",
+        "source"
+      ]
+    },
+    {
+      "id": "clear-optional",
+      "presetId": "optional",
+      "action": "activate",
+      "target": "chip-selected",
+      "expectEvent": "bz-variant-change",
+      "expectDetailKeys": [
+        "axisId",
+        "value",
+        "previousValue",
+        "source"
+      ]
+    },
+    {
+      "id": "validate-missing",
+      "presetId": "size",
+      "action": "validate",
+      "target": "group",
+      "expectEvent": "bz-variant-invalid",
+      "expectDetailKeys": [
+        "axisId",
+        "value",
+        "previousValue",
+        "readiness",
+        "missingAxes"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "host-matrix",
+      "rule": {
+        "en": "Compute cross-axis availability in the host and pass each option state explicitly; the selector composite was dropped.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "variant-picker-not-made",
+      "dontScenarioId": "variant-picker-faked-matrix",
+      "consequence": {
+        "en": "Picker-only wiring that fakes matrix behaviour misstates what exists.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "no-default",
+      "rule": {
+        "en": "Leave value absent until the buyer chooses or an explicit host rule seeds it; never preselect the first or flagship option.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "variant-picker-size",
+      "dontScenarioId": "variant-picker-preselected",
+      "consequence": {
+        "en": "A silent default puts an unchosen variant in the cart.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "named-swatch",
+      "rule": {
+        "en": "Give every colour a plain name, and a fancy name only with its family; swatch colour is never the only signal.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "variant-picker-colour",
+      "dontScenarioId": "variant-picker-hex-only",
+      "consequence": {
+        "en": "Hex-only swatches give a buyer who cannot perceive the disc literally nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Not-made and out-of-stock are different facts with different visuals, selectability and words.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "options",
+        "states"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No option list, label, selection, stock or price is invented; absent data renders its absent state.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "label",
+        "value",
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "A swatch always renders beside its name; fancy names carry the plain family in legend and accessible name.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Chip money is integer poisha and renders only from host price, unit-price or named-base delta fields; zero needs a free reason.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Only-left derives only from an exact host count at or below the threshold; counts are never summed.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "options",
+        "low-stock-threshold"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Selection commits only on host echo of value; the component holds no shadow selection.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "value"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "One radiogroup per axis, radio chips with aria-checked matching paint; unselectable chips use aria-disabled, never the disabled attribute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "One tab stop, roving tabindex; arrows wrap and select selectable chips, focus-but-not-select unselectable chips with the reason announced; Home and End jump.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Whole-template accessible names carry label, family, sublabel, state and reason; badge, swatch and pattern tile are aria-hidden.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Double ring 2px inner plus 3px outer on focus-visible; patches preserve focus and roving position; forced colours use a Highlight outline.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Painted chips are at least 44px tall, size chips at least 48px wide; labels wrap and never truncate.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Selection paint is instant apart from a 120ms colour transition that collapses under reduced motion.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Selected, not-made and out-of-stock stay distinguishable by border style and words; only swatch and pattern tiles keep author colour.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier m breach per R-01 completeness-first: measured 44988 raw bytes, 13099 gzip against tier m caps 9500 raw and 3500 gzip; no golfing applied.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla strings are unreviewed (BN_REVIEWED=false); bn locale without host strings renders labelled English fallback.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Supply a reviewed host strings catalog or label attributes.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Alias block uses the R-02 applied form; a host token on an ancestor wins over the theme attribute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Set theme without ancestor colour tokens, or theme by tokens alone.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "bz-variant-selector was dropped by the scope audit: matrix derivation, resolution line, cascade and snapshot composition are host work; this picker renders host-supplied states only.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Compute per-option states in the host and pass them through options or the states map.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Pattern tiles are CSS geometry for striped, checked, dotted and floral ids; no canonical pattern-tile registry bodies exist in the specs, and unknown ids fall back to dotted with the pattern word intact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Legacy disabled:true options map to out-of-stock words; hosts should migrate to an explicit state and reason.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Set state and reason per option instead of the legacy disabled flag.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The size-guide trigger itself is host slotted content; the picker renders the ruler icon and placement only and emits no guide event.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Scenario IDs are coined pending showcase registration; runtime unverified until CI.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-product-card",
+    "bz-price-tag",
+    "bz-quantity-stepper",
+    "bz-rating-stars"
+  ],
+  "preview": {
+    "schematic": "variant-picker",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 360,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "label": "label",
+      "value": "value",
+      "options": "options"
+    },
+    "events": {
+      "bz-variant-change": "bz-variant-change"
+    },
+    "category": "Product"
+  },
+  "parts": [
+    {
+      "name": "legend",
+      "description": {
+        "en": "Legend label for the variant group",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "group",
+      "description": {
+        "en": "Radio group holding the variant chips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "message",
+      "description": {
+        "en": "Error message line below the group",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "chip",
+      "description": {
+        "en": "One variant option chip button",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "chip-label",
+      "description": {
+        "en": "Chip visible label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "chip-sublabel",
+      "description": {
+        "en": "Chip secondary label line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "check-badge",
+      "description": {
+        "en": "Selected-state check badge on the chip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "swatch",
+      "description": {
+        "en": "Colour swatch shown on the chip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ]
+}

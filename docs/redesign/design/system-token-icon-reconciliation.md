@@ -259,9 +259,9 @@ already referenced by every later batch.
 | Family | Canonical tokens | Retired interface names and migration |
 |---|---|---|
 | Spacing | `--bz-space-0` … `--bz-space-14` (seat 3 scale, rem values) | `--bz-space-field-gap`, `--bz-space-label-gap`, `--bz-space-message-gap` are private aliases in inputs, never semantic; they alias space steps 6, 3, 3 respectively |
-| Radius | `--bz-radius-xs` 4px, `-sm` 8px, `-md` 12px, `-lg` 16px, `-xl` 20px, `-sheet` 24px, `-pill` 999px, `-round` 50%; legacy `--bz-radius` = `-md`, host-facing only | `--bz-radius-control` → `-md`; `--bz-radius-control-lg` → `-lg`; `--bz-radius-small` → `-sm` |
+| Radius | `--bz-radius-xs` 4px, `-sm` 8px, `-md` 12px, `-lg` 16px, `-xl` 20px, `-sheet` 24px, `-pill` 999px, `-round` 50%; legacy `--bz-radius` = `-md`, host-facing only | `--bz-radius-control` -> `-md`; `--bz-radius-control-lg` -> `-lg`; `--bz-radius-small` -> `-sm` |
 | Shadow | `--bz-shadow-0` … `--bz-shadow-4`, `--bz-shadow-sticky-top`, `--bz-shadow-sticky-bottom` (seat 4 values, light/dark); legacy `--bz-shadow` = `-2`, host-facing only | `--bz-shadow-raised`, `--bz-shadow-overlay`, `--bz-shadow-none`, `--bz-shadow-inset-selected` migrate to `-2`, `-4`, `-0`, and the selected inset ring recipe (not a shadow token) |
-| Control height | `--bz-control-h-min` max(44px, 2.75rem), `--bz-control-h` max(44px, 3rem), `--bz-control-h-nav` max(44px, 3.25rem), `--bz-control-h-primary` and `--bz-control-h-lg` max(44px, 3.5rem) | `--bz-control-height` → `--bz-control-h`; `--bz-control-height-compact` → `--bz-control-h-min`; `--bz-target`, `--bz-chip-h-s/m/l`, `--bz-badge-h`, `--bz-badge-dot` are component geometry, not tokens |
+| Control height | `--bz-control-h-min` max(44px, 2.75rem), `--bz-control-h` max(44px, 3rem), `--bz-control-h-nav` max(44px, 3.25rem), `--bz-control-h-primary` and `--bz-control-h-lg` max(44px, 3.5rem) | `--bz-control-height` -> `--bz-control-h`; `--bz-control-height-compact` -> `--bz-control-h-min`; `--bz-target`, `--bz-chip-h-s/m/l`, `--bz-badge-h`, `--bz-badge-dot` are component geometry, not tokens |
 | Motion | `--bz-duration-0` 0ms, `-1` 120ms, `-2` 180ms, `-3` 240ms, `-4` 300ms; `--bz-ease-enter`, `--bz-ease-exit`, `--bz-ease-standard`, `--bz-ease-linear`; `--bz-period-spinner` 900ms, `--bz-period-shimmer` 1400ms (seat 6) | `--bz-motion-fast`, `--bz-motion-ease`, `--bz-motion-duration-fast`, `--bz-delay-0` migrate to duration-1, ease-standard, duration-1, duration-0 |
 | Typography | `--bz-font`, `--bz-font-mono`, `--bz-type-scale` (seat 5; the only three host type tokens) | `--bz-lh-*` line-height names are private aliases, never semantic |
 | Border width | private aliases only: hairline 1px, emphasis 1.5px, strong 2px (seat 4 geometry) | `--bz-border-width-*` never crosses as a semantic token; components alias the literal |
@@ -407,8 +407,8 @@ lives only in the ratified tables):
 Rules:
 
 1. **Naming.** Private alias = `--_` + semantic name without the
-   `bz-` prefix (`--bz-surface-muted` → `--_surface-muted`,
-   `--bz-space-6` → `--_sp-6` is the one sanctioned shortening, seat
+   `bz-` prefix (`--bz-surface-muted` -> `--_surface-muted`,
+   `--bz-space-6` -> `--_sp-6` is the one sanctioned shortening, seat
    3). No component invents a private name that shadows another
    semantic token.
 2. **Precedence** (seat 2 section 10.1, ratified): explicit `theme`

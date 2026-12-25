@@ -1,0 +1,5962 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-seller-card",
+  "slug": "seller-card",
+  "name": {
+    "en": "Seller Card",
+    "bn": "বিক্রেতার কার্ড"
+  },
+  "group": "product",
+  "order": 70,
+  "specFamily": "seller-card",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "seller-card.js",
+  "spec": "docs/redesign/design/component-seller-card.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Seller identity with the five defined metrics, fractions and claim-gated trust disclosure.",
+      "bn": "পাঁচটি সংজ্ঞায়িত পরিমাপ ও ভগ্নাংশসহ বিক্রেতার পরিচয়।"
+    },
+    "body": {
+      "en": "Response, dispatch, cancellation, disputes and tenure render all-or-none with exact samples, cohort windows, adversarial rounding and no composite score. Identity, claims and honours render only from complete structured host data; absent data is omitted or labelled unavailable, never zero or invented.",
+      "bn": "পাঁচটি পরিমাপ একসঙ্গে, সঠিক নমুনা ও জানালাসহ; কোনো যৌগিক স্কোর নয়।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "seller card",
+      "shop",
+      "seller record",
+      "follow",
+      "chat"
+    ],
+    "bn": [
+      "বিক্রেতা",
+      "দোকান"
+    ],
+    "banglish": [
+      "bikreta",
+      "dokan"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "entity-id",
+      "type": "id",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Seller identity echoed first in every event; never rendered. Actions without it render disabled.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "demo-s01",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Shop name as host text, bidi-isolated; absent or empty renders nothing, never a placeholder.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Demo Shop",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "name"
+    },
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "full",
+        "rationale": "Presentational default from the seller-card spec."
+      },
+      "enumValues": [
+        "full",
+        "compact"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Full shows all five metric cells; compact hides the whole record behind one labelled disclosure.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "full",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "context",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "list",
+        "rationale": "Presentational default from the seller-card spec."
+      },
+      "enumValues": [
+        "list",
+        "standalone"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "List uses shadow-0; standalone uses shadow-1 and a 720px reading cap.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "list",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": "Presentational default from the seller-card spec."
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host heading level for the shop name; visual role stays h3.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lifecycle",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "new",
+        "established",
+        "paused",
+        "closed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-asserted lifecycle; absent renders no lifecycle copy and never defaults to established.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "new",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "following",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-echoed follow state, presence-only; following=false is invalid and treated as absent.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "following"
+    },
+    {
+      "name": "follower-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact follower count, lakh-grouped, never compacted; absent is omitted.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "12400",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "followers"
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only skeleton state with full-kind geometry and no focusable content.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence asserts seller-record-unavailable; value is host message text rendered as text.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Record service unavailable",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; otherwise ancestor or document lang, then English.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit shaping override; grouping, rounding and tiers unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone colour-scheme override under the R-02 alias pattern.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "light",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses spinner, shimmer, chevron and press motion to instant end states.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "seller",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Structured seller object as JSON; the seller property wins over this attribute and scalar duplicates.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{\"name\":\"Demo Shop\"}",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "strings",
+      "type": "json",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template string catalog as JSON; label attributes override individual templates.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{\"en\":{}}",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-response-label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricResponseLabel, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Responds within 24 hours",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricResponseLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-dispatch-label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricDispatchLabel, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Dispatched on time",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricDispatchLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-cancellation-label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricCancellationLabel, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cancelled by seller",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricCancellationLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-disputes-label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricDisputesLabel, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Disputes per 100 orders",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricDisputesLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-tenure-label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricTenureLabel, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Selling since",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricTenureLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-fraction-chats",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string fractionChats, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{numerator} of {denominator} chats",
+      "invalidBehaviour": "empty",
+      "stringKey": "fractionChats",
+      "legacyName": null
+    },
+    {
+      "name": "label-fraction-orders",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string fractionOrders, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{numerator} of {denominator} orders",
+      "invalidBehaviour": "empty",
+      "stringKey": "fractionOrders",
+      "legacyName": null
+    },
+    {
+      "name": "label-median",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string median, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Median {duration}",
+      "invalidBehaviour": "empty",
+      "stringKey": "median",
+      "legacyName": null
+    },
+    {
+      "name": "label-duration-minutes",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string durationMinutes, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{count} min",
+      "invalidBehaviour": "empty",
+      "stringKey": "durationMinutes",
+      "legacyName": null
+    },
+    {
+      "name": "label-duration-hours",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string durationHours, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{count} h",
+      "invalidBehaviour": "empty",
+      "stringKey": "durationHours",
+      "legacyName": null
+    },
+    {
+      "name": "label-median-minutes-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string medianMinutesName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "median response {count} minutes",
+      "invalidBehaviour": "empty",
+      "stringKey": "medianMinutesName",
+      "legacyName": null
+    },
+    {
+      "name": "label-median-hours-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string medianHoursName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "median response {count} hours",
+      "invalidBehaviour": "empty",
+      "stringKey": "medianHoursName",
+      "legacyName": null
+    },
+    {
+      "name": "label-small-sample",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string smallSample, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Small sample",
+      "invalidBehaviour": "empty",
+      "stringKey": "smallSample",
+      "legacyName": null
+    },
+    {
+      "name": "label-no-eligible-chats",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string noEligibleChats, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No eligible chats yet",
+      "invalidBehaviour": "empty",
+      "stringKey": "noEligibleChats",
+      "legacyName": null
+    },
+    {
+      "name": "label-no-eligible-orders",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string noEligibleOrders, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No eligible orders yet",
+      "invalidBehaviour": "empty",
+      "stringKey": "noEligibleOrders",
+      "legacyName": null
+    },
+    {
+      "name": "label-no-eligible-chats-evidence",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string noEligibleChatsEvidence, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No eligible chats in this window",
+      "invalidBehaviour": "empty",
+      "stringKey": "noEligibleChatsEvidence",
+      "legacyName": null
+    },
+    {
+      "name": "label-no-eligible-orders-evidence",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string noEligibleOrdersEvidence, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No eligible orders in this window",
+      "invalidBehaviour": "empty",
+      "stringKey": "noEligibleOrdersEvidence",
+      "legacyName": null
+    },
+    {
+      "name": "label-not-available",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string notAvailable, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Not available",
+      "invalidBehaviour": "empty",
+      "stringKey": "notAvailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-no-data-supplied",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string noDataSupplied, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No data supplied",
+      "invalidBehaviour": "empty",
+      "stringKey": "noDataSupplied",
+      "legacyName": null
+    },
+    {
+      "name": "label-data-failed-validation",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string dataFailedValidation, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Data failed validation",
+      "invalidBehaviour": "empty",
+      "stringKey": "dataFailedValidation",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-too-old-rate",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordTooOldRate, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Record too old to show a rate",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordTooOldRate",
+      "legacyName": null
+    },
+    {
+      "name": "label-window90",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string window90, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Last 90 days",
+      "invalidBehaviour": "empty",
+      "stringKey": "window90",
+      "legacyName": null
+    },
+    {
+      "name": "label-window180",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string window180, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "180-day cohort",
+      "invalidBehaviour": "empty",
+      "stringKey": "window180",
+      "legacyName": null
+    },
+    {
+      "name": "label-window-since",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string windowSince, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Since {date}",
+      "invalidBehaviour": "empty",
+      "stringKey": "windowSince",
+      "legacyName": null
+    },
+    {
+      "name": "label-window-unknown",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string windowUnknown, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Window not supplied",
+      "invalidBehaviour": "empty",
+      "stringKey": "windowUnknown",
+      "legacyName": null
+    },
+    {
+      "name": "label-percent",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string percent, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{percent}%",
+      "invalidBehaviour": "empty",
+      "stringKey": "percent",
+      "legacyName": null
+    },
+    {
+      "name": "label-percent-less-than-one",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string percentLessThanOne, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "<1%",
+      "invalidBehaviour": "empty",
+      "stringKey": "percentLessThanOne",
+      "legacyName": null
+    },
+    {
+      "name": "label-fraction-percent",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string fractionPercent, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{fraction} · {percent}",
+      "invalidBehaviour": "empty",
+      "stringKey": "fractionPercent",
+      "legacyName": null
+    },
+    {
+      "name": "label-per100",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string per100, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{value} per 100",
+      "invalidBehaviour": "empty",
+      "stringKey": "per100",
+      "legacyName": null
+    },
+    {
+      "name": "label-fraction-per100",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string fractionPer100, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{fraction} · {value}",
+      "invalidBehaviour": "empty",
+      "stringKey": "fractionPer100",
+      "legacyName": null
+    },
+    {
+      "name": "label-cell-sentence",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string cellSentence, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{label}: {evidence}, {window}.",
+      "invalidBehaviour": "empty",
+      "stringKey": "cellSentence",
+      "legacyName": null
+    },
+    {
+      "name": "label-cell-unavailable-sentence",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string cellUnavailableSentence, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{label}: not available. {reason}. {window}.",
+      "invalidBehaviour": "empty",
+      "stringKey": "cellUnavailableSentence",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-years-months",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureYearsMonths, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{years} years {months} months",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureYearsMonths",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-year-months",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureYearMonths, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1 year {months} months",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureYearMonths",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-years-month",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureYearsMonth, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{years} years 1 month",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureYearsMonth",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-year-month",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureYearMonth, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1 year 1 month",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureYearMonth",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-years",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureYears, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{years} years",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureYears",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-year",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureYear, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1 year",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureYear",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-months",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureMonths, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{months} months",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureMonths",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-month",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureMonth, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1 month",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureMonth",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-under-month",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureUnderMonth, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Under 1 month",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureUnderMonth",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-active",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureActive, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Active {active} of {total} months",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureActive",
+      "legacyName": null
+    },
+    {
+      "name": "label-completed-sales",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string completedSales, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{count} completed sales",
+      "invalidBehaviour": "empty",
+      "stringKey": "completedSales",
+      "legacyName": null
+    },
+    {
+      "name": "label-completed-sale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string completedSale, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1 completed sale",
+      "invalidBehaviour": "empty",
+      "stringKey": "completedSale",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-no-sale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureNoSale, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No completed sale yet",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureNoSale",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-no-sale-evidence",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureNoSaleEvidence, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Tenure starts after the first completed sale",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureNoSaleEvidence",
+      "legacyName": null
+    },
+    {
+      "name": "label-tenure-no-sale-window",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string tenureNoSaleWindow, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No sale date supplied",
+      "invalidBehaviour": "empty",
+      "stringKey": "tenureNoSaleWindow",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-updated",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordUpdated, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Record updated {date}",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordUpdated",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-how",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordHow, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "How this record is calculated",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordHow",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-how-compact",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordHowCompact, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller record and how it is calculated",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordHowCompact",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-rounding",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordRounding, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Percents are rounded against the seller: good rates round down, bad rates round up, and perfect or zero rates need 100 samples before they display as 100% or 0%.",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordRounding",
+      "legacyName": null
+    },
+    {
+      "name": "label-definitions-heading",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string definitionsHeading, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "How each measure is counted",
+      "invalidBehaviour": "empty",
+      "stringKey": "definitionsHeading",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-response-def",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricResponseDef, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Response counts eligible buyer-started chats in the last 90 days after a 24-hour wait. A substantive seller reply within 24 hours counts; automated greetings do not. The median covers answered chats only.",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricResponseDef",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-dispatch-def",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricDispatchDef, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Dispatch counts confirmed orders whose promised dispatch deadline fell in the last 90 days after a 48-hour wait. Only carrier acceptance at or before the deadline counts.",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricDispatchDef",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-cancellation-def",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricCancellationDef, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cancellation counts confirmed orders in a 90-day cohort matured for 14 days. Seller-attributed cancellations before carrier acceptance count; buyer cancellations stay in the denominator.",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricCancellationDef",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-disputes-def",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricDisputesDef, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Disputes counts buyer disputes opened within 30 days of completion among orders completed in a 180-day cohort matured for 30 days, counted when opened.",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricDisputesDef",
+      "legacyName": null
+    },
+    {
+      "name": "label-metric-tenure-def",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string metricTenureDef, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Tenure counts completed calendar months since the first completed sale in the current record period, paired with active months and completed sales.",
+      "invalidBehaviour": "empty",
+      "stringKey": "metricTenureDef",
+      "legacyName": null
+    },
+    {
+      "name": "label-excluded-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string excludedLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{metric}: {count} excluded.",
+      "invalidBehaviour": "empty",
+      "stringKey": "excludedLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-excluded-one-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string excludedOneLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{metric}: 1 excluded.",
+      "invalidBehaviour": "empty",
+      "stringKey": "excludedOneLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-small-sample-disclosure",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string smallSampleDisclosure, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{metric}: small sample ({fraction}).",
+      "invalidBehaviour": "empty",
+      "stringKey": "smallSampleDisclosure",
+      "legacyName": null
+    },
+    {
+      "name": "label-exclusion-cap-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string exclusionCapLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{metric}: excluded activity exceeds the 5 percent cap, so no percent is shown.",
+      "invalidBehaviour": "empty",
+      "stringKey": "exclusionCapLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-disruption-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string disruptionLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Platform-declared disruption: {zone}, {starts} to {ends}.",
+      "invalidBehaviour": "empty",
+      "stringKey": "disruptionLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-dispute-outcomes-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string disputeOutcomesLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Dispute outcomes: {buyer} resolved for the buyer, {seller} for the seller, {open} still open.",
+      "invalidBehaviour": "empty",
+      "stringKey": "disputeOutcomesLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-epoch-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string epochLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "This record starts {date}, when the seller's verified identity or payout account last changed. Earlier activity is not counted.",
+      "invalidBehaviour": "empty",
+      "stringKey": "epochLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-seller-new",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string sellerNew, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "New seller. This record is still building; each measure appears as eligible chats and orders complete.",
+      "invalidBehaviour": "empty",
+      "stringKey": "sellerNew",
+      "legacyName": null
+    },
+    {
+      "name": "label-seller-paused",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string sellerPaused, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Shop paused. {reason}",
+      "invalidBehaviour": "empty",
+      "stringKey": "sellerPaused",
+      "legacyName": null
+    },
+    {
+      "name": "label-seller-paused-only",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string sellerPausedOnly, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Shop paused.",
+      "invalidBehaviour": "empty",
+      "stringKey": "sellerPausedOnly",
+      "legacyName": null
+    },
+    {
+      "name": "label-seller-reopens",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string sellerReopens, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Reopens {date}",
+      "invalidBehaviour": "empty",
+      "stringKey": "sellerReopens",
+      "legacyName": null
+    },
+    {
+      "name": "label-seller-closed",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string sellerClosed, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "This shop is closed.",
+      "invalidBehaviour": "empty",
+      "stringKey": "sellerClosed",
+      "legacyName": null
+    },
+    {
+      "name": "label-seller-closed-reason",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string sellerClosedReason, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "This shop is closed. {reason}",
+      "invalidBehaviour": "empty",
+      "stringKey": "sellerClosedReason",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-contact",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityContact, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Phone confirmed by {verifier}",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityContact",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-identity",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityIdentity, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Identity checked by {verifier}",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityIdentity",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-business",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityBusiness, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Business checked by {verifier}",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityBusiness",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{verifier} checked {scope}, current until {date}. Not covered: {limit}. If this is wrong: {remedy}.",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-expired",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityExpired, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "The {tier} check by {verifier} expired on {date} and has not been renewed.",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityExpired",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-none",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityNone, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "No identity check has been completed for this seller, as of {date}.",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityNone",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-tier-contact",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityTierContact, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "phone",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityTierContact",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-tier-identity",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityTierIdentity, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "identity",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityTierIdentity",
+      "legacyName": null
+    },
+    {
+      "name": "label-identity-tier-business",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string identityTierBusiness, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "business",
+      "invalidBehaviour": "empty",
+      "stringKey": "identityTierBusiness",
+      "legacyName": null
+    },
+    {
+      "name": "label-details-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string detailsName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{label}, details",
+      "invalidBehaviour": "empty",
+      "stringKey": "detailsName",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-delivery",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimDelivery, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Delivery covered by {guarantor}",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimDelivery",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-returns",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimReturns, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Returns covered by {guarantor}",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimReturns",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-cod",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimCod, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cash on delivery covered by {guarantor}",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimCod",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-protection",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimProtection, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Buyer protection by {guarantor}",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimProtection",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-warranty",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimWarranty, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Warranty covered by {guarantor}",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimWarranty",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-authenticity",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimAuthenticity, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Authenticity covered by {guarantor}",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimAuthenticity",
+      "legacyName": null
+    },
+    {
+      "name": "label-claim-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string claimLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{guarantor} covers {scope}, up to {limit}. If it goes wrong: {remedy}.",
+      "invalidBehaviour": "empty",
+      "stringKey": "claimLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-honour-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string honourLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{name}, {source}, {date}",
+      "invalidBehaviour": "empty",
+      "stringKey": "honourLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-opens-new-tab",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string opensNewTab, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "opens in a new tab",
+      "invalidBehaviour": "empty",
+      "stringKey": "opensNewTab",
+      "legacyName": null
+    },
+    {
+      "name": "label-policy-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string policyName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{label}, {suffix}",
+      "invalidBehaviour": "empty",
+      "stringKey": "policyName",
+      "legacyName": null
+    },
+    {
+      "name": "label-action-visit",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string actionVisit, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Visit shop",
+      "invalidBehaviour": "empty",
+      "stringKey": "actionVisit",
+      "legacyName": null
+    },
+    {
+      "name": "label-action-chat",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string actionChat, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Chat",
+      "invalidBehaviour": "empty",
+      "stringKey": "actionChat",
+      "legacyName": null
+    },
+    {
+      "name": "label-action-follow",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string actionFollow, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Follow",
+      "invalidBehaviour": "empty",
+      "stringKey": "actionFollow",
+      "legacyName": null
+    },
+    {
+      "name": "label-action-following",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string actionFollowing, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Following",
+      "invalidBehaviour": "empty",
+      "stringKey": "actionFollowing",
+      "legacyName": null
+    },
+    {
+      "name": "label-action-not-available",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string actionNotAvailable, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Not available",
+      "invalidBehaviour": "empty",
+      "stringKey": "actionNotAvailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-visit-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string visitName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Visit {name} shop",
+      "invalidBehaviour": "empty",
+      "stringKey": "visitName",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Chat with {name}",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatName",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-unread-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatUnreadName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Chat with {name}, {count} unread messages",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatUnreadName",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-unread-one-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatUnreadOneName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Chat with {name}, 1 unread message",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatUnreadOneName",
+      "legacyName": null
+    },
+    {
+      "name": "label-follow-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string followName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Follow {name}",
+      "invalidBehaviour": "empty",
+      "stringKey": "followName",
+      "legacyName": null
+    },
+    {
+      "name": "label-following-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string followingName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Following {name}. Activate to unfollow.",
+      "invalidBehaviour": "empty",
+      "stringKey": "followingName",
+      "legacyName": null
+    },
+    {
+      "name": "label-disabled-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string disabledName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{action}. {reason}",
+      "invalidBehaviour": "empty",
+      "stringKey": "disabledName",
+      "legacyName": null
+    },
+    {
+      "name": "label-disabled-reason-line",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string disabledReasonLine, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{action}: {reason}",
+      "invalidBehaviour": "empty",
+      "stringKey": "disabledReasonLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-still-working",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string stillWorking, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Still working",
+      "invalidBehaviour": "empty",
+      "stringKey": "stillWorking",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-available",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatAvailable, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Available now",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatAvailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-away",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatAway, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Away, back {time}",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatAway",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-away-only",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatAwayOnly, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Away",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatAwayOnly",
+      "legacyName": null
+    },
+    {
+      "name": "label-chat-offline",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string chatOffline, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Offline",
+      "invalidBehaviour": "empty",
+      "stringKey": "chatOffline",
+      "legacyName": null
+    },
+    {
+      "name": "label-rating-meta",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string ratingMeta, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{value} ({count} ratings)",
+      "invalidBehaviour": "empty",
+      "stringKey": "ratingMeta",
+      "legacyName": null
+    },
+    {
+      "name": "label-rating-meta-one",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string ratingMetaOne, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{value} (1 rating)",
+      "invalidBehaviour": "empty",
+      "stringKey": "ratingMetaOne",
+      "legacyName": null
+    },
+    {
+      "name": "label-rating-few",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string ratingFew, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "few ratings",
+      "invalidBehaviour": "empty",
+      "stringKey": "ratingFew",
+      "legacyName": null
+    },
+    {
+      "name": "label-rating-name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string ratingName, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller rating {value} out of 5 from {count} verified-delivery ratings",
+      "invalidBehaviour": "empty",
+      "stringKey": "ratingName",
+      "legacyName": null
+    },
+    {
+      "name": "label-rating-name-one",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string ratingNameOne, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller rating {value} out of 5 from 1 verified-delivery rating",
+      "invalidBehaviour": "empty",
+      "stringKey": "ratingNameOne",
+      "legacyName": null
+    },
+    {
+      "name": "label-followers",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string followers, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "{count} followers",
+      "invalidBehaviour": "empty",
+      "stringKey": "followers",
+      "legacyName": null
+    },
+    {
+      "name": "label-follower-one",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string followerOne, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1 follower",
+      "invalidBehaviour": "empty",
+      "stringKey": "followerOne",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-unavailable",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordUnavailable, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller record unavailable.",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-unavailable-message",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordUnavailableMessage, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller record unavailable. {message}",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordUnavailableMessage",
+      "legacyName": null
+    },
+    {
+      "name": "label-record-stale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string recordStale, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "This record was last updated {date} and may be out of date.",
+      "invalidBehaviour": "empty",
+      "stringKey": "recordStale",
+      "legacyName": null
+    },
+    {
+      "name": "label-loading-label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string loadingLabel, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Loading seller record",
+      "invalidBehaviour": "empty",
+      "stringKey": "loadingLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-follow-status-following",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string followStatusFollowing, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Following {name}",
+      "invalidBehaviour": "empty",
+      "stringKey": "followStatusFollowing",
+      "legacyName": null
+    },
+    {
+      "name": "label-follow-status-unfollowed",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Catalog template default; override must keep required placeholders."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole-template override for string followStatusUnfollowed, including accessible names where used.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Unfollowed {name}",
+      "invalidBehaviour": "empty",
+      "stringKey": "followStatusUnfollowed",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "entityId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "entity-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Seller identity echoed first in every event; never rendered. Actions without it render disabled.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Shop name as host text, bidi-isolated; absent or empty renders nothing, never a placeholder.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "full",
+        "compact"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Full shows all five metric cells; compact hides the whole record behind one labelled disclosure.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "context",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "context",
+      "enumValues": [
+        "list",
+        "standalone"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "List uses shadow-0; standalone uses shadow-1 and a 720px reading cap.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host heading level for the shop name; visual role stays h3.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "lifecycle",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "lifecycle",
+      "enumValues": [
+        "new",
+        "established",
+        "paused",
+        "closed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-asserted lifecycle; absent renders no lifecycle copy and never defaults to established.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "following",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "following",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-echoed follow state, presence-only; following=false is invalid and treated as absent.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "followerCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "follower-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact follower count, lakh-grouped, never compacted; absent is omitted.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only skeleton state with full-kind geometry and no focusable content.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence asserts seller-record-unavailable; value is host message text rendered as text.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; otherwise ancestor or document lang, then English.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit shaping override; grouping, rounding and tiers unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone colour-scheme override under the R-02 alias pattern.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses spinner, shimmer, chevron and press motion to instant end states.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "seller",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "seller",
+      "enumValues": null,
+      "schema": "seller: {name, logoSrc?, location?: {district?, division?}, lifecycle?, pauseReason?, closeReason?, reopensAt?, rating?: {value, count, scope: seller-verified-delivery, unanimous?}, followerCount?, following?, identity?: {tier: contact-confirmed|identity-checked|business-checked|none, verifier, checkedAt, expiresAt, scope, limit, remedy, policyHref, policyLabel, target?}, trustClaim?: {id, kind: delivery|returns|cod|protection|warranty|authenticity, guarantor, scope, limit, remedy, policyHref, policyLabel, target?}, honour?: {id, name, source, awardedAt, glyphOnly?, metricGate?: {metric, denominator, wilsonLowerBoundPercent, thresholdPercent}}, record?: {asOf, epochStart, firstActivityAt?, response?: {numerator, denominator, excluded, disruptionExcluded?, windowStart, windowEnd, medianResponseMinutes?}, dispatch/cancellation/disputes?: {numerator, denominator, excluded, disruptionExcluded?, windowStart, windowEnd, disputeOutcomes?}, tenure?: {firstSaleAt?, activeMonths?, completedSales?}, disruptionDeclarations?: [{id, zoneLabel, startsAt, endsAt}]}, actions?: {visit?: {state, disabledReason?, pending?, href?, request?}, chat?: {state, disabledReason?, pending?}, follow?: {state, disabledReason?, pending?}}, chatPresence?: {state: available|away|offline, asOf, returnsAt?}, chatUnread?}. Unknown percent/score/grade/verified fields are ignored at runtime and are validator failures in fixtures.",
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured seller data; each block validates all-or-nothing and absent data is omitted or unavailable, never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": "strings",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string catalog; label-<key> attributes override every string including aria-labels.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "disclosureOpen",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Uncontrolled until the host sets it; then host echo controls the panel."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Record disclosure open state; setting it makes disclosure controlled and bz-seller-disclose requests the change.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Delegates to the first disclosure or action control where one exists.",
+        "bn": "প্রথম প্রকাশ বা অ্যাকশন নিয়ন্ত্রণে ফোকাস দেয়।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "retry",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "No retry control renders without host content.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "contentKind": "action",
+      "description": {
+        "en": "Host retry action inside the record-unavailable block; actions only, never data or badges.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "keyboardNote": {
+        "en": "Tab order follows DOM order after the error text.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "report",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "No report control renders without host content.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "contentKind": "action",
+      "description": {
+        "en": "Host report action at the foot of the disclosure panel, after attestation and claim blocks.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "keyboardNote": {
+        "en": "Reachable only while the disclosure panel is open.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-seller-visit",
+      "description": {
+        "en": "Visit-shop request button activation; link form navigates instead and emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-seller-chat",
+      "description": {
+        "en": "Chat activation request; host owns routing including any sign-in flow.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-seller-follow",
+      "description": {
+        "en": "Cancelable follow intent; painted state and follower count change only on host echo.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing leaves painted following state unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value.",
+            "bn": "value বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue.",
+            "bn": "previousValue বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-seller-disclose",
+      "description": {
+        "en": "Record panel opened or closed by trigger, identity chip or trust badge; canonical rename of bz-seller-disclosure.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value.",
+            "bn": "value বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue.",
+            "bn": "previousValue বিবরণ কী।"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "trigger",
+            "identity",
+            "claim"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key origin.",
+            "bn": "origin বিবরণ কী।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "metricResponseLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricResponseLabel: Responds within 24 hours",
+        "bn": "metricResponseLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricDispatchLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricDispatchLabel: Dispatched on time",
+        "bn": "metricDispatchLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricCancellationLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricCancellationLabel: Cancelled by seller",
+        "bn": "metricCancellationLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricDisputesLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricDisputesLabel: Disputes per 100 orders",
+        "bn": "metricDisputesLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricTenureLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricTenureLabel: Selling since",
+        "bn": "metricTenureLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fractionChats",
+      "placeholders": [
+        "numerator",
+        "denominator"
+      ],
+      "description": {
+        "en": "Template for fractionChats: {numerator} of {denominator} chats",
+        "bn": "fractionChats টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fractionOrders",
+      "placeholders": [
+        "numerator",
+        "denominator"
+      ],
+      "description": {
+        "en": "Template for fractionOrders: {numerator} of {denominator} orders",
+        "bn": "fractionOrders টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "median",
+      "placeholders": [
+        "duration"
+      ],
+      "description": {
+        "en": "Template for median: Median {duration}",
+        "bn": "median টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "durationMinutes",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for durationMinutes: {count} min",
+        "bn": "durationMinutes টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "durationHours",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for durationHours: {count} h",
+        "bn": "durationHours টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "medianMinutesName",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for medianMinutesName: median response {count} minutes",
+        "bn": "medianMinutesName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "medianHoursName",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for medianHoursName: median response {count} hours",
+        "bn": "medianHoursName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "smallSample",
+      "placeholders": [],
+      "description": {
+        "en": "Template for smallSample: Small sample",
+        "bn": "smallSample টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noEligibleChats",
+      "placeholders": [],
+      "description": {
+        "en": "Template for noEligibleChats: No eligible chats yet",
+        "bn": "noEligibleChats টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noEligibleOrders",
+      "placeholders": [],
+      "description": {
+        "en": "Template for noEligibleOrders: No eligible orders yet",
+        "bn": "noEligibleOrders টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noEligibleChatsEvidence",
+      "placeholders": [],
+      "description": {
+        "en": "Template for noEligibleChatsEvidence: No eligible chats in this window",
+        "bn": "noEligibleChatsEvidence টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noEligibleOrdersEvidence",
+      "placeholders": [],
+      "description": {
+        "en": "Template for noEligibleOrdersEvidence: No eligible orders in this window",
+        "bn": "noEligibleOrdersEvidence টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notAvailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for notAvailable: Not available",
+        "bn": "notAvailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noDataSupplied",
+      "placeholders": [],
+      "description": {
+        "en": "Template for noDataSupplied: No data supplied",
+        "bn": "noDataSupplied টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dataFailedValidation",
+      "placeholders": [],
+      "description": {
+        "en": "Template for dataFailedValidation: Data failed validation",
+        "bn": "dataFailedValidation টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordTooOldRate",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recordTooOldRate: Record too old to show a rate",
+        "bn": "recordTooOldRate টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "window90",
+      "placeholders": [],
+      "description": {
+        "en": "Template for window90: Last 90 days",
+        "bn": "window90 টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "window180",
+      "placeholders": [],
+      "description": {
+        "en": "Template for window180: 180-day cohort",
+        "bn": "window180 টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "windowSince",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for windowSince: Since {date}",
+        "bn": "windowSince টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "windowUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "Template for windowUnknown: Window not supplied",
+        "bn": "windowUnknown টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "percent",
+      "placeholders": [
+        "percent"
+      ],
+      "description": {
+        "en": "Template for percent: {percent}%",
+        "bn": "percent টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "percentLessThanOne",
+      "placeholders": [],
+      "description": {
+        "en": "Template for percentLessThanOne: <1%",
+        "bn": "percentLessThanOne টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fractionPercent",
+      "placeholders": [
+        "fraction",
+        "percent"
+      ],
+      "description": {
+        "en": "Template for fractionPercent: {fraction} · {percent}",
+        "bn": "fractionPercent টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "per100",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Template for per100: {value} per 100",
+        "bn": "per100 টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fractionPer100",
+      "placeholders": [
+        "fraction",
+        "value"
+      ],
+      "description": {
+        "en": "Template for fractionPer100: {fraction} · {value}",
+        "bn": "fractionPer100 টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cellSentence",
+      "placeholders": [
+        "label",
+        "evidence",
+        "window"
+      ],
+      "description": {
+        "en": "Template for cellSentence: {label}: {evidence}, {window}.",
+        "bn": "cellSentence টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cellUnavailableSentence",
+      "placeholders": [
+        "label",
+        "reason",
+        "window"
+      ],
+      "description": {
+        "en": "Template for cellUnavailableSentence: {label}: not available. {reason}. {window}.",
+        "bn": "cellUnavailableSentence টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureYearsMonths",
+      "placeholders": [
+        "years",
+        "months"
+      ],
+      "description": {
+        "en": "Template for tenureYearsMonths: {years} years {months} months",
+        "bn": "tenureYearsMonths টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureYearMonths",
+      "placeholders": [
+        "months"
+      ],
+      "description": {
+        "en": "Template for tenureYearMonths: 1 year {months} months",
+        "bn": "tenureYearMonths টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureYearsMonth",
+      "placeholders": [
+        "years"
+      ],
+      "description": {
+        "en": "Template for tenureYearsMonth: {years} years 1 month",
+        "bn": "tenureYearsMonth টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureYearMonth",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureYearMonth: 1 year 1 month",
+        "bn": "tenureYearMonth টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureYears",
+      "placeholders": [
+        "years"
+      ],
+      "description": {
+        "en": "Template for tenureYears: {years} years",
+        "bn": "tenureYears টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureYear",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureYear: 1 year",
+        "bn": "tenureYear টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureMonths",
+      "placeholders": [
+        "months"
+      ],
+      "description": {
+        "en": "Template for tenureMonths: {months} months",
+        "bn": "tenureMonths টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureMonth",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureMonth: 1 month",
+        "bn": "tenureMonth টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureUnderMonth",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureUnderMonth: Under 1 month",
+        "bn": "tenureUnderMonth টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureActive",
+      "placeholders": [
+        "active",
+        "total"
+      ],
+      "description": {
+        "en": "Template for tenureActive: Active {active} of {total} months",
+        "bn": "tenureActive টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "completedSales",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for completedSales: {count} completed sales",
+        "bn": "completedSales টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "completedSale",
+      "placeholders": [],
+      "description": {
+        "en": "Template for completedSale: 1 completed sale",
+        "bn": "completedSale টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureNoSale",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureNoSale: No completed sale yet",
+        "bn": "tenureNoSale টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureNoSaleEvidence",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureNoSaleEvidence: Tenure starts after the first completed sale",
+        "bn": "tenureNoSaleEvidence টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "tenureNoSaleWindow",
+      "placeholders": [],
+      "description": {
+        "en": "Template for tenureNoSaleWindow: No sale date supplied",
+        "bn": "tenureNoSaleWindow টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordUpdated",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for recordUpdated: Record updated {date}",
+        "bn": "recordUpdated টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordHow",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recordHow: How this record is calculated",
+        "bn": "recordHow টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordHowCompact",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recordHowCompact: Seller record and how it is calculated",
+        "bn": "recordHowCompact টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordRounding",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recordRounding: Percents are rounded against the seller: good rates round down, bad rates round up, and perfect or zero rates need 100 samples before they display as 100% or 0%.",
+        "bn": "recordRounding টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "definitionsHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Template for definitionsHeading: How each measure is counted",
+        "bn": "definitionsHeading টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricResponseDef",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricResponseDef: Response counts eligible buyer-started chats in the last 90 days after a 24-hour wait. A substantive seller reply within 24 hours counts; automated greetings do not. The median covers answered chats only.",
+        "bn": "metricResponseDef টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricDispatchDef",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricDispatchDef: Dispatch counts confirmed orders whose promised dispatch deadline fell in the last 90 days after a 48-hour wait. Only carrier acceptance at or before the deadline counts.",
+        "bn": "metricDispatchDef টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricCancellationDef",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricCancellationDef: Cancellation counts confirmed orders in a 90-day cohort matured for 14 days. Seller-attributed cancellations before carrier acceptance count; buyer cancellations stay in the denominator.",
+        "bn": "metricCancellationDef টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricDisputesDef",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricDisputesDef: Disputes counts buyer disputes opened within 30 days of completion among orders completed in a 180-day cohort matured for 30 days, counted when opened.",
+        "bn": "metricDisputesDef টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "metricTenureDef",
+      "placeholders": [],
+      "description": {
+        "en": "Template for metricTenureDef: Tenure counts completed calendar months since the first completed sale in the current record period, paired with active months and completed sales.",
+        "bn": "metricTenureDef টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "excludedLine",
+      "placeholders": [
+        "metric",
+        "count"
+      ],
+      "description": {
+        "en": "Template for excludedLine: {metric}: {count} excluded.",
+        "bn": "excludedLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "excludedOneLine",
+      "placeholders": [
+        "metric"
+      ],
+      "description": {
+        "en": "Template for excludedOneLine: {metric}: 1 excluded.",
+        "bn": "excludedOneLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "smallSampleDisclosure",
+      "placeholders": [
+        "metric",
+        "fraction"
+      ],
+      "description": {
+        "en": "Template for smallSampleDisclosure: {metric}: small sample ({fraction}).",
+        "bn": "smallSampleDisclosure টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "exclusionCapLine",
+      "placeholders": [
+        "metric"
+      ],
+      "description": {
+        "en": "Template for exclusionCapLine: {metric}: excluded activity exceeds the 5 percent cap, so no percent is shown.",
+        "bn": "exclusionCapLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "disruptionLine",
+      "placeholders": [
+        "zone",
+        "starts",
+        "ends"
+      ],
+      "description": {
+        "en": "Template for disruptionLine: Platform-declared disruption: {zone}, {starts} to {ends}.",
+        "bn": "disruptionLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "disputeOutcomesLine",
+      "placeholders": [
+        "buyer",
+        "seller",
+        "open"
+      ],
+      "description": {
+        "en": "Template for disputeOutcomesLine: Dispute outcomes: {buyer} resolved for the buyer, {seller} for the seller, {open} still open.",
+        "bn": "disputeOutcomesLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "epochLine",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for epochLine: This record starts {date}, when the seller's verified identity or payout account last changed. Earlier activity is not counted.",
+        "bn": "epochLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerNew",
+      "placeholders": [],
+      "description": {
+        "en": "Template for sellerNew: New seller. This record is still building; each measure appears as eligible chats and orders complete.",
+        "bn": "sellerNew টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerPaused",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template for sellerPaused: Shop paused. {reason}",
+        "bn": "sellerPaused টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerPausedOnly",
+      "placeholders": [],
+      "description": {
+        "en": "Template for sellerPausedOnly: Shop paused.",
+        "bn": "sellerPausedOnly টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerReopens",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for sellerReopens: Reopens {date}",
+        "bn": "sellerReopens টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerClosed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for sellerClosed: This shop is closed.",
+        "bn": "sellerClosed টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerClosedReason",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template for sellerClosedReason: This shop is closed. {reason}",
+        "bn": "sellerClosedReason টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityContact",
+      "placeholders": [
+        "verifier"
+      ],
+      "description": {
+        "en": "Template for identityContact: Phone confirmed by {verifier}",
+        "bn": "identityContact টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityIdentity",
+      "placeholders": [
+        "verifier"
+      ],
+      "description": {
+        "en": "Template for identityIdentity: Identity checked by {verifier}",
+        "bn": "identityIdentity টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityBusiness",
+      "placeholders": [
+        "verifier"
+      ],
+      "description": {
+        "en": "Template for identityBusiness: Business checked by {verifier}",
+        "bn": "identityBusiness টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityLine",
+      "placeholders": [
+        "verifier",
+        "scope",
+        "date",
+        "limit",
+        "remedy"
+      ],
+      "description": {
+        "en": "Template for identityLine: {verifier} checked {scope}, current until {date}. Not covered: {limit}. If this is wrong: {remedy}.",
+        "bn": "identityLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityExpired",
+      "placeholders": [
+        "tier",
+        "verifier",
+        "date"
+      ],
+      "description": {
+        "en": "Template for identityExpired: The {tier} check by {verifier} expired on {date} and has not been renewed.",
+        "bn": "identityExpired টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityNone",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for identityNone: No identity check has been completed for this seller, as of {date}.",
+        "bn": "identityNone টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityTierContact",
+      "placeholders": [],
+      "description": {
+        "en": "Template for identityTierContact: phone",
+        "bn": "identityTierContact টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityTierIdentity",
+      "placeholders": [],
+      "description": {
+        "en": "Template for identityTierIdentity: identity",
+        "bn": "identityTierIdentity টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "identityTierBusiness",
+      "placeholders": [],
+      "description": {
+        "en": "Template for identityTierBusiness: business",
+        "bn": "identityTierBusiness টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "detailsName",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Template for detailsName: {label}, details",
+        "bn": "detailsName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimDelivery",
+      "placeholders": [
+        "guarantor"
+      ],
+      "description": {
+        "en": "Template for claimDelivery: Delivery covered by {guarantor}",
+        "bn": "claimDelivery টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimReturns",
+      "placeholders": [
+        "guarantor"
+      ],
+      "description": {
+        "en": "Template for claimReturns: Returns covered by {guarantor}",
+        "bn": "claimReturns টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimCod",
+      "placeholders": [
+        "guarantor"
+      ],
+      "description": {
+        "en": "Template for claimCod: Cash on delivery covered by {guarantor}",
+        "bn": "claimCod টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimProtection",
+      "placeholders": [
+        "guarantor"
+      ],
+      "description": {
+        "en": "Template for claimProtection: Buyer protection by {guarantor}",
+        "bn": "claimProtection টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimWarranty",
+      "placeholders": [
+        "guarantor"
+      ],
+      "description": {
+        "en": "Template for claimWarranty: Warranty covered by {guarantor}",
+        "bn": "claimWarranty টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimAuthenticity",
+      "placeholders": [
+        "guarantor"
+      ],
+      "description": {
+        "en": "Template for claimAuthenticity: Authenticity covered by {guarantor}",
+        "bn": "claimAuthenticity টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimLine",
+      "placeholders": [
+        "guarantor",
+        "scope",
+        "limit",
+        "remedy",
+        "date"
+      ],
+      "description": {
+        "en": "Template for claimLine: {guarantor} covers {scope}, up to {limit}. If it goes wrong: {remedy}. Valid until {date}.",
+        "bn": "claimLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "honourLine",
+      "placeholders": [
+        "name",
+        "source",
+        "date"
+      ],
+      "description": {
+        "en": "Template for honourLine: {name}, {source}, {date}",
+        "bn": "honourLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "opensNewTab",
+      "placeholders": [],
+      "description": {
+        "en": "Template for opensNewTab: opens in a new tab",
+        "bn": "opensNewTab টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "policyName",
+      "placeholders": [
+        "label",
+        "suffix"
+      ],
+      "description": {
+        "en": "Template for policyName: {label}, {suffix}",
+        "bn": "policyName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "actionVisit",
+      "placeholders": [],
+      "description": {
+        "en": "Template for actionVisit: Visit shop",
+        "bn": "actionVisit টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "actionChat",
+      "placeholders": [],
+      "description": {
+        "en": "Template for actionChat: Chat",
+        "bn": "actionChat টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "actionFollow",
+      "placeholders": [],
+      "description": {
+        "en": "Template for actionFollow: Follow",
+        "bn": "actionFollow টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "actionFollowing",
+      "placeholders": [],
+      "description": {
+        "en": "Template for actionFollowing: Following",
+        "bn": "actionFollowing টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "actionNotAvailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for actionNotAvailable: Not available",
+        "bn": "actionNotAvailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "visitName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for visitName: Visit {name} shop",
+        "bn": "visitName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for chatName: Chat with {name}",
+        "bn": "chatName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatUnreadName",
+      "placeholders": [
+        "name",
+        "count"
+      ],
+      "description": {
+        "en": "Template for chatUnreadName: Chat with {name}, {count} unread messages",
+        "bn": "chatUnreadName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatUnreadOneName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for chatUnreadOneName: Chat with {name}, 1 unread message",
+        "bn": "chatUnreadOneName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "followName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for followName: Follow {name}",
+        "bn": "followName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "followingName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for followingName: Following {name}. Activate to unfollow.",
+        "bn": "followingName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "disabledName",
+      "placeholders": [
+        "action",
+        "reason"
+      ],
+      "description": {
+        "en": "Template for disabledName: {action}. {reason}",
+        "bn": "disabledName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "disabledReasonLine",
+      "placeholders": [
+        "action",
+        "reason"
+      ],
+      "description": {
+        "en": "Template for disabledReasonLine: {action}: {reason}",
+        "bn": "disabledReasonLine টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stillWorking",
+      "placeholders": [],
+      "description": {
+        "en": "Template for stillWorking: Still working",
+        "bn": "stillWorking টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatAvailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for chatAvailable: Available now",
+        "bn": "chatAvailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatAway",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for chatAway: Away, back {time}",
+        "bn": "chatAway টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatAwayOnly",
+      "placeholders": [],
+      "description": {
+        "en": "Template for chatAwayOnly: Away",
+        "bn": "chatAwayOnly টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chatOffline",
+      "placeholders": [],
+      "description": {
+        "en": "Template for chatOffline: Offline",
+        "bn": "chatOffline টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ratingMeta",
+      "placeholders": [
+        "value",
+        "count"
+      ],
+      "description": {
+        "en": "Template for ratingMeta: {value} ({count} ratings)",
+        "bn": "ratingMeta টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ratingMetaOne",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Template for ratingMetaOne: {value} (1 rating)",
+        "bn": "ratingMetaOne টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ratingFew",
+      "placeholders": [],
+      "description": {
+        "en": "Template for ratingFew: few ratings",
+        "bn": "ratingFew টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ratingName",
+      "placeholders": [
+        "value",
+        "count"
+      ],
+      "description": {
+        "en": "Template for ratingName: Seller rating {value} out of 5 from {count} verified-delivery ratings",
+        "bn": "ratingName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ratingNameOne",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Template for ratingNameOne: Seller rating {value} out of 5 from 1 verified-delivery rating",
+        "bn": "ratingNameOne টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "followers",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template for followers: {count} followers",
+        "bn": "followers টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "followerOne",
+      "placeholders": [],
+      "description": {
+        "en": "Template for followerOne: 1 follower",
+        "bn": "followerOne টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for recordUnavailable: Seller record unavailable.",
+        "bn": "recordUnavailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordUnavailableMessage",
+      "placeholders": [
+        "message"
+      ],
+      "description": {
+        "en": "Template for recordUnavailableMessage: Seller record unavailable. {message}",
+        "bn": "recordUnavailableMessage টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recordStale",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for recordStale: This record was last updated {date} and may be out of date.",
+        "bn": "recordStale টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadingLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for loadingLabel: Loading seller record",
+        "bn": "loadingLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "followStatusFollowing",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for followStatusFollowing: Following {name}",
+        "bn": "followStatusFollowing টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "followStatusUnfollowed",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for followStatusUnfollowed: Unfollowed {name}",
+        "bn": "followStatusUnfollowed টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-accent",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-border",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-control-h",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-font",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-shadow-0",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-shadow-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-7",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-star-stroke",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-success-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-success-tint",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "store",
+      "usage": {
+        "en": "Logo-well fallback context and visit-shop action",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "chat",
+      "usage": {
+        "en": "Chat action and fresh available presence; flips in RTL",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "heart",
+      "usage": {
+        "en": "Follow action, not following",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "heart-fill",
+      "usage": {
+        "en": "Follow action, following, with label and check",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Following-state redundant cue",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "shield-check",
+      "usage": {
+        "en": "Claim-gated identity attestation or trust claim; one trust glyph maximum",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "award",
+      "usage": {
+        "en": "Named honour only, metric-gated where it rests on a metric",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Record disclosure trigger",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Disclosure, identity chip and trust badge trailing glyph",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Policy link trailing glyph; flips in RTL",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Paused or closed notice and away or offline presence",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "calendar",
+      "usage": {
+        "en": "Tenure definition companion in disclosure only",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "star-fill",
+      "usage": {
+        "en": "Optional seller rating summary single star",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Seller-record-unavailable block",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Stale-record notice with exact date",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Pending action icon slot",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "standard",
+      "label": {
+        "en": "Standard full record",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-standard",
+      "presetId": "standard"
+    },
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact record disclosure",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-compact",
+      "presetId": "compact"
+    },
+    {
+      "id": "new-seller",
+      "label": {
+        "en": "New seller neutral record",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "seller-card-new-seller",
+      "presetId": "new-seller"
+    },
+    {
+      "id": "identity-claim",
+      "label": {
+        "en": "Identity attestation and trust claim",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "seller-card-identity-claim",
+      "presetId": "identity-claim"
+    },
+    {
+      "id": "small-sample",
+      "label": {
+        "en": "Small-sample fractions",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "seller-card-small-sample",
+      "presetId": "small-sample"
+    },
+    {
+      "id": "stale-record",
+      "label": {
+        "en": "Stale record with date",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "seller-card-stale-record",
+      "presetId": "stale-record"
+    },
+    {
+      "id": "paused",
+      "label": {
+        "en": "Paused shop notice",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "seller-card-paused",
+      "presetId": "paused"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Record unavailable",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "error",
+      "scenarioId": "seller-card-unavailable",
+      "presetId": "unavailable"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "seller-card-loading",
+      "presetId": "loading"
+    }
+  ],
+  "presets": [
+    {
+      "id": "standard",
+      "label": {
+        "en": "Standard full record",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-standard",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact record disclosure",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-compact",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "new-seller",
+      "label": {
+        "en": "New seller neutral record",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-new-seller",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "identity-claim",
+      "label": {
+        "en": "Identity attestation and trust claim",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-identity-claim",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "small-sample",
+      "label": {
+        "en": "Small-sample fractions",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-small-sample",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "stale-record",
+      "label": {
+        "en": "Stale record with date",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-stale-record",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "paused",
+      "label": {
+        "en": "Paused shop notice",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-paused",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Record unavailable",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "seller-card-loading",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "standard",
+    "attributes": [
+      {
+        "name": "entity-id",
+        "value": "demo-s01"
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "seller",
+        "value": {
+          "name": "Demo Shop",
+          "logoSrc": "/demo/demo-shop-logo.svg",
+          "location": {
+            "district": "Dhaka",
+            "division": "Dhaka"
+          },
+          "lifecycle": "established",
+          "rating": {
+            "value": 4.8,
+            "count": 9320,
+            "scope": "seller-verified-delivery"
+          },
+          "followerCount": 12400,
+          "following": false,
+          "identity": {
+            "tier": "business-checked",
+            "verifier": "Demo Verification Ltd",
+            "checkedAt": "2026-01-01T09:00:00+06:00",
+            "expiresAt": "2027-01-01T09:00:00+06:00",
+            "scope": "the trade licence and payout account name",
+            "limit": "product quality or future delivery",
+            "remedy": "report the seller from the order page for review and possible revocation",
+            "policyHref": "/policies/seller-identity",
+            "policyLabel": "Identity check policy"
+          },
+          "trustClaim": {
+            "id": "demo-protection",
+            "kind": "protection",
+            "guarantor": "Demo Marketplace",
+            "scope": "eligible orders that do not arrive",
+            "limit": "the order total",
+            "remedy": "open a case from the order page within 30 days of the delivery estimate",
+            "policyHref": "/policies/buyer-protection",
+            "policyLabel": "Buyer protection policy",
+            "validUntil": "2027-12-31T23:59:00+06:00",
+            "asOf": "2026-12-24T12:00:00+06:00"
+          },
+          "record": {
+            "asOf": "2026-12-24T12:00:00+06:00",
+            "epochStart": "2023-03-01T00:00:00+06:00",
+            "response": {
+              "numerator": 47,
+              "denominator": 50,
+              "excluded": 1,
+              "windowStart": "2026-09-25T12:00:00+06:00",
+              "windowEnd": "2026-12-23T12:00:00+06:00",
+              "medianResponseMinutes": 42
+            },
+            "dispatch": {
+              "numerator": 1980,
+              "denominator": 2000,
+              "excluded": 5,
+              "windowStart": "2026-09-25T12:00:00+06:00",
+              "windowEnd": "2026-12-22T12:00:00+06:00"
+            },
+            "cancellation": {
+              "numerator": 26,
+              "denominator": 2000,
+              "excluded": 5,
+              "windowStart": "2026-09-11T12:00:00+06:00",
+              "windowEnd": "2026-12-10T12:00:00+06:00"
+            },
+            "disputes": {
+              "numerator": 3,
+              "denominator": 240,
+              "excluded": 2,
+              "windowStart": "2026-05-28T12:00:00+06:00",
+              "windowEnd": "2026-11-24T12:00:00+06:00",
+              "disputeOutcomes": {
+                "buyer": 1,
+                "seller": 1,
+                "open": 1
+              }
+            },
+            "tenure": {
+              "firstSaleAt": "2023-03-15T10:00:00+06:00",
+              "activeMonths": 31,
+              "completedSales": 1240
+            }
+          },
+          "actions": {
+            "visit": {
+              "state": "enabled",
+              "href": "/shops/demo-s01"
+            },
+            "chat": {
+              "state": "enabled"
+            },
+            "follow": {
+              "state": "enabled"
+            }
+          },
+          "chatUnread": 0
+        }
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-seller-follow",
+      "target": "following",
+      "detailKey": "value"
+    },
+    {
+      "event": "bz-seller-disclose",
+      "target": "disclosureOpen",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "visit",
+      "presetId": "standard",
+      "action": "activate",
+      "target": "visit",
+      "expectEvent": "bz-seller-visit",
+      "expectDetailKeys": [
+        "entityId"
+      ]
+    },
+    {
+      "id": "chat",
+      "presetId": "standard",
+      "action": "activate",
+      "target": "chat",
+      "expectEvent": "bz-seller-chat",
+      "expectDetailKeys": [
+        "entityId"
+      ]
+    },
+    {
+      "id": "follow",
+      "presetId": "standard",
+      "action": "activate",
+      "target": "follow",
+      "expectEvent": "bz-seller-follow",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue"
+      ]
+    },
+    {
+      "id": "disclose",
+      "presetId": "compact",
+      "action": "activate",
+      "target": "disclosure",
+      "expectEvent": "bz-seller-disclose",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue",
+        "origin"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "five-or-none",
+      "rule": {
+        "en": "Show all five defined metrics or, in compact kind, hide the whole record behind one labelled disclosure.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "seller-card-standard",
+      "dontScenarioId": "seller-card-best-two-metrics",
+      "consequence": {
+        "en": "Cherry-picked metrics mislead buyers about the measured record.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "structured-trust",
+      "rule": {
+        "en": "Supply complete identity attestations and trust claims with scope, limit, remedy and policy; never a verified boolean.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "seller-card-identity-claim",
+      "dontScenarioId": "seller-card-verified-boolean",
+      "consequence": {
+        "en": "An unqualified trust glyph claims a check that may never have happened.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "controlled-follow",
+      "rule": {
+        "en": "Echo following and followerCount from host state after bz-seller-follow; never paint optimistic counts.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "seller-card-standard",
+      "dontScenarioId": "seller-card-optimistic-follow",
+      "consequence": {
+        "en": "An unconfirmed follower count is an invented number.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Five metrics render all-or-none in fixed order with fractions, samples and windows; no composite score exists.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "seller.record.response",
+        "seller.record.dispatch",
+        "seller.record.cancellation",
+        "seller.record.disputes",
+        "seller.record.tenure"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Percents derive only from host counts under sample tiers and adversarial rounding; host percent, score, grade and verified fields are ignored.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "seller.record"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Identity, trust claim and honour glyphs render only from complete structured data, one trust glyph per card by claim, identity, honour priority.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "seller.identity",
+        "seller.trustClaim",
+        "seller.honour"
+      ]
+    },
+    {
+      "claim": {
+        "en": "New sellers keep identical geometry and neutral copy; absent record data is unavailable or no-eligible, never zero.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "lifecycle",
+        "seller.record"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Follow, chat and visit are controlled requests with entityId first; counts change only on host echo.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "entity-id",
+        "seller.actions",
+        "following",
+        "follower-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Rating renders only for seller-verified-delivery scope with exact count and capped numeral.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "seller.rating"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Article labelled by the shop heading; metric well is a five-item list, each cell one composed sentence with fraction before percent.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab order is identity chip or trust badge, disclosure trigger, visit, chat, follow; Escape in the panel returns focus to the opener.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Visit, chat and follow names include the shop name; disabled reasons are visible text associated by aria-describedby.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Double ring 2px inner plus 3px outer on every control; forced colours use Highlight outline.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Every interactive element is at least 44px; identity and claim pills are 28px visuals inside 44px targets.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion makes disclosure, chevron, skeleton and press instant with identical end states; numbers never count up.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier m breach per R-01 completeness-first: measured 76427 raw bytes, 21487 gzip against tier m caps 9000 raw and 3500 gzip; no golfing applied.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla strings are unreviewed drafts in this manifest only (BN_REVIEWED=false); bn locale without host strings renders labelled English fallback.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Supply a reviewed host strings catalog or label attributes.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Alias block uses light-dark fallbacks per R-02; a host token on an ancestor wins over the theme attribute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Set theme without ancestor colour tokens, or theme by tokens alone.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Render rebuilds article content while preserving disclosure state and focus by control key; it is not literal node-for-node patching.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Scenario IDs are coined pending showcase registration; runtime is unverified until CI.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Epoch-reset sentence needs optional record.firstActivityAt and disruption attribution needs optional disruptionExcluded, because the base schema carries neither field.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Supply those optional fields where the host tracks epoch resets or disruption-attributed exclusions.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Tenure active-months denominator uses calendar months touched where that exceeds completed tenure months plus one, avoiding an impossible active fraction at month boundaries.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-product-card",
+    "bz-rating-stars",
+    "bz-review-card",
+    "bz-qa-item",
+    "bz-skeleton-card"
+  ],
+  "preview": {
+    "schematic": "seller-card",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 560,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "name": "name",
+      "avatar": null,
+      "rating": null,
+      "reviews": null,
+      "response-rate": null,
+      "followers": "follower-count",
+      "verified": null,
+      "following": "following"
+    },
+    "events": {
+      "bz-follow-toggle": "bz-seller-follow",
+      "bz-chat-click": "bz-seller-chat",
+      "bz-shop-click": "bz-seller-visit"
+    },
+    "category": null
+  }
+}

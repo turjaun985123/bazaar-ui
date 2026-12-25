@@ -1072,7 +1072,7 @@ Derivation and honesty:
 - SS-06 Unprovable freshness: missing checked-at or server-now
   downgrades every perishable claim to unknown/silence; checked-at
   6 minutes in the future downgrades; 4 minutes does not. (Unit)
-- SS-07 No client clock: with device clock skewed ±30 days, rendering
+- SS-07 No client clock: with device clock skewed +/-30 days, rendering
   is byte-identical for fixed inputs; source grep finds no `Date.now`
   or `new Date()` without argument in the component. (Unit + grep)
 - SS-08 Banned copy: validator grep over showcase/demo strings finds

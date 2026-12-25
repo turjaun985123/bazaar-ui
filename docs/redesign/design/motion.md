@@ -61,8 +61,8 @@ Rules:
   banned (they are concurrency and vestibular cost with no information).
   The single exception is the negative `animation-delay` used to phase-lock
   the skeleton sweep (section 6.5), which is computed, not authored.
-- Exit is always one step faster than the matching enter (enter 240 → exit
-  180; enter 300 → exit 240; enter 180 → exit 120). Leaving should never
+- Exit is always one step faster than the matching enter (enter 240 -> exit
+  180; enter 300 -> exit 240; enter 180 -> exit 120). Leaving should never
   feel slower than arriving.
 
 ### 2.2 Infinite-loop periods (allowlist of two)
@@ -163,9 +163,9 @@ state, labels, and action availability at rest.
 ### 6.1 Drawer / sheet slide
 
 - **Enter:** `--bz-duration-4` (300ms), `--bz-ease-enter`,
-  `transform: translateX(100%) → translateX(0)` (drawer, inline-end edge;
-  mirrored under RTL via logical direction) or `translateY(100%) →
-  translateY(0)` (bottom sheet). Scrim: `opacity 0 → 1` at
+  `transform: translateX(100%) -> translateX(0)` (drawer, inline-end edge;
+  mirrored under RTL via logical direction) or `translateY(100%) ->
+  translateY(0)` (bottom sheet). Scrim: `opacity 0 -> 1` at
   `--bz-duration-3` (240ms), `--bz-ease-enter`, starting in the same frame.
 - **Exit:** `--bz-duration-3` (240ms), `--bz-ease-exit`, reverse transform;
   scrim fades at `--bz-duration-2` (180ms), `--bz-ease-exit`.
@@ -187,11 +187,11 @@ state, labels, and action availability at rest.
 ### 6.2 Toast entry / exit
 
 - **Enter:** `--bz-duration-3` (240ms), `--bz-ease-enter`,
-  `opacity 0 → 1` and `translateY(12px) → translateY(0)` (from the edge
+  `opacity 0 -> 1` and `translateY(12px) -> translateY(0)` (from the edge
   nearest its anchor; sign flips for top-anchored stacks). 12px is the
   small-element ceiling; do not exceed it.
 - **Exit:** `--bz-duration-2` (180ms), `--bz-ease-exit`,
-  `opacity 1 → 0`, `translateY(0) → translateY(8px)` toward its anchor edge.
+  `opacity 1 -> 0`, `translateY(0) -> translateY(8px)` toward its anchor edge.
 - **Stacking:** when a toast enters or leaves, siblings reposition in a
   single frame (no FLIP, no animated reflow). Only the arriving/leaving
   toast moves.
@@ -214,7 +214,7 @@ those values. No blur animation; backdrop-filter is static or absent.
   within one pop do not restart or queue it — the count text patches
   immediately and the single in-flight pop finishes.
 - **Motion:** `--bz-duration-3` (240ms) total, keyframes
-  `scale(1) → scale(1.2)` at 40% → `scale(1)` at 100%, both phases
+  `scale(1) -> scale(1.2)` at 40% -> `scale(1)` at 100%, both phases
   `--bz-ease-standard`. 1.2 is the scale ceiling. Transform origin: centre.
 - **Properties:** transform only. The count text itself swaps instantly at
   pop start; the number is never interpolated or rolled.
@@ -229,7 +229,7 @@ those values. No blur animation; backdrop-filter is static or absent.
 
 - **Construction:** flat skeleton blocks at the real component's geometry,
   plus one overlay layer per skeleton region containing a soft highlight
-  band. The band moves by `transform: translateX(-100%) → translateX(100%)`
+  band. The band moves by `transform: translateX(-100%) -> translateX(100%)`
   across the region (mirrored under RTL), period `--bz-period-shimmer`
   (1400ms), `--bz-ease-linear`, infinite. `background-position` animation
   is banned; the gradient is static paint on the moving overlay.
@@ -258,11 +258,11 @@ those values. No blur animation; backdrop-filter is static or absent.
 ### 6.6 Accordion
 
 - **Panel:** height animation is banned in both modes. Opening inserts the
-  panel at full height in one frame; content fades `opacity 0 → 1` at
+  panel at full height in one frame; content fades `opacity 0 -> 1` at
   `--bz-duration-2` (180ms), `--bz-ease-enter`, with no translation.
   Closing removes the panel in one frame (no fade-out; a fading panel that
   still occupies layout reads as lag).
-- **Chevron:** `rotate(0deg) → rotate(180deg)` at `--bz-duration-2`,
+- **Chevron:** `rotate(0deg) -> rotate(180deg)` at `--bz-duration-2`,
   `--bz-ease-standard`, transform only.
 - **Reduced:** panel instant (already instant), no content fade, chevron
   swaps instantly to its end rotation — it does not rotate faster, it is
@@ -273,9 +273,9 @@ those values. No blur animation; backdrop-filter is static or absent.
 ### 6.7 Menus / popovers
 
 - **Enter:** `--bz-duration-2` (180ms), `--bz-ease-enter`,
-  `opacity 0 → 1`, `translateY(4px) → translateY(0)` (sign toward anchor),
-  `scale(0.98) → scale(1)` with `transform-origin` at the anchor corner.
-- **Exit:** `--bz-duration-1` (120ms), `--bz-ease-exit`, `opacity 1 → 0`
+  `opacity 0 -> 1`, `translateY(4px) -> translateY(0)` (sign toward anchor),
+  `scale(0.98) -> scale(1)` with `transform-origin` at the anchor corner.
+- **Exit:** `--bz-duration-1` (120ms), `--bz-ease-exit`, `opacity 1 -> 0`
   only; no reverse translation (menus leave by vanishing, not by retreating
   into their trigger).
 - **Reduced:** instant appear/disappear, final geometry from frame one.
@@ -298,7 +298,7 @@ those values. No blur animation; backdrop-filter is static or absent.
   a hard stop, not an elastic stretch).
 - **Settle (reduced):** cut to the target slide (or back) in the release
   frame. No settle interpolation.
-- **Zoom step:** discrete steps (e.g. 1× → 2× → 3×) animate
+- **Zoom step:** discrete steps (e.g. 1× -> 2× -> 3×) animate
   `transform: scale()` at `--bz-duration-3` (240ms), `--bz-ease-enter`,
   with `transform-origin` anchored at the tap point / image centre so the
   inspected detail stays under the finger or cursor. Pinch zoom is direct
@@ -326,7 +326,7 @@ those values. No blur animation; backdrop-filter is static or absent.
 
 ### 6.10 Hover lifts
 
-- **Motion:** `translateY(0) → translateY(-2px)` at `--bz-duration-1`
+- **Motion:** `translateY(0) -> translateY(-2px)` at `--bz-duration-1`
   (120ms), `--bz-ease-standard`, transform only, plus an instant
   (non-transitioned) shadow swap. Applies to cards and other liftable
   surfaces on hover-capable pointers only (`@media (hover: hover)`).
@@ -343,7 +343,7 @@ those values. No blur animation; backdrop-filter is static or absent.
 
 ### 6.11 Press feedback
 
-- **Motion:** `:active` scale `1 → 0.97` at `--bz-duration-1` (120ms),
+- **Motion:** `:active` scale `1 -> 0.97` at `--bz-duration-1` (120ms),
   `--bz-ease-standard`, transform only, on buttons, chips, and tappable
   cards. Release returns at the same values. If the press is shorter than
   the transition, it reverses from its current value — never queues.
@@ -364,11 +364,11 @@ those values. No blur animation; backdrop-filter is static or absent.
   150ms) — track colour transitions at `--bz-duration-1` (120ms) or swaps
   instantly; knob and track need not share a duration. RTL: knob travel
   mirrors via logical direction.
-- **Radio:** inner dot `scale(0) → scale(1)` at `--bz-duration-2`,
-  `--bz-ease-standard`; deselecting dot `scale(1) → scale(0)` at
+- **Radio:** inner dot `scale(0) -> scale(1)` at `--bz-duration-2`,
+  `--bz-ease-standard`; deselecting dot `scale(1) -> scale(0)` at
   `--bz-duration-1`, `--bz-ease-exit`. Only the two affected radios move.
-- **Checkbox:** check mark appears by `opacity 0 → 1` plus
-  `scale(0.8) → scale(1)` at `--bz-duration-2`, `--bz-ease-standard`.
+- **Checkbox:** check mark appears by `opacity 0 -> 1` plus
+  `scale(0.8) -> scale(1)` at `--bz-duration-2`, `--bz-ease-standard`.
   Stroke-draw (dashoffset) animation is banned — it is neither transform
   nor opacity and reads as flourish on a form control.
 - **Reduced:** all three swap instantly to end state. Checked state is
@@ -395,7 +395,7 @@ those values. No blur animation; backdrop-filter is static or absent.
 
 ### 6.14 Spinner rotation
 
-- **Motion:** custom SVG arc rotating `rotate(0deg) → rotate(360deg)`,
+- **Motion:** custom SVG arc rotating `rotate(0deg) -> rotate(360deg)`,
   period `--bz-period-spinner` (900ms), `--bz-ease-linear`, infinite.
   Transform only; the arc itself does not pulse, grow, or change colour.
 - **Appearance:** per the loading contract, spinner appears after
@@ -419,8 +419,8 @@ those values. No blur animation; backdrop-filter is static or absent.
   animation is decoration layered on the text change, never a substitute
   for it.
 - **Motion (full):** only digits that changed animate: outgoing digit
-  `opacity 1 → 0`, `translateY(0) → translateY(-8px)`; incoming digit
-  `opacity 0 → 1`, `translateY(8px) → translateY(0)`; both at
+  `opacity 1 -> 0`, `translateY(0) -> translateY(-8px)`; incoming digit
+  `opacity 0 -> 1`, `translateY(8px) -> translateY(0)`; both at
   `--bz-duration-2` (180ms), `--bz-ease-standard`. 8px stays under the
   12px ceiling. Digits are tabular-width so neighbours never shift.
   Separators and unit labels never move. If the value changes by more than
@@ -448,7 +448,7 @@ those values. No blur animation; backdrop-filter is static or absent.
 ### 6.17 Bottom-bar swap
 
 - **Show/hide on scroll** (hide on scroll down, reveal on scroll up):
-  `translateY(0) ↔ translateY(100%)` at `--bz-duration-3` (240ms),
+  `translateY(0) <-> translateY(100%)` at `--bz-duration-3` (240ms),
   `--bz-ease-enter` when revealing, `--bz-ease-exit` when hiding,
   transform only. Triggered by scroll direction thresholds with
   hysteresis, never scrubbed 1:1 to scroll position.
@@ -463,8 +463,8 @@ those values. No blur animation; backdrop-filter is static or absent.
 
 ### 6.18 Campaign dismiss collapse
 
-- **Motion:** on dismiss, banner content fades `opacity 1 → 0` and shifts
-  `translateY(0) → translateY(-8px)` at `--bz-duration-2` (180ms),
+- **Motion:** on dismiss, banner content fades `opacity 1 -> 0` and shifts
+  `translateY(0) -> translateY(-8px)` at `--bz-duration-2` (180ms),
   `--bz-ease-exit`. At fade end the banner is removed and surrounding
   content reflows upward in a single frame. Height never interpolates
   (section 4, exception 3); there is no animated collapse, no FLIP of the
@@ -487,7 +487,7 @@ behaviour are identical across modes because there is no motion to differ.
 
 ### 6.20 Skip link
 
-Revealed by `transform: translateY(-100%) → translateY(0)` at
+Revealed by `transform: translateY(-100%) -> translateY(0)` at
 `--bz-duration-1` (120ms), `--bz-ease-enter`, on focus; never by animating
 `top`. Reduced: instant reveal. Parity: identical final position and
 activation behaviour.
@@ -633,7 +633,7 @@ The motion validator fails the build on any of:
    sets differ.
 2. **Property allowlist:** a transitioned/animated property outside
    {`transform`, `opacity`} plus the paint exception {`color`,
-   `background-color`, `border-color`} at ≤150ms on small surfaces.
+   `background-color`, `border-color`} at <=150ms on small surfaces.
    `all` is banned outright.
 3. **Token discipline:** literal durations or literal `cubic-bezier(...)`
    outside token definitions; durations outside the 0/120/180/240/300
@@ -719,8 +719,8 @@ attribute on a root element, and components read it the same way they read
 - `data-bz-perf="full"` (default/absent): this spec as written.
 - `data-bz-perf="low"`: decorative class removed (hover lift, badge pop,
   digit swap, shimmer band, spinner rotation become their reduced forms);
-  essential-feedback interpolation shortened one duration step (300→240,
-  240→180, 180→120) but never removed, because arrival/departure feedback
+  essential-feedback interpolation shortened one duration step (300->240,
+  240->180, 180->120) but never removed, because arrival/departure feedback
   aids comprehension on exactly the devices where repaints are costly to
   misread. Concurrency budget halves: one large-surface, at most one
   small-element animation.
@@ -733,7 +733,7 @@ attribute on a root element, and components read it the same way they read
   defines only the attribute contract and the per-pattern behaviour above.
   The library itself performs no fingerprinting and no runtime frame
   monitoring in v1 of this spec; if a future version adds measured
-  auto-degrade, it may only move `full → low`, never back up mid-session,
+  auto-degrade, it may only move `full -> low`, never back up mid-session,
   and never touch the motion setting.
 - Save-data / slow-connection tiers from the Phase 1 record compose the
   same way: shimmer and pulse are already static at those tiers, which
@@ -753,17 +753,17 @@ attribute on a root element, and components read it the same way they read
 
 ## 12. Known defects this spec closes (from Phase 1)
 
-- Showcase unconditional smooth `scrollIntoView` calls → banned (9.3.6,
+- Showcase unconditional smooth `scrollIntoView` calls -> banned (9.3.6,
   section 10); instant jumps.
-- Wishlist hover scale not reset under reduced → hover-reset rule (9.2,
+- Wishlist hover scale not reset under reduced -> hover-reset rule (9.2,
   9.3.5); image scale on hover additionally capped/banned by default (6.10).
-- Drawer reduced coverage gaps → trigger-parity validator (9.3.1) plus
+- Drawer reduced coverage gaps -> trigger-parity validator (9.3.1) plus
   matrix parity assertions (9.4).
-- No-op reduced blocks → deleted; validator flags (9.3.8).
-- Shimmer via background-position → transform overlay, phase-locked,
+- No-op reduced blocks -> deleted; validator flags (9.3.8).
+- Shimmer via background-position -> transform overlay, phase-locked,
   offscreen-paused (6.5).
-- Skip-link animating `top` → transform reveal (6.20).
-- Timeline pulse → deleted in both modes (section 1 bans); progress and
+- Skip-link animating `top` -> transform reveal (6.20).
+- Timeline pulse -> deleted in both modes (section 1 bans); progress and
   spinner specs (6.13, 6.14) contain no pulse substitute.
 
 ## 13. Summary table
@@ -778,9 +778,9 @@ attribute on a root element, and components read it the same way they read
 | Menu/popover | 180 enter-ease, 4px, scale .98 | 120 exit-ease fade | translateY, scale, opacity | instant |
 | Gallery settle | 240 enter-ease | — | track translateX | cut on release |
 | Gallery zoom step | 240 enter-ease, anchored | 240 enter-ease | scale, origin anchor | instant step, anchor kept |
-| Rail programmatic scroll | ≤300 smooth | — | scroll position | instant scroll |
+| Rail programmatic scroll | <=300 smooth | — | scroll position | instant scroll |
 | Hover lift | 120 standard, -2px | 120 standard | translateY (+ instant shadow) | absent entirely |
-| Press | 120 standard, scale .97 | 120 standard | scale, paint ≤150 | paint instant, no scale |
+| Press | 120 standard, scale .97 | 120 standard | scale, paint <=150 | paint instant, no scale |
 | Switch/radio/checkbox | 180 standard | 120 exit-ease (radio) | translateX / scale / opacity | instant swap |
 | Progress fill | 240 standard | — | scaleX, inline-start origin | instant exact value |
 | Spinner | 900 linear loop | instant cut | rotate | static arc + status text |

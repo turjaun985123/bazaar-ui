@@ -1,0 +1,2958 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-results-toolbar",
+  "slug": "results-toolbar",
+  "name": {
+    "en": "Results Toolbar",
+    "bn": "ফলাফলের টুলবার"
+  },
+  "group": "discovery",
+  "order": 35,
+  "specFamily": "sort-toolbar",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "results-toolbar.js",
+  "spec": "docs/redesign/design/component-sort-toolbar.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Shows the exact scoped result count, the mobile filter trigger and the sort slot, with sponsored and stale disclosure.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Use it at the top of a results column with bz-sort-select slotted into the sort slot and hint-placement external. The host supplies the count, scope, applied-filter count, sponsored presence and stale state, owns ranking, fetching and the URL, and opens the filter sheet on bz-filter-open. Below shell 1024 only the control row sticks; notices scroll away. Results are grid-only in v1; there is no view toggle.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "results toolbar",
+      "result count",
+      "filter trigger",
+      "sponsored disclosure",
+      "sticky toolbar"
+    ],
+    "bn": [
+      "ফলাফল",
+      "টুলবার"
+    ],
+    "banglish": [
+      "results",
+      "toolbar",
+      "filter"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "data",
+      "description": {
+        "en": "Host result count as a non-negative integer digit string, read only in exact and approximate states. Rendered exact and lakh-grouped, never compacted and never derived from rendered items. Absent or invalid beside a numbered state renders the unavailable line, never zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "1240",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "count-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "unavailable",
+        "rationale": null
+      },
+      "enumValues": [
+        "exact",
+        "approximate",
+        "pending",
+        "unavailable"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Count line state. exact and approximate show the host count with scope; pending shows no number so a previous count is never presented as current; unavailable shows no number and never zero. Absent or invalid reads unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "exact",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host words naming what was counted, for example matching your filters. Required for a numbered line unless a host count template carries its own scope; a numbered count with neither renders unavailable. Rendered as escaped, bidi-isolated text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "matching your filters",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "active-filter-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "data",
+      "description": {
+        "en": "Applied facet count from the same host value the chips render; draft sheet edits never move it. Absent or invalid means unknown: no badge and the plain trigger name. Zero renders no badge and no zero. 1 to 99 exact on the badge, 100 and above capped 99+ visually with the exact figure in the accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "filter-trigger",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence renders the filter trigger. The host sets it below shell 1024 where facets exist; a surface with no facets omits it entirely, and at shell 1024 and up the trigger is absent because the sidebar is visible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "filter-expanded",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence mirrors filter sheet open state into aria-expanded on the trigger; absent renders aria-expanded false. The toolbar does not own the sheet.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "filter-disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence disables the trigger natively and suppresses the badge. Only where filtering is genuinely unavailable; a surface with no facets omits the trigger instead. The reason renders as adjacent text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "filter-disabled-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host words explaining why filtering is disabled, rendered as adjacent text joined to the trigger by aria-describedby. Without it the filter-disabled template renders; a reason is never invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters are unavailable for this collection",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sponsored",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence declares sponsored items in the current batch. The disclosure line renders even beside an explicit sort, so a host defect is never hidden; sponsored insertions belong only in relevance order or a labelled curated rail.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "data",
+      "description": {
+        "en": "Sponsored items in this batch. Above zero implies presence. Absent beside sponsored means presence without a number. Zero beside sponsored is contradictory and renders the presence-without-number line, suppressing the number rather than the disclosure. Invalid renders as absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-scope",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "relevance",
+        "curated"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Placement the disclosure names. Required with sponsored for a numbered line; absent or invalid renders the generic presence line and suppresses the number.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "relevance",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence declares the shown results are from the previous state. The stale line renders below the bar and scrolls away; controls stay operable and the grid is never blanked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "scope-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Results-scope identity echoed first as scopeId in bz-filter-open; null when the page has one results scope. Invalid ids echo null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "search-results",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "toolbar-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Results controls",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Accessible name of the labelled group. The bar is a group, not the ARIA toolbar role, and each control is its own tab stop. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Results controls",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.label",
+      "legacyName": null
+    },
+    {
+      "name": "count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "{count} results {scope}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact count template. Placeholders count and scope are mandatory in the built-in form; a host template may omit scope only when it carries its own scope wording. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{count} results {scope}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.count",
+      "legacyName": null
+    },
+    {
+      "name": "count-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "{count} result {scope}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact singular count template for a count of one, chosen by plural rule as a whole template. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{count} result {scope}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.countOne",
+      "legacyName": null
+    },
+    {
+      "name": "count-zero-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "{count} results {scope}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact zero count template. Zero is confirmed emptiness, distinct from pending and unavailable; trigger and sort stay enabled. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{count} results {scope}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.countZero",
+      "legacyName": null
+    },
+    {
+      "name": "count-approx-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "About {count} results {scope}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Approximate count template; the approximate word is part of the line and is never the part truncated. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "About {count} results {scope}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.countApprox",
+      "legacyName": null
+    },
+    {
+      "name": "count-pending-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Counting results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Pending count template with no numeral anywhere in the line; the spinner follows after 400ms. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Counting results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.countPending",
+      "legacyName": null
+    },
+    {
+      "name": "count-unavailable-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Result count unavailable",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Unavailable count template with no numeral; never zero and never the previous count. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Result count unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.countUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "filter-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Filters",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible filter trigger word, present at every width; an icon-only trigger is banned on this surface. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.filter",
+      "legacyName": null
+    },
+    {
+      "name": "filter-active-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Filters, {n} active",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Trigger accessible name with the exact applied count, never only the capped badge figure. Placeholder n is mandatory. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters, {n} active",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.filterActive",
+      "legacyName": null
+    },
+    {
+      "name": "filter-disabled-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Filters are unavailable",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Generic disabled-filter reason used only when the host supplies no filter-disabled-reason words. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters are unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.filterDisabled",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored results in relevance order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Sponsored disclosure with batch count in relevance order. Placeholder n is mandatory; the line is never dismissible and never substitutes for per-card chips. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes {n} sponsored results in relevance order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsored",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored result in relevance order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Singular sponsored disclosure in relevance order. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes {n} sponsored result in relevance order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsoredOne",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-curated-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored results in this curated order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Sponsored disclosure with batch count in a labelled curated order. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes {n} sponsored results in this curated order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsoredCurated",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-curated-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored result in this curated order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Singular sponsored disclosure in a labelled curated order. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes {n} sponsored result in this curated order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsoredCuratedOne",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-unknown-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes sponsored results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Generic sponsored presence line when placement scope is absent or invalid; the number is suppressed, the disclosure is not. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes sponsored results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsoredUnknown",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-unknown-relevance-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes sponsored results in relevance order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Sponsored presence without a number in relevance order. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes sponsored results in relevance order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsoredUnknownRelevance",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-unknown-curated-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes sponsored results in this curated order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Sponsored presence without a number in a labelled curated order. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Includes sponsored results in this curated order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.sponsoredUnknownCurated",
+      "legacyName": null
+    },
+    {
+      "name": "stale-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing previous results; they may not match the current filters or sort.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Stale-results line. An exact count beside a stale grid without this line is a defect. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Showing previous results; they may not match the current filters or sort.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.stale",
+      "legacyName": null
+    },
+    {
+      "name": "fallback-note-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Bangla translation is in review; showing English.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Labelled English fallback note for unreviewed Bangla, rendered below the notices. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bangla translation is in review; showing English.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "toolbar.fallbackNote",
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Locale override; resolution is attribute, ancestor lang, document lang, English. Bangla drafts never render while unreviewed; labelled English fallback instead.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome language as supplied, en or bn. Resolution: locale attribute, this attribute, nearest ancestor lang, document lang, then English. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Numeral system for prose counts and the badge cap, decoupled from language. Lakh grouping applies in both systems; the cap renders in the selected system.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Standalone theme precedence. Explicit theme does not override host-set --bz-* tokens on ancestors (apply ruling R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Host motion override. reduce collapses durations, removes press scale and makes the spinner a static arc; there is no full value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "count",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host result count as a number, or null when absent or invalid. Setting it never emits; grouping stays exact from the attribute digit string.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "count-state",
+      "enumValues": [
+        "exact",
+        "approximate",
+        "pending",
+        "unavailable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Count line state; invalid reads back unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "scope",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "What was counted, host words, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "activeFilterCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "active-filter-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Applied facet count, or null when unknown. Echoed exactly in bz-filter-open.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterTrigger",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "filter-trigger",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whether the filter trigger renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterExpanded",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "filter-expanded",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sheet open state mirrored into aria-expanded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterDisabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "filter-disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Trigger disabled state with adjacent reason text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterDisabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "filter-disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host disabled-filter reason words or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsored",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "sponsored",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsored presence declared for the current batch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "sponsored-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsored items in this batch, or null when unstated or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredScope",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "sponsored-scope",
+      "enumValues": [
+        "relevance",
+        "curated"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "relevance or curated, or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "stale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Shown results are from the previous state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "scopeId",
+      "type": "id",
+      "access": "read-write",
+      "attribute": "scope-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Results-scope identity echoed first in bz-filter-open, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "toolbarLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "toolbar-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Results controls",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Accessible name of the labelled group. The bar is a group, not the ARIA toolbar role, and each control is its own tab stop.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "{count} results {scope}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact count template. Placeholders count and scope are mandatory in the built-in form; a host template may omit scope only when it carries its own scope wording.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countOneLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-one-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "{count} result {scope}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact singular count template for a count of one, chosen by plural rule as a whole template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countZeroLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-zero-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "{count} results {scope}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact zero count template. Zero is confirmed emptiness, distinct from pending and unavailable; trigger and sort stay enabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countApproxLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-approx-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "About {count} results {scope}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Approximate count template; the approximate word is part of the line and is never the part truncated.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countPendingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-pending-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Counting results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Pending count template with no numeral anywhere in the line; the spinner follows after 400ms.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countUnavailableLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-unavailable-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Result count unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Unavailable count template with no numeral; never zero and never the previous count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "filter-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Filters",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible filter trigger word, present at every width; an icon-only trigger is banned on this surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterActiveLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "filter-active-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Filters, {n} active",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Trigger accessible name with the exact applied count, never only the capped badge figure. Placeholder n is mandatory.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "filterDisabledLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "filter-disabled-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Filters are unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Generic disabled-filter reason used only when the host supplies no filter-disabled-reason words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored results in relevance order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsored disclosure with batch count in relevance order. Placeholder n is mandatory; the line is never dismissible and never substitutes for per-card chips.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredOneLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-one-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored result in relevance order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Singular sponsored disclosure in relevance order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredCuratedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-curated-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored results in this curated order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsored disclosure with batch count in a labelled curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredCuratedOneLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-curated-one-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes {n} sponsored result in this curated order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Singular sponsored disclosure in a labelled curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredUnknownLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-unknown-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes sponsored results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Generic sponsored presence line when placement scope is absent or invalid; the number is suppressed, the disclosure is not.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredUnknownRelevanceLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-unknown-relevance-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes sponsored results in relevance order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsored presence without a number in relevance order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sponsoredUnknownCuratedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsored-unknown-curated-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Includes sponsored results in this curated order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsored presence without a number in a labelled curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "staleLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "stale-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing previous results; they may not match the current filters or sort.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stale-results line. An exact count beside a stale grid without this line is a defect.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fallbackNoteLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "fallback-note-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Bangla translation is in review; showing English.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Labelled English fallback note for unreviewed Bangla, rendered below the notices.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system override or null for locale-derived.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Theme override or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Motion override or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "keys": [
+          "toolbar.label",
+          "toolbar.count",
+          "toolbar.countOne",
+          "toolbar.countZero",
+          "toolbar.countApprox",
+          "toolbar.countPending",
+          "toolbar.countUnavailable",
+          "toolbar.filter",
+          "toolbar.filterActive",
+          "toolbar.filterDisabled",
+          "toolbar.sponsored",
+          "toolbar.sponsoredOne",
+          "toolbar.sponsoredCurated",
+          "toolbar.sponsoredCuratedOne",
+          "toolbar.sponsoredUnknown",
+          "toolbar.sponsoredUnknownRelevance",
+          "toolbar.sponsoredUnknownCurated",
+          "toolbar.stale",
+          "toolbar.fallbackNote"
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reviewed template catalog keyed by string key; label attributes win over the catalog, which wins over built-in English defaults. Placeholder sets must match per key, except host count templates may omit scope.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "sort",
+      "required": false,
+      "fallback": "empty",
+      "fallbackDescription": {
+        "en": "Empty fallback: a toolbar with no slotted sort renders count and trigger only, and the results recipe treats the omission as a host defect.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "The one bz-sort-select for the surface, with hint-placement external so its description, error and disabled reason render full width outside the sticky bar. No default slot, no actions slot, no view-toggle slot.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted sort joins tab order after the filter trigger; two toolbar tab stops at most.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-filter-open",
+      "description": {
+        "en": "One cancelable intent per trigger activation. The host opens the sheet recording the trigger as invoker; the panel does not emit a second bz-filter-open for the same open, and programmatic opens are the panel's. Cancel opens nothing and focus stays on the trigger. The toolbar never re-emits bz-sort-change and emits no count, sponsored or stale lifecycle events.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Host veto: nothing opens and focus stays on the trigger.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity from scope-id, or null when the page has one results scope. Identity first, unlocalised.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "trigger"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Gesture origin; always trigger from this component. Programmatic opens emit from the panel.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "activeFilterCount",
+          "type": "count",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact applied-filter count the host fed the badge, or null when unknown or invalid. Never the capped badge figure.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "toolbar.label",
+      "placeholders": [],
+      "description": {
+        "en": "Accessible name of the labelled group. The bar is a group, not the ARIA toolbar role, and each control is its own tab stop.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.count",
+      "placeholders": [
+        "count",
+        "scope"
+      ],
+      "description": {
+        "en": "Exact count template. Placeholders count and scope are mandatory in the built-in form; a host template may omit scope only when it carries its own scope wording.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.countOne",
+      "placeholders": [
+        "count",
+        "scope"
+      ],
+      "description": {
+        "en": "Exact singular count template for a count of one, chosen by plural rule as a whole template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.countZero",
+      "placeholders": [
+        "count",
+        "scope"
+      ],
+      "description": {
+        "en": "Exact zero count template. Zero is confirmed emptiness, distinct from pending and unavailable; trigger and sort stay enabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.countApprox",
+      "placeholders": [
+        "count",
+        "scope"
+      ],
+      "description": {
+        "en": "Approximate count template; the approximate word is part of the line and is never the part truncated.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.countPending",
+      "placeholders": [],
+      "description": {
+        "en": "Pending count template with no numeral anywhere in the line; the spinner follows after 400ms.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.countUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Unavailable count template with no numeral; never zero and never the previous count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.filter",
+      "placeholders": [],
+      "description": {
+        "en": "Visible filter trigger word, present at every width; an icon-only trigger is banned on this surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.filterActive",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Trigger accessible name with the exact applied count, never only the capped badge figure. Placeholder n is mandatory.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.filterDisabled",
+      "placeholders": [],
+      "description": {
+        "en": "Generic disabled-filter reason used only when the host supplies no filter-disabled-reason words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsored",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Sponsored disclosure with batch count in relevance order. Placeholder n is mandatory; the line is never dismissible and never substitutes for per-card chips.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsoredOne",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Singular sponsored disclosure in relevance order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsoredCurated",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Sponsored disclosure with batch count in a labelled curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsoredCuratedOne",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Singular sponsored disclosure in a labelled curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsoredUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "Generic sponsored presence line when placement scope is absent or invalid; the number is suppressed, the disclosure is not.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsoredUnknownRelevance",
+      "placeholders": [],
+      "description": {
+        "en": "Sponsored presence without a number in relevance order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.sponsoredUnknownCurated",
+      "placeholders": [],
+      "description": {
+        "en": "Sponsored presence without a number in a labelled curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.stale",
+      "placeholders": [],
+      "description": {
+        "en": "Stale-results line. An exact count beside a stale grid without this line is a defect.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toolbar.fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Labelled English fallback note for unreviewed Bangla, rendered below the notices.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Filter trigger fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-raised",
+      "role": {
+        "en": "Sticky bar below shell 1024 and badge ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled trigger fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Count figure, trigger label, notice text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Scope sentence, pending and unavailable lines, reason text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Sticky bar block-end edge and disabled boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Trigger boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Badge fill, hover and focus boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Trigger hover and active fill, sponsored info notice fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Trigger hover label and info notice icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Badge figure",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Stale notice fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Stale notice icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Font stack with Bangla faces appended",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Badge inline padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Count spinner gap",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Row gaps, bar block padding, notice padding step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Notice inline padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Desktop row gap, trigger inline padding, block-end margin",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Trigger and notice radius, 12px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Badge radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Control block size, 48px, above the 44px floor",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-gutter",
+      "role": {
+        "en": "Shell gutter for the sticky full-bleed breakout",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-header-h-compact",
+      "role": {
+        "en": "Sticky offset under the compact header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-sticky",
+      "role": {
+        "en": "Sticky band, below header and overlays, above grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-sticky-bottom",
+      "role": {
+        "en": "Sticky bar content-facing shadow, present at rest and stuck",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Border, fill and colour transition, 120ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Transition easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Spinner rotation easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner period, 900ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "filter",
+      "usage": {
+        "en": "Trigger leading icon, 20px, keeps in RTL, always beside the word",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Sponsored disclosure notice icon, 20px, keeps in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Stale notice icon, 20px, keeps in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Pending count marker after 400ms, 16px, static under reduced motion",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Exact count, filter trigger with badge, slotted sort",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "results-toolbar-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "desktop-in-flow",
+      "label": {
+        "en": "Shell 1024 and up: in-flow row, no trigger",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "results-toolbar-desktop-in-flow",
+      "presetId": "desktop-in-flow"
+    },
+    {
+      "id": "count-approximate",
+      "label": {
+        "en": "Approximate count labelled in words with scope",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-count-approximate",
+      "presetId": "count-approximate"
+    },
+    {
+      "id": "count-pending",
+      "label": {
+        "en": "Pending count, no numeral, spinner after 400ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "results-toolbar-count-pending",
+      "presetId": "count-pending"
+    },
+    {
+      "id": "count-unavailable",
+      "label": {
+        "en": "Unavailable count, no numeral, never zero",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "results-toolbar-count-unavailable",
+      "presetId": "count-unavailable"
+    },
+    {
+      "id": "count-zero",
+      "label": {
+        "en": "Exact zero with trigger and sort enabled",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "results-toolbar-count-zero",
+      "presetId": "count-zero"
+    },
+    {
+      "id": "count-singular",
+      "label": {
+        "en": "Exact singular count template",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-count-singular",
+      "presetId": "count-singular"
+    },
+    {
+      "id": "count-without-scope",
+      "label": {
+        "en": "Numbered count without scope renders unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "results-toolbar-count-without-scope",
+      "presetId": "count-without-scope"
+    },
+    {
+      "id": "sponsored-relevance",
+      "label": {
+        "en": "Sponsored disclosure with batch count in relevance order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "results-toolbar-sponsored-relevance",
+      "presetId": "sponsored-relevance"
+    },
+    {
+      "id": "sponsored-curated",
+      "label": {
+        "en": "Sponsored disclosure in a labelled curated order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-sponsored-curated",
+      "presetId": "sponsored-curated"
+    },
+    {
+      "id": "sponsored-presence-only",
+      "label": {
+        "en": "Sponsored presence without a number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-sponsored-presence-only",
+      "presetId": "sponsored-presence-only"
+    },
+    {
+      "id": "sponsored-contradictory",
+      "label": {
+        "en": "Zero sponsored count beside sponsored suppresses the number only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "results-toolbar-sponsored-contradictory",
+      "presetId": "sponsored-contradictory"
+    },
+    {
+      "id": "stale-refresh",
+      "label": {
+        "en": "Stale line with pending count, controls operable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "results-toolbar-stale-refresh",
+      "presetId": "stale-refresh"
+    },
+    {
+      "id": "badge-unknown",
+      "label": {
+        "en": "Absent active count: no badge, plain name",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-badge-unknown",
+      "presetId": "badge-unknown"
+    },
+    {
+      "id": "badge-capped",
+      "label": {
+        "en": "Badge capped 99+ visually, exact count in the name",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-badge-capped",
+      "presetId": "badge-capped"
+    },
+    {
+      "id": "filter-disabled",
+      "label": {
+        "en": "Trigger disabled with adjacent reason, badge suppressed",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-filter-disabled",
+      "presetId": "filter-disabled"
+    },
+    {
+      "id": "no-facets",
+      "label": {
+        "en": "No filter trigger, count and sort only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "results-toolbar-no-facets",
+      "presetId": "no-facets"
+    },
+    {
+      "id": "empty-toolbar",
+      "label": {
+        "en": "No data, no trigger, no sort: renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "results-toolbar-empty-toolbar",
+      "presetId": "empty-toolbar"
+    },
+    {
+      "id": "bangla-fallback",
+      "label": {
+        "en": "Bangla locale with labelled English fallback and Bengali numerals",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-bangla-fallback",
+      "presetId": "bangla-fallback"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirror, logical properties, icons keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "results-toolbar-rtl",
+      "presetId": "rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Exact count, filter trigger with badge, slotted sort",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "desktop-in-flow",
+      "label": {
+        "en": "Shell 1024 and up: in-flow row, no trigger",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-desktop-in-flow",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-approximate",
+      "label": {
+        "en": "Approximate count labelled in words with scope",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-count-approximate",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-pending",
+      "label": {
+        "en": "Pending count, no numeral, spinner after 400ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-count-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-unavailable",
+      "label": {
+        "en": "Unavailable count, no numeral, never zero",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-count-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-zero",
+      "label": {
+        "en": "Exact zero with trigger and sort enabled",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-count-zero",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-singular",
+      "label": {
+        "en": "Exact singular count template",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-count-singular",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-without-scope",
+      "label": {
+        "en": "Numbered count without scope renders unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-count-without-scope",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "sponsored-relevance",
+      "label": {
+        "en": "Sponsored disclosure with batch count in relevance order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-sponsored-relevance",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "sponsored-curated",
+      "label": {
+        "en": "Sponsored disclosure in a labelled curated order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-sponsored-curated",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "sponsored-presence-only",
+      "label": {
+        "en": "Sponsored presence without a number",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-sponsored-presence-only",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "sponsored-contradictory",
+      "label": {
+        "en": "Zero sponsored count beside sponsored suppresses the number only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-sponsored-contradictory",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "stale-refresh",
+      "label": {
+        "en": "Stale line with pending count, controls operable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-stale-refresh",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "badge-unknown",
+      "label": {
+        "en": "Absent active count: no badge, plain name",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-badge-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "badge-capped",
+      "label": {
+        "en": "Badge capped 99+ visually, exact count in the name",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-badge-capped",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "filter-disabled",
+      "label": {
+        "en": "Trigger disabled with adjacent reason, badge suppressed",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-filter-disabled",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "no-facets",
+      "label": {
+        "en": "No filter trigger, count and sort only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-no-facets",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty-toolbar",
+      "label": {
+        "en": "No data, no trigger, no sort: renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-empty-toolbar",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-fallback",
+      "label": {
+        "en": "Bangla locale with labelled English fallback and Bengali numerals",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-bangla-fallback",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirror, logical properties, icons keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "results-toolbar-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "count",
+        "value": "1240"
+      },
+      {
+        "name": "count-state",
+        "value": "exact"
+      },
+      {
+        "name": "scope",
+        "value": "matching your filters"
+      },
+      {
+        "name": "active-filter-count",
+        "value": "3"
+      },
+      {
+        "name": "filter-trigger",
+        "value": ""
+      },
+      {
+        "name": "sponsored",
+        "value": ""
+      },
+      {
+        "name": "sponsored-count",
+        "value": "2"
+      },
+      {
+        "name": "sponsored-scope",
+        "value": "relevance"
+      }
+    ],
+    "slots": [
+      {
+        "name": "sort",
+        "fixtureId": "results-toolbar-sort-demo"
+      }
+    ],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-filter-open",
+      "target": "filter-expanded",
+      "detailKey": "origin"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "open-filters",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "toolbar.filter",
+      "expectEvent": "bz-filter-open",
+      "expectDetailKeys": [
+        "scopeId",
+        "origin",
+        "activeFilterCount"
+      ]
+    },
+    {
+      "id": "open-filters-keyboard",
+      "presetId": "badge-capped",
+      "action": "keyboard",
+      "target": "toolbar.filter",
+      "expectEvent": "bz-filter-open",
+      "expectDetailKeys": [
+        "scopeId",
+        "origin",
+        "activeFilterCount"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "count-is-scoped-or-absent",
+      "rule": {
+        "en": "Feed an exact or labelled approximate count with its scope, or pending and unavailable with no number; never a bare number, a previous count as current, or a compacted figure.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "results-toolbar-typical",
+      "dontScenarioId": "results-toolbar-bare-count",
+      "consequence": {
+        "en": "A scopeless or compacted count is a claim the shopper cannot verify against the grid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "sponsored-disclosure-both-levels",
+      "rule": {
+        "en": "Keep the toolbar disclosure line and per-card sponsored chips both present, remove sponsored insertions in the same commit as any explicit sort, and exclude non-organic sponsored items from the result count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "results-toolbar-sponsored-relevance",
+      "dontScenarioId": "results-toolbar-sponsored-in-price-sort",
+      "consequence": {
+        "en": "Paid position inside a sorted order, or disclosure at only one level, hides paid placement from the shopper.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "one-filter-open",
+      "rule": {
+        "en": "Open the sheet from bz-filter-open recording the trigger as invoker, mirror filter-expanded, and do not emit a second open event from the panel for the same gesture.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "results-toolbar-typical",
+      "dontScenarioId": "results-toolbar-double-filter-open",
+      "consequence": {
+        "en": "Double emission double-counts opens and breaks focus return to the trigger.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "sticky-row-only",
+      "rule": {
+        "en": "Establish the bz-shell container and publish gutter and compact header height so only the control row sticks below shell 1024; chips, notices and sort description scroll away, and scroll padding clears header plus bar.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "results-toolbar-typical",
+      "dontScenarioId": "results-toolbar-sticky-notices",
+      "consequence": {
+        "en": "Sticky notices grow the bar over the grid and obscure focused card actions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "grid-only-no-toggle",
+      "rule": {
+        "en": "Render exactly one sort control and no grid/list toggle in v1; clear-all filters never resets sort, query or category.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "results-toolbar-desktop-in-flow",
+      "dontScenarioId": "results-toolbar-view-toggle",
+      "consequence": {
+        "en": "A view toggle splits card geometry, URL state and the sponsored-density definition without measured need.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "The count is the host-supplied exact figure, lakh-grouped and scoped, or labelled approximate, or absent in pending and unavailable; it is never derived from rendered items and never compacted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "count",
+        "count-state",
+        "scope"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Sponsored presence is always disclosed with batch count and placement scope, or presence without a number; contradictory data suppresses the number, never the disclosure.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "sponsored",
+        "sponsored-count",
+        "sponsored-scope"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Stale results are labelled as previous results; an exact count beside a stale grid without the stale line is a host defect this component makes visible when fed stale.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "stale",
+        "count-state"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The badge caps at 99+ visually while the accessible name and the open event carry the exact applied count; absent or invalid counts claim neither badge nor zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "active-filter-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No view toggle, sort duplication or invented control renders; an empty toolbar renders nothing rather than an empty sticky shell.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "filter-trigger"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Labelled group, not the ARIA toolbar role; native button trigger and slotted native select are separate tab stops, count and notices are real text in reading order, no aria-owns and no positive tabindex.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Native button Enter and Space, native select model in the slot; no keys intercepted. Tab order is trigger, then sort, then chips and grid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Trigger name is the plain word, or the word plus exact active count; the badge is aria-hidden so the count is never announced twice and never only as 99+.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Trigger measures the 48px control height above the 44px floor at every width; badge is 20px and never expands the row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Double focus ring, 2px inner plus 3px outer, instant and never clipped; patch-in-place rendering preserves the trigger node and focus across count and badge updates.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "No live region for results: the host announces once per settled action. Count, sponsored and stale lines are persistent text, not announcements.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties mirror count, trigger and sort; filter, info-circle, warning-triangle and spinner-arc keep; counts and scope are bidi-isolated and keep numeric order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas bar with ButtonBorder edge, ButtonFace trigger, Highlight badge, bordered notice lines with icon shape plus words, Highlight focus outline; no forced-color-adjust none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Border, fill and colour transitions at 120ms collapse under either reduce trigger; press scale and spinner rotation are removed under reduce; no count flip and no sticky height animation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "language",
+      "note": {
+        "en": "Whole templates with named placeholders, every string attribute-overridable including aria text; Bangla drafts never render while unreviewed, labelled English fallback instead, numerals decoupled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "colour",
+      "note": {
+        "en": "State is never colour alone: sponsored and stale carry icon shape plus words, disabled carries a reason, the badge count is text in the name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so Bangla locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied strings, scope and reason words render as given; numerals stay decoupled and may still be Bengali.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size is 35,389 bytes, 10,801 bytes gzip, above the m size-tier target (3,500 gzip) for the specified surface in readable single-file source with alias block, strings and icons. Per apply ruling R-01 completeness and correctness come first, tiers are targets not gate failures, and caps are re-ratified from the measured corpus before validator enforcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (apply ruling R-02 applied alias form); canonical values remain binding and raw hex lives only in alias fallbacks.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per scheme under the host theme selector, or rely on the theme attribute without ancestor tokens.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The host is display:contents so the sticky row travels the results column while notices scroll away; the host element itself has no box, and an ancestor with overflow hidden or a stretched flex or grid alignment on the row can defeat sticking.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Place the toolbar directly in the results column without overflow clipping on ancestors; the row sets align-self start for flex and grid parents.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Sponsored and stale lines render inside this component below the bar rather than in a separate host notice stack, so their order relative to host corrected-query, unknown-facet and sort-description lines is the host composition order around the toolbar, not the full stack order of the spec.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Compose host notice lines after the toolbar; stale precedes sponsored inside the component, matching the stack order of those two kinds.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The pending spinner does not pause offscreen or on hidden document; it is a 16px arc shown only after 400ms of pending and static under reduced motion.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Count properties read back as numbers, so counts beyond the safe integer range lose precision in the property and event payload while the rendered figure stays exact from the digit string.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-sort-select",
+    "bz-filter-panel",
+    "bz-filter-chips",
+    "bz-pagination-bar",
+    "bz-product-card"
+  ],
+  "preview": {
+    "schematic": "toolbar-row",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": true,
+      "sticky": true
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {},
+    "events": {},
+    "category": "Discovery"
+  }
+}

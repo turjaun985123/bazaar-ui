@@ -1,0 +1,3946 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-delivery-options",
+  "slug": "delivery-options",
+  "name": {
+    "en": "Delivery Options",
+    "bn": "ডেলিভারি বিকল্প"
+  },
+  "group": "checkout",
+  "order": 10,
+  "specFamily": "delivery-options",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "delivery-options.js",
+  "spec": "docs/redesign/design/component-delivery-options.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Chooses how one parcel travels, its zone fee, arrival date, and COD state.",
+      "bn": "একটি পার্সেল কীভাবে যাবে, চার্জ, পৌঁছানোর তারিখ ও ক্যাশ অন ডেলিভারি বেছে নেয়।"
+    },
+    "body": {
+      "en": "One controlled instance per parcel. The host resolves zone, integer-poisha fees, absolute Asia/Dhaka ETAs, cutoff, COD, and pickup points; absent or invalid claims degrade to pending, unknown, disabled-with-reason, or unavailable, never to Free, zero, or an invented date.",
+      "bn": "প্রতি পার্সেলে একটি নিয়ন্ত্রিত উপাদান। হোস্ট এলাকা, পয়সায় চার্জ, তারিখ ও ক্যাশ অন ডেলিভারি ঠিক করে; তথ্য না থাকলে ফ্রি বা বানানো তারিখ দেখায় না।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "delivery method",
+      "delivery charge",
+      "pickup point",
+      "cash on delivery"
+    ],
+    "bn": [
+      "ডেলিভারি",
+      "পিকআপ পয়েন্ট",
+      "ক্যাশ অন ডেলিভারি"
+    ],
+    "banglish": [
+      "delivery charge",
+      "pickup",
+      "cod"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "parcel-id",
+      "type": "id",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Stable parcel identity echoed in every event. One instance serves exactly one parcel; absent events carry null.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "parcel-1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "parcel-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host parcel heading text, for example seller plus item count. Absent renders the plain delivery-method heading.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Seller A, 2 items",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Form field name for the form-associated value (host-confirmed option value).",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "delivery-method",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled selected option value. The component never selects or reflects a click into it; a missing or disabled value renders the invalidated notice, never a substitute.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "standard",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "value"
+    },
+    {
+      "name": "pickup-point-id",
+      "type": "string",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled chosen pickup point id for a selected pickup option.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "point-1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "zone-state",
+      "type": "enum",
+      "role": "state",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "known",
+        "unknown",
+        "unserviceable",
+        "pickup-only"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-resolved zone state. Absent or invalid renders unavailable; no zone is ever assumed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "known",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "zone-tier",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "metro",
+        "suburb",
+        "sadar",
+        "upazila",
+        "remote"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed host-resolved zone tier; required with known and pickup-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "metro",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "zone-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Buyer-facing host zone name the fees were priced for; required with known and pickup-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Inside Dhaka",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "zone-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Stable unlocalised zone identity echoed in change events; never displayed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "dhaka-metro",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-zone-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Previous zone label; differing from zone-label renders the zone-changed was/now line.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Outside Dhaka",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Previous method label named in the selected-invalidated notice.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Express Delivery",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host server instant with offset, used only for year omission, relative gloss, and passed-cutoff detection. No clock is read and no timer runs.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2026-01-06T10:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Selection is required; validity mirrors required plus a host-confirmed selection. Error copy renders only when the host also sets error after a submit attempt.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "With required and valid options, the submit-attempt error row; otherwise the host fetch-failure error box.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-detail",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host words for the error box or required-error row, replacing catalog copy.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Choose a delivery method for this parcel",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Loading status line; skeleton cards only with skeleton-count.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "skeleton-count",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 4
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host-expected option count 1 to 4 for loading skeletons. Absent renders no skeleton; the choice set is never invented.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole group locked: cards inert, out of tab order, form value does not submit.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host words for the whole-group lock; generic locked copy renders without them.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Delivery method locked after payment",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Confirmation fact card for the chosen method as recorded; no interactive elements.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-detail",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host next-action words for the empty or unavailable box.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Delivery options will appear once your address is added.",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "address-href",
+      "type": "url",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Allowlisted https or same-origin relative address link for zone-unknown and no-service recovery. Other schemes render no link.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "/checkout/address",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pickup-list-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host heading for the pickup point list, for example a nearest-first claim the host substantiates.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Pickup points, nearest first",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 2,
+        "max": 4
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Presentational heading level 2 to 4.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit system. Money defaults Latin, dates and prose follow language; beng renders Bengali glyphs with identical lakh grouping.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; bn renders labelled English fallback while Bangla is unreviewed unless host strings are supplied.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale resolution root read from this element or ancestors.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit light or dark theme; absent follows host tokens and colour scheme. Known limit: explicit theme does not override host-set bz tokens on ancestors.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "light",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses the radio-dot transition and skeleton shimmer to static end states.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "options",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 32
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of option records (see options property schema). Absent or empty renders unavailable, never demo options; malformed JSON or duplicate values render the error box.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "[{\"value\":\"standard\",\"kind\":\"standard\",\"label\":\"Standard Delivery\",\"feeState\":\"exact\",\"amountPoisha\":6000,\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-08\"},\"cod\":{\"state\":\"available\"}}]",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "options"
+    },
+    {
+      "name": "disruption",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON disruption record scoped by the host to this zone; renders one banner and never adjusts ETAs itself.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "{\"kind\":\"monsoon\",\"label\":\"Monsoon delays\",\"detail\":\"Deliveries may take longer.\",\"startsDate\":\"2026-01-08\",\"endsDate\":\"2026-01-11\"}",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "parcelId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "parcel-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stable parcel identity echoed in every event. One instance serves exactly one parcel; absent events carry null.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "parcelLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "parcel-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host parcel heading text, for example seller plus item count. Absent renders the plain delivery-method heading.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Form field name for the form-associated value (host-confirmed option value).",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled selected option value. The component never selects or reflects a click into it; a missing or disabled value renders the invalidated notice, never a substitute.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "pickupPointId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "pickup-point-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled chosen pickup point id for a selected pickup option.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "zoneState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "zone-state",
+      "enumValues": [
+        "known",
+        "unknown",
+        "unserviceable",
+        "pickup-only"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-resolved zone state. Absent or invalid renders unavailable; no zone is ever assumed.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "zoneTier",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "zone-tier",
+      "enumValues": [
+        "metro",
+        "suburb",
+        "sadar",
+        "upazila",
+        "remote"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed host-resolved zone tier; required with known and pickup-only.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "zoneLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "zone-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Buyer-facing host zone name the fees were priced for; required with known and pickup-only.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "zoneId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "zone-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stable unlocalised zone identity echoed in change events; never displayed.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "previousZoneLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "previous-zone-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Previous zone label; differing from zone-label renders the zone-changed was/now line.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "previous-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Previous method label named in the selected-invalidated notice.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "now",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host server instant with offset, used only for year omission, relative gloss, and passed-cutoff detection. No clock is read and no timer runs.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Selection is required; validity mirrors required plus a host-confirmed selection. Error copy renders only when the host also sets error after a submit attempt.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "With required and valid options, the submit-attempt error row; otherwise the host fetch-failure error box.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "errorDetail",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-detail",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host words for the error box or required-error row, replacing catalog copy.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Loading status line; skeleton cards only with skeleton-count.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "skeletonCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "skeleton-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-expected option count 1 to 4 for loading skeletons. Absent renders no skeleton; the choice set is never invented.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole group locked: cards inert, out of tab order, form value does not submit.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host words for the whole-group lock; generic locked copy renders without them.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "readonly",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Confirmation fact card for the chosen method as recorded; no interactive elements.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "unavailableDetail",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unavailable-detail",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host next-action words for the empty or unavailable box.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "addressHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "address-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Allowlisted https or same-origin relative address link for zone-unknown and no-service recovery. Other schemes render no link.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "pickupListLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "pickup-list-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host heading for the pickup point list, for example a nearest-first claim the host substantiates.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presentational heading level 2 to 4.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system. Money defaults Latin, dates and prose follow language; beng renders Bengali glyphs with identical lakh grouping.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; bn renders labelled English fallback while Bangla is unreviewed unless host strings are supplied.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "lang",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale resolution root read from this element or ancestors.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit light or dark theme; absent follows host tokens and colour scheme. Known limit: explicit theme does not override host-set bz tokens on ancestors.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses the radio-dot transition and skeleton shimmer to static end states.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "options",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": 32,
+        "fields": [
+          {
+            "name": "value",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable unlocalised option identity; duplicates invalidate the group.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "standard",
+              "express",
+              "same-day",
+              "scheduled",
+              "pickup",
+              "seller-delivery",
+              "other"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Method kind; never generates a label.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host display label, rendered as text and bidi-isolated.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host one-line description.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "icon-key",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Allowlisted icon key truck, clock, calendar, store, box, pin, or home; unknown renders generic.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "badgeLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "At most one badge per group, with its basis in the same words.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "feeState",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "exact",
+              "range",
+              "pending",
+              "free"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "exact, range, pending, or free; absent or invalid degrades to pending.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "amountPoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Exact fee integer poisha; zero is invalid data, never free.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "minPoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Range low end; both ends always render.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "maxPoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Range high end.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "freeReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Reason required in the same card for Free to render.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "pendingReason",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "address-needed",
+              "zone-unresolved",
+              "method-unselected",
+              "seller-confirming",
+              "weight-confirming"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Pending words reason; pending never shows a figure.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "rangeReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host range qualifier replacing final-charge-by-zone.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "feeScope",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "zone-uniform"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "zone-uniform attestation for exact or free while zone unknown.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "eta",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Absolute ETA record; see eta fields in the spec schema summary.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "cutoffAt",
+            "type": "datetime",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Offset-bearing order-by instant rendered in Asia/Dhaka; offsetless does not render.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "dispatchDate",
+            "type": "date",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Absolute dispatch date.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "windowLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host delivery-window words.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "cod",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Per-zone per-method COD record; absent renders unknown, never available.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Visible, focusable, reasoned unavailable option.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "disabledReason",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "zone-unserviceable",
+              "cutoff-passed",
+              "capacity-full",
+              "item-restricted",
+              "weight-limit",
+              "address-incomplete",
+              "disruption",
+              "seller-unavailable",
+              "pickup-closed",
+              "other"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed disabled reason.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "disabledDetail",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host detail refining the reason; required in spirit for other.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "capacityRemaining",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Exact remaining count; zero must be disabled capacity-full.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "capacityScope",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Mandatory scope words for any capacity count.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "pickupPoints",
+            "type": "array",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Pickup points for kind pickup, host order preserved.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "previousFee",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Previous fee record for was/now lines.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "previousEta",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Previous ETA dates for was/now lines.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Option records in host order. Nested eta fields: state, earliestDate, latestDate, pendingReason, unavailableReason. Nested cod fields: state, advancePoisha, advanceKind, advanceReason, refundTerms, feeState, feePoisha, feeFreeReason, unavailableReason, unavailableDetail, codLimitPoisha, inspectionTerms, duePoisha, codScope. Nested pickupPoints fields: id, label, addressLabel, distanceMeters, distanceBasis, hoursLabel, openNow, readyDate, holdDays, holdUntilDate, idRequired, feeState, amountPoisha, minPoisha, maxPoisha, freeReason, pendingReason, feeScope, disabled, disabledReason, disabledDetail. No data default; absent renders unavailable.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "disruption",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "disruption",
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "maxItems": null,
+        "fields": [
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "eid",
+              "monsoon",
+              "strike",
+              "weather",
+              "other"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Disruption kind.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host banner label; no label, no banner.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "detail",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host detail words.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "startsDate",
+            "type": "date",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Absolute start date.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          },
+          {
+            "name": "endsDate",
+            "type": "date",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Absolute end date.",
+              "bn": "এই ক্ষেত্রের তথ্য হোস্ট দেয়; ভুল হলে দাবি বাদ যায়।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "One host-scoped disruption banner record; absent or label-less renders no banner.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template catalog keyed by template id; a template missing a required placeholder is rejected whole and the English default used. Host-reviewed Bangla may be supplied here.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "recovery",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; address-href link and catalog recovery copy still show.",
+        "bn": "কিছুই দেখায় না; ঠিকানার লিংক থাকে।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Host recovery link or action for unavailable, no-service, and all-disabled states. Cannot inject options or claims.",
+        "bn": "অনুপলব্ধ অবস্থায় হোস্টের পুনরুদ্ধার লিংক।"
+      },
+      "keyboardNote": {
+        "en": "Slotted recovery joins tab order after the option group.",
+        "bn": "বিকল্প গ্রুপের পরে ট্যাব ক্রমে আসে।"
+      }
+    },
+    {
+      "name": "help",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders under the group.",
+        "bn": "গ্রুপের নিচে কিছুই দেখায় না।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Host help link under the group.",
+        "bn": "গ্রুপের নিচে হোস্টের সাহায্য লিংক।"
+      },
+      "keyboardNote": {
+        "en": "Slotted help joins tab order after recovery.",
+        "bn": "পুনরুদ্ধারের পরে ট্যাব ক্রমে আসে।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-delivery-change",
+      "description": {
+        "en": "Buyer committed a choosable method. Intent only: host confirms by setting value. Money is integer poisha or null, never zero-for-pending.",
+        "bn": "ক্রেতা পছন্দ করলে এই ঘটনা যায়; হোস্ট মান বসিয়ে নিশ্চিত করে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-delivery-pickup-change"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "parcelId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Parcel identity or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Committed option value.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host value before commit or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "standard",
+            "express",
+            "same-day",
+            "scheduled",
+            "pickup",
+            "seller-delivery",
+            "other"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Method kind.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "zoneId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Zone identity or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "zoneTier",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            "metro",
+            "suburb",
+            "sadar",
+            "upazila",
+            "remote"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Zone tier or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "feeState",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "exact",
+            "range",
+            "pending",
+            "free"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Resolved fee state.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "amountPoisha",
+          "type": "money-poisha",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact fee poisha or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "minPoisha",
+          "type": "money-poisha",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Range low poisha or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "maxPoisha",
+          "type": "money-poisha",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Range high poisha or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Always BDT.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "codState",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "available",
+            "advance-required",
+            "unavailable",
+            "unknown",
+            "not-applicable"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Resolved COD state.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "advancePoisha",
+          "type": "money-poisha",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "COD advance poisha or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "pickupPointId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Single or previously chosen pickup point id, else null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-delivery-pickup-change",
+      "description": {
+        "en": "Buyer committed a pickup point; fires after the method change in a paired gesture.",
+        "bn": "ক্রেতা পছন্দ করলে এই ঘটনা যায়; হোস্ট মান বসিয়ে নিশ্চিত করে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-delivery-change"
+        ],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "parcelId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Parcel identity or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Pickup option value.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "pickupPointId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Committed point id.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "previousPickupPointId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous point id or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "feeState",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "exact",
+            "range",
+            "pending",
+            "free"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Point or option fee state.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "amountPoisha",
+          "type": "money-poisha",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact fee poisha or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Always BDT.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-delivery-disabled-attempt",
+      "description": {
+        "en": "Buyer attempted a disabled option or point; reason is announced once and selection is unchanged.",
+        "bn": "ক্রেতা পছন্দ করলে এই ঘটনা যায়; হোস্ট মান বসিয়ে নিশ্চিত করে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "parcelId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Parcel identity or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Attempted option value.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "pickupPointId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Attempted point id or null.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "zone-unserviceable",
+            "cutoff-passed",
+            "capacity-full",
+            "item-restricted",
+            "weight-limit",
+            "address-incomplete",
+            "disruption",
+            "seller-unavailable",
+            "pickup-closed",
+            "other"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed disabled reason.",
+            "bn": "ঘটনার এই মান পরিচয় বা পয়সায় দেওয়া হয়।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "heading",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template heading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "parcelHeading",
+      "placeholders": [
+        "parcel"
+      ],
+      "description": {
+        "en": "Whole template parcelHeading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template fallbackNote; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "zoneKnown",
+      "placeholders": [
+        "zone"
+      ],
+      "description": {
+        "en": "Whole template zoneKnown; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "zoneUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template zoneUnknown; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "zonePickupOnly",
+      "placeholders": [
+        "zone"
+      ],
+      "description": {
+        "en": "Whole template zonePickupOnly; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "zoneUnserviceable",
+      "placeholders": [
+        "zone"
+      ],
+      "description": {
+        "en": "Whole template zoneUnserviceable; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "zoneChanged",
+      "placeholders": [
+        "current",
+        "previous"
+      ],
+      "description": {
+        "en": "Whole template zoneChanged; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "addAddress",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template addAddress; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "changeAddress",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template changeAddress; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePendingAddressNeeded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePendingAddressNeeded; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePendingZoneUnresolved",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePendingZoneUnresolved; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePendingMethodUnselected",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePendingMethodUnselected; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePendingSellerConfirming",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePendingSellerConfirming; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePendingWeightConfirming",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePendingWeightConfirming; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePendingGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePendingGeneric; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeByPickupPoint",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feeByPickupPoint; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeRangeQualifier",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feeRangeQualifier; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "freeWithReason",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template freeWithReason; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "freeWord",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template freeWord; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaSingle",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template etaSingle; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaRange",
+      "placeholders": [
+        "from",
+        "to"
+      ],
+      "description": {
+        "en": "Whole template etaRange; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaGlossToday",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template etaGlossToday; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaGlossTomorrow",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template etaGlossTomorrow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaGlossInDays",
+      "placeholders": [
+        "days"
+      ],
+      "description": {
+        "en": "Whole template etaGlossInDays; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaPendingAddressNeeded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template etaPendingAddressNeeded; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaPendingSellerConfirming",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template etaPendingSellerConfirming; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaPendingZoneUnresolved",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template etaPendingZoneUnresolved; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaPendingGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template etaPendingGeneric; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "dispatchOn",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template dispatchOn; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "orderBy",
+      "placeholders": [
+        "datetime"
+      ],
+      "description": {
+        "en": "Whole template orderBy; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "cutoffPassed",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template cutoffPassed; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codAvailable",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codAvailable; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codAdvance",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template codAdvance; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableZone",
+      "placeholders": [
+        "zone"
+      ],
+      "description": {
+        "en": "Whole template codUnavailableZone; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableMethod",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codUnavailableMethod; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableItem",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codUnavailableItem; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableValue",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codUnavailableValue; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableValueLimit",
+      "placeholders": [
+        "limit"
+      ],
+      "description": {
+        "en": "Whole template codUnavailableValueLimit; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codUnavailableSeller; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnavailableGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codUnavailableGeneric; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codUnknown; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codFeeExact",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template codFeeExact; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codFeeFree",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codFeeFree; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codFeePending",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template codFeePending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "codDue",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template codDue; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledZoneUnserviceable",
+      "placeholders": [
+        "zone"
+      ],
+      "description": {
+        "en": "Whole template disabledZoneUnserviceable; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledCutoffPassed",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledCutoffPassed; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledCapacityFull",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledCapacityFull; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledItemRestricted",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledItemRestricted; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledWeightLimit",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledWeightLimit; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledAddressIncomplete",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledAddressIncomplete; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledDisruption",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledDisruption; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledSellerUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledSellerUnavailable; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledPickupClosed",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledPickupClosed; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "disabledGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template disabledGeneric; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "optionUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template optionUnavailable; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "capacityRemaining",
+      "placeholders": [
+        "count",
+        "scope"
+      ],
+      "description": {
+        "en": "Whole template capacityRemaining; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickupList",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pickupList; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickupReady",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template pickupReady; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickupHoldDays",
+      "placeholders": [
+        "days"
+      ],
+      "description": {
+        "en": "Whole template pickupHoldDays; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickupHoldUntil",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template pickupHoldUntil; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickupIdRequired",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pickupIdRequired; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickupOpenNow",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pickupOpenNow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "distanceM",
+      "placeholders": [
+        "distance"
+      ],
+      "description": {
+        "en": "Whole template distanceM; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "distanceKm",
+      "placeholders": [
+        "distance"
+      ],
+      "description": {
+        "en": "Whole template distanceKm; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "distanceStraightLine",
+      "placeholders": [
+        "distance"
+      ],
+      "description": {
+        "en": "Whole template distanceStraightLine; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeWasNow",
+      "placeholders": [
+        "now",
+        "was"
+      ],
+      "description": {
+        "en": "Whole template feeWasNow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "etaWasNow",
+      "placeholders": [
+        "now",
+        "was"
+      ],
+      "description": {
+        "en": "Whole template etaWasNow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "invalidatedNotice",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template invalidatedNotice; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "invalidatedNoticeNamed",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Whole template invalidatedNoticeNamed; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "requiredError",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template requiredError; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "unavailableHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template unavailableHeading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "unavailableBody",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template unavailableBody; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "errorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template errorHeading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "errorBody",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template errorBody; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "noServiceHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template noServiceHeading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "noServiceBody",
+      "placeholders": [
+        "zone"
+      ],
+      "description": {
+        "en": "Whole template noServiceBody; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "allDisabledNote",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template allDisabledNote; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "loadingStatus",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template loadingStatus; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "groupDisabled",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template groupDisabled; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "selectedAnnounce",
+      "placeholders": [
+        "eta",
+        "fee",
+        "label"
+      ],
+      "description": {
+        "en": "Whole template selectedAnnounce; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "refusedAnnounce",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template refusedAnnounce; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "cardName",
+      "placeholders": [
+        "cod",
+        "eta",
+        "fee",
+        "label"
+      ],
+      "description": {
+        "en": "Whole template cardName; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "cardNameDisabled",
+      "placeholders": [
+        "cod",
+        "eta",
+        "fee",
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template cardNameDisabled; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pointName",
+      "placeholders": [
+        "label",
+        "meta"
+      ],
+      "description": {
+        "en": "Whole template pointName; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "takaAmount",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template takaAmount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "takaRange",
+      "placeholders": [
+        "max",
+        "min"
+      ],
+      "description": {
+        "en": "Whole template takaRange; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "value-missing",
+      "consequence": {
+        "en": "Required with no host-confirmed selection reports valueMissing validity; error copy shows only after the host sets error.",
+        "bn": "বাছাই না থাকলে বৈধতা ব্যর্থ; হোস্ট error দিলে লেখা দেখায়।"
+      }
+    },
+    {
+      "code": "malformed-options",
+      "consequence": {
+        "en": "Duplicate values, valueless records, or malformed JSON render the error box, never a partial choice set.",
+        "bn": "ভুল তথ্যে ত্রুটি বাক্স, আংশিক বিকল্প নয়।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Card fill",
+        "bn": "টোকেন --bz-surface এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled card fill",
+        "bn": "টোকেন --bz-surface-muted এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Icon tile, unknown strip, skeleton and unavailable box fill",
+        "bn": "টোকেন --bz-surface-inset এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Labels, ETA, fee amounts and disabled reasons",
+        "bn": "টোকেন --bz-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Descriptions, pending words and secondary lines",
+        "bn": "টোকেন --bz-text-muted এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Card hairlines and point borders",
+        "bn": "টোকেন --bz-border এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Resting card and radio borders",
+        "bn": "টোকেন --bz-border-strong এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Selected border, inset ring and radio dot",
+        "bn": "টোকেন --bz-primary এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Selected card tint and known zone strip",
+        "bn": "টোকেন --bz-primary-soft এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Zone and COD-available text and icon tile glyphs",
+        "bn": "টোকেন --bz-primary-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Free word with check-disc; reason stays muted",
+        "bn": "টোকেন --bz-success-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Disruption, cutoff-passed and fee-increase lines",
+        "bn": "টোকেন --bz-warning-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Disruption banner and unserviceable strip fill",
+        "bn": "টোকেন --bz-warning-tint এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Required-error row",
+        "bn": "টোকেন --bz-danger-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring band",
+        "bn": "টোকেন --bz-focus-inner এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring band",
+        "bn": "টোকেন --bz-focus-ring এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Card, strip, banner and tile radius",
+        "bn": "টোকেন --bz-radius-md এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Radio dot transition, collapsed under reduced motion",
+        "bn": "টোকেন --bz-duration-1 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-scroll-pad-bottom",
+      "role": {
+        "en": "Focused-card scroll margin below sticky chrome",
+        "bn": "টোকেন --bz-scroll-pad-bottom এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font list, Bangla faces appended outside it",
+        "bn": "টোকেন --bz-font এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Token --bz-space-1 used by this component.",
+        "bn": "টোকেন --bz-space-1 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Token --bz-space-2 used by this component.",
+        "bn": "টোকেন --bz-space-2 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Token --bz-space-3 used by this component.",
+        "bn": "টোকেন --bz-space-3 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Token --bz-space-4 used by this component.",
+        "bn": "টোকেন --bz-space-4 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Token --bz-space-5 used by this component.",
+        "bn": "টোকেন --bz-space-5 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Token --bz-space-6 used by this component.",
+        "bn": "টোকেন --bz-space-6 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Token --bz-period-shimmer used by this component.",
+        "bn": "টোকেন --bz-period-shimmer এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Token --bz-ease-standard used by this component.",
+        "bn": "টোকেন --bz-ease-standard এই কাজে ব্যবহৃত হয়।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "truck",
+      "usage": {
+        "en": "Standard and seller-delivery tile; flips in RTL",
+        "bn": "আইকন truck এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Express and same-day tile; cutoff and pickup-hours line",
+        "bn": "আইকন clock এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "calendar",
+      "usage": {
+        "en": "Scheduled tile",
+        "bn": "আইকন calendar এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "store",
+      "usage": {
+        "en": "Pickup tile",
+        "bn": "আইকন store এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "box",
+      "usage": {
+        "en": "Other-kind tile",
+        "bn": "আইকন box এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "pin",
+      "usage": {
+        "en": "Zone strip and pickup distance",
+        "bn": "আইকন pin এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "home",
+      "usage": {
+        "en": "Host allowlisted tile override",
+        "bn": "আইকন home এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Disruption, invalidated, cutoff-passed and fee-increase lines",
+        "bn": "আইকন warning-triangle এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Free fee word",
+        "bn": "আইকন check-disc এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "pay-cod",
+      "usage": {
+        "en": "COD available line",
+        "bn": "আইকন pay-cod এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "cash-note",
+      "usage": {
+        "en": "COD advance-required line",
+        "bn": "আইকন cash-note এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "COD unknown or unavailable and disabled reasons",
+        "bn": "আইকন info-circle এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Unknown host icon key fallback",
+        "bn": "আইকন generic এই কাজে ব্যবহৃত হয়।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "ready-selected",
+      "label": {
+        "en": "Metro zone, selected standard with pickup points",
+        "bn": "মেট্রো এলাকা, বাছাই করা স্ট্যান্ডার্ড"
+      },
+      "kind": "typical",
+      "scenarioId": "delivery-options-ready-selected",
+      "presetId": "metro"
+    },
+    {
+      "id": "zone-unknown",
+      "label": {
+        "en": "Zone unknown with range and pending fees",
+        "bn": "এলাকা অজানা, রেঞ্জ ও অপেক্ষমাণ চার্জ"
+      },
+      "kind": "edge",
+      "scenarioId": "delivery-options-zone-unknown",
+      "presetId": "zone-unknown"
+    },
+    {
+      "id": "upazila-advance",
+      "label": {
+        "en": "Upazila COD advance with disabled express",
+        "bn": "উপজেলায় অগ্রিমসহ ক্যাশ অন ডেলিভারি"
+      },
+      "kind": "edge",
+      "scenarioId": "delivery-options-upazila-advance",
+      "presetId": "upazila"
+    },
+    {
+      "id": "pickup-only",
+      "label": {
+        "en": "Pickup-only remote zone",
+        "bn": "শুধু পিকআপ এলাকা"
+      },
+      "kind": "edge",
+      "scenarioId": "delivery-options-pickup-only",
+      "presetId": "pickup-only"
+    },
+    {
+      "id": "free-threshold",
+      "label": {
+        "en": "Free by threshold with reason",
+        "bn": "শর্তে ফ্রি, কারণসহ"
+      },
+      "kind": "typical",
+      "scenarioId": "delivery-options-free-threshold",
+      "presetId": "free"
+    },
+    {
+      "id": "disruption",
+      "label": {
+        "en": "Monsoon disruption banner",
+        "bn": "বর্ষার বিঘ্ন বার্তা"
+      },
+      "kind": "edge",
+      "scenarioId": "delivery-options-disruption",
+      "presetId": "disruption"
+    },
+    {
+      "id": "zone-flip",
+      "label": {
+        "en": "Zone flip was/now lines",
+        "bn": "এলাকা বদলে আগের ও এখনকার লাইন"
+      },
+      "kind": "edge",
+      "scenarioId": "delivery-options-zone-flip",
+      "presetId": "zone-flip"
+    },
+    {
+      "id": "invalidated",
+      "label": {
+        "en": "Selected method invalidated",
+        "bn": "বাছাই করা পদ্ধতি আর নেই"
+      },
+      "kind": "error",
+      "scenarioId": "delivery-options-invalidated",
+      "presetId": "invalidated"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No options unavailable",
+        "bn": "কোনো বিকল্প নেই"
+      },
+      "kind": "empty",
+      "scenarioId": "delivery-options-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "malformed",
+      "label": {
+        "en": "Malformed data error box",
+        "bn": "ভুল তথ্যের ত্রুটি বাক্স"
+      },
+      "kind": "error",
+      "scenarioId": "delivery-options-malformed",
+      "presetId": "malformed"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading with host skeleton count",
+        "bn": "হোস্ট সংখ্যাসহ লোডিং"
+      },
+      "kind": "loading",
+      "scenarioId": "delivery-options-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "required-error",
+      "label": {
+        "en": "Required selection error",
+        "bn": "বাছাই আবশ্যক ত্রুটি"
+      },
+      "kind": "error",
+      "scenarioId": "delivery-options-required-error",
+      "presetId": "required-error"
+    },
+    {
+      "id": "readonly",
+      "label": {
+        "en": "Readonly confirmation fact",
+        "bn": "শুধু পড়ার নিশ্চিতকরণ"
+      },
+      "kind": "typical",
+      "scenarioId": "delivery-options-readonly",
+      "presetId": "readonly"
+    },
+    {
+      "id": "group-disabled",
+      "label": {
+        "en": "Whole group locked",
+        "bn": "পুরো গ্রুপ বন্ধ"
+      },
+      "kind": "edge",
+      "scenarioId": "delivery-options-group-disabled",
+      "presetId": "group-disabled"
+    },
+    {
+      "id": "long-bangla-rtl",
+      "label": {
+        "en": "Long Bangla labels and RTL",
+        "bn": "লম্বা বাংলা লেবেল ও RTL"
+      },
+      "kind": "long-text",
+      "scenarioId": "delivery-options-long-bangla-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "metro",
+      "label": {
+        "en": "Metro known zone",
+        "bn": "মেট্রো এলাকা"
+      },
+      "scenarioId": "delivery-options-metro",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "zone-unknown",
+      "label": {
+        "en": "Zone unknown",
+        "bn": "এলাকা অজানা"
+      },
+      "scenarioId": "delivery-options-zone-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "upazila",
+      "label": {
+        "en": "Upazila advance COD",
+        "bn": "উপজেলা অগ্রিম"
+      },
+      "scenarioId": "delivery-options-upazila",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pickup-only",
+      "label": {
+        "en": "Pickup-only remote",
+        "bn": "শুধু পিকআপ"
+      },
+      "scenarioId": "delivery-options-pickup-only",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "free",
+      "label": {
+        "en": "Free by threshold",
+        "bn": "শর্তে ফ্রি"
+      },
+      "scenarioId": "delivery-options-free",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "disruption",
+      "label": {
+        "en": "Disruption banner",
+        "bn": "বিঘ্ন বার্তা"
+      },
+      "scenarioId": "delivery-options-disruption",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "zone-flip",
+      "label": {
+        "en": "Zone flip was/now",
+        "bn": "এলাকা বদল"
+      },
+      "scenarioId": "delivery-options-zone-flip",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "invalidated",
+      "label": {
+        "en": "Invalidated selection",
+        "bn": "বাতিল বাছাই"
+      },
+      "scenarioId": "delivery-options-invalidated",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty unavailable",
+        "bn": "খালি"
+      },
+      "scenarioId": "delivery-options-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "malformed",
+      "label": {
+        "en": "Malformed data",
+        "bn": "ভুল তথ্য"
+      },
+      "scenarioId": "delivery-options-malformed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeletons",
+        "bn": "লোডিং"
+      },
+      "scenarioId": "delivery-options-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "required-error",
+      "label": {
+        "en": "Required error",
+        "bn": "আবশ্যক ত্রুটি"
+      },
+      "scenarioId": "delivery-options-required-error",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "metro",
+    "attributes": [
+      {
+        "name": "parcel-id",
+        "value": "parcel-1"
+      },
+      {
+        "name": "zone-state",
+        "value": "known"
+      },
+      {
+        "name": "zone-tier",
+        "value": "metro"
+      },
+      {
+        "name": "zone-label",
+        "value": "Inside Dhaka"
+      },
+      {
+        "name": "value",
+        "value": "standard"
+      },
+      {
+        "name": "options",
+        "value": "[{\"value\":\"standard\",\"kind\":\"standard\",\"label\":\"Standard Delivery\",\"feeState\":\"exact\",\"amountPoisha\":6000,\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-08\"},\"cod\":{\"state\":\"available\"}},{\"value\":\"express\",\"kind\":\"express\",\"label\":\"Express Delivery\",\"feeState\":\"exact\",\"amountPoisha\":15000,\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-07\"},\"cutoffAt\":\"2026-01-06T16:00:00+06:00\",\"cod\":{\"state\":\"available\"}},{\"value\":\"pickup\",\"kind\":\"pickup\",\"label\":\"Pickup Point\",\"feeState\":\"free\",\"freeReason\":\"collect from seller shop\",\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-08\"},\"cod\":{\"state\":\"available\"},\"pickupPoints\":[{\"id\":\"point-1\",\"label\":\"Mirpur Pickup Point\",\"addressLabel\":\"Mirpur 10\",\"distanceMeters\":850,\"hoursLabel\":\"Open 9am – 9pm, Sat – Thu\",\"readyDate\":\"2026-01-08\"}]}]"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-delivery-change",
+      "target": "value",
+      "detailKey": "value"
+    },
+    {
+      "event": "bz-delivery-pickup-change",
+      "target": "pickup-point-id",
+      "detailKey": "pickupPointId"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "commit-express",
+      "presetId": "metro",
+      "action": "activate",
+      "target": "Express Delivery",
+      "expectEvent": "bz-delivery-change",
+      "expectDetailKeys": [
+        "parcelId",
+        "value",
+        "previousValue",
+        "kind",
+        "zoneId",
+        "zoneTier",
+        "feeState",
+        "amountPoisha",
+        "minPoisha",
+        "maxPoisha",
+        "currency",
+        "codState",
+        "advancePoisha",
+        "pickupPointId"
+      ]
+    },
+    {
+      "id": "commit-pickup-point",
+      "presetId": "metro",
+      "action": "activate",
+      "target": "Mirpur Pickup Point",
+      "expectEvent": "bz-delivery-pickup-change",
+      "expectDetailKeys": [
+        "parcelId",
+        "value",
+        "pickupPointId",
+        "previousPickupPointId",
+        "feeState",
+        "amountPoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "attempt-disabled-express",
+      "presetId": "upazila",
+      "action": "activate",
+      "target": "Express Delivery",
+      "expectEvent": "bz-delivery-disabled-attempt",
+      "expectDetailKeys": [
+        "parcelId",
+        "value",
+        "pickupPointId",
+        "reason"
+      ]
+    },
+    {
+      "id": "keyboard-commit",
+      "presetId": "metro",
+      "action": "keyboard",
+      "target": "Standard Delivery",
+      "expectEvent": "bz-delivery-change",
+      "expectDetailKeys": [
+        "parcelId",
+        "value",
+        "feeState",
+        "amountPoisha",
+        "currency",
+        "codState"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "one-instance-per-parcel",
+      "rule": {
+        "en": "Compose one instance per parcel in parcel order; never pool fees or ETAs across parcels.",
+        "bn": "প্রতি পার্সেলে একটি উপাদান; চার্জ মেশাবেন না।"
+      },
+      "doScenarioId": "delivery-options-metro",
+      "dontScenarioId": "delivery-options-zone-unknown",
+      "consequence": {
+        "en": "Pooled figures misstate what each parcel costs and when it arrives.",
+        "bn": "মেশানো হিসাব প্রতিটি পার্সেলের খরচ ভুল দেখায়।"
+      }
+    },
+    {
+      "id": "host-confirms-selection",
+      "rule": {
+        "en": "Confirm bz-delivery-change by setting value, or decline by leaving it and explaining outside the component.",
+        "bn": "ঘটনার পরে value বসিয়ে নিশ্চিত করুন।"
+      },
+      "doScenarioId": "delivery-options-metro",
+      "dontScenarioId": "delivery-options-invalidated",
+      "consequence": {
+        "en": "An unconfirmed click never renders as chosen, so money state cannot drift from host state.",
+        "bn": "নিশ্চিত না হলে বাছাই দেখায় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No default options, fee, ETA, zone, or COD availability exists; absent data renders unavailable, pending, or unknown.",
+        "bn": "কোনো বানানো বিকল্প, চার্জ, তারিখ বা এলাকা নেই।"
+      },
+      "gate": [
+        "options",
+        "zone-state"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Pending is never Free and never zero; Free renders only with its reason in the same card.",
+        "bn": "অপেক্ষমাণ কখনো ফ্রি বা শূন্য নয়।"
+      },
+      "gate": [
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Arrival is an absolute Asia/Dhaka calendar date; relative gloss only accompanies it with a host now.",
+        "bn": "পৌঁছানো নির্দিষ্ট তারিখে দেখায়।"
+      },
+      "gate": [
+        "options",
+        "now"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Disabled options and pickup points stay visible and focusable with closed-vocabulary reasons.",
+        "bn": "বন্ধ বিকল্প কারণসহ দেখায়।"
+      },
+      "gate": [
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "COD available, advance-required, unavailable, and unknown are distinct on every card; advance without reason and refund terms degrades to unknown.",
+        "bn": "ক্যাশ অন ডেলিভারির প্রতিটি অবস্থা আলাদা।"
+      },
+      "gate": [
+        "options",
+        "zone-state"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Radiogroup labelled by the parcel heading; native radio inputs inside label cards; pickup points are a nested radiogroup.",
+        "bn": "শিরোনামসহ রেডিও গ্রুপ; পিকআপ আলাদা গ্রুপ।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "One tab stop per group; arrows and Home/End move focus including disabled cards without selecting; Space or Enter commits; RTL reverses horizontal arrows.",
+        "bn": "তীর চিহ্নে ফোকাস সরে, Space বা Enter-এ বাছাই।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Whole-template card name: label, fee words with taka spelled out, ETA words, COD words, and disabled reason.",
+        "bn": "কার্ডের নামে লেবেল, চার্জ, তারিখ ও কারণ থাকে।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite status region announces refusal reasons and selection; zone-change announcements belong to the host.",
+        "bn": "একটি ভদ্র ঘোষণা অঞ্চল আছে।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Cards are at least 72px, pickup rows 48px, address and recovery links 44px.",
+        "bn": "কার্ড অন্তত ৭২ পিক্সেল।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Selection is instant; only the radio dot transitions and skeleton shimmer runs, both static under reduced motion.",
+        "bn": "বাছাই সঙ্গে সঙ্গে বদলায়।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Selected keeps Highlight border and dot; disabled reason stays CanvasText; tint is never the only cue.",
+        "bn": "জোরপূর্বক রঙেও বাছাই ও কারণ বোঝা যায়।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties mirror radio, tile, text, and fee; truck flips, other icons keep; amounts stay LTR isolates.",
+        "bn": "RTL-এ সাজ উল্টায়, টাকার অঙ্ক ঠিক থাকে।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog is absent (BN_REVIEWED=false); bn locale renders labelled English fallback until a reviewed table is recorded.",
+        "bn": "বাংলা খসড়া; পর্যালোচনা না হওয়া পর্যন্ত ইংরেজি বিকল্প দেখায়।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed templates through the strings property.",
+        "bn": "হোস্ট পর্যালোচিত টেমপ্লেট দিতে পারে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size 65356 bytes, 1108 lines, 18023 gzip bytes exceeds the tier l target of 4500 gzip; per coordinator ruling R-01 completeness comes first, tiers are targets, and caps are re-ratified from the measured corpus. No golfing was used.",
+        "bn": "আকার tier l লক্ষ্যের বেশি; R-01 অনুযায়ী সম্পূর্ণতা আগে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set bz tokens on ancestors (R-02 alias pattern).",
+        "bn": "থিম হোস্ট টোকেন বদলায় না।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or omit theme and let colour scheme decide.",
+        "bn": "হোস্ট টোকেন থিম অনুযায়ী দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Weekday and month names render in English inside date placeholders even with host strings; Bangla date names await the reviewed catalog.",
+        "bn": "তারিখের নাম এখন ইংরেজিতে থাকে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Nested eta, cod, and pickupPoints field schemas are documented in the options property description; the closed manifest schema expresses one field level.",
+        "bn": "ভেতরের ক্ষেত্রের বিবরণ options-এ আছে।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-price-summary",
+    "bz-address-form",
+    "bz-payment-picker",
+    "bz-cart-drawer"
+  ],
+  "preview": {
+    "schematic": "radio-cards",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 640,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "value": "value",
+      "currency": null,
+      "options": "options"
+    },
+    "events": {
+      "bz-delivery-change": "bz-delivery-change"
+    },
+    "category": "Cart & Checkout"
+  }
+}

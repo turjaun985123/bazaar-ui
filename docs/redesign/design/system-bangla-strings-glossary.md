@@ -819,7 +819,7 @@ no "short version" key exists unless a surface spec names one
   Phase 3 templates carry `{count}` and formatting decides.
   Drafts that hardcode digits in template text are normalised
   to placeholders during extraction.
-- Punctuation: Bangla danda । ends Bangla sentences in prose
+- Punctuation: Bangla danda (U+0964) ends Bangla sentences in prose
   templates (footer claim line precedent); full stop in short
   labels follows reviewer ruling per key. Latin punctuation
   inside placeholders (grouping commas, decimal point) follows

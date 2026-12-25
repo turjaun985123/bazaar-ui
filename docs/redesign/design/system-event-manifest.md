@@ -792,11 +792,11 @@ style nullability. No free-form `object` without a schema.
 
 Static, per component file, no build step beyond the validator:
 
-1. **Emitted ⊆ declared**: every literal event name at a dispatch
+1. **Emitted is-subset-of declared**: every literal event name at a dispatch
    site (`new CustomEvent("bz-...")` or the one shared dispatch
    helper) exists in the manifest with this component in
    `emitters`.
-2. **Declared ⊆ emitted**: every manifest entry listing this
+2. **Declared is-subset-of emitted**: every manifest entry listing this
    component has at least one literal dispatch site in its file.
    A declared-but-unemitted event is drift, not headroom.
 3. **Literal only**: template literals, concatenation, variables,

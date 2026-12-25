@@ -137,7 +137,7 @@ a pair above is a host defect; components never re-derive a text colour
 from a background at runtime.
 
 Sale-area budget check: a discount tag is at most about 72×24px
-(1,728px²). Four fully visible cards on a 390×844 viewport contribute
+(1,728px^2). Four fully visible cards on a 390×844 viewport contribute
 about 2.1% sale-coloured area; the soft tint is the only sale fill on
 the card, so the 5% ceiling holds with headroom for one count badge.
 
@@ -266,7 +266,7 @@ seller + variant + fulfilment node; components never decrement or pool.
 | State | Chip copy | Pair | Where |
 |---|---|---|---|
 | in stock, count above threshold | no chip (silent) | — | card; detail may show plain text |
-| low stock, exact count ≤ threshold (default 5, category policy 1–10) | `Only {n} left` | warning-soft | card, detail, cart line |
+| low stock, exact count <= threshold (default 5, category policy 1–10) | `Only {n} left` | warning-soft | card, detail, cart line |
 | out of stock | `Out of stock` | danger-soft | everywhere; CTA disabled with reason |
 | preorder / backorder / made-to-order | `{state} · ships {date}` + money-timing line | neutral-soft | detail, cart line |
 | discontinued | `Discontinued` | neutral-soft | detail, wishlist |
@@ -404,7 +404,7 @@ post-purchase credit, never subtracted today and never a chip on a card.
 
 - **Defined window:** first listed within the last **14 days**.
   Host supplies `listed-at` and `server-now` (absolute, offset-bearing);
-  age = server-now − listed-at; renders only when `0 ≤ age ≤ 14 days`.
+  age = server-now − listed-at; renders only when `0 <= age <= 14 days`.
   Either timestamp absent, age negative, or window passed: no chip.
   The component never reads the client clock to invent freshness.
 - The window is anchored to first listing only. Edits, restocks, price
@@ -615,7 +615,7 @@ One motion, shared by header, bottom nav and compare tray.
 - Trigger: count increases versus the previously rendered value, the
   document is visible, and the increase was not the initial render.
   Decrease, same value, dot appearance, and first paint never pop.
-- Animation: `transform: scale(1) → scale(1.18) → scale(1)`, 240ms,
+- Animation: `transform: scale(1) -> scale(1.18) -> scale(1)`, 240ms,
   ease-out, transform only. Within the UI scale guardrail (0.95–1.2);
   no bounce, overshoot, pulse loop or colour flash.
 - Interface: the component patches the badge text in place, then adds

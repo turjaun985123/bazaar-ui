@@ -1,0 +1,3158 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-otp-input",
+  "slug": "otp-input",
+  "name": {
+    "en": "One-time code (OTP) input",
+    "bn": "কোড প্রবেশ"
+  },
+  "group": "forms",
+  "order": 20,
+  "specFamily": "otp-verification",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "otp-input.js",
+  "spec": "docs/redesign/design/component-otp-verification.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Risk-based one-time-code entry for closed purposes only.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Digit boxes with paste/autofill distribution and digit folding. Purpose and length are required with no defaults; cooldown, expiry and attempts are host facts from server instants and host counting. The Class D code is memory-only, never reflected or logged; change carries length only. Verification panel is deferred, so send/confirm-destination composition stays host-side.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "verification code",
+      "one-time code",
+      "sign-in code"
+    ],
+    "bn": [
+      "যাচাই কোড"
+    ],
+    "banglish": [
+      "otp code",
+      "verification code"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "purpose",
+      "type": "enum",
+      "role": "config",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "phone-login",
+        "checkout-step-up",
+        "guest-order-access",
+        "sensitive-change",
+        "payout-change"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Closed risk-based purpose. Absent or invalid renders unavailable with no boxes or controls; never used for browsing, cart, or normal guest COD checkout.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "phone-login",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "length",
+      "type": "integer",
+      "role": "config",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 4,
+        "max": 8
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Required code length, 4 to 8. No default; absent or invalid renders unavailable with no boxes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "6",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Verification code",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible label; default catalog string.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Verification code",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Optional hint line; sender clause renders only from sender-label when no hint is given.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Form field name; form value is the complete code only, empty while incomplete.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "code",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boxes disabled and removed from tab order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Digits preserved, not editable, still focusable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "masked",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Disc display with eye toggle; reveal auto-remasks after 10 seconds and on group blur. Default visible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "auto-submit",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host opt-in last-digit submit for phone-login, checkout-step-up, guest-order-access only; ignored for sensitive-change and payout-change. Verify button stays visible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-code",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "otp_incomplete",
+        "otp_wrong",
+        "otp_superseded",
+        "otp_expired",
+        "otp_locked",
+        "otp_rate_limited",
+        "otp_send_failed",
+        "otp_channel_unavailable",
+        "otp_destination_invalid",
+        "otp_ambiguous_paste",
+        "otp_paste_too_long",
+        "unknown_check_failed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-fed structured error; distinct failures stay distinct. Superseded and expired clear digits; wrong preserves them.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "otp_wrong",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "awaiting-code",
+        "rationale": null
+      },
+      "enumValues": [
+        "awaiting-code",
+        "verifying",
+        "success",
+        "expired",
+        "locked",
+        "unavailable"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled journey status. Component never declares success, unlocks, or decrements attempts; invalid renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "awaiting-code",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "destination-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-masked destination display label, rendered verbatim bidi-isolated; never in any event payload. Raw number never received.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "channel",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "sms",
+        "voice",
+        "email"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Channel word; absent omits the clause, never inferred.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "sms",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sender-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Masking sender ID for the hint clause; absent renders no sender claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reason-code",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "high-value",
+        "new-device",
+        "unusual-activity",
+        "sensitive-action",
+        "host-policy"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed step-up reason; absent renders no reason sentence; host-policy renders none by design.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "high-value",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sent-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host send-confirmation instant with offset; gates the sent tense. Absent makes no sent claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2026-12-25T01:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "expires-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host expiry instant with offset; expiry line and expired derivation come only from this instant. No duration is hard-coded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "resend-available-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host cooldown instant with offset; wait text derives only from it, never from mount or click.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "server-now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Server clock anchor with offset for countdown correction via monotonic elapsed time.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "attempts-remaining",
+      "type": "integer",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-counted attempts remaining; component never decrements. Line renders only with attempts-max after a judged attempt.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "attempts-max",
+      "type": "integer",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host attempt budget maximum; both attempt values required for the line.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "attempts-consequence",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host asserts a wait follows the last attempt; only then that consequence sentence renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sends-remaining",
+      "type": "integer",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host sends remaining; 0 replaces resend with the factual exhausted line, current code stays enterable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locked-until",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host lockout unlock instant with offset, rendered in Asia/Dhaka.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "retry-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host rate-limit retry instant with offset for otp_rate_limited copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "resend-pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-fed pending after a resend tap; old code stays enterable until host confirms the new send.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Heading level; none renders a plain container.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla unreviewed falls back labelled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit system for prose counts; code, destination and countdown always Latin.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "purpose",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "purpose",
+      "enumValues": [
+        "phone-login",
+        "checkout-step-up",
+        "guest-order-access",
+        "sensitive-change",
+        "payout-change"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed risk-based purpose. Absent or invalid renders unavailable with no boxes or controls; never used for browsing, cart, or normal guest COD checkout.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "length",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "length",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required code length, 4 to 8. No default; absent or invalid renders unavailable with no boxes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Verification code",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible label; default catalog string.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Optional hint line; sender clause renders only from sender-label when no hint is given.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Form field name; form value is the complete code only, empty while incomplete.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Boxes disabled and removed from tab order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "readonly",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digits preserved, not editable, still focusable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "masked",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "masked",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disc display with eye toggle; reveal auto-remasks after 10 seconds and on group blur. Default visible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "autoSubmit",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "auto-submit",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host opt-in last-digit submit for phone-login, checkout-step-up, guest-order-access only; ignored for sensitive-change and payout-change. Verify button stays visible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorCode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "error-code",
+      "enumValues": [
+        "otp_incomplete",
+        "otp_wrong",
+        "otp_superseded",
+        "otp_expired",
+        "otp_locked",
+        "otp_rate_limited",
+        "otp_send_failed",
+        "otp_channel_unavailable",
+        "otp_destination_invalid",
+        "otp_ambiguous_paste",
+        "otp_paste_too_long",
+        "unknown_check_failed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-fed structured error; distinct failures stay distinct. Superseded and expired clear digits; wrong preserves them.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "status",
+      "enumValues": [
+        "awaiting-code",
+        "verifying",
+        "success",
+        "expired",
+        "locked",
+        "unavailable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "awaiting-code",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled journey status. Component never declares success, unlocks, or decrements attempts; invalid renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "destinationLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "destination-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-masked destination display label, rendered verbatim bidi-isolated; never in any event payload. Raw number never received.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "channel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "channel",
+      "enumValues": [
+        "sms",
+        "voice",
+        "email"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Channel word; absent omits the clause, never inferred.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "senderLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sender-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Masking sender ID for the hint clause; absent renders no sender claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "reasonCode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "reason-code",
+      "enumValues": [
+        "high-value",
+        "new-device",
+        "unusual-activity",
+        "sensitive-action",
+        "host-policy"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed step-up reason; absent renders no reason sentence; host-policy renders none by design.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sentAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "sent-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host send-confirmation instant with offset; gates the sent tense. Absent makes no sent claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "expiresAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "expires-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host expiry instant with offset; expiry line and expired derivation come only from this instant. No duration is hard-coded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "resendAvailableAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "resend-available-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host cooldown instant with offset; wait text derives only from it, never from mount or click.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "serverNow",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "server-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Server clock anchor with offset for countdown correction via monotonic elapsed time.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "attemptsRemaining",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "attempts-remaining",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-counted attempts remaining; component never decrements. Line renders only with attempts-max after a judged attempt.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "attemptsMax",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "attempts-max",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host attempt budget maximum; both attempt values required for the line.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "attemptsConsequence",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "attempts-consequence",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host asserts a wait follows the last attempt; only then that consequence sentence renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sendsRemaining",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "sends-remaining",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host sends remaining; 0 replaces resend with the factual exhausted line, current code stays enterable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "lockedUntil",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "locked-until",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host lockout unlock instant with offset, rendered in Asia/Dhaka.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "retryAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "retry-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host rate-limit retry instant with offset for otp_rate_limited copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "resendPending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "resend-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-fed pending after a resend tap; old code stays enterable until host confirms the new send.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading level; none renders a plain container.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla unreviewed falls back labelled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system for prose counts; code, destination and countdown always Latin.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Partial catalog override merged per key; placeholder-mismatched or empty never-share overrides rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorParams",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Named parameters for the error template (for example retryAt instant). Never contains the code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "clear",
+      "description": {
+        "en": "Empties boxes; focuses first box only when the group had focus. Write-only: no code is returned.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "focus",
+      "description": {
+        "en": "Focuses first empty box, or last box when complete.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "recovery",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host recovery actions in unavailable, locked, exhausted or success states.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions follow component controls in tab order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "support",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host support link line under the resend row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Follows resend controls in tab order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-otp-change",
+      "description": {
+        "en": "Length-only change; never digits, never the code. Safe to log.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-otp-complete"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "filledLength",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Digits currently entered.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "length",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Required code length.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "complete",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Whether every box is filled.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-otp-complete",
+      "description": {
+        "en": "Complete code once per incomplete-to-complete transition. Never-log: Class D; hosts must not log, persist, analyse, or place it in a URL. Showcase readout redacts it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-otp-change"
+        ],
+        "before": [
+          "bz-verification-submit"
+        ]
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "code",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Complete code, emitted once per completion. Never log.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-verification-submit",
+      "description": {
+        "en": "Explicit verify or permitted auto-submit, once per submission; duplicates suppressed. Never-log Class D code. Auto-submit never fires for sensitive-change or payout-change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-otp-change",
+          "bz-otp-complete"
+        ],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "purpose",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "phone-login",
+            "checkout-step-up",
+            "guest-order-access",
+            "sensitive-change",
+            "payout-change"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed purpose.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Complete code. Never log.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-verification-resend-request",
+      "description": {
+        "en": "Resend intent; component starts no cooldown and claims no send until host feeds new instants. Cooling-down tap emits nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "purpose",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "phone-login",
+            "checkout-step-up",
+            "guest-order-access",
+            "sensitive-change",
+            "payout-change"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed purpose.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "channel",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "sms",
+            "voice",
+            "email",
+            null
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested channel or null when host supplied none.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Verification code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "digit",
+      "placeholders": [
+        "i",
+        "total"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Digit {i} of {total}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "entered",
+      "placeholders": [
+        "filled",
+        "length"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {filled} of {length} digits entered",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "unavailableH",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Verification is not available right now",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This check cannot be shown right now. Continue with one of the options provided by the shop, or try again later.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "bnFallback",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Bangla translation is in review; showing English.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hLogin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter your sign-in code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hStep",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: One extra check for this order",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hGuest",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Confirm it is you",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hSensitive",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Confirm this change",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hPayout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Confirm your payout change",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "pDest",
+      "placeholders": [
+        "length",
+        "destination",
+        "action"
+      ],
+      "description": {
+        "en": "Catalog template rendering: We sent a {length}-digit code to {destination}. {action}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "pNoDest",
+      "placeholders": [
+        "length",
+        "action"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Enter the {length}-digit code. {action}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "aLogin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter it to sign in.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "aStep",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter it to continue with this order.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "aGuest",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter it to make changes to this order.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "aSensitive",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter it to confirm this change.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "aPayout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter it to confirm where your payouts go.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "bySms",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: by SMS",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "byVoice",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: by voice call",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "byEmail",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: by email",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "sender",
+      "placeholders": [
+        "sender"
+      ],
+      "description": {
+        "en": "Catalog template rendering: The message comes from {sender}. It may take a minute to arrive.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rHigh",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Orders of this value need one extra check.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rDevice",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This device is new to your account, so we need one extra check.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rUnusual",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We need one extra check before continuing.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rSensitive",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This change affects your account security, so we need one extra check.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "neverShare",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Never share this code with anyone. We will never ask for it by phone, message, or email.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "verify",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Verify code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "verifySensitive",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Confirm change",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "verifyPayout",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Confirm payout change",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "verifying",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Verifying",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "enterAll",
+      "placeholders": [
+        "length"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Enter all {length} digits",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "resend",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Resend code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "resendWait",
+      "placeholders": [
+        "wait"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Resend available in {wait}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "resendReady",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: You can request a new code now.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "sendsOut",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: No more codes can be sent to this number right now.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "newCode",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: A new code was sent. Earlier codes no longer work.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "expiresAt",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Code expires at {time}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "expiresIn",
+      "placeholders": [
+        "wait"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Code expires in {wait}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "attempts",
+      "placeholders": [
+        "remaining",
+        "max"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {remaining} of {max} attempts left",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "attempt1",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 1 attempt left.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "attempt1Wait",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 1 attempt left. After that, you will need to wait before trying again.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "show",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Show code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hide",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Hide code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "successH",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Verified",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "success",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your code was accepted.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eIncomplete",
+      "placeholders": [
+        "length"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Enter all {length} digits of the code.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eWrong",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That code does not match. Check the newest message and try again.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eSuperseded",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That is an older code. Enter the code from the newest message.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eExpired",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That code has expired. Request a new code.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eLockedAt",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Too many incorrect codes. Try again after {time}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eLocked",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Too many incorrect codes. Use one of the options below to continue.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eRateAt",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Too many codes requested. Try again after {time}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eRate",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Too many codes requested. Wait a while before requesting another.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eSendFailed",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We could not send the code. Check the number and try again.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eChannel",
+      "placeholders": [
+        "channel"
+      ],
+      "description": {
+        "en": "Catalog template rendering: We cannot send by {channel} right now.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eDest",
+      "placeholders": [
+        "channel"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Codes cannot be sent to this number. Use a mobile number that can receive {channel}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eAmbiguous",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That paste contains more than one possible code. Type the code or paste only the code.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eTooLong",
+      "placeholders": [
+        "length"
+      ],
+      "description": {
+        "en": "Catalog template rendering: That looks longer than a {length}-digit code. Paste only the code.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "eUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We could not check the code just now. Your code is still entered; try verifying again.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "expiredSay",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That code has expired. Request a new code.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "successSay",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Verified.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "otp_incomplete",
+      "consequence": {
+        "en": "Focus first empty box; no submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_wrong",
+      "consequence": {
+        "en": "Digits preserved for typo fix; attempts line from host data.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_superseded",
+      "consequence": {
+        "en": "Digits cleared; enter newest code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_expired",
+      "consequence": {
+        "en": "Boxes cleared and disabled; resend promoted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_locked",
+      "consequence": {
+        "en": "Boxes cleared and disabled; host recovery only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_rate_limited",
+      "consequence": {
+        "en": "Wait from host retry instant.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_send_failed",
+      "consequence": {
+        "en": "Retry send or change destination; no boxes claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_channel_unavailable",
+      "consequence": {
+        "en": "Warning; host alternative channel.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_destination_invalid",
+      "consequence": {
+        "en": "Change destination; no send claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_ambiguous_paste",
+      "consequence": {
+        "en": "Boxes untouched.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "otp_paste_too_long",
+      "consequence": {
+        "en": "Boxes untouched.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "unknown_check_failed",
+      "consequence": {
+        "en": "Warning, digits preserved, no attempt consumed in UI; never rendered as wrong code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Box and panel fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled box fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Verifying box fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Heading, purpose, digits",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Hint, meta, never-share",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Divider, disabled border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Resting box border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Filled/focused border, caret, verify fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Filled box fill, disabled verify fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Heading icon, link text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Verify label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success",
+      "role": {
+        "en": "Success icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Warning and near-expiry text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Invalid box border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Invalid box fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-info-text",
+      "role": {
+        "en": "Info icon and text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Box and verify radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Panel radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "State paint",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Message entry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "State paint easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Message entry easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Text stack with Bangla faces appended",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-base",
+      "role": {
+        "en": "Spacing and stacking token aliased in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "shield-check",
+      "usage": {
+        "en": "Purpose heading, decorative beside heading text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "lock",
+      "usage": {
+        "en": "Never-share line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Near-expiry line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "refresh",
+      "usage": {
+        "en": "Resend control, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "eye",
+      "usage": {
+        "en": "Show masked code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "eye-off",
+      "usage": {
+        "en": "Hide revealed code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Success state",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error message rows",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Warning rows and last attempt",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Reason sentence and unavailable state",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Fallback for an unknown icon key; never a state carrier",
+        "bn": "আইকন।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Awaiting code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "otp-input-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "No purpose or length",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "otp-input-unavailable",
+      "presetId": "unavailable"
+    },
+    {
+      "id": "wrong-code",
+      "label": {
+        "en": "Wrong code, digits preserved",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "otp-input-wrong-code",
+      "presetId": "wrong-code"
+    },
+    {
+      "id": "expired",
+      "label": {
+        "en": "Expired by host instant",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "otp-input-expired",
+      "presetId": "expired"
+    },
+    {
+      "id": "locked",
+      "label": {
+        "en": "Locked by host",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "otp-input-locked",
+      "presetId": "locked"
+    },
+    {
+      "id": "cooldown",
+      "label": {
+        "en": "Resend cooling down",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "otp-input-cooldown",
+      "presetId": "cooldown"
+    },
+    {
+      "id": "masked",
+      "label": {
+        "en": "Masked sensitive entry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "otp-input-masked",
+      "presetId": "masked"
+    },
+    {
+      "id": "success",
+      "label": {
+        "en": "Verified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "otp-input-success",
+      "presetId": "success"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right-to-left layout",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "otp-input-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Awaiting code",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "No purpose or length",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "wrong-code",
+      "label": {
+        "en": "Wrong code, digits preserved",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-wrong-code",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "expired",
+      "label": {
+        "en": "Expired by host instant",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-expired",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "locked",
+      "label": {
+        "en": "Locked by host",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-locked",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "cooldown",
+      "label": {
+        "en": "Resend cooling down",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-cooldown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "masked",
+      "label": {
+        "en": "Masked sensitive entry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-masked",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "success",
+      "label": {
+        "en": "Verified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "otp-input-success",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "purpose",
+        "value": "phone-login"
+      },
+      {
+        "name": "length",
+        "value": "6"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "type-code",
+      "presetId": "typical",
+      "action": "type",
+      "target": "boxes",
+      "expectEvent": "bz-otp-change",
+      "expectDetailKeys": [
+        "filledLength",
+        "length",
+        "complete"
+      ]
+    },
+    {
+      "id": "complete-code",
+      "presetId": "typical",
+      "action": "type",
+      "target": "boxes",
+      "expectEvent": "bz-otp-complete",
+      "expectDetailKeys": [
+        "code"
+      ]
+    },
+    {
+      "id": "verify-code",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "verify",
+      "expectEvent": "bz-verification-submit",
+      "expectDetailKeys": [
+        "purpose",
+        "code"
+      ]
+    },
+    {
+      "id": "resend-code",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "resend",
+      "expectEvent": "bz-verification-resend-request",
+      "expectDetailKeys": [
+        "purpose",
+        "channel"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "risk-based-only",
+      "rule": {
+        "en": "Render only for a closed purpose after a host risk signal; never for browsing, cart, or normal guest COD checkout.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "otp-input-typical",
+      "dontScenarioId": "otp-input-unavailable",
+      "consequence": {
+        "en": "A panel that cannot say why it is asking must not ask.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "never-log-code",
+      "rule": {
+        "en": "Never log, persist, analyse, reflect, or place the code in a URL; redact complete/submit readouts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "otp-input-typical",
+      "dontScenarioId": "otp-input-code-logged",
+      "consequence": {
+        "en": "Logged codes leak Class D data and enable enumeration.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "host-instants",
+      "rule": {
+        "en": "Feed sent-at, expires-at, resend-available-at and server-now as server instants; never client-generated timestamps.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "otp-input-cooldown",
+      "dontScenarioId": "otp-input-client-cooldown",
+      "consequence": {
+        "en": "Client timestamps break cooldown honesty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Boxes render only with a closed purpose and required length 4-8.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "purpose",
+        "length"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Sent tense renders only after host sent-at confirmation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "sent-at",
+        "destination-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Cooldown wait derives only from resend-available-at; no mount or click timer.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "resend-available-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Expiry line and expired state derive only from expires-at.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "expires-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Attempts line renders only from host-counted remaining and max after a judged attempt; never decremented locally.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "attempts-remaining",
+        "attempts-max"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Never-share line always renders with boxes and cannot be emptied by strings override.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "purpose",
+        "length"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Auto-submit never fires for sensitive-change or payout-change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "purpose",
+        "auto-submit"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Real heading at host level; box group labelled by visible label, described by hint, message and entered count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "One roving tab stop at first empty box; arrows/Home/End physical LTR; Backspace/Delete rules; Enter submits only when complete.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Per-box Digit i of total; code never in any accessible name or announcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "Polite region for resend-ready, expiry, success; assertive only for host error on submit failure; countdown ticks never announced.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Boxes at least 44px inline and 56px block; eye toggle 44x44; link-buttons 44px hit height.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "No shake, no digit pop; reduced motion cuts state paint and message entry to instant end states.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas/CanvasText boxes, filled and invalid by 2px border plus words, Highlight focus, GrayText disabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Box row dir=ltr always; surrounding text uses logical properties; refresh and lock never flip.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog is draft and unreviewed (BN_REVIEWED=false); bn locale renders labelled English fallback until native-speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed strings through the strings property.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "bz-verification-panel is deferred; confirm-destination, send, voice-switch and trust-device composition are host-side in this revision.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Host composes those beats and feeds purpose, status and instants to this component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Shadow DOM is not a privacy boundary; host code with DOM access can read box values. Class D handling is a contract, not isolation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (apply ruling R-02). Measured size 44454 bytes raw, 14321 gzip bytes exceeds the tier m target; per R-01 tiers are targets, caps re-ratified from the measured corpus. No golfing used.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-address-form",
+    "bz-coupon-box",
+    "bz-cart-drawer"
+  ],
+  "preview": {
+    "schematic": "form-fields",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 400,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "legacyNames": {
+    "attributes": {
+      "value": null
+    },
+    "events": {},
+    "category": null
+  }
+}

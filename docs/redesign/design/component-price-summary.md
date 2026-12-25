@@ -839,9 +839,9 @@ re-renders synchronously from current data, patching in place.
 
 ### 12.4 Reconciliation (normative arithmetic)
 
-Known sum = Σ parcel items subtotals + Σ exact delivery amounts
-(free/pickup-with-reason contribute 0 and are known) − Σ applied
-discount realised amounts + Σ exact fees + tax row when `added`.
+Known sum = sum parcel items subtotals + sum exact delivery amounts
+(free/pickup-with-reason contribute 0 and are known) − sum applied
+discount realised amounts + sum exact fees + tax row when `added`.
 Pending/range rows and pending-amount discounts contribute nothing
 and mark incompleteness. Known sum must equal `total-poisha` to the
 poisha, in complete and incomplete states alike. Split check and
@@ -1014,10 +1014,10 @@ gates recorded per release.
   Partial advance without `advance-refund-terms`: split block errors,
   ledger figures still render. Multi-parcel dues not summing to
   combined due: split block errors.
-- **A4 Split arithmetic.** Complete state with pay-now + due ≠ total
+- **A4 Split arithmetic.** Complete state with pay-now + due != total
   by 1 poisha: full error state, zero figures in DOM text. Equal:
   renders.
-- **A5 Reconciliation.** Known rows summing to total ± 1 poisha:
+- **A5 Reconciliation.** Known rows summing to total +/- 1 poisha:
   error state, no figures. Exact sum with pending rows excluded:
   renders incomplete. Included-tax amount present: excluded from
   sum, caption form only.

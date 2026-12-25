@@ -779,7 +779,7 @@ Where each role lands, so appliers do not re-decide per component.
 
 ## 13. Showcase type specimen spec
 
-Route: Foundations → Typography (Phase 1 showcase IA). The specimen
+Route: Foundations -> Typography (Phase 1 showcase IA). The specimen
 is documentation that must itself obey every law in section 0 — no
 webfont to make Bangla look better than a buyer's phone, no emoji,
 system stack only.

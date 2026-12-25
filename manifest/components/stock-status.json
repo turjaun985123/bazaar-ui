@@ -1,0 +1,4071 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-stock-status",
+  "slug": "stock-status",
+  "name": {
+    "en": "Stock Status",
+    "bn": "মজুত অবস্থা"
+  },
+  "group": "product",
+  "order": 40,
+  "specFamily": "stock-status",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "stock-status.js",
+  "spec": "docs/redesign/design/component-stock-status.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "The one honest stock statement: exact count or silence.",
+      "bn": "সৎ মজুত বিবৃতি; সঠিক সংখ্যা অথবা নীরবতা।"
+    },
+    "body": {
+      "en": "Derives low stock, freshness and state precedence from host data only. Unknown is the default, stale claims are qualified and never chip on a card, expired claims downgrade to unknown with the count suppressed, cart is not reservation without a host hold record, and recovery content is state-gated. Presentational: no events, no fetch, no client clock.",
+      "bn": "হোস্টের তথ্য থেকেই অবস্থা নির্ধারণ হয়; অজানা অবস্থাই ডিফল্ট।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "stock",
+      "availability",
+      "low stock",
+      "preorder",
+      "out of stock"
+    ],
+    "bn": [
+      "মজুত",
+      "স্টক"
+    ],
+    "banglish": [
+      "stock",
+      "mojud"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "context",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "detail",
+        "rationale": {
+          "en": "Detail discloses most; a forgotten context gets the honest statement, not the silent chip.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "enumValues": [
+        "card",
+        "detail",
+        "cart"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Density context; absent or invalid renders detail. Facts do not change with context, only completeness.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "detail",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host fulfilment mode, closed vocabulary. Absent or invalid derives unknown, never in-stock.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "in-stock",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact host available-to-promise count for one seller, variant and node, or remaining allocation slots with count-kind allocation. Absent withholds the count; invalid is treated as withheld with dataQuality count-invalid, never rendered as 0.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "count-kind",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "available",
+        "rationale": {
+          "en": "Grammar default about meaning, not a data default about quantity.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "enumValues": [
+        "available",
+        "allocation"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "What count means. Allocation with in-stock or out-of-stock suppresses the count with dataQuality count-kind-conflict.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "available",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "checked-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing instant the host checked stock. Absent, offset-free or invalid makes freshness unprovable and downgrades perishable claims to unknown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T11:40:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "server-now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host server instant freshness is judged against; the component reads no client clock. Host updates it at least every 60 seconds while visible.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T12:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "low-stock-threshold",
+      "type": "int",
+      "role": "policy",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": "5",
+        "rationale": {
+          "en": "Ratified category policy default; it only derives an only-left label from an exact host count and asserts no stock fact.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 10
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Exact count at or below this derives low stock, boundary inclusive. Stated but invalid disables low derivation with dataQuality threshold-invalid instead of silently substituting 5. Policy must be uniform per category, never tuned per item.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "5",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "scope-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host scope line naming seller, variant and node. Rendered verbatim in detail and cart; omission is a validator flag, never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Sold by Demo Seller, ships from Dhaka",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "seller-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Seller identity for host correlation only; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "seller-demo",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Variant identity for host correlation only; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "size-m",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "entity-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offer identity for host correlation only; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "offer-demo-1",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "ships-at",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Ships or expected date for orderable modes: plain calendar date or offset datetime, rendered absolute in Asia/Dhaka. Absent renders shipping date not stated; past derives unknown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2027-01-12",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "money-timing-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host money-timing words for orderable modes, timing only, never amounts. Absent renders the not-stated row with dataQuality money-timing-missing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Pay on delivery",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "slip-rights-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host slip and cancellation rights for orderable modes. Absent renders the not-stated row with dataQuality slip-rights-missing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cancel free if the date slips",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "threshold-basis-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host threshold-basis disclosure, rendered verbatim when supplied.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Low-stock label shown at 5 or fewer for footwear",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cart-quantity",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host cart quantity for this line, cart context only. Above the exact count renders the both-numbers insufficient statement; the cart quantity is never clamped.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host count recorded when the line was added, for the was/now row. Absent or equal renders no row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "5",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-mode",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host mode recorded when the line was added, for the was/now row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "in-stock",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hold-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "none",
+        "rationale": {
+          "en": "Claim-free state; cart alone holds nothing.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "enumValues": [
+        "none",
+        "held"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host hold record state. Held renders a reservation claim only with a valid future hold-expires-at on a sellable cart line.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "none",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hold-expires-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Absolute hold expiry, offset datetime. Absent, invalid or unprovable renders no reservation claim with dataQuality hold-incomplete; expired renders the reservation-ended row in cart.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T12:30:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hold-scope-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host hold scope words, rendered verbatim under a valid hold.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Held for this order",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-confirmation",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Presence-only. Cart plain satisfiable in-stock renders the confirmation only when set; default cart behaviour is exception-first.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; bn without host strings renders labelled English fallback (BN_REVIEWED=false).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system for prose counts and dates when explicitly beng; counts stay lakh-grouped, never compact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; the component has no animation or transition in any state, so end states are identical.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence via alias block (R-02: host tokens on ancestors win over the theme attribute).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-bn-fallback",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the bnFallback template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bangla translation is in review; showing English.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "bnFallback",
+      "legacyName": null
+    },
+    {
+      "name": "label-in-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the inStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "In stock",
+      "invalidBehaviour": "ignore",
+      "stringKey": "inStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-in-stock-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the inStockCount template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{n} in stock",
+      "invalidBehaviour": "ignore",
+      "stringKey": "inStockCount",
+      "legacyName": null
+    },
+    {
+      "name": "label-only-left",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the onlyLeft template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {n} left",
+      "invalidBehaviour": "ignore",
+      "stringKey": "onlyLeft",
+      "legacyName": null
+    },
+    {
+      "name": "label-only-one-left",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the onlyOneLeft template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only 1 left",
+      "invalidBehaviour": "ignore",
+      "stringKey": "onlyOneLeft",
+      "legacyName": null
+    },
+    {
+      "name": "label-preorder",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the preorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Preorder",
+      "invalidBehaviour": "ignore",
+      "stringKey": "preorder",
+      "legacyName": null
+    },
+    {
+      "name": "label-backorder",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the backorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Backorder",
+      "invalidBehaviour": "ignore",
+      "stringKey": "backorder",
+      "legacyName": null
+    },
+    {
+      "name": "label-made-to-order",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the madeToOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Made to order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "madeToOrder",
+      "legacyName": null
+    },
+    {
+      "name": "label-preorder-ships",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the preorderShips template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Preorder · ships {date}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "preorderShips",
+      "legacyName": null
+    },
+    {
+      "name": "label-backorder-expected",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the backorderExpected template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Backorder · expected {date}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "backorderExpected",
+      "legacyName": null
+    },
+    {
+      "name": "label-made-to-order-ships",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the madeToOrderShips template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Made to order · ships {date}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "madeToOrderShips",
+      "legacyName": null
+    },
+    {
+      "name": "label-allocation-low",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the allocationLow template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {n} {mode} slots left",
+      "invalidBehaviour": "ignore",
+      "stringKey": "allocationLow",
+      "legacyName": null
+    },
+    {
+      "name": "label-allocation-low-one",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the allocationLowOne template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only 1 {mode} slot left",
+      "invalidBehaviour": "ignore",
+      "stringKey": "allocationLowOne",
+      "legacyName": null
+    },
+    {
+      "name": "label-allocation-full",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the allocationFull template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{mode} allocation full",
+      "invalidBehaviour": "ignore",
+      "stringKey": "allocationFull",
+      "legacyName": null
+    },
+    {
+      "name": "label-out-of-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the outOfStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Out of stock",
+      "invalidBehaviour": "ignore",
+      "stringKey": "outOfStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-discontinued",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the discontinued template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Discontinued",
+      "invalidBehaviour": "ignore",
+      "stringKey": "discontinued",
+      "legacyName": null
+    },
+    {
+      "name": "label-discontinued-note",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the discontinuedNote template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "This seller will not restock this item",
+      "invalidBehaviour": "ignore",
+      "stringKey": "discontinuedNote",
+      "legacyName": null
+    },
+    {
+      "name": "label-unknown",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the unknown template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Stock not confirmed",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unknown",
+      "legacyName": null
+    },
+    {
+      "name": "label-unknown-note",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the unknownNote template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "The seller has not confirmed stock for this item",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unknownNote",
+      "legacyName": null
+    },
+    {
+      "name": "label-checked-at",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the checkedAt template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Checked {time}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "checkedAt",
+      "legacyName": null
+    },
+    {
+      "name": "label-threshold-basis",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the thresholdBasis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Low-stock label shown at {threshold} or fewer",
+      "invalidBehaviour": "ignore",
+      "stringKey": "thresholdBasis",
+      "legacyName": null
+    },
+    {
+      "name": "label-shipping-not-stated",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the shippingNotStated template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Shipping date not stated",
+      "invalidBehaviour": "ignore",
+      "stringKey": "shippingNotStated",
+      "legacyName": null
+    },
+    {
+      "name": "label-money-not-stated",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the moneyNotStated template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Payment timing not stated — check before ordering",
+      "invalidBehaviour": "ignore",
+      "stringKey": "moneyNotStated",
+      "legacyName": null
+    },
+    {
+      "name": "label-slip-not-stated",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the slipNotStated template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Cancellation terms if the date slips are not stated — check before ordering",
+      "invalidBehaviour": "ignore",
+      "stringKey": "slipNotStated",
+      "legacyName": null
+    },
+    {
+      "name": "label-reserved-until",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the reservedUntil template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Reserved for you until {time}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "reservedUntil",
+      "legacyName": null
+    },
+    {
+      "name": "label-reservation-ended",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the reservationEnded template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Your reservation ended at {time}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "reservationEnded",
+      "legacyName": null
+    },
+    {
+      "name": "label-cart-not-reserved",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the cartNotReserved template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Items in your cart are not reserved until your order is confirmed",
+      "invalidBehaviour": "ignore",
+      "stringKey": "cartNotReserved",
+      "legacyName": null
+    },
+    {
+      "name": "label-insufficient",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the insufficient template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only {n} left — your cart has {m}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "insufficient",
+      "legacyName": null
+    },
+    {
+      "name": "label-insufficient-one",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the insufficientOne template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only 1 left — your cart has {m}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "insufficientOne",
+      "legacyName": null
+    },
+    {
+      "name": "label-was-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the wasCount template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Was {previous} when you added it · now {now}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "wasCount",
+      "legacyName": null
+    },
+    {
+      "name": "label-was-mode",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the wasMode template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Was {previous} when you added it · now {now}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "wasMode",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-scope",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ariaScope template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{scope}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ariaScope",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-basis",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ariaBasis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Low-stock label shown at {threshold} or fewer",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ariaBasis",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-basis-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ariaBasisLabel template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{basis}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ariaBasisLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-checked",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ariaChecked template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Checked {time}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ariaChecked",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-money",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ariaMoney template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{money}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ariaMoney",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-slip",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the ariaSlip template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{slip}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "ariaSlip",
+      "legacyName": null
+    },
+    {
+      "name": "label-aria-hold-scope",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{scope}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string ariaHoldScope; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "ariaHoldScope",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "context",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "context",
+      "enumValues": [
+        "card",
+        "detail",
+        "cart"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "detail",
+        "rationale": {
+          "en": "Detail discloses most; a forgotten context gets the honest statement, not the silent chip.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Density context; absent or invalid renders detail. Facts do not change with context, only completeness.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "mode",
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host fulfilment mode, closed vocabulary. Absent or invalid derives unknown, never in-stock.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "count",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact host available-to-promise count for one seller, variant and node, or remaining allocation slots with count-kind allocation. Absent withholds the count; invalid is treated as withheld with dataQuality count-invalid, never rendered as 0.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "countKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "count-kind",
+      "enumValues": [
+        "available",
+        "allocation"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "available",
+        "rationale": {
+          "en": "Grammar default about meaning, not a data default about quantity.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "What count means. Allocation with in-stock or out-of-stock suppresses the count with dataQuality count-kind-conflict.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "checkedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "checked-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing instant the host checked stock. Absent, offset-free or invalid makes freshness unprovable and downgrades perishable claims to unknown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "serverNow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "server-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host server instant freshness is judged against; the component reads no client clock. Host updates it at least every 60 seconds while visible.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "lowStockThreshold",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "low-stock-threshold",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": "5",
+        "rationale": {
+          "en": "Ratified category policy default; it only derives an only-left label from an exact host count and asserts no stock fact.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact count at or below this derives low stock, boundary inclusive. Stated but invalid disables low derivation with dataQuality threshold-invalid instead of silently substituting 5. Policy must be uniform per category, never tuned per item.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "scopeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "scope-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host scope line naming seller, variant and node. Rendered verbatim in detail and cart; omission is a validator flag, never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "sellerId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "seller-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Seller identity for host correlation only; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Variant identity for host correlation only; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "entity-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offer identity for host correlation only; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "shipsAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "ships-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Ships or expected date for orderable modes: plain calendar date or offset datetime, rendered absolute in Asia/Dhaka. Absent renders shipping date not stated; past derives unknown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "moneyTimingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "money-timing-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host money-timing words for orderable modes, timing only, never amounts. Absent renders the not-stated row with dataQuality money-timing-missing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "slipRightsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "slip-rights-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host slip and cancellation rights for orderable modes. Absent renders the not-stated row with dataQuality slip-rights-missing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "thresholdBasisLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "threshold-basis-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host threshold-basis disclosure, rendered verbatim when supplied.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "cartQuantity",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "cart-quantity",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host cart quantity for this line, cart context only. Above the exact count renders the both-numbers insufficient statement; the cart quantity is never clamped.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "previousCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "previous-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host count recorded when the line was added, for the was/now row. Absent or equal renders no row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "previousMode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "previous-mode",
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host mode recorded when the line was added, for the was/now row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "holdState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "hold-state",
+      "enumValues": [
+        "none",
+        "held"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "none",
+        "rationale": {
+          "en": "Claim-free state; cart alone holds nothing.",
+          "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host hold record state. Held renders a reservation claim only with a valid future hold-expires-at on a sellable cart line.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "holdExpiresAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hold-expires-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Absolute hold expiry, offset datetime. Absent, invalid or unprovable renders no reservation claim with dataQuality hold-incomplete; expired renders the reservation-ended row in cart.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "holdScopeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hold-scope-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host hold scope words, rendered verbatim under a valid hold.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "showConfirmation",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "show-confirmation",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only. Cart plain satisfiable in-stock renders the confirmation only when set; default cart behaviour is exception-first.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; bn without host strings renders labelled English fallback (BN_REVIEWED=false).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system for prose counts and dates when explicitly beng; counts stay lakh-grouped, never compact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; the component has no animation or transition in any state, so end states are identical.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence via alias block (R-02: host tokens on ancestors win over the theme attribute).",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "labelBnFallback",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-bn-fallback",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the bnFallback template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-in-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the inStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInStockCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-in-stock-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the inStockCount template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOnlyLeft",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-only-left",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the onlyLeft template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOnlyOneLeft",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-only-one-left",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the onlyOneLeft template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPreorder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-preorder",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the preorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBackorder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-backorder",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the backorder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMadeToOrder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-made-to-order",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the madeToOrder template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPreorderShips",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-preorder-ships",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the preorderShips template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBackorderExpected",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-backorder-expected",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the backorderExpected template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMadeToOrderShips",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-made-to-order-ships",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the madeToOrderShips template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAllocationLow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-allocation-low",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the allocationLow template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAllocationLowOne",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-allocation-low-one",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the allocationLowOne template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAllocationFull",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-allocation-full",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the allocationFull template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOutOfStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-out-of-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the outOfStock template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDiscontinued",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-discontinued",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the discontinued template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDiscontinuedNote",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-discontinued-note",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the discontinuedNote template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnknown",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unknown",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the unknown template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnknownNote",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unknown-note",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the unknownNote template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCheckedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-checked-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the checkedAt template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelThresholdBasis",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-threshold-basis",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the thresholdBasis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelShippingNotStated",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-shipping-not-stated",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the shippingNotStated template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelMoneyNotStated",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-money-not-stated",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the moneyNotStated template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSlipNotStated",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-slip-not-stated",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the slipNotStated template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelReservedUntil",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-reserved-until",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the reservedUntil template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelReservationEnded",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-reservation-ended",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the reservationEnded template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCartNotReserved",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-cart-not-reserved",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the cartNotReserved template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInsufficient",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-insufficient",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the insufficient template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelInsufficientOne",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-insufficient-one",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the insufficientOne template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWasCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-was-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the wasCount template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelWasMode",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-was-mode",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the wasMode template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAriaScope",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-scope",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ariaScope template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAriaBasis",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-basis",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ariaBasis template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAriaBasisLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-basis-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ariaBasisLabel template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAriaChecked",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-checked",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ariaChecked template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAriaMoney",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-money",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ariaMoney template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAriaSlip",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-slip",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the ariaSlip template; placeholder set must match exactly or it is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string catalog, flat or nested by locale; placeholder sets must match the built-in templates exactly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "derivedState",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "in-stock",
+        "low-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "allocation-low",
+        "allocation-full",
+        "out-of-stock",
+        "discontinued",
+        "unknown",
+        "held",
+        "insufficient"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only derived state for host CTA gating and validator checks; setting it is ignored.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "isStale",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only stale qualification flag; stale claims carry the checked-at qualification and never render on a card.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "dataQuality",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "count-invalid",
+        "threshold-invalid",
+        "mode-count-conflict",
+        "count-kind-conflict",
+        "checked-at-in-future",
+        "money-timing-missing",
+        "slip-rights-missing",
+        "hold-incomplete"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only closed data-quality code or null, highest priority first; never rendered as buyer copy.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "labelAriaHoldScope",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-aria-hold-scope",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{scope}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string ariaHoldScope; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "recovery",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; recovery is host composition.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Host recovery content (other variants, other sellers, restock alert, similar items, in that order). Renders only for out-of-stock, allocation-full, unknown, insufficient and discontinued; content marked data-recovery-kind notify is suppressed under discontinued; never renders on a card or beside available stock.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted controls keep host semantics, join tab order after the statement and must be 44px targets.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "events": [],
+  "strings": [
+    {
+      "key": "bnFallback",
+      "placeholders": [],
+      "description": {
+        "en": "Template for bnFallback: Bangla translation is in review; showing English.",
+        "bn": "bnFallback টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "inStock",
+      "placeholders": [],
+      "description": {
+        "en": "Template for inStock: In stock",
+        "bn": "inStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "inStockCount",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for inStockCount: {n} in stock",
+        "bn": "inStockCount টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "onlyLeft",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for onlyLeft: Only {n} left",
+        "bn": "onlyLeft টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "onlyOneLeft",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for onlyOneLeft: Only 1 left",
+        "bn": "onlyOneLeft টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "preorder",
+      "placeholders": [],
+      "description": {
+        "en": "Template for preorder: Preorder",
+        "bn": "preorder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "backorder",
+      "placeholders": [],
+      "description": {
+        "en": "Template for backorder: Backorder",
+        "bn": "backorder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "madeToOrder",
+      "placeholders": [],
+      "description": {
+        "en": "Template for madeToOrder: Made to order",
+        "bn": "madeToOrder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "preorderShips",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for preorderShips: Preorder · ships {date}",
+        "bn": "preorderShips টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "backorderExpected",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for backorderExpected: Backorder · expected {date}",
+        "bn": "backorderExpected টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "madeToOrderShips",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for madeToOrderShips: Made to order · ships {date}",
+        "bn": "madeToOrderShips টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "allocationLow",
+      "placeholders": [
+        "mode",
+        "n"
+      ],
+      "description": {
+        "en": "Template for allocationLow: Only {n} {mode} slots left",
+        "bn": "allocationLow টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "allocationLowOne",
+      "placeholders": [
+        "n",
+        "mode"
+      ],
+      "description": {
+        "en": "Template for allocationLowOne: Only 1 {mode} slot left",
+        "bn": "allocationLowOne টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "allocationFull",
+      "placeholders": [
+        "mode"
+      ],
+      "description": {
+        "en": "Template for allocationFull: {mode} allocation full",
+        "bn": "allocationFull টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "outOfStock",
+      "placeholders": [],
+      "description": {
+        "en": "Template for outOfStock: Out of stock",
+        "bn": "outOfStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "discontinued",
+      "placeholders": [],
+      "description": {
+        "en": "Template for discontinued: Discontinued",
+        "bn": "discontinued টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "discontinuedNote",
+      "placeholders": [],
+      "description": {
+        "en": "Template for discontinuedNote: This seller will not restock this item",
+        "bn": "discontinuedNote টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unknown",
+      "placeholders": [],
+      "description": {
+        "en": "Template for unknown: Stock not confirmed",
+        "bn": "unknown টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unknownNote",
+      "placeholders": [],
+      "description": {
+        "en": "Template for unknownNote: The seller has not confirmed stock for this item",
+        "bn": "unknownNote টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "checkedAt",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for checkedAt: Checked {time}",
+        "bn": "checkedAt টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "thresholdBasis",
+      "placeholders": [
+        "threshold"
+      ],
+      "description": {
+        "en": "Template for thresholdBasis: Low-stock label shown at {threshold} or fewer",
+        "bn": "thresholdBasis টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "shippingNotStated",
+      "placeholders": [],
+      "description": {
+        "en": "Template for shippingNotStated: Shipping date not stated",
+        "bn": "shippingNotStated টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "moneyNotStated",
+      "placeholders": [],
+      "description": {
+        "en": "Template for moneyNotStated: Payment timing not stated — check before ordering",
+        "bn": "moneyNotStated টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "slipNotStated",
+      "placeholders": [],
+      "description": {
+        "en": "Template for slipNotStated: Cancellation terms if the date slips are not stated — check before ordering",
+        "bn": "slipNotStated টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reservedUntil",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for reservedUntil: Reserved for you until {time}",
+        "bn": "reservedUntil টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reservationEnded",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for reservationEnded: Your reservation ended at {time}",
+        "bn": "reservationEnded টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cartNotReserved",
+      "placeholders": [],
+      "description": {
+        "en": "Template for cartNotReserved: Items in your cart are not reserved until your order is confirmed",
+        "bn": "cartNotReserved টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "insufficient",
+      "placeholders": [
+        "m",
+        "n"
+      ],
+      "description": {
+        "en": "Template for insufficient: Only {n} left — your cart has {m}",
+        "bn": "insufficient টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "insufficientOne",
+      "placeholders": [
+        "n",
+        "m"
+      ],
+      "description": {
+        "en": "Template for insufficientOne: Only 1 left — your cart has {m}",
+        "bn": "insufficientOne টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wasCount",
+      "placeholders": [
+        "now",
+        "previous"
+      ],
+      "description": {
+        "en": "Template for wasCount: Was {previous} when you added it · now {now}",
+        "bn": "wasCount টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wasMode",
+      "placeholders": [
+        "now",
+        "previous"
+      ],
+      "description": {
+        "en": "Template for wasMode: Was {previous} when you added it · now {now}",
+        "bn": "wasMode টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaScope",
+      "placeholders": [
+        "scope"
+      ],
+      "description": {
+        "en": "Template for ariaScope: {scope}",
+        "bn": "ariaScope টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaBasis",
+      "placeholders": [
+        "threshold"
+      ],
+      "description": {
+        "en": "Template for ariaBasis: Low-stock label shown at {threshold} or fewer",
+        "bn": "ariaBasis টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaBasisLabel",
+      "placeholders": [
+        "basis"
+      ],
+      "description": {
+        "en": "Template for ariaBasisLabel: {basis}",
+        "bn": "ariaBasisLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaChecked",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for ariaChecked: Checked {time}",
+        "bn": "ariaChecked টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaMoney",
+      "placeholders": [
+        "money"
+      ],
+      "description": {
+        "en": "Template for ariaMoney: {money}",
+        "bn": "ariaMoney টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaSlip",
+      "placeholders": [
+        "slip"
+      ],
+      "description": {
+        "en": "Template for ariaSlip: {slip}",
+        "bn": "ariaSlip টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ariaHoldScope",
+      "placeholders": [
+        "scope"
+      ],
+      "description": {
+        "en": "Template for ariaHoldScope: {scope}",
+        "bn": "ariaHoldScope টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "count-invalid",
+      "consequence": {
+        "en": "Count treated as withheld; never rendered as 0, clamped or rounded.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "threshold-invalid",
+      "consequence": {
+        "en": "Low-stock derivation disabled for the instance; 5 is not silently substituted.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "mode-count-conflict",
+      "consequence": {
+        "en": "Out-of-stock with a positive count derives unknown; neither claim renders.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "count-kind-conflict",
+      "consequence": {
+        "en": "Allocation count with in-stock or out-of-stock is suppressed; mode word only.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "checked-at-in-future",
+      "consequence": {
+        "en": "Checked-at more than 5 minutes after server-now downgrades perishable claims to unknown.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "money-timing-missing",
+      "consequence": {
+        "en": "Orderable claim renders visibly incomplete with the payment-timing not-stated row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "slip-rights-missing",
+      "consequence": {
+        "en": "Orderable claim renders visibly incomplete with the cancellation-terms not-stated row.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "hold-incomplete",
+      "consequence": {
+        "en": "No reservation claim renders without a valid future absolute expiry on a sellable cart line.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-success-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-info-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-info-tint",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-font",
+      "role": "scale"
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": "scale"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "scale"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "scale"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "scale"
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "In-stock and held statements",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Low-stock and allocation-low statements",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Out-of-stock, allocation-full and insufficient statements",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Discontinued and unknown statements",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Preorder, backorder and made-to-order statements",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "in-stock",
+      "label": {
+        "en": "In stock, exact count stated",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-in-stock",
+      "presetId": "in-stock"
+    },
+    {
+      "id": "low-stock-fresh",
+      "label": {
+        "en": "Only 3 left, fresh",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-low-stock-fresh",
+      "presetId": "low-stock-fresh"
+    },
+    {
+      "id": "low-stock-stale",
+      "label": {
+        "en": "Only 3 left, stale and qualified",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "stock-status-low-stock-stale",
+      "presetId": "low-stock-stale"
+    },
+    {
+      "id": "expired-unknown",
+      "label": {
+        "en": "Expired low count downgraded to unknown",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "stock-status-expired-unknown",
+      "presetId": "expired-unknown"
+    },
+    {
+      "id": "preorder",
+      "label": {
+        "en": "Preorder with ships date, money timing, slip rights",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-preorder",
+      "presetId": "preorder"
+    },
+    {
+      "id": "allocation-low",
+      "label": {
+        "en": "Only 2 preorder slots left",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-allocation-low",
+      "presetId": "allocation-low"
+    },
+    {
+      "id": "allocation-full",
+      "label": {
+        "en": "Preorder allocation full",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "stock-status-allocation-full",
+      "presetId": "allocation-full"
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out of stock with recovery slot",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-out-of-stock",
+      "presetId": "out-of-stock"
+    },
+    {
+      "id": "discontinued",
+      "label": {
+        "en": "Discontinued, notify suppressed",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-discontinued",
+      "presetId": "discontinued"
+    },
+    {
+      "id": "unknown",
+      "label": {
+        "en": "Stock not confirmed",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "stock-status-unknown",
+      "presetId": "unknown"
+    },
+    {
+      "id": "held",
+      "label": {
+        "en": "Reserved until a stated absolute expiry",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-held",
+      "presetId": "held"
+    },
+    {
+      "id": "insufficient",
+      "label": {
+        "en": "Cart quantity above exact count",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "stock-status-insufficient",
+      "presetId": "insufficient"
+    },
+    {
+      "id": "card-low",
+      "label": {
+        "en": "Card chip, fresh low stock",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-card-low",
+      "presetId": "card-low"
+    },
+    {
+      "id": "card-silent",
+      "label": {
+        "en": "Card silence for in-stock, unknown and stale",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "stock-status-card-silent",
+      "presetId": "card-silent"
+    }
+  ],
+  "presets": [
+    {
+      "id": "in-stock",
+      "label": {
+        "en": "In stock, exact count stated",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-in-stock",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "low-stock-fresh",
+      "label": {
+        "en": "Only 3 left, fresh",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-low-stock-fresh",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "low-stock-stale",
+      "label": {
+        "en": "Only 3 left, stale and qualified",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-low-stock-stale",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "expired-unknown",
+      "label": {
+        "en": "Expired low count downgraded to unknown",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-expired-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "preorder",
+      "label": {
+        "en": "Preorder with ships date, money timing, slip rights",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-preorder",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "allocation-low",
+      "label": {
+        "en": "Only 2 preorder slots left",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-allocation-low",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "allocation-full",
+      "label": {
+        "en": "Preorder allocation full",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-allocation-full",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out of stock with recovery slot",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-out-of-stock",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "discontinued",
+      "label": {
+        "en": "Discontinued, notify suppressed",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-discontinued",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unknown",
+      "label": {
+        "en": "Stock not confirmed",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "held",
+      "label": {
+        "en": "Reserved until a stated absolute expiry",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-held",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "insufficient",
+      "label": {
+        "en": "Cart quantity above exact count",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-insufficient",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "card-low",
+      "label": {
+        "en": "Card chip, fresh low stock",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-card-low",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "card-silent",
+      "label": {
+        "en": "Card silence for in-stock, unknown and stale",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "stock-status-card-silent",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "low-stock-fresh",
+    "attributes": [
+      {
+        "name": "context",
+        "value": "detail"
+      },
+      {
+        "name": "mode",
+        "value": "in-stock"
+      },
+      {
+        "name": "count",
+        "value": "3"
+      },
+      {
+        "name": "checked-at",
+        "value": "2026-12-25T11:40:00+06:00"
+      },
+      {
+        "name": "server-now",
+        "value": "2026-12-25T12:00:00+06:00"
+      },
+      {
+        "name": "scope-label",
+        "value": "Sold by Demo Seller, ships from Dhaka"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [],
+  "guidance": [
+    {
+      "id": "exact-or-silence",
+      "rule": {
+        "en": "State scarcity only as an exact host count at or below a uniform category threshold, fresh enough for the claim; otherwise say less.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "stock-status-low-stock-fresh",
+      "dontScenarioId": "stock-status-expired-unknown",
+      "consequence": {
+        "en": "Vague or stale scarcity copy manufactures urgency the host data cannot substantiate.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "cart-not-reservation",
+      "rule": {
+        "en": "Never word cart, wishlist or checkout presence as a hold; a reservation needs a host hold record with an absolute expiry.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "stock-status-held",
+      "dontScenarioId": "stock-status-insufficient",
+      "consequence": {
+        "en": "Buyers rely on protection that does not exist and lose the item at confirmation.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "scope-every-count",
+      "rule": {
+        "en": "Pair every detail and cart statement with its seller, variant and node scope; never sum counts across variants, sellers, nodes or parcels.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "stock-status-in-stock",
+      "dontScenarioId": "stock-status-unknown",
+      "consequence": {
+        "en": "An unattributable count reads as availability from every seller.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Only-left renders only from an exact count 1..threshold with fresh or stale-qualified freshness; boundary inclusive, no intensifier at smaller counts.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "mode",
+        "count",
+        "low-stock-threshold",
+        "checked-at",
+        "server-now"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Freshness ceilings gate the claim: low 60min/6h, in-stock and out 24h/72h, orderable 7d/14d and ships-at not past; expired or unprovable downgrades to unknown with the count suppressed; discontinued never expires on age.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "checked-at",
+        "server-now",
+        "ships-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Card silence for in-stock, unknown and every stale claim; detail always states, including unknown; cart is exception-first.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "context",
+        "mode"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Reservation renders only from a host hold with a valid future absolute expiry; expired holds state when they ended.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "hold-state",
+        "hold-expires-at",
+        "server-now"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Orderable modes state ships date, money timing and slip rights, or visibly state each missing fact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "ships-at",
+        "money-timing-label",
+        "slip-rights-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No viewer counts, in-cart counts, progress bars, percent-remaining, banded counts or pressure mechanics exist in the API.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "mode",
+        "count"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Plain text in reading order, no tab stop, no live region by default; change announcement is the host surface single live region. Icons are aria-hidden and never the only signal.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "name",
+      "note": {
+        "en": "The statement block carries an accessible name composed of whole overridable sentence templates: statement, checked-at when stale, scope, threshold basis, money timing, slip rights, hold scope and was/now as applicable.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "CanvasText words, Canvas chip fill with CanvasText border, icons via currentColor, no forced-color-adjust anywhere; state readable from words plus silhouette.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "No animation, pop, pulse or colour transition in any state; a falling count is never more animated than a rising one.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout, count/date/scope bidi-isolated, all five icons in the never-flip registry.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "reflow",
+      "note": {
+        "en": "No fixed heights; chip and rows grow with Bangla line-height and text scaling and never truncate stock copy.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier s breach per R-01 completeness-first: measured 31423 raw bytes, 10367 gzip against tier s caps 9500 raw and 2600 gzip; no golfing applied.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "R-02 alias form: an explicit theme attribute does not override host-set --bz-* tokens on ancestors.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or omit host tokens where the attribute must win.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Discontinued notify suppression can only hide slotted content the host marks data-recovery-kind notify; unmarked slotted content cannot be classified by the component.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Mark notify-me recovery content, or do not slot it under discontinued.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla is unreviewed (BN_REVIEWED=false); bn without host strings renders labelled English fallback, and any host-supplied strings are assumed reviewed by the host.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed whole templates via label-* attributes or the strings property.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Runtime is unverified until CI and live browser checks run; no local build, test or server was run for this seat.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Run the validator, unit fixtures and browser-check matrix in CI before claiming conformance.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "related": [
+    "bz-variant-picker",
+    "bz-product-card",
+    "bz-cart-line-item",
+    "bz-quantity-stepper"
+  ],
+  "preview": {
+    "schematic": "stock-statement",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 390,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {},
+    "events": {},
+    "category": "Product"
+  },
+  "parts": [
+    {
+      "name": "statement",
+      "description": {
+        "en": "Stock statement line with status icon and text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "qualification",
+      "description": {
+        "en": "Qualification rows below the statement",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "recovery",
+      "description": {
+        "en": "Recovery region holding the recovery slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ]
+}

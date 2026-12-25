@@ -1,0 +1,1740 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-mobile-bottom-nav",
+  "slug": "mobile-bottom-nav",
+  "name": {
+    "bn": "মোবাইল বটম নেভ",
+    "en": "Mobile Bottom Nav"
+  },
+  "group": "navigation",
+  "order": 40,
+  "specFamily": "mobile-bottom-nav",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "mobile-bottom-nav.js",
+  "spec": "docs/redesign/design/component-mobile-bottom-nav.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "body": {
+      "bn": "হোম, ক্যাটাগরি, কার্ট, পছন্দ ও অ্যাকাউন্টের জন্য মোবাইল বার হিসেবে ব্যবহার করুন। আইটেম, বর্তমান মান, ব্যাজ ও দাবি হোস্টের; উপাদান কোনো গন্তব্য বা সংখ্যা বানায় না।",
+      "en": "Use it as the mobile chrome bar for home, categories, cart, wishlist and account in that fixed order. The host owns items, current value, badges and sticky-bar claims; the component invents no destination, count or active state, and a buy or place-order bar replaces it through the suppressed claim."
+    },
+    "summary": {
+      "bn": "মোবাইলে পাঁচটি প্রধান গন্তব্য এক ট্যাপে রাখে, লেবেল সবসময় দেখা যায়।",
+      "en": "Keeps the five main destinations one thumb tap away on mobile, labels always visible."
+    }
+  },
+  "keywords": {
+    "banglish": [
+      "bottom nav",
+      "mobile navigation"
+    ],
+    "bn": [
+      "নেভিগেশন",
+      "মোবাইল বার"
+    ],
+    "en": [
+      "bottom navigation",
+      "mobile nav",
+      "tab bar"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "constraints": {
+        "maxItems": 5
+      },
+      "controlGroup": "content",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "পাঁচটি নির্দিষ্ট গন্তব্যের JSON তালিকা। অজানা বা দ্বিতীয় পরিচয় বাদ যায়; তিনটির কম হলে খালি অবস্থা দেখায়।",
+        "en": "JSON array of destinations from the canonical five ids home, categories, cart, wishlist, account. Unknown and duplicate ids are dropped, order is normalised to canonical order, and fewer than three valid items render the empty state. Absent or unparseable items never render demo destinations."
+      },
+      "enumValues": null,
+      "example": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]",
+      "invalidBehaviour": "empty",
+      "legacyName": "items",
+      "name": "items",
+      "reflects": false,
+      "required": false,
+      "role": "data",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "json"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "বর্তমান গন্তব্যের পরিচয়, হোস্ট নিয়ন্ত্রণ করে। না থাকলে কোনোটি সক্রিয় নয়।",
+        "en": "Current destination id, host-controlled. Absent, none, or an unknown id renders no active item and never falls back to home. Activation never moves the pill until the host sets value."
+      },
+      "enumValues": [
+        "home",
+        "categories",
+        "cart",
+        "wishlist",
+        "account",
+        "none"
+      ],
+      "example": "cart",
+      "invalidBehaviour": "ignore",
+      "legacyName": "active",
+      "name": "value",
+      "reflects": true,
+      "required": false,
+      "role": "selection",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "enum"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "content",
+      "default": {
+        "kind": "presentational",
+        "rationale": null,
+        "value": "Primary navigation"
+      },
+      "description": {
+        "bn": "নেভ ল্যান্ডমার্কের অ্যাক্সেসযোগ্য নাম। হোস্টের নাম তালিকার নামের ওপরে থাকে।",
+        "en": "Accessible name of the nav landmark, distinct from the header navigation name. An instance label wins over the strings catalog; empty falls back to the catalog name."
+      },
+      "enumValues": null,
+      "example": "Primary navigation",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "label",
+      "reflects": false,
+      "required": false,
+      "role": "label",
+      "sensitivity": "public",
+      "stringKey": "nav.name",
+      "type": "string"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "behaviour",
+      "default": {
+        "kind": "presentational",
+        "rationale": null,
+        "value": "contained"
+      },
+      "description": {
+        "bn": "contained প্রবাহে থাকে; fixed পর্দার নিচে আটকে থাকে। ভুল মান contained দেখায়।",
+        "en": "Contained renders in flow with portrait anatomy and no safe-area padding. Fixed pins to the viewport bottom edge with safe-area padding, landscape row form, claim protocol and keyboard hiding. Invalid values render contained; viewport visibility is a shell rule, never a width query in the component."
+      },
+      "enumValues": [
+        "contained",
+        "fixed"
+      ],
+      "example": "fixed",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "mode",
+      "reflects": true,
+      "required": false,
+      "role": "config",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "enum"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "শুধু উপস্থিতি। অন্য স্টিকি বার থাকলে এই বার লুকানো ও নিষ্ক্রিয় থাকে।",
+        "en": "Presence only. A higher sticky claim (place-order bar, buy bar, compare tray) owns the bottom edge: the bar is hidden, inert, and removed from tab order and the accessibility tree, reflected as data-state suppressed. Exactly one full-width claimant is visible at a time."
+      },
+      "enumValues": null,
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "suppressed",
+      "reflects": true,
+      "required": false,
+      "role": "state",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "boolean"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "শুধু উপস্থিতি, fixed মোডে। কিবোর্ড খুললে বার লুকায়।",
+        "en": "Presence only, fixed mode only. The shell virtual-keyboard signal hides the bar instantly and makes it inert; shell clearance stays reserved. Contained mode ignores it."
+      },
+      "enumValues": null,
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "keyboard-open",
+      "reflects": true,
+      "required": false,
+      "role": "state",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "boolean"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "behaviour",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "শুধু উপস্থিতি, লম্বা ব্রাউজ ফিডের জন্য। না থাকলে স্ক্রলে বার নড়ে না।",
+        "en": "Presence only, opt-in for long browse feeds in fixed mode. Hides after 64px downward travel past 240px depth, reveals after 24px upward travel, near the top, or on focus entry. Absent means the bar never moves on scroll; contained mode, loading, suppression and keyboard states never hide it."
+      },
+      "enumValues": null,
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "hide-on-scroll",
+      "reflects": true,
+      "required": false,
+      "role": "config",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "boolean"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "শুধু উপস্থিতি। পুরো বার নিষ্ক্রিয় থাকে, সক্রিয় চিহ্ন থাকে।",
+        "en": "Presence only. Whole-bar disable: every item stays a tab stop with aria-disabled, activation emits nothing, and the active pill is retained. It never simulates suppression."
+      },
+      "enumValues": null,
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "disabled",
+      "reflects": true,
+      "required": false,
+      "role": "state",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "boolean"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "শুধু উপস্থিতি। তথ্য থাকলে বার ব্যবহারযোগ্য; না থাকলে কঙ্কাল দেখায়।",
+        "en": "Presence only. With items the bar stays operable under aria-busy; without items five skeleton slots render at bar geometry with no labels, icons, badges or focusable elements."
+      },
+      "enumValues": null,
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "loading",
+      "reflects": true,
+      "required": false,
+      "role": "state",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "boolean"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "হোস্টের ত্রুটি কোড। বার্তা ছাড়া খালি অবস্থা দেখায়; তথ্য থাকলে বার স্বাভাবিক থাকে।",
+        "en": "Host error code string. It renders only with error-label and no usable items; a code without a message renders the empty state. With usable items the bar renders normally and the error is ignored."
+      },
+      "enumValues": null,
+      "example": "nav-fetch-failed",
+      "invalidBehaviour": "empty",
+      "legacyName": null,
+      "name": "error",
+      "reflects": false,
+      "required": false,
+      "role": "state",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "string"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "state",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "হোস্টের ত্রুটি বার্তা। উপাদান নিজে কোনো বার্তা বানায় না।",
+        "en": "Host localised error message shown in the error bar with role status. The component supplies no default error wording in any language."
+      },
+      "enumValues": null,
+      "example": "Navigation could not be loaded",
+      "invalidBehaviour": "empty",
+      "legacyName": null,
+      "name": "error-label",
+      "reflects": false,
+      "required": false,
+      "role": "label",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "string"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "behaviour",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "en"
+      },
+      "description": {
+        "bn": "উপাদানের ভাষা। পর্যালোচনা ছাড়া বাংলা দেখায় না, ইংরেজি বিকল্প দেখায়।",
+        "en": "BCP 47 language for component chrome. Resolution: this attribute, nearest ancestor lang, document lang, then English; only en and bn resolve. Unreviewed Bangla never renders, so bn shows labelled English fallback for short labels and badge phrases until speaker review is recorded; host copy renders as given."
+      },
+      "enumValues": null,
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "locale",
+      "reflects": true,
+      "required": false,
+      "role": "config",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "string"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "behaviour",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "locale-derived"
+      },
+      "description": {
+        "bn": "শোনা কার্ট সংখ্যার অঙ্ক পদ্ধতি। দেখানো ব্যাজের অঙ্ক সবসময় লাতিন।",
+        "en": "Digit system for the spoken exact cart count in catalog badge phrases. The visual badge digits stay Latin tabular always. Absent follows language; invalid values are treated as absent."
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "numerals",
+      "reflects": true,
+      "required": false,
+      "role": "config",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "enum"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "presentation",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "system-derived"
+      },
+      "description": {
+        "bn": "থিম নির্বাচন। নির্দিষ্ট থিম হোস্ট টোকেনের ওপরে থাকে।",
+        "en": "light, dark or system. Explicit theme wins over host tokens in the alias block; system follows prefers-color-scheme."
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "theme",
+      "reflects": true,
+      "required": false,
+      "role": "presentation",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "enum"
+    },
+    {
+      "constraints": null,
+      "controlGroup": "presentation",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "auto"
+      },
+      "description": {
+        "bn": "গতি নির্বাচন। reduce হলে ব্যাজ ও স্ক্রল গতি থাকে না।",
+        "en": "auto follows the OS setting; reduce removes the badge pop, skeleton shimmer and hide-on-scroll travel. There is no full value countermanding an OS reduce setting."
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "legacyName": null,
+      "name": "motion",
+      "reflects": true,
+      "required": false,
+      "role": "presentation",
+      "sensitivity": "public",
+      "stringKey": null,
+      "type": "enum"
+    }
+  ],
+  "properties": [
+    {
+      "access": "read-write",
+      "attribute": "items",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "কাঠামোগত গন্তব্য। নতুন তালিকা জায়গাতেই হালনাগাদ হয়।",
+        "en": "Destinations as structured data; setting a new array patches slots in place by id and preserves focus on surviving slots. Null, empty, or fewer than three valid items render the empty state. No data default exists."
+      },
+      "enumValues": null,
+      "name": "items",
+      "schema": {
+        "fields": [
+          {
+            "description": {
+              "bn": "নির্দিষ্ট গন্তব্যের পরিচয়। অজানা বা দ্বিতীয় পরিচয় বাদ যায়।",
+              "en": "Canonical destination id, echoed unlocalised in events. Unknown and duplicate ids are dropped; order normalises to canonical order."
+            },
+            "enumValues": [
+              "home",
+              "categories",
+              "cart",
+              "wishlist",
+              "account"
+            ],
+            "name": "id",
+            "required": true,
+            "sensitivity": "public",
+            "type": "enum"
+          },
+          {
+            "description": {
+              "bn": "দেখানো হোস্ট লেবেল। না থাকলে তালিকার ছোট লেবেল আসে।",
+              "en": "Visible host label, always rendered. Absent or blank falls back to the catalog short label for the id; Bangla short labels are draft-gated to labelled English fallback."
+            },
+            "enumValues": null,
+            "name": "label",
+            "required": false,
+            "sensitivity": "public",
+            "type": "string"
+          },
+          {
+            "description": {
+              "bn": "ঐচ্ছিক নির্দিষ্ট আইকন কী। অন্য মান হলে সাধারণ আইকন দেখায়।",
+              "en": "Optional canonical outline key for the id only: home, categories, cart, heart or user. Any other value renders the generic fallback while inactive; the active filled variant is always derived from the canonical table, never host-supplied."
+            },
+            "enumValues": null,
+            "name": "icon",
+            "required": false,
+            "sensitivity": "public",
+            "type": "icon-key"
+          },
+          {
+            "description": {
+              "bn": "অনুমোদিত ঠিকানা। বাতিল ঠিকানা DOM-এ যায় না, বোতাম হয়।",
+              "en": "Allowlisted relative, http or https URL; the item renders as a real anchor. Rejected hrefs never reach the DOM and the item degrades to a button emitting href null."
+            },
+            "enumValues": null,
+            "name": "href",
+            "required": false,
+            "sensitivity": "public",
+            "type": "url"
+          },
+          {
+            "description": {
+              "bn": "একটি ব্যাজ: কার্টে সংখ্যা, পছন্দ ও অ্যাকাউন্টে বিন্দু। ভুল ব্যাজ বাদ যায়।",
+              "en": "One badge object: cart accepts count with an integer value of total units, wishlist and account accept dot, home and categories accept none. Wrong-kind and invalid badges are suppressed and claim nothing; count 0 renders no visual badge, 100 and above renders 99+ with the exact count in the name."
+            },
+            "enumValues": null,
+            "name": "badge",
+            "required": false,
+            "sensitivity": "public",
+            "type": "object"
+          },
+          {
+            "description": {
+              "bn": "ব্যাজের হোস্ট বাক্য। না থাকলে তালিকার বাক্য আসে।",
+              "en": "Whole host badge phrase for the accessible name, required by host contract whenever badge is present including count 0. Absent falls back to the catalog phrase; the visual badge renders either way."
+            },
+            "enumValues": null,
+            "name": "badgeLabel",
+            "required": false,
+            "sensitivity": "public",
+            "type": "string"
+          },
+          {
+            "description": {
+              "bn": "অনুপলব্ধ গন্তব্য; কারণ আবশ্যক, ফোকাস পায়।",
+              "en": "Unavailable destination; requires disabledReason, stays focusable with aria-disabled, and activation emits nothing. Without a reason it renders enabled."
+            },
+            "enumValues": null,
+            "name": "disabled",
+            "required": false,
+            "sensitivity": "public",
+            "type": "boolean"
+          },
+          {
+            "description": {
+              "bn": "নামের মধ্যে থাকা হোস্টের কারণ।",
+              "en": "Host reason phrase carried in the accessible name after label and badge phrase."
+            },
+            "enumValues": null,
+            "name": "disabledReason",
+            "required": false,
+            "sensitivity": "public",
+            "type": "string"
+          }
+        ],
+        "kind": "array",
+        "maxItems": 5
+      },
+      "sensitivity": "public",
+      "type": "array"
+    },
+    {
+      "access": "read-write",
+      "attribute": "value",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "বর্তমান গন্তব্য বা null।",
+        "en": "Current destination id or null; see the value attribute."
+      },
+      "enumValues": [
+        "home",
+        "categories",
+        "cart",
+        "wishlist",
+        "account",
+        "none"
+      ],
+      "name": "value",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "enum"
+    },
+    {
+      "access": "read-write",
+      "attribute": "label",
+      "default": {
+        "kind": "presentational",
+        "rationale": null,
+        "value": "Primary navigation"
+      },
+      "description": {
+        "bn": "ল্যান্ডমার্কের নাম।",
+        "en": "Landmark name override; property sets are not reflected to the attribute."
+      },
+      "enumValues": null,
+      "name": "label",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "string"
+    },
+    {
+      "access": "read-write",
+      "attribute": "mode",
+      "default": {
+        "kind": "presentational",
+        "rationale": null,
+        "value": "contained"
+      },
+      "description": {
+        "bn": "নির্ধারিত মোড।",
+        "en": "Resolved mode; invalid attribute values read back contained."
+      },
+      "enumValues": [
+        "contained",
+        "fixed"
+      ],
+      "name": "mode",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "enum"
+    },
+    {
+      "access": "read-write",
+      "attribute": "suppressed",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": false
+      },
+      "description": {
+        "bn": "অন্য স্টিকি বারের দাবি।",
+        "en": "Higher sticky claim owns the bottom edge."
+      },
+      "enumValues": null,
+      "name": "suppressed",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "boolean"
+    },
+    {
+      "access": "read-write",
+      "attribute": "keyboard-open",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": false
+      },
+      "description": {
+        "bn": "কিবোর্ডের সংকেত।",
+        "en": "Shell virtual-keyboard signal, fixed mode only."
+      },
+      "enumValues": null,
+      "name": "keyboardOpen",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "boolean"
+    },
+    {
+      "access": "read-write",
+      "attribute": "hide-on-scroll",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": false
+      },
+      "description": {
+        "bn": "স্ক্রলে লুকানোর অনুমতি।",
+        "en": "Opt-in hide-on-scroll for long browse feeds, fixed mode only."
+      },
+      "enumValues": null,
+      "name": "hideOnScroll",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "boolean"
+    },
+    {
+      "access": "read-write",
+      "attribute": "disabled",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": false
+      },
+      "description": {
+        "bn": "পুরো বার নিষ্ক্রিয়।",
+        "en": "Whole-bar disable; tab stops and active pill retained."
+      },
+      "enumValues": null,
+      "name": "disabled",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "boolean"
+    },
+    {
+      "access": "read-write",
+      "attribute": "loading",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": false
+      },
+      "description": {
+        "bn": "লোডিং অবস্থা।",
+        "en": "Loading state; see the loading attribute."
+      },
+      "enumValues": null,
+      "name": "loading",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "boolean"
+    },
+    {
+      "access": "read-write",
+      "attribute": "error",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "হোস্টের ত্রুটি কোড।",
+        "en": "Host error code; property sets are not reflected to the attribute."
+      },
+      "enumValues": null,
+      "name": "error",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "string"
+    },
+    {
+      "access": "read-write",
+      "attribute": "error-label",
+      "default": {
+        "kind": "none",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "হোস্টের ত্রুটি বার্তা।",
+        "en": "Host error message; property sets are not reflected to the attribute."
+      },
+      "enumValues": null,
+      "name": "errorLabel",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "string"
+    },
+    {
+      "access": "read-write",
+      "attribute": "locale",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "en"
+      },
+      "description": {
+        "bn": "নির্ধারিত ভাষা, en বা bn।",
+        "en": "Resolved language, en or bn; see the locale attribute."
+      },
+      "enumValues": null,
+      "name": "locale",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "string"
+    },
+    {
+      "access": "read-write",
+      "attribute": "numerals",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "locale-derived"
+      },
+      "description": {
+        "bn": "শোনা সংখ্যার অঙ্ক পদ্ধতি।",
+        "en": "Spoken-count digit system, or null when absent and language-derived."
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "name": "numerals",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "enum"
+    },
+    {
+      "access": "read-write",
+      "attribute": "theme",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "system-derived"
+      },
+      "description": {
+        "bn": "থিম নির্বাচন।",
+        "en": "Theme selection; see the theme attribute."
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "name": "theme",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "enum"
+    },
+    {
+      "access": "read-write",
+      "attribute": "motion",
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": "auto"
+      },
+      "description": {
+        "bn": "নির্ধারিত গতি।",
+        "en": "Resolved motion, auto or reduce."
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "name": "motion",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "enum"
+    },
+    {
+      "access": "read-write",
+      "attribute": null,
+      "default": {
+        "kind": "mechanical",
+        "rationale": null,
+        "value": null
+      },
+      "description": {
+        "bn": "নির্ধারিত ভাষার আংশিক টেমপ্লেট তালিকা। হোস্টের লেখা যেমন দেওয়া তেমনই দেখায়।",
+        "en": "Flat partial template catalog for the resolved locale, merged per key over built-in defaults. Instance label attributes and host item copy win over the catalog. Unknown keys are ignored and placeholder-mismatched templates are rejected per key. Host strings render as given; the host asserts their review."
+      },
+      "enumValues": null,
+      "name": "strings",
+      "schema": null,
+      "sensitivity": "public",
+      "type": "strings-catalog"
+    }
+  ],
+  "methods": [],
+  "slots": [],
+  "events": [
+    {
+      "bubbles": true,
+      "cancelable": true,
+      "composed": true,
+      "description": {
+        "bn": "সক্রিয় নয় এমন গন্তব্যে চাপ দিলে যায়। preventDefault নেভিগেশন থামায়; উপাদান নিজে সক্রিয় অবস্থা বদলায় না।",
+        "en": "Primary unmodified activation of an enabled item that is not the current destination. Fires before anchor navigation; preventDefault vetoes navigation so the host router can take over. Re-activating the current destination, disabled items, suppressed or keyboard-hidden bars, and modified clicks emit nothing. The component never sets its own active state."
+      },
+      "detail": [
+        {
+          "description": {
+            "bn": "সক্রিয় গন্তব্যের পরিচয়।",
+            "en": "Activated destination id, unlocalised."
+          },
+          "enumValues": null,
+          "key": "id",
+          "required": true,
+          "sensitivity": "public",
+          "type": "id"
+        },
+        {
+          "description": {
+            "bn": "অনুমোদিত ঠিকানা, না থাকলে null।",
+            "en": "Allowlisted item href, or null for button items and rejected hrefs."
+          },
+          "enumValues": null,
+          "key": "href",
+          "required": true,
+          "sensitivity": "public",
+          "type": "url"
+        },
+        {
+          "description": {
+            "bn": "আগের বর্তমান পরিচয়, না থাকলে null।",
+            "en": "Current value id before activation, or null when no destination is current."
+          },
+          "enumValues": null,
+          "key": "previousId",
+          "required": true,
+          "sensitivity": "public",
+          "type": "id"
+        }
+      ],
+      "name": "bz-nav-select",
+      "neverLog": false,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "vetoMeaning": {
+        "bn": "ঘটনা থামালে বর্তমান পৃষ্ঠা ও মান বদলায় না।",
+        "en": "Preventing the event keeps the current page and value unchanged; the host router owns any navigation it performs instead."
+      }
+    }
+  ],
+  "strings": [
+    {
+      "description": {
+        "bn": "নেভ ল্যান্ডমার্কের নাম।",
+        "en": "Nav landmark accessible name fallback."
+      },
+      "key": "nav.name",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "হোমের ছোট লেবেল।",
+        "en": "Short home label fallback."
+      },
+      "key": "nav.home",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "ক্যাটাগরির ছোট লেবেল।",
+        "en": "Short categories label fallback."
+      },
+      "key": "nav.categories",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "কার্টের ছোট লেবেল।",
+        "en": "Short cart label fallback."
+      },
+      "key": "nav.cart",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "পছন্দের ছোট লেবেল।",
+        "en": "Short wishlist label fallback."
+      },
+      "key": "nav.wishlist",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "অ্যাকাউন্টের ছোট লেবেল।",
+        "en": "Short account label fallback."
+      },
+      "key": "nav.account",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "কার্ট ব্যাজের বাক্য, একবচন রূপ।",
+        "en": "Cart badge phrase fallback, singular plural category; exact count formatted per numerals."
+      },
+      "key": "nav.cart.count.one",
+      "placeholders": [
+        "count"
+      ]
+    },
+    {
+      "description": {
+        "bn": "কার্ট ব্যাজের বাক্য, অন্য রূপ।",
+        "en": "Cart badge phrase fallback, other plural category; exact count formatted per numerals."
+      },
+      "key": "nav.cart.count.other",
+      "placeholders": [
+        "count"
+      ]
+    },
+    {
+      "description": {
+        "bn": "খালি কার্টের বাক্য।",
+        "en": "Confirmed-empty cart badge phrase fallback for count zero."
+      },
+      "key": "nav.cart.empty",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "পছন্দের বিন্দু ব্যাজের বাক্য।",
+        "en": "Wishlist dot badge phrase fallback, no quantity claim."
+      },
+      "key": "nav.wishlist.dot",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "অ্যাকাউন্টের বিন্দু ব্যাজের বাক্য।",
+        "en": "Account dot badge phrase fallback, no quantity claim."
+      },
+      "key": "nav.account.dot",
+      "placeholders": []
+    },
+    {
+      "description": {
+        "bn": "কঙ্কাল বারের নাম।",
+        "en": "Skeleton bar accessible name fallback."
+      },
+      "key": "nav.loading",
+      "placeholders": []
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "bn": "বারের সরু সীমানা",
+        "en": "Bar top hairline"
+      }
+    },
+    {
+      "name": "--bz-control-h-nav",
+      "role": {
+        "bn": "আড়াআড়ি স্লটের সর্বনিম্ন উচ্চতা",
+        "en": "Landscape fixed slot minimum block size"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "bn": "ত্রুটি বার্তার রঙ",
+        "en": "Error message text"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "bn": "ত্রুটি বারের পটভূমি",
+        "en": "Error bar wash"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "bn": "রঙ বদলের সময়",
+        "en": "Item paint transition"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "bn": "ব্যাজ ও স্ক্রল গতির সময়",
+        "en": "Badge pop and hide-on-scroll duration"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "bn": "বার আসার গতি",
+        "en": "Hide-on-scroll reveal easing"
+      }
+    },
+    {
+      "name": "--bz-ease-exit",
+      "role": {
+        "bn": "বার লুকানোর গতি",
+        "en": "Hide-on-scroll hide easing"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "bn": "রঙ ও ব্যাজের গতি",
+        "en": "Paint and badge pop easing"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "bn": "ভেতরের ফোকাস বলয়",
+        "en": "Inner focus ring band"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "bn": "বাইরের ফোকাস বলয়",
+        "en": "Outer focus ring band"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "bn": "হোস্টের ফন্ট তালিকা",
+        "en": "Host font list, Bangla faces appended outside it"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "bn": "সংখ্যা ব্যাজের লেখা",
+        "en": "Count badge text"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "bn": "ব্যাজের ভরাট",
+        "en": "Count and dot badge fill"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "bn": "সক্রিয় গন্তব্যের পিল",
+        "en": "Active destination pill"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "bn": "সক্রিয় আইকন ও লেবেল",
+        "en": "Active icon and label"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "bn": "পিল ও ব্যাজের কোণ",
+        "en": "Active pill, count badge and skeleton label radius"
+      }
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": {
+        "bn": "বিন্দু ব্যাজের কোণ",
+        "en": "Dot badge radius"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "bn": "কঙ্কাল আইকনের কোণ",
+        "en": "Skeleton icon block radius"
+      }
+    },
+    {
+      "name": "--bz-shadow-sticky-top",
+      "role": {
+        "bn": "স্টিকি বারের ছায়া",
+        "en": "Upward sticky chrome shadow"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "bn": "আইকন ও লেবেলের ফাঁক",
+        "en": "Icon to label gap and label inline padding"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "bn": "বারের প্যাডিং ও পিলের ফাঁক",
+        "en": "Bar block padding, pill inset and landscape gap"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "bn": "চাপের পটভূমি ও কঙ্কাল",
+        "en": "Pressed wash and skeleton blocks"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "bn": "হোভার ও নিষ্ক্রিয় পটভূমি",
+        "en": "Hover wash and disabled slot wash"
+      }
+    },
+    {
+      "name": "--bz-surface-raised",
+      "role": {
+        "bn": "বারের পৃষ্ঠ ও ব্যাজের বলয়",
+        "en": "Bar surface and badge separation ring"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "bn": "হোভারের লেখা",
+        "en": "Hover and pressed icon and label"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "bn": "নিষ্ক্রিয় লেখা",
+        "en": "Inactive and disabled icon and label"
+      }
+    },
+    {
+      "name": "--bz-z-sticky",
+      "role": {
+        "bn": "fixed বারের স্তর",
+        "en": "Fixed bar stacking band"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Linear easing for spinner and skeleton sheen",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Skeleton sheen period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing step 3 (6px) for compact padding and badge offsets",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Spacing step 4 (8px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Spacing step 6 (16px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-base",
+      "role": {
+        "en": "Local stacking base for badge and focus layers",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "home",
+      "usage": {
+        "bn": "হোম গন্তব্য",
+        "en": "Home destination, inactive"
+      }
+    },
+    {
+      "key": "home-fill",
+      "usage": {
+        "bn": "বর্তমান হোম গন্তব্য",
+        "en": "Home destination, current only"
+      }
+    },
+    {
+      "key": "categories",
+      "usage": {
+        "bn": "ক্যাটাগরি গন্তব্য",
+        "en": "Categories destination, inactive"
+      }
+    },
+    {
+      "key": "categories-fill",
+      "usage": {
+        "bn": "বর্তমান ক্যাটাগরি গন্তব্য",
+        "en": "Categories destination, current only"
+      }
+    },
+    {
+      "key": "cart",
+      "usage": {
+        "bn": "কার্ট গন্তব্য, RTL-এ উল্টায়",
+        "en": "Cart destination, inactive, flips in RTL"
+      }
+    },
+    {
+      "key": "cart-fill",
+      "usage": {
+        "bn": "বর্তমান কার্ট গন্তব্য, RTL-এ উল্টায়",
+        "en": "Cart destination, current only, flips in RTL"
+      }
+    },
+    {
+      "key": "heart",
+      "usage": {
+        "bn": "পছন্দের গন্তব্য",
+        "en": "Wishlist destination, inactive"
+      }
+    },
+    {
+      "key": "heart-fill",
+      "usage": {
+        "bn": "বর্তমান পছন্দের গন্তব্য",
+        "en": "Wishlist destination, current only, never saved state"
+      }
+    },
+    {
+      "key": "user",
+      "usage": {
+        "bn": "অ্যাকাউন্ট গন্তব্য",
+        "en": "Account destination, inactive"
+      }
+    },
+    {
+      "key": "user-fill",
+      "usage": {
+        "bn": "বর্তমান অ্যাকাউন্ট গন্তব্য",
+        "en": "Account destination, current only"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "bn": "ত্রুটি বারের আইকন",
+        "en": "Error bar icon"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "bn": "ভুল আইকন কী-র বিকল্প",
+        "en": "Fallback for a non-canonical host icon key while inactive"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "kind": "typical",
+      "label": {
+        "bn": "পাঁচ গন্তব্য, কার্ট বর্তমান",
+        "en": "Five destinations, cart current"
+      },
+      "presetId": "typical",
+      "scenarioId": "mobile-bottom-nav-typical"
+    },
+    {
+      "id": "badges",
+      "kind": "edge",
+      "label": {
+        "bn": "কার্ট সংখ্যা ও বিন্দু",
+        "en": "Cart count and attention dots"
+      },
+      "presetId": "badges",
+      "scenarioId": "mobile-bottom-nav-badges"
+    },
+    {
+      "id": "empty",
+      "kind": "empty",
+      "label": {
+        "bn": "কোনো আইটেম নেই",
+        "en": "No items"
+      },
+      "presetId": "empty",
+      "scenarioId": "mobile-bottom-nav-empty"
+    },
+    {
+      "id": "error",
+      "kind": "error",
+      "label": {
+        "bn": "নেভিগেশন লোড হয়নি",
+        "en": "Navigation failed to load"
+      },
+      "presetId": "error",
+      "scenarioId": "mobile-bottom-nav-error"
+    },
+    {
+      "id": "loading",
+      "kind": "loading",
+      "label": {
+        "bn": "তথ্য ছাড়া লোডিং",
+        "en": "Loading without items"
+      },
+      "presetId": "loading",
+      "scenarioId": "mobile-bottom-nav-loading"
+    },
+    {
+      "id": "suppressed",
+      "kind": "edge",
+      "label": {
+        "bn": "অন্য বারের দাবিতে লুকানো",
+        "en": "Suppressed by a higher claim"
+      },
+      "presetId": "suppressed",
+      "scenarioId": "mobile-bottom-nav-suppressed"
+    },
+    {
+      "id": "rtl",
+      "kind": "rtl",
+      "label": {
+        "bn": "ডান থেকে বাম বিন্যাস",
+        "en": "Right to left layout"
+      },
+      "presetId": null,
+      "scenarioId": "mobile-bottom-nav-rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "isDefault": true,
+      "label": {
+        "bn": "পাঁচ গন্তব্য",
+        "en": "Five destinations"
+      },
+      "scenarioId": "mobile-bottom-nav-typical",
+      "simulated": null
+    },
+    {
+      "id": "badges",
+      "isDefault": false,
+      "label": {
+        "bn": "ব্যাজ",
+        "en": "Badges"
+      },
+      "scenarioId": "mobile-bottom-nav-badges",
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "isDefault": false,
+      "label": {
+        "bn": "খালি",
+        "en": "Empty"
+      },
+      "scenarioId": "mobile-bottom-nav-empty",
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "isDefault": false,
+      "label": {
+        "bn": "ত্রুটি",
+        "en": "Error"
+      },
+      "scenarioId": "mobile-bottom-nav-error",
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "isDefault": false,
+      "label": {
+        "bn": "অনুকরণ করা লোডিং",
+        "en": "Simulated loading"
+      },
+      "scenarioId": "mobile-bottom-nav-loading",
+      "simulated": {
+        "canFail": true,
+        "caption": {
+          "bn": "অনুকরণ: ১২০০ মিলিসেকেন্ড পরে গন্তব্য বা ত্রুটি দেখায়।",
+          "en": "Simulated: resolves to destinations or the error bar after 1200 ms."
+        },
+        "timingMs": 1200
+      }
+    },
+    {
+      "id": "suppressed",
+      "isDefault": false,
+      "label": {
+        "bn": "লুকানো দাবি",
+        "en": "Suppressed claim"
+      },
+      "scenarioId": "mobile-bottom-nav-suppressed",
+      "simulated": null
+    }
+  ],
+  "example": {
+    "attributes": [
+      {
+        "name": "label",
+        "value": "Primary navigation"
+      },
+      {
+        "name": "value",
+        "value": "cart"
+      },
+      {
+        "name": "items",
+        "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+      }
+    ],
+    "presetId": "typical",
+    "properties": [],
+    "slots": []
+  },
+  "controlledBindings": [
+    {
+      "detailKey": "id",
+      "event": "bz-nav-select",
+      "target": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "action": "activate",
+      "expectDetailKeys": [
+        "id",
+        "href",
+        "previousId"
+      ],
+      "expectEvent": "bz-nav-select",
+      "id": "select-destination",
+      "presetId": "typical",
+      "target": "Wishlist"
+    },
+    {
+      "action": "activate",
+      "expectDetailKeys": [
+        "id",
+        "href",
+        "previousId"
+      ],
+      "expectEvent": "bz-nav-select",
+      "id": "select-home",
+      "presetId": "typical",
+      "target": "Home"
+    }
+  ],
+  "guidance": [
+    {
+      "consequence": {
+        "bn": "দুটি বার একে অন্যকে ও বিষয়বস্তু ঢেকে দেয়।",
+        "en": "Two fixed bottom bars cover content and each other; exactly one full-width claimant may be visible."
+      },
+      "doScenarioId": "mobile-bottom-nav-suppressed",
+      "dontScenarioId": "mobile-bottom-nav-two-bars",
+      "id": "one-sticky-claimant",
+      "rule": {
+        "bn": "অন্য স্টিকি বার থাকলে suppressed বসান, দাবি শেষ হলে তুলে নিন।",
+        "en": "Set suppressed whenever a buy bar, place-order bar or compare tray claims the bottom edge, and clear it when the claim releases."
+      }
+    },
+    {
+      "consequence": {
+        "bn": "দুই জায়গায় দুই সংখ্যা দুটি কার্ট তথ্য বলে।",
+        "en": "Disagreeing badge surfaces state two cart facts at once; the component renders host data and cannot reconcile them."
+      },
+      "doScenarioId": "mobile-bottom-nav-badges",
+      "dontScenarioId": "mobile-bottom-nav-split-counts",
+      "id": "host-owns-copy-and-counts",
+      "rule": {
+        "bn": "হেডার ও বটম নেভে একই কার্ট সংখ্যা ও পুরো ব্যাজ বাক্য দিন।",
+        "en": "Feed one host cart count to header and bottom nav alike, with a whole badgeLabel phrase per badge state."
+      }
+    },
+    {
+      "consequence": {
+        "bn": "কাজের পৃষ্ঠায় নেভিগেশন লুকালে ক্রেতা আটকে যায়।",
+        "en": "Hiding primary navigation on task surfaces strands the shopper mid-task; absent the attribute the bar never moves."
+      },
+      "doScenarioId": "mobile-bottom-nav-typical",
+      "dontScenarioId": "mobile-bottom-nav-hide-everywhere",
+      "id": "hide-on-scroll-browse-only",
+      "rule": {
+        "bn": "hide-on-scroll শুধু লম্বা ব্রাউজ ফিডে বসান।",
+        "en": "Set hide-on-scroll only on long browse feeds in fixed mode, never on cart, checkout, account or product surfaces."
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "bn": "কোনো গন্তব্য, সংখ্যা বা সক্রিয় অবস্থা বানানো হয় না।",
+        "en": "No destination, label claim, badge count or active state is fabricated: absent items render empty, invalid badges claim nothing, and activation never moves the pill without the host setting value."
+      },
+      "gate": [
+        "items",
+        "value"
+      ]
+    },
+    {
+      "claim": {
+        "bn": "ব্যাজের নিয়ম কাঠামোগত: কার্টে সংখ্যা, অন্যত্র বিন্দু।",
+        "en": "Badge grammar is structural: cart count only with the exact count in the name behind 99+, wishlist and account dot only, home and categories never badged."
+      },
+      "gate": [
+        "items"
+      ]
+    },
+    {
+      "claim": {
+        "bn": "ভরা আইকন শুধু বর্তমান গন্তব্য বোঝায়।",
+        "en": "Filled icons mean current destination only; a filled heart never means saved items in this bar."
+      },
+      "gate": [
+        "value"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "bn": "নামসহ একটি নেভ, নির্দিষ্ট ক্রমে তালিকা; লুকানো বার অ্যাক্সেসযোগ্যতা থেকে বাদ।",
+        "en": "One named nav landmark with a list in canonical DOM order; zero or one aria-current page; suppressed and keyboard-hidden bars are inert and leave the accessibility tree."
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "bn": "প্রতিটি আইটেম একটি Tab স্টপ; তীর চিহ্নে চলাচল নেই।",
+        "en": "Every item including disabled-with-reason is one Tab stop in DOM order, no roving tabindex and no arrow-key handling; Enter activates anchors and buttons natively."
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "bn": "দেখানো লেবেলই নামের শুরু; ব্যাজের তথ্য একবারই নামে থাকে।",
+        "en": "Visible label starts every accessible name, then the badge phrase and disabled reason as visually hidden suffixes; badge visuals are aria-hidden so each fact is named once."
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "bn": "বার ৬৪ পিক্সেল, স্লট ৫৬ পিক্সেল, লেবেল সবসময় দেখা যায়।",
+        "en": "Portrait bar content is 64px with 56px slots and always-visible labels; slots divide equally and stay above the 44px floor, and text scaling grows the bar instead of hiding labels."
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "bn": "ফোকাসে পুরো স্লট ঘিরে দ্বৈত বলয় থাকে।",
+        "en": "Inset double ring wraps the whole slot on focus-visible, distinct from the active pill; badge paints above the ring and the ring stays visible on all four sides."
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "bn": "ক্রম বদলায় না; কার্ট আইকন উল্টায়, অন্যরা নয়।",
+        "en": "DOM order never changes; layout mirrors by logical properties, cart and cart-fill flip, the other glyphs keep, and badge anchors mirror with no direction override."
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "bn": "সক্রিয় স্লট Highlight রঙে থাকে, ভরা আইকন ও ওজন থাকে।",
+        "en": "Active slot is Highlight with HighlightText, filled icon and weight retained; badges are Highlight with the count still in the name; no forced-color-adjust none anywhere."
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "bn": "ব্যাজ একবার বড় হয়; কম গতিতে গতি থাকে না, শেষ অবস্থা একই।",
+        "en": "Badge pop is once per rendered count increase at scale 1.2 over 240ms and is removed under reduced motion; claim and keyboard swaps are instant in both modes; end states are identical."
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "bn": "ত্রুটি ছাড়া বার ঘোষণা করে না; দ্বৈত ঘোষণা হয় না।",
+        "en": "The bar owns no live region except the error message status; badge, value and suppression changes are announced by the causing surface, never twice."
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "bn": "বাংলা লেখা খসড়া ও অপর্যালোচিত, তাই পর্যালোচনা না হওয়া পর্যন্ত ইংরেজি বিকল্প দেখায়।",
+        "en": "Built-in Bangla strings, including the short nav labels, are draft and unreviewed, so Bangla locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied labels, badge phrases and strings render as given."
+      },
+      "workaround": {
+        "bn": "items-এ পর্যালোচিত লেবেল ও বাক্য দিন, বা strings দিয়ে দিন।",
+        "en": "Supply reviewed labels and badgeLabel phrases in items, or reviewed templates through the strings property."
+      }
+    },
+    {
+      "limit": {
+        "bn": "হোস্ট লেখা না থাকলে তালিকার ছোট লেবেল আসে; হোস্ট লেখাই আগে থাকে।",
+        "en": "Catalog short-label, landmark-name and badge-phrase fallbacks cover absent host copy for the canonical five; host copy remains the contract and wins whenever supplied, and absent items still render empty with no invented destinations."
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "bn": "দাবি, ফাঁক, দৃশ্যমানতা ও ফোকাসের দায়িত্ব শেলের।",
+        "en": "The shell owns the claim registry, clearance tokens, viewport visibility, keyboard detection and focus mapping on claim swap and release; the component only honours suppressed and keyboard-open and cannot move focus to a claiming bar."
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "bn": "স্ক্রলে লুকানো বার ফোকাস পায় যাতে কিবোর্ডে ফিরে আসে।",
+        "en": "A scroll-hidden bar stays focusable so sequential keyboard navigation reveals it on focus entry; it therefore remains in the accessibility tree while visually translated away. Suppressed and keyboard-hidden bars are inert and removed."
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "bn": "কোন পৃষ্ঠায় স্ক্রলে লুকানো চলবে তা হোস্টের সিদ্ধান্ত।",
+        "en": "Hide-on-scroll surface eligibility is host composition: the component enforces state exclusions but cannot know whether a surface is a long browse feed, and enabling it on a real feed is the ratification decision."
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "bn": "নির্দিষ্ট থিমে হোস্ট টোকেন কাজ করে না।",
+        "en": "Explicit theme attribute values use canonical literals and do not honour host-set theme tokens on ancestors; host tokens apply under system theme."
+      },
+      "workaround": {
+        "bn": "থিম ছাড়া হোস্ট টোকেন ব্যবহার করুন।",
+        "en": "Theme through host tokens with theme absent or system, or set the theme attribute without host token overrides."
+      }
+    },
+    {
+      "limit": {
+        "bn": "ফাইলটি m আকারের সীমা ছাড়িয়েছে; মাপা আকার যাচাইয়ে লেখা হয়।",
+        "en": "The component file exceeds its m size tier caps as specified; completeness and correctness come first under apply ruling R-01, tiers are targets, and the measured gzip size is recorded by the validator from the exact commit rather than asserted here."
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-market-header",
+    "bz-category-rail",
+    "bz-breadcrumb-trail",
+    "bz-market-footer"
+  ],
+  "preview": {
+    "liveEligible": true,
+    "schematic": "bottom-nav-five",
+    "schematicVariant": null,
+    "stage": {
+      "defaultWidthPx": 390,
+      "fullBleed": true,
+      "sticky": true
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "active": "value",
+      "items": "items"
+    },
+    "category": "Navigation & Layout",
+    "events": {}
+  }
+}

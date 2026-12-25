@@ -308,8 +308,8 @@ Identical grammar to the price-tag spec; replicated, not imported
   (never ৳1.2k); tabular numerals everywhere; symbol in its own
   span so Bangla line-height and bidi isolation treat it correctly.
 - Remaining amount fixtures (normative): threshold 99900, eligible
-  85000 → "৳149"; eligible 99850 → "৳0.50"; eligible 0 →
-  "৳999"; threshold 10000000 (৳1,00,000), eligible 1 → remaining
+  85000 -> "৳149"; eligible 99850 -> "৳0.50"; eligible 0 ->
+  "৳999"; threshold 10000000 (৳1,00,000), eligible 1 -> remaining
   "৳99,999.99", fraction "৳0.01 / ৳1,00,000". The last fixture is
   the anti-rounding guard: a component that prints ৳1,00,000
   remaining has invented a poisha.
@@ -616,8 +616,8 @@ registry icon and is a validator defect in fixtures.
 
 One polite live region inside the component, visually hidden,
 outside any busy container. It announces **only crossings**:
-below→qualified (`"Free delivery {scopePhrase} now applies."`),
-qualified→below (`"Free delivery {scopePhrase} no longer applies.
+below->qualified (`"Free delivery {scopePhrase} now applies."`),
+qualified->below (`"Free delivery {scopePhrase} no longer applies.
 Add {remaining} more, or the {fee} delivery fee applies."` — fee
 clause only when exact), zone-flip disqualification (same template
 with was/now amounts), and per-parcel crossings in multi-parcel
@@ -797,7 +797,7 @@ with before-discounts basis.
   integers; valuetext matches template with exact amounts;
   progressbar not in tab order; only link (when present) is,
   target height at least 44px measured.
-- A8. Announcement test: patch below→qualified announces once
+- A8. Announcement test: patch below->qualified announces once
   after debounce; quantity-step patches below threshold announce
   zero times; initial render announces zero times; no toast node
   is created.

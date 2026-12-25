@@ -1,0 +1,2176 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-toast-stack",
+  "slug": "toast-stack",
+  "name": {
+    "en": "Toast Stack",
+    "bn": "টোস্ট স্ট্যাক"
+  },
+  "group": "feedback",
+  "order": 10,
+  "specFamily": "toast-stack",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "toast-stack.js",
+  "spec": "docs/redesign/design/component-toast-stack.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Transient echo of the buyer's own completed action, or a fixed 10-second undo window; never an error surface, money record or inbox.",
+      "bn": "ক্ষণস্থায়ী প্রতিধ্বনি বা ১০ সেকেন্ডের পূর্বাবস্থা জানালা।"
+    },
+    "body": {
+      "en": "Closed kinds success/info/warning/error and categories echo/undo/rollback/error-echo/marketing with an admission gate: invalid pushes return null and render nothing. Visible cap 3 desktop, 2 mobile, 1 inline; queue 5 with protected preemption and honest overflow events; dedupe by key with exact count and at most 3 timer extensions. Duration computed from grapheme length, 5s base to 10s cap, warning/error/rollback floor 8s, undo exactly 10000ms, persistence warning/error-echo/rollback only and one at a time. Two stable live regions, polite and assertive; pause on hover, focus, touch hold, hidden document and modal cover, resume with the remainder. Page stack clears --bz-sticky-bar-h in the toast band below modal; inline stack serves in-modal undo. Zero storage, zero network; durable events belong to the deferred notification inbox.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "toast",
+      "undo",
+      "notification echo",
+      "snackbar"
+    ],
+    "bn": [
+      "টোস্ট",
+      "পূর্বাবস্থা"
+    ],
+    "banglish": [
+      "toast",
+      "undo"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "placement",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "page",
+        "rationale": null
+      },
+      "enumValues": [
+        "page",
+        "inline"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Page fixed stack above sticky chrome below modal, or inline stack in flow inside a modal notice slot; visible cap 3/2 page by viewport, 1 inline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "page",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "browse",
+        "product",
+        "cart",
+        "checkout",
+        "account",
+        "seller"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host route declaration for suppression: checkout suppresses marketing and unprotected info/success echo; cart suppresses marketing; unknown means no suppression.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "browse",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog language; else ancestor lang, document lang, then English. bn renders labelled English fallback while BN_REVIEWED is false.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system for component prose copy; dedupe badge count stays Latin tabular.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; reduce replaces entry/exit with instant insert/remove, never speeds them up, and cannot remove OS reduction.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence over OS preference; explicit theme does not override host-set --bz-* tokens on ancestors (R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only host kill switch: pushes return null and live toasts dismiss with reason clear.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-success",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Kind word for success announcements, default 'Success'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindSuccess",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-info",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Kind word for info announcements, default 'Information'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindInfo",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-warning",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Kind word for warning announcements, default 'Warning'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindWarning",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-error",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Kind word for error announcements, default 'Error'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindError",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Announcement template with message, default '{kindWord}: {title}. {message}'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "announce",
+      "legacyName": null
+    },
+    {
+      "name": "label-announce-title-only",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Announcement template without message, default '{kindWord}: {title}'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "announceTitleOnly",
+      "legacyName": null
+    },
+    {
+      "name": "label-undo-available",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Undo window sentence, default 'Undo available for 10 seconds.'; stated, never ticked. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "undoAvailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-dismiss",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Close button accessible name template, default 'Dismiss: {title}'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "dismiss",
+      "legacyName": null
+    },
+    {
+      "name": "label-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Dedupe count accessible text template, default '{count} times'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "count",
+      "legacyName": null
+    },
+    {
+      "name": "label-undo-action",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Catalog undo verb, default 'Undo'; host action label remains required and is what renders. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "undoAction",
+      "legacyName": null
+    },
+    {
+      "name": "label-region-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible list accessible name, default 'Notifications'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "regionLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-bn-fallback",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Labelled English fallback note shown in bn locale while Bangla is unreviewed. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "bnFallback",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "placement",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "placement",
+      "enumValues": [
+        "page",
+        "inline"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "page",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Page fixed stack above sticky chrome below modal, or inline stack in flow inside a modal notice slot; visible cap 3/2 page by viewport, 1 inline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "surface",
+      "enumValues": [
+        "browse",
+        "product",
+        "cart",
+        "checkout",
+        "account",
+        "seller"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host route declaration for suppression: checkout suppresses marketing and unprotected info/success echo; cart suppresses marketing; unknown means no suppression.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog language; else ancestor lang, document lang, then English. bn renders labelled English fallback while BN_REVIEWED is false.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system for component prose copy; dedupe badge count stays Latin tabular.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; reduce replaces entry/exit with instant insert/remove, never speeds them up, and cannot remove OS reduction.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence over OS preference; explicit theme does not override host-set --bz-* tokens on ancestors (R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only host kill switch: pushes return null and live toasts dismiss with reason clear.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindSuccess",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-success",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Kind word for success announcements, default 'Success'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindInfo",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-info",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Kind word for info announcements, default 'Information'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindWarning",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-warning",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Kind word for warning announcements, default 'Warning'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Kind word for error announcements, default 'Error'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounce",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Announcement template with message, default '{kindWord}: {title}. {message}'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAnnounceTitleOnly",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-announce-title-only",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Announcement template without message, default '{kindWord}: {title}'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUndoAvailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-undo-available",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Undo window sentence, default 'Undo available for 10 seconds.'; stated, never ticked. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDismiss",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-dismiss",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Close button accessible name template, default 'Dismiss: {title}'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Dedupe count accessible text template, default '{count} times'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUndoAction",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-undo-action",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog undo verb, default 'Undo'; host action label remains required and is what renders. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRegionLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-region-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible list accessible name, default 'Notifications'. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBnFallback",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-bn-fallback",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Labelled English fallback note shown in bn locale while Bangla is unreviewed. Attribute override; placeholder set must match the built-in template or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Partial catalog override keyed kindSuccess/kindInfo/kindWarning/kindError/announce/announceTitleOnly/undoAvailable/dismiss/count/undoAction/regionLabel/bnFallback; wins over label-* attributes; unknown keys ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "toasts",
+      "type": "array",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Snapshot array of {id,key,kind,category,state,count} for host bookkeeping; no text content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "visibleCount",
+      "type": "integer",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Number of currently visible toasts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "push",
+      "signature": "push(options)",
+      "returns": "string|null",
+      "sensitivity": "public",
+      "description": {
+        "en": "Validate and admit one toast {kind,title,message,category,key,entityId,campaignId,action,duration,announce,returnFocusTo}; returns opaque id, or null on total rejection. Legacy type/actionLabel fields reject; show() does not exist.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "dismiss",
+      "signature": "dismiss(id)",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Dismiss one live toast with reason programmatic; unknown id is a no-op returning false with no event.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "clear",
+      "signature": "clear()",
+      "returns": "integer",
+      "sensitivity": "public",
+      "description": {
+        "en": "Dismiss every visible and queued toast oldest first, one bz-toast-dismiss each with reason clear; returns how many.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "focusLatest",
+      "signature": "focusLatest()",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Move focus to the action, else close, of the newest visible toast for the host's documented shortcut; false and no move when none visible. The component installs no global shortcut.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [],
+  "events": [
+    {
+      "name": "bz-toast-action",
+      "description": {
+        "en": "The single action was activated, before dismissal. Detail carries identity only, never title, message or action label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": {
+        "en": "Not cancelable; the host executes the intent and answers with restored state, never a spinner toast.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-toast-dismiss"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "id",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Opaque toast id returned by push.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host dedupe key or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host entity identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "campaignId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Marketing campaign identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "success",
+            "info",
+            "warning",
+            "error"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Toast kind.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "category",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "echo",
+            "undo",
+            "rollback",
+            "error-echo",
+            "marketing"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Toast category.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "actionKind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "undo",
+            "navigate",
+            "retry"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Activated action kind.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-toast-dismiss",
+      "description": {
+        "en": "Dismissal decided, before exit animation, exactly once per toast with one closed reason. Suppressed and overflow-dropped toasts were never rendered or announced; this event is their only trace.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Cancelable only for reasons close and swipe; a veto leaves the toast fully live with clock and focus unchanged. Timeout, action, programmatic, replaced, overflow and clear are facts, not requests.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-toast-action"
+        ],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "id",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Opaque toast id.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host dedupe key or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host entity identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "campaignId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Marketing campaign identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "success",
+            "info",
+            "warning",
+            "error"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Toast kind.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "category",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "echo",
+            "undo",
+            "rollback",
+            "error-echo",
+            "marketing"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Toast category.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "timeout",
+            "close",
+            "action",
+            "swipe",
+            "programmatic",
+            "replaced",
+            "overflow",
+            "clear"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed dismissal reason.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "count",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact dedupe count at dismissal.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "suppressedBy",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            "promo",
+            "surface"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Present only when reason is replaced.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-toast-update",
+      "description": {
+        "en": "A same-key push updated the live toast in place: content replaced, count incremented, position unchanged, re-announcement only on escalation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": {
+        "en": "Not cancelable; the update has already applied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "id",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Opaque toast id, unchanged by the update.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Dedupe key that matched.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host entity identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "New {kind,category,count}.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous {kind,category,count}.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label-kind-success",
+      "placeholders": [],
+      "description": {
+        "en": "Kind word for success announcements, default 'Success'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-kind-info",
+      "placeholders": [],
+      "description": {
+        "en": "Kind word for info announcements, default 'Information'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-kind-warning",
+      "placeholders": [],
+      "description": {
+        "en": "Kind word for warning announcements, default 'Warning'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-kind-error",
+      "placeholders": [],
+      "description": {
+        "en": "Kind word for error announcements, default 'Error'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-announce",
+      "placeholders": [
+        "kindWord",
+        "title",
+        "message"
+      ],
+      "description": {
+        "en": "Announcement template with message, default '{kindWord}: {title}. {message}'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-announce-title-only",
+      "placeholders": [
+        "kindWord",
+        "title"
+      ],
+      "description": {
+        "en": "Announcement template without message, default '{kindWord}: {title}'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-undo-available",
+      "placeholders": [],
+      "description": {
+        "en": "Undo window sentence, default 'Undo available for 10 seconds.'; stated, never ticked.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-dismiss",
+      "placeholders": [
+        "title"
+      ],
+      "description": {
+        "en": "Close button accessible name template, default 'Dismiss: {title}'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-count",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Dedupe count accessible text template, default '{count} times'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-undo-action",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog undo verb, default 'Undo'; host action label remains required and is what renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-region-label",
+      "placeholders": [],
+      "description": {
+        "en": "Visible list accessible name, default 'Notifications'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-bn-fallback",
+      "placeholders": [],
+      "description": {
+        "en": "Labelled English fallback note shown in bn locale while Bangla is unreviewed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface-overlay",
+      "role": {
+        "en": "Toast body for every kind",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Count badge, close hover, fallback note",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Title and badge text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Message and close glyph",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Hairline sides in light",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Hairline sides in dark",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Info semantic edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Info icon tile and action hover",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Info glyph and action label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success",
+      "role": {
+        "en": "Success semantic edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Success glyph",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success-tint",
+      "role": {
+        "en": "Success icon tile",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning",
+      "role": {
+        "en": "Warning semantic edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Warning glyph",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Warning icon tile",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Error semantic edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error glyph",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error icon tile",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-3",
+      "role": {
+        "en": "Elevation level 3",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Icon tile, action, close",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Toast body",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Count badge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Exit 180ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "en": "Enter 240ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Entry easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-exit",
+      "role": {
+        "en": "Exit easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-sticky-bar-h",
+      "role": {
+        "en": "Shell sticky-bar clearance offset",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-toast",
+      "role": {
+        "en": "Toast band 300, below scrim and modal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font stack; Bangla faces appended structurally",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "check-disc-fill",
+      "usage": {
+        "en": "Success kind glyph, 20px, filled allowlist",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Info kind glyph, 20px, outlined ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle-fill",
+      "usage": {
+        "en": "Warning kind glyph, 20px, filled allowlist",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error kind glyph, 20px, octagon outline only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "undo",
+      "usage": {
+        "en": "Undo action glyph, 16px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "close",
+      "usage": {
+        "en": "Close button glyph, 20px, canonical close key",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Success echo",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "toast-stack-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "undo",
+      "label": {
+        "en": "Undo window 10 seconds",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "toast-stack-undo",
+      "presetId": "undo"
+    },
+    {
+      "id": "warning",
+      "label": {
+        "en": "Warning consequence",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "toast-stack-warning",
+      "presetId": "warning"
+    },
+    {
+      "id": "error-echo",
+      "label": {
+        "en": "Error echo beside persistent record",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "toast-stack-error-echo",
+      "presetId": "error-echo"
+    },
+    {
+      "id": "queue",
+      "label": {
+        "en": "Queue dedupe and overflow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "toast-stack-queue",
+      "presetId": "queue"
+    },
+    {
+      "id": "inline",
+      "label": {
+        "en": "Inline stack in modal notice slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "toast-stack-inline",
+      "presetId": "inline"
+    },
+    {
+      "id": "bangla-fallback",
+      "label": {
+        "en": "Bangla labelled English fallback",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "toast-stack-bangla-fallback",
+      "presetId": "bangla-fallback"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirrored anchor and swipe",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "toast-stack-rtl",
+      "presetId": "rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Success echo",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "undo",
+      "label": {
+        "en": "Undo window 10 seconds",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-undo",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "warning",
+      "label": {
+        "en": "Warning consequence",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-warning",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error-echo",
+      "label": {
+        "en": "Error echo beside persistent record",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-error-echo",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "queue",
+      "label": {
+        "en": "Queue dedupe and overflow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-queue",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "inline",
+      "label": {
+        "en": "Inline stack in modal notice slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-inline",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-fallback",
+      "label": {
+        "en": "Bangla labelled English fallback",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-bangla-fallback",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirrored anchor and swipe",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "toast-stack-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "placement",
+        "value": "page"
+      },
+      {
+        "name": "surface",
+        "value": "browse"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "activate-action",
+      "presetId": "undo",
+      "action": "activate",
+      "target": "action",
+      "expectEvent": "bz-toast-action",
+      "expectDetailKeys": [
+        "id",
+        "key",
+        "entityId",
+        "campaignId",
+        "kind",
+        "category",
+        "actionKind"
+      ]
+    },
+    {
+      "id": "dismiss-close",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "close",
+      "expectEvent": "bz-toast-dismiss",
+      "expectDetailKeys": [
+        "id",
+        "key",
+        "entityId",
+        "campaignId",
+        "kind",
+        "category",
+        "reason",
+        "count"
+      ]
+    },
+    {
+      "id": "dedupe-update",
+      "presetId": "queue",
+      "action": "push-same-key",
+      "target": "stack",
+      "expectEvent": "bz-toast-update",
+      "expectDetailKeys": [
+        "id",
+        "key",
+        "entityId",
+        "value",
+        "previousValue"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "echo-or-undo-only",
+      "rule": {
+        "en": "Push only an echo of the buyer's own completed action or a real undo window; actionable errors, money state and durable events render persistently at their source or in the inbox, and an error toast only mirrors that record.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "toast-stack-error-echo",
+      "dontScenarioId": "toast-stack-typical",
+      "consequence": {
+        "en": "A toast-only failure disappears in seconds and takes the only copy of the fact with it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "undo-is-restorable",
+      "rule": {
+        "en": "Offer undo only while the exact prior state stays restorable for the full fixed 10-second window, keying finalisation off the dismissal event, never a parallel host timer.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "toast-stack-undo",
+      "dontScenarioId": "toast-stack-queue",
+      "consequence": {
+        "en": "An undo that cannot restore, or a window consumed behind a modal or background tab, breaks the promise the button made.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "one-announcement",
+      "rule": {
+        "en": "Where the source surface already announces the action, push with announce visual-only; one announcement per user action, page-wide.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "toast-stack-typical",
+      "dontScenarioId": "toast-stack-warning",
+      "consequence": {
+        "en": "Double announcements bury the one fact the buyer needs.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No invented messages: absent or empty title and message, unknown kind or category, invalid kind/category/action combination and out-of-bounds duration return null and render nothing; there is no default kind, copy or deadline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "placement"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Undo is exactly 10000ms everywhere and stated in the accessible description; no progress bar, countdown ring or ticking pressure renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": []
+    },
+    {
+      "claim": {
+        "en": "Protected undo, rollback and error-echo toasts are never suppressed by promo or checkout rules and never dropped by overflow; every suppression or drop emits bz-toast-dismiss with its reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "surface"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Events carry identity and reason only, never title, message, action label or sensitive content; the component writes no storage and makes no network request.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": []
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Visible toasts are list items in a list labelled by the regionLabel catalog string, present only while a toast is visible; titles are never headings and the stack is never a landmark.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "live-regions",
+      "note": {
+        "en": "Exactly two stable visually-hidden regions from construction, polite for success/info/warning and assertive for error, rollback and error-echo, both aria-atomic; the visible stack carries no live semantics and dismissal announces nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab reaches action then close per toast in DOM order with native activation; appearance never moves focus; Escape inside the stack dismisses the topmost visible toast; focusLatest serves the host shortcut.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Close name comes from the dismiss template with the title; action name is its visible label; undo description carries the window sentence; kind word rides the announcement so shape plus word survives without vision.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "timing",
+      "note": {
+        "en": "Clocks pause on hover, focus within, touch hold, hidden document, modal cover and disconnect, resuming with the remainder; 44px action and close targets in both placements.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas body, 2px CanvasText border with 4px CanvasText edge, ButtonBorder on action and close, Highlight focus outline inside the padding; kind stays distinguishable by icon shape and announcement word.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier m target breached per apply-ruling R-01: measured 39637 bytes raw, 12563 bytes gzip (level 9) against the 3500-byte gzip target; the admission gate, queue/dedupe/overflow, pause clock, swipe, suppression, registries, alias block, strings and six exact icons cannot fit the tier in readable single-file source. Completeness first; no minification to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement (R-01); sizeSubCap, sizeGroup and sizePartCaps are declared per audit S-02 with no measurement exclusions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla catalog defaults are unreviewed (BN_REVIEWED=false) and never render; bn locale shows labelled English fallback (lang=en) unless the host supplies reviewed strings or label-* overrides.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property or label-* attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Escape dismisses the topmost visible toast when focus is inside the stack, per the Phase 3 applier order; this deviates from the design spec, which leaves Escape to the topmost overlay and never consumes it here. Escape outside the stack is untouched.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Hosts that need spec-literal Escape behaviour should not place focus in the stack, or veto the resulting close dismissal.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The campaign registry shape is not yet written by any applied component, so promo presence is read defensively across boolean, Set, Map, array and object shapes; the marketing session-cap suppression reports suppressedBy promo, the closed vocabulary having no session value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "When bz-campaign-slot ships its registry writer, re-verify the reader against the written shape.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Scenario and preset ids in this manifest are coined by the applier seat for the showcase contract; no fixture files ship with this component yet, and runtime behaviour is unverified until CI.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Verification seats exercise the coined scenarios against the exact commit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (R-02 alias form); the undoAction catalog string is reserved because a host action label is required and is what renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Theme through host tokens, or use the theme attribute only on standalone stacks.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "No canonical undo icon body was delivered by the icon seats and the undo key has no registry entry yet; the undo action icon is authored in the core 1.8 stroke language, byte-identical to the empty-state copy, and flips in RTL. All other embedded icons are exact registry bodies.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Register the undo key with this body and a flip flag in the icon registry; no component change is then needed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "related": [
+    "bz-empty-state",
+    "bz-skeleton-card",
+    "bz-cart-drawer"
+  ],
+  "preview": {
+    "schematic": "message-stack",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 420,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "type": null,
+      "actionLabel": null
+    },
+    "events": {},
+    "category": "Feedback & State"
+  }
+}

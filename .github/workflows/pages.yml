@@ -16,32 +16,118 @@ concurrency:
 
 jobs:
   build:
-    name: Build showcase
+    name: Build showcase payload
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
+      # Full history (ruling R-29): the validator resolves the
+      # pushed range from the event payload for BZV-EMO-COMMIT and
+      # BZV-PAT-006 and fails closed on a shallow clone, so the
+      # build job must check out with fetch-depth 0 like CI.
+      - name: Check out repository with full history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # The payload that deploys is gated on the same landed static
+      # checks as CI, run unconditionally on this exact commit; a
+      # validate failure fails this build job, and deploy needs
+      # build, so nothing deploys. BZV-EMO-010 and BZV-EXT-RUNTIME
+      # are delegated to the CI browser-check job (R-29), which
+      # checks the same SHA this workflow deploys; the CI workflow
+      # verdict is that gate, so Playwright is not duplicated here.
       - name: Validate components, registry, and showcase references
         run: node --experimental-vm-modules tools/validate.mjs
+
+      - name: Check icon registry drift
+        run: node tools/icon-registry.mjs --check
+
+      # Stage only the showcase payload (index, component files,
+      # showcase modules and data, manifest JSON the pages fetch at
+      # runtime). Docs, tools, and workflow files never deploy. The
+      # build marker in the staged index copy is rewritten from the
+      # committed placeholder to this commit SHA; the repo file is
+      # never modified. payload-manifest.json (path, size, SHA-256
+      # per staged file, plus the commit) is a build artifact handed
+      # to verify-live; it is not deployed.
+      - name: Stage payload, inject build marker, emit payload manifest
+        shell: bash
+        env:
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { cpSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { join } from 'node:path';
+          const sha = process.env.BUILD_SHA;
+          if (!sha) { console.error('FAIL BUILD_SHA is empty'); process.exit(1); }
+          mkdirSync('_site', { recursive: true });
+          cpSync('index.html', '_site/index.html');
+          cpSync('components', '_site/components', {
+            recursive: true,
+            filter: (src) => statSync(src).isDirectory() || src.endsWith('.js'),
+          });
+          cpSync('showcase', '_site/showcase', { recursive: true });
+          cpSync('manifest', '_site/manifest', { recursive: true });
+          const placeholder = '<meta name="bazaar-build" content="local">';
+          const index = readFileSync('_site/index.html', 'utf8');
+          const occurrences = index.split(placeholder).length - 1;
+          if (occurrences !== 1) {
+            console.error('FAIL build marker placeholder found ' + occurrences + ' times in index.html, expected exactly 1');
+            process.exit(1);
+          }
+          writeFileSync('_site/index.html',
+            index.replace(placeholder, '<meta name="bazaar-build" content="' + sha + '">'));
+          const entries = [];
+          const walk = (dir, prefix) => {
+            for (const name of readdirSync(dir).sort()) {
+              const full = join(dir, name);
+              const rel = prefix ? prefix + '/' + name : name;
+              if (statSync(full).isDirectory()) walk(full, rel);
+              else {
+                const body = readFileSync(full);
+                entries.push({
+                  path: rel,
+                  size: body.length,
+                  sha256: createHash('sha256').update(body).digest('hex'),
+                });
+              }
+            }
+          };
+          walk('_site', '');
+          writeFileSync('payload-manifest.json',
+            JSON.stringify({ commit: sha, files: entries }, null, 2) + '\n');
+          console.log('staged ' + entries.length + ' payload files for commit ' + sha);
+          console.log('build marker injected: bazaar-build=' + sha);
+          NODE
+
+      - name: Upload payload manifest for verify-live
+        uses: actions/upload-artifact@v4
+        with:
+          name: payload-manifest
+          path: payload-manifest.json
+          if-no-files-found: error
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload showcase artifact
+      - name: Upload showcase payload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -49,3 +135,181 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-live:
+    name: Verify live site and fresh-download smoke
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download payload manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: payload-manifest
+
+      # Fresh-download proof (system-browser-check-matrix.md 13):
+      # poll the live index until its build marker equals the deployed
+      # SHA (bounded 5 minutes; mismatch inside the window is
+      # propagation, expiry is FAIL naming both SHAs), then fetch
+      # every payload file from the live origin and compare SHA-256
+      # and content type against the payload manifest. Deploy green
+      # without this job green is deployed-unverified, not live proof.
+      - name: Poll build marker and hash-compare live payload
+        shell: bash
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const base = process.env.PAGE_URL.endsWith('/')
+            ? process.env.PAGE_URL : process.env.PAGE_URL + '/';
+          const sha = process.env.BUILD_SHA;
+          const manifest = JSON.parse(readFileSync('payload-manifest.json', 'utf8'));
+          if (manifest.commit !== sha) {
+            console.error('FAIL payload manifest commit ' + manifest.commit + ' != deployed SHA ' + sha);
+            process.exit(1);
+          }
+          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+          let serving = 'unreachable';
+          let propagated = false;
+          for (let attempt = 1; attempt <= 30; attempt++) {
+            try {
+              const res = await fetch(base + '?bz-verify=' + sha + '-' + attempt);
+              const text = await res.text();
+              const match = text.match(/name="bazaar-build" content="([^"]+)"/);
+              serving = match ? match[1] : 'no-marker (HTTP ' + res.status + ')';
+              if (serving === sha) { propagated = true; break; }
+              console.log('propagating (serving ' + serving + '), attempt ' + attempt + '/30');
+            } catch (error) {
+              serving = 'fetch error: ' + error.message;
+              console.log('propagating (' + serving + '), attempt ' + attempt + '/30');
+            }
+            if (attempt < 30) await sleep(10000);
+          }
+          if (!propagated) {
+            console.error('FAIL build marker never matched: live serves ' + serving + ', deployed ' + sha);
+            process.exit(1);
+          }
+          console.log('build marker matches deployed SHA ' + sha);
+          const typeOk = (path, type) => {
+            if (path.endsWith('.html')) return type.includes('text/html');
+            if (path.endsWith('.js')) return type.includes('javascript') || type.includes('ecmascript');
+            if (path.endsWith('.json')) return type.includes('json');
+            if (path.endsWith('.css')) return type.includes('text/css');
+            return true;
+          };
+          const mismatches = [];
+          for (const entry of manifest.files) {
+            const url = new URL(entry.path.split('/').map(encodeURIComponent).join('/'), base);
+            try {
+              const res = await fetch(url);
+              const body = Buffer.from(await res.arrayBuffer());
+              const digest = createHash('sha256').update(body).digest('hex');
+              const type = res.headers.get('content-type') || '';
+              if (res.status !== 200) mismatches.push(entry.path + ': HTTP ' + res.status);
+              else if (digest !== entry.sha256) {
+                mismatches.push(entry.path + ': sha256 live ' + digest.slice(0, 12) +
+                  ' != staged ' + entry.sha256.slice(0, 12) +
+                  ' (live ' + body.length + ' bytes, staged ' + entry.size + ' bytes)');
+              } else if (!typeOk(entry.path, type)) {
+                mismatches.push(entry.path + ': content-type ' + type + ' is not sane for its extension');
+              }
+            } catch (error) {
+              mismatches.push(entry.path + ': fetch error ' + error.message);
+            }
+          }
+          console.log('payload files compared: ' + manifest.files.length + ', mismatches: ' + mismatches.length);
+          for (const line of mismatches) console.error('FAIL ' + line);
+          if (mismatches.length > 0) process.exit(1);
+          console.log('live payload is byte-for-byte the staged payload of ' + sha);
+          NODE
+
+      # Playwright is a devDependency for this smoke only. No lockfile
+      # is committed yet, so the pinned version is installed directly;
+      # switch to npm ci when package-lock.json lands.
+      - name: Install Playwright for fresh-download mount
+        run: |
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      # The stranger copy-a-file path, proven on served bytes: one
+      # component file fetched from the live origin, hash-checked
+      # against the payload manifest, mounted standalone in a temp
+      # fixture; it must define and render with zero network beyond
+      # itself.
+      - name: Fresh-download standalone component mount
+        shell: bash
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { tmpdir } from 'node:os';
+          import { join } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { chromium } from 'playwright';
+          const base = process.env.PAGE_URL.endsWith('/')
+            ? process.env.PAGE_URL : process.env.PAGE_URL + '/';
+          const manifest = JSON.parse(readFileSync('payload-manifest.json', 'utf8'));
+          const entry = manifest.files.find((f) => f.path === 'components/product-card.js');
+          if (!entry) { console.error('FAIL components/product-card.js not in payload manifest'); process.exit(1); }
+          const res = await fetch(new URL(entry.path, base));
+          if (res.status !== 200) { console.error('FAIL fresh download HTTP ' + res.status); process.exit(1); }
+          const body = Buffer.from(await res.arrayBuffer());
+          const digest = createHash('sha256').update(body).digest('hex');
+          if (digest !== entry.sha256) {
+            console.error('FAIL fresh download sha256 ' + digest.slice(0, 12) +
+              ' != staged ' + entry.sha256.slice(0, 12));
+            process.exit(1);
+          }
+          console.log('fresh download hash matches staged bytes (' + body.length + ' bytes)');
+          const dir = mkdtempSync(join(tmpdir(), 'bz-fresh-'));
+          writeFileSync(join(dir, 'product-card.js'), body);
+          writeFileSync(join(dir, 'fixture.html'), [
+            '<!doctype html><html><head><meta charset="utf-8">',
+            '<title>fresh-download fixture</title></head><body>',
+            '<bz-product-card product-id="demo-p01" name="Cotton T-shirt"',
+            ' href="/products/demo-p01" seller-name="Dhaka Store" art="prod-fashion"',
+            ' price-poisha="124900" reference-price-poisha="159900"',
+            ' reference-kind="lowest-30d" rating-average="4.6" rating-count="1284"',
+            ' stock-state="in-stock" stock-count="24"></bz-product-card>',
+            '<script type="module" src="./product-card.js"></script>',
+            '</body></html>',
+          ].join('\n'));
+          const browser = await chromium.launch();
+          const page = await browser.newPage();
+          const requests = [];
+          const errors = [];
+          page.on('request', (request) => requests.push(request.url()));
+          page.on('pageerror', (error) => errors.push(String(error)));
+          page.on('console', (message) => {
+            if (message.type() === 'error') errors.push(message.text());
+          });
+          await page.goto(pathToFileURL(join(dir, 'fixture.html')).href);
+          let rendered = false;
+          try {
+            await page.waitForFunction(() => {
+              const el = document.querySelector('bz-product-card');
+              return Boolean(customElements.get('bz-product-card') && el && el.shadowRoot &&
+                el.shadowRoot.innerHTML.length > 0);
+            }, null, { timeout: 10000 });
+            rendered = true;
+          } catch { rendered = false; }
+          await browser.close();
+          const external = requests.filter((url) => !url.startsWith('file://'));
+          console.log('standalone mount rendered: ' + rendered +
+            ', requests: ' + requests.length + ' (external ' + external.length + ')' +
+            ', page errors: ' + errors.length);
+          for (const url of external) console.error('FAIL external request ' + url);
+          for (const error of errors) console.error('FAIL page error ' + error);
+          if (!rendered || external.length > 0 || errors.length > 0) process.exit(1);
+          console.log('fresh-download standalone mount PASS');
+          NODE

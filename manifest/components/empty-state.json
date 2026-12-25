@@ -1,0 +1,3158 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-empty-state",
+  "slug": "empty-state",
+  "name": {
+    "en": "Empty State",
+    "bn": "খালি অবস্থা"
+  },
+  "group": "feedback",
+  "order": 30,
+  "specFamily": "empty-state",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "empty-state.js",
+  "spec": "docs/redesign/design/component-empty-state.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Renders confirmed emptiness for 11 kinds and 6 reasons, or the honest unknown/error state when emptiness is unconfirmed.",
+      "bn": "১১ ধরন ও ৬ কারণে খালি অবস্থা, নয়তো অজানা অবস্থা দেখায়।"
+    },
+    "body": {
+      "en": "Kind selects one of 11 embedded custom SVG scenes; reason selects copy, badge, frame and recovery order. Error, absent/invalid reason and forbidden pairs always render overlay plus danger frame plus failure copy with retry-first recovery. Controlled throughout: the host supplies facts and actions, the component invents none.",
+      "bn": "ধরন দৃশ্য বাছে, কারণ লেখা ও পুনরুদ্ধার বাছে। ত্রুটিতে সবসময় বিপদ ফ্রেম ও ব্যর্থতার লেখা থাকে।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "empty",
+      "no results",
+      "error state",
+      "offline"
+    ],
+    "bn": [
+      "খালি",
+      "ফলাফল নেই"
+    ],
+    "banglish": [
+      "khali",
+      "empty state"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "cart",
+        "search",
+        "filter",
+        "wishlist",
+        "orders",
+        "inbox",
+        "reviews",
+        "address",
+        "payment",
+        "offline",
+        "generic"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Collection whose scene renders; absent or invalid renders empty-generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "cart",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reason",
+      "type": "enum",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "first-run",
+        "cleared",
+        "no-match",
+        "unavailable",
+        "gated",
+        "error"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Why the surface is empty; absent, invalid or a forbidden kind pair renders the unknown/error presentation, never first-run.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "first-run",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Search or constraint words for templates; bidi-isolated, escaped, truncated at 40 graphemes visibly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "rice cooker",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Exact host count for cleared templates; invalid renders as absent, never zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Error reference code; renders only under effective error, never invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "ERR-1042",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "primary-pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only: host confirmation in flight for primary; spinner, aria-disabled, duplicate activation suppressed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance heading words replacing the template; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cause",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance one-sentence cause replacing the template; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "message"
+    },
+    {
+      "name": "primary-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Primary verb-object action label; required for the tier to render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "primary-href",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Primary link target; relative or absolute https only. Both href and action renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "primary-action",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Primary button action id, echoed as actionId in bz-empty-action.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "primary-icon",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "plus",
+        "search",
+        "sliders",
+        "undo",
+        "refresh",
+        "lock",
+        "home",
+        "cart",
+        "heart",
+        "box",
+        "mail",
+        "star"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Primary leading icon key from the closed allowlist; unknown renders no icon.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "secondary-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Secondary verb-object action label; required for the tier to render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "secondary-href",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Secondary link target; relative or absolute https only. Both href and action renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "secondary-action",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Secondary button action id, echoed as actionId in bz-empty-action.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "secondary-icon",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "plus",
+        "search",
+        "sliders",
+        "undo",
+        "refresh",
+        "lock",
+        "home",
+        "cart",
+        "heart",
+        "box",
+        "mail",
+        "star"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Secondary leading icon key from the closed allowlist; unknown renders no icon.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tertiary-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Tertiary verb-object action label; required for the tier to render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tertiary-href",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Tertiary link target; relative or absolute https only. Both href and action renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tertiary-action",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Tertiary button action id, echoed as actionId in bz-empty-action.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "md",
+        "rationale": null
+      },
+      "enumValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Requested scene size ceiling; container width may lower the effective size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "md",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "stacked",
+        "rationale": null
+      },
+      "enumValues": [
+        "stacked",
+        "beside"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Beside honoured only at size sm in a container at least 560px wide.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "stacked",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "plain",
+        "rationale": null
+      },
+      "enumValues": [
+        "plain",
+        "card"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Container boundary; error frame overrides both variants.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "plain",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Real heading element level for outline honesty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "announce",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "off",
+        "rationale": null
+      },
+      "enumValues": [
+        "off",
+        "polite",
+        "assertive"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Live announcement of heading plus cause on patch; never on mount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "off",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Template language; else ancestor lang, document lang, then English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system for counts; decoupled from template language.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; reduce collapses entrance and spinner.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "cart",
+        "search",
+        "filter",
+        "wishlist",
+        "orders",
+        "inbox",
+        "reviews",
+        "address",
+        "payment",
+        "offline",
+        "generic"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Collection whose scene renders; absent or invalid renders empty-generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "reason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "reason",
+      "enumValues": [
+        "first-run",
+        "cleared",
+        "no-match",
+        "unavailable",
+        "gated",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Why the surface is empty; absent, invalid or a forbidden kind pair renders the unknown/error presentation, never first-run.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "query",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Search or constraint words for templates; bidi-isolated, escaped, truncated at 40 graphemes visibly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "count",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact host count for cleared templates; invalid renders as absent, never zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "reference",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Error reference code; renders only under effective error, never invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "primaryPending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "primary-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only: host confirmation in flight for primary; spinner, aria-disabled, duplicate activation suppressed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance heading words replacing the template; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cause",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cause",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance one-sentence cause replacing the template; wins over strings catalog.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "primaryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "primary-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Primary verb-object action label; required for the tier to render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "primaryHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "primary-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Primary link target; relative or absolute https only. Both href and action renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "primaryAction",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "primary-action",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Primary button action id, echoed as actionId in bz-empty-action.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "primaryIcon",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "primary-icon",
+      "enumValues": [
+        "plus",
+        "search",
+        "sliders",
+        "undo",
+        "refresh",
+        "lock",
+        "home",
+        "cart",
+        "heart",
+        "box",
+        "mail",
+        "star"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Primary leading icon key from the closed allowlist; unknown renders no icon.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "secondaryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "secondary-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Secondary verb-object action label; required for the tier to render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "secondaryHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "secondary-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Secondary link target; relative or absolute https only. Both href and action renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "secondaryAction",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "secondary-action",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Secondary button action id, echoed as actionId in bz-empty-action.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "secondaryIcon",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "secondary-icon",
+      "enumValues": [
+        "plus",
+        "search",
+        "sliders",
+        "undo",
+        "refresh",
+        "lock",
+        "home",
+        "cart",
+        "heart",
+        "box",
+        "mail",
+        "star"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Secondary leading icon key from the closed allowlist; unknown renders no icon.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "tertiaryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tertiary-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Tertiary verb-object action label; required for the tier to render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "tertiaryHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tertiary-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Tertiary link target; relative or absolute https only. Both href and action renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "tertiaryAction",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tertiary-action",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Tertiary button action id, echoed as actionId in bz-empty-action.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "size",
+      "enumValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "md",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Requested scene size ceiling; container width may lower the effective size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "layout",
+      "enumValues": [
+        "stacked",
+        "beside"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "stacked",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Beside honoured only at size sm in a container at least 560px wide.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "surface",
+      "enumValues": [
+        "plain",
+        "card"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "plain",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Container boundary; error frame overrides both variants.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Real heading element level for outline honesty.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "announce",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "announce",
+      "enumValues": [
+        "off",
+        "polite",
+        "assertive"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "off",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Live announcement of heading plus cause on patch; never on mount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Template language; else ancestor lang, document lang, then English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system for counts; decoupled from template language.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; reduce collapses entrance and spinner.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template catalog keyed label-empty-{kind}-{reason}-heading/cause plus label-empty-reference; unknown placeholders fall back to built-in English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "effectiveReason",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "first-run",
+        "cleared",
+        "no-match",
+        "unavailable",
+        "gated",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reason actually rendered; error where absent/invalid reason or a forbidden pair applied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "effectiveSize",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Scene size after the container ceiling (below 280px sm; 280-559px at most md).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Delegates focus to the heading for host error-summary composition; never called by the component itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "detail",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; no gap is reserved.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Constraint chips, scope words or saved-search rows with host semantics and 44px targets; never button-styled actions or a recommendation rail.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Interactive detail content joins the tab order before the actions, in DOM order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-empty-action",
+      "description": {
+        "en": "A rendered action tier was activated. Link tiers emit then navigate and are not cancelable; button tiers are cancelable host intents. Detail carries identity only: no labels, query text or reference codes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing a button-tier event vetoes the intent; controlled state is unchanged either way. Link tiers cannot be vetoed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "cart",
+            "search",
+            "filter",
+            "wishlist",
+            "orders",
+            "inbox",
+            "reviews",
+            "address",
+            "payment",
+            "offline",
+            "generic"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Effective kind rendered (generic for invalid kind).",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "first-run",
+            "cleared",
+            "no-match",
+            "unavailable",
+            "gated",
+            "error"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Effective reason rendered; error for unknown presentation.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "primary",
+            "secondary",
+            "tertiary"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Activated action tier.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "actionId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host action id for button tiers; null for link tiers.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label-empty-cart-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for cart + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for cart + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-cleared-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for cart + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-cleared-cause",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English cause template for cart + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for cart + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for cart + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for cart + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-cart-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for cart + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for search + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for search + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-cleared-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for search + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-cleared-cause",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English cause template for search + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-no-match-heading",
+      "placeholders": [
+        "query"
+      ],
+      "description": {
+        "en": "Built-in English heading template for search + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for search + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for search + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for search + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-gated-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for search + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-gated-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for search + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for search + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-search-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for search + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-filter-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for filter + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-filter-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for filter + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-filter-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for filter + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-filter-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for filter + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-filter-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for filter + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-filter-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for filter + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for wishlist + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for wishlist + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-cleared-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for wishlist + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-cleared-cause",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English cause template for wishlist + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for wishlist + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for wishlist + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for wishlist + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for wishlist + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for wishlist + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for wishlist + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for orders + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for orders + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for orders + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for orders + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for orders + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for orders + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-gated-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for orders + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-gated-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for orders + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for orders + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-orders-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for orders + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for inbox + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for inbox + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-cleared-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for inbox + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-cleared-cause",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English cause template for inbox + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for inbox + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for inbox + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for inbox + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for inbox + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-gated-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for inbox + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-gated-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for inbox + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for inbox + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-inbox-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for inbox + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for reviews + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for reviews + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for reviews + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for reviews + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for reviews + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for reviews + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for reviews + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reviews-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for reviews + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for address + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for address + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-cleared-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for address + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-cleared-cause",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English cause template for address + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for address + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for address + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for address + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for address + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-gated-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for address + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-gated-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for address + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for address + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-address-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for address + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-first-run-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for payment + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-first-run-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for payment + first-run; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-cleared-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for payment + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-cleared-cause",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Built-in English cause template for payment + cleared; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-no-match-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for payment + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-no-match-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for payment + no-match; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for payment + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for payment + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-gated-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for payment + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-gated-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for payment + gated; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for payment + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-payment-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for payment + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-offline-unavailable-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for offline + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-offline-unavailable-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for offline + unavailable; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-offline-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English heading template for offline + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-offline-error-cause",
+      "placeholders": [],
+      "description": {
+        "en": "Built-in English cause template for offline + error; host catalog may replace it whole.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty-reference",
+      "placeholders": [
+        "reference"
+      ],
+      "description": {
+        "en": "Error reference line template, default 'Reference {reference}'.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Card surface, badge disc, scene container fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Heading",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Cause, reference, scene detail, muted badge glyphs",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Card border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Dashed missing element, badge ring, secondary border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Primary action fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": {
+        "en": "Primary hover and active fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Primary label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Scene stage tint",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Scene container stroke, tertiary link, plus/undo badge glyphs",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-saved",
+      "role": {
+        "en": "Wishlist scene container stroke only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Error overlay disc",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error frame border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-danger",
+      "role": {
+        "en": "Error overlay cross",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error frame background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Reviews centre star fill only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-star-stroke",
+      "role": {
+        "en": "Reviews centre star edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Text stack, Bangla faces appended",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font-mono",
+      "role": {
+        "en": "Reference line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Card and error frame radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Action radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-0",
+      "role": {
+        "en": "Card and error frame shadow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Entrance duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Entrance easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-7",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "empty-cart",
+      "usage": {
+        "en": "Scene body for kind cart",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-search",
+      "usage": {
+        "en": "Scene body for kind search",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-filter",
+      "usage": {
+        "en": "Scene body for kind filter",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-wishlist",
+      "usage": {
+        "en": "Scene body for kind wishlist",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-orders",
+      "usage": {
+        "en": "Scene body for kind orders",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-inbox",
+      "usage": {
+        "en": "Scene body for kind inbox",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-reviews",
+      "usage": {
+        "en": "Scene body for kind reviews",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-address",
+      "usage": {
+        "en": "Scene body for kind address",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-payment",
+      "usage": {
+        "en": "Scene body for kind payment",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-offline",
+      "usage": {
+        "en": "Scene body for kind offline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "empty-generic",
+      "usage": {
+        "en": "Scene body for kind generic",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "plus",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "search",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sliders",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "undo",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "refresh",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "lock",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "home",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cart",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "heart",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "box",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "mail",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "star",
+      "usage": {
+        "en": "Optional primary/secondary action icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Primary pending indicator",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Cart first-run",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "empty-state-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "cleared",
+      "label": {
+        "en": "Cart cleared with undo",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "empty-state-cleared",
+      "presetId": "cleared"
+    },
+    {
+      "id": "no-match",
+      "label": {
+        "en": "Search no results",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "empty-state-no-match",
+      "presetId": "no-match"
+    },
+    {
+      "id": "gated",
+      "label": {
+        "en": "Orders gated with guest escape",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "empty-state-gated",
+      "presetId": "gated"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Orders load failed",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "empty-state-error",
+      "presetId": "error"
+    },
+    {
+      "id": "unknown",
+      "label": {
+        "en": "Absent reason renders unknown",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "empty-state-unknown",
+      "presetId": "unknown"
+    },
+    {
+      "id": "offline",
+      "label": {
+        "en": "Known offline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "empty-state-offline",
+      "presetId": "offline"
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla copy, RTL cart flip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "empty-state-bangla-rtl",
+      "presetId": "bangla-rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Cart first-run",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "cleared",
+      "label": {
+        "en": "Cart cleared with undo",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-cleared",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "no-match",
+      "label": {
+        "en": "Search no results",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-no-match",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "gated",
+      "label": {
+        "en": "Orders gated with guest escape",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-gated",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Orders load failed",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unknown",
+      "label": {
+        "en": "Absent reason renders unknown",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "offline",
+      "label": {
+        "en": "Known offline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-offline",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla copy, RTL cart flip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "empty-state-bangla-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "kind",
+        "value": "cart"
+      },
+      {
+        "name": "reason",
+        "value": "first-run"
+      },
+      {
+        "name": "primary-label",
+        "value": "Browse products"
+      },
+      {
+        "name": "primary-href",
+        "value": "/products"
+      },
+      {
+        "name": "secondary-label",
+        "value": "View saved items"
+      },
+      {
+        "name": "secondary-href",
+        "value": "/wishlist"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "activate-primary",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "primary",
+      "expectEvent": "bz-empty-action",
+      "expectDetailKeys": [
+        "kind",
+        "reason",
+        "tier",
+        "actionId"
+      ]
+    },
+    {
+      "id": "activate-secondary",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "secondary",
+      "expectEvent": "bz-empty-action",
+      "expectDetailKeys": [
+        "kind",
+        "reason",
+        "tier",
+        "actionId"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "reason-is-a-fact",
+      "rule": {
+        "en": "Supply reason only from a completed load or shopper action; while loading show the loading contract, after a failed load use reason error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "empty-state-error",
+      "dontScenarioId": "empty-state-unknown",
+      "consequence": {
+        "en": "Claiming first-run for an unconfirmed collection tells the shopper their data is gone when it may not be.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "never-a-dead-end",
+      "rule": {
+        "en": "Supply at least a primary recovery action, except the named unavailable informational case; gated kinds also need a guest escape secondary.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "empty-state-gated",
+      "dontScenarioId": "empty-state-typical",
+      "consequence": {
+        "en": "An empty state with no recovery strands the shopper on a blank surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Confirmed-empty copy renders only for an allowed kind+reason pair the host asserted; absent/invalid reason and forbidden pairs render unknown, never first-run.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind",
+        "reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Error always renders overlay, danger frame, failure copy and the host retry/check-status recovery together; no attribute suppresses any part.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Counts, query and reference render only from exact host values; absent values render no number, code or constraint words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "count",
+        "query",
+        "reference"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No urgency, countdown, viewer count, price, stock or deadline copy exists in any template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind",
+        "reason"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Scene SVG is aria-hidden and unfocusable in every kind, reason and size; heading is a real h2/h3/h4, cause a paragraph, DOM order is reading order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab stops are exactly the rendered actions and interactive detail content; native link/button activation, no component key handling.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Action names are their visible verb-object labels; a truncated query keeps its full text in the heading accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "announce defaults off and mount never announces; patches announce heading plus cause once, identical re-patches are suppressed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Primary/secondary are at least 48px block (52px at lg), tertiary a 44px hit area, separated by 12px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Stage and frames map to Canvas, dashed missing elements to GrayText, error disc to CanvasText with Canvas cross, frame border 2px CanvasText; no forced-color-adjust none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; empty-cart scene and cart/sliders/undo action icons flip, badge and error overlay stay physical top-right.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Entrance fade/rise on first mount only, never on patch; reduced motion collapses it and the pending spinner to static.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l target breached per apply-ruling R-01: measured 38060 bytes raw, 12500 bytes gzip (level 9) against the 4500-byte gzip target; 11 embedded scene bodies, badge/overlay, 50 pair templates and the full API cannot fit the tier in readable single-file source. Completeness first; no minification to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement (R-01).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla built-in templates are absent until native-speaker review; bn locale renders labelled English fallback (lang=en) unless the host supplies strings or labels.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Scene paint binds through private aliases (R-02): scenes-A inline hex fallbacks are dropped and its --bz-primary container stroke is reconciled to --bz-primary-text per component spec section 10; geometry is byte-exact. Explicit theme does not override host --bz-* tokens on ancestors.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "No canonical undo icon body was delivered by the icon seats; the undo action icon is authored in the core 1.8 stroke language and flips in RTL. All other action icons and scene geometry are exact spec bodies.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Generic kind and invalid kind have no built-in specific copy: without host heading/cause they render the unknown-state template, which is a deliberate bug signal. The component also cannot invent recovery actions; a host supplying none renders none outside the informational exception.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply heading, cause and at least a primary action for generic surfaces.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Effective size and beside layout depend on ResizeObserver container width; before first observation the requested size renders. RTL scene flip uses :host(:dir(rtl)).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-cart-drawer",
+    "bz-toast-stack",
+    "bz-skeleton-card"
+  ],
+  "preview": {
+    "schematic": "message-stack",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 560,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "icon": null,
+      "dashed": null,
+      "message": "cause",
+      "cta-label": "primary-label"
+    },
+    "events": {
+      "bz-empty-cta": "bz-empty-action"
+    },
+    "category": "Feedback & State"
+  }
+}

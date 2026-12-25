@@ -1,0 +1,4917 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-price-tag",
+  "slug": "price-tag",
+  "name": {
+    "en": "Price Tag",
+    "bn": "দামের ট্যাগ"
+  },
+  "group": "product",
+  "order": 20,
+  "specFamily": "price-tag",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "price-tag.js",
+  "spec": "docs/redesign/design/component-price-tag.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "The one price grammar: integer poisha, lakh grouping, gated reference claims.",
+      "bn": "একটাই দামের নিয়ম: পয়সায় হিসাব।"
+    },
+    "body": {
+      "en": "Renders every money figure through one anatomy across card, detail, sticky-bar, cart and summary contexts. Percent and save derive only from a lowest-30d reference; MRP and previous references are unstruck labelled figures; absent or invalid price is unavailable, never zero; pending delivery is never Free; EMI is detail-only with total payable and extra cost. It emits no events and computes no tax, voucher or instalment.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "price",
+      "taka",
+      "poisha",
+      "discount",
+      "mrp",
+      "emi"
+    ],
+    "bn": [
+      "দাম",
+      "টাকা"
+    ],
+    "banglish": [
+      "dam",
+      "taka"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "context",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "card",
+        "rationale": null
+      },
+      "enumValues": [
+        "card",
+        "card-wide",
+        "detail",
+        "sticky-bar",
+        "cart-line",
+        "cart-subtotal",
+        "summary-row",
+        "summary-total"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Presentational surface context selecting the price typography role; invalid falls back to card.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "card",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "available",
+        "pending",
+        "unavailable",
+        "changed",
+        "free"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host price state; absent derives available from a valid amount or range, else unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "available",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "amount-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Price, line total or row amount as integer poisha. Absent, invalid or zero renders unavailable, never zero or free.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "125000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "amount-min-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Range low end in integer poisha; both ends required, card/card-wide/detail only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "80000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "amount-max-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Range high end in integer poisha; min above max renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "120000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "from",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "From-pricing claim; renders only with cheapest-purchasable, never with a reference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cheapest-purchasable",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host attestation that the cheapest variant is purchasable at amount-poisha.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reference-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Reference price in integer poisha; renders nothing without a valid reference-kind.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "160000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reference-kind",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "lowest-30d",
+        "mrp",
+        "previous"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Reference gate: only lowest-30d earns percent/save; mrp and previous are unstruck labelled figures only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "lowest-30d",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reference-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing datetime required for previous; the date is visible on every surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2026-12-12T10:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-amount-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Was figure for the changed state, integer poisha, host-supplied and never remembered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "160000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "free-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Required reason for state free; free without a reason renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "seller gift with this order",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unit-amount-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Unit price in integer poisha, host-derived; the component never divides a pack price.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "45000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unit-denominator",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "kg",
+        "g",
+        "l",
+        "ml",
+        "piece",
+        "pack",
+        "100g",
+        "100ml"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed unit denominator; always shown beside the unit amount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "kg",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variable-weight",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Variable-weight goods: the estimated range is the large figure, unit price the anchor.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "pending",
+        "exact",
+        "range",
+        "free"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Delivery fee state; absent on detail renders the pending line, never Free.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "pending",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact delivery fee in integer poisha; absent fee degrades to pending on detail.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "6000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-min-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Delivery fee range low end in integer poisha.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "6000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-max-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Delivery fee range high end in integer poisha.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "12000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-free-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Required reason for free delivery; without it the line degrades to pending.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "orders over the host threshold",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tax-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "included",
+        "added",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "VAT state caption on detail and summary-total; no rate or amount is computed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "included",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "emi-monthly-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Lender-quoted instalment in integer poisha; detail only, never derived by division.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "458300",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "emi-months",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 2,
+        "max": 60
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instalment count, 2 to 60; detail only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "12",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "emi-total-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Total payable over the term in integer poisha; below cash price suppresses the EMI block.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "5500000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "emi-lender",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Optional lender name shown under the EMI figures.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Example Bank",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "emi-terms-href",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted EMI terms URL: https or same-origin relative only; other values render no link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/emi-terms",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Digit system for money and percent; absent means Latin for money class. Grouping is lakh in both.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Copy locale; invalid falls through to ancestor lang, then English. Bangla is unreviewed and falls back labelled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Explicit colour scheme; absent follows host tokens and OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "light",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "column-decimals",
+      "type": "boolean",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Force two decimals on every amount for column consistency in cart and summary contexts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sign",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "minus"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Minus sign slot content for summary-row discount rows; the slot is reserved on every ledger row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "minus",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host row label for cart-subtotal and summary contexts, rendered as text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Subtotal",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Inert aria-hidden skeleton block at the reserved height; host container carries aria-busy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "fallback-note-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the fallbackNote template (Bangla translation is in review; showing English.); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bangla translation is in review; showing English.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "fallbackNote",
+      "legacyName": null
+    },
+    {
+      "name": "pending-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the pending template (Price updating); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Price updating",
+      "invalidBehaviour": "ignore",
+      "stringKey": "pending",
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the unavailable template (Price unavailable); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Price unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "free-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the free template (Free · {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Free · {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "free",
+      "legacyName": null
+    },
+    {
+      "name": "free-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the freeAria template (Free, {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Free, {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "freeAria",
+      "legacyName": null
+    },
+    {
+      "name": "from-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the from template (From {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "From {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "from",
+      "legacyName": null
+    },
+    {
+      "name": "from-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the fromAria template (From {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "From {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "fromAria",
+      "legacyName": null
+    },
+    {
+      "name": "range-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the range template ({low} – {high}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{low} – {high}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "range",
+      "legacyName": null
+    },
+    {
+      "name": "range-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the rangeAria template ({low} to {high}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{low} to {high}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "rangeAria",
+      "legacyName": null
+    },
+    {
+      "name": "estimated-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the estimated template (Estimated {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Estimated {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "estimated",
+      "legacyName": null
+    },
+    {
+      "name": "estimated-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the estimatedAria template (Estimated {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Estimated {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "estimatedAria",
+      "legacyName": null
+    },
+    {
+      "name": "off-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the off template ({pct}% off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{pct}% off",
+      "invalidBehaviour": "ignore",
+      "stringKey": "off",
+      "legacyName": null
+    },
+    {
+      "name": "percent-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the percentAria template ({pct} percent off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{pct} percent off",
+      "invalidBehaviour": "ignore",
+      "stringKey": "percentAria",
+      "legacyName": null
+    },
+    {
+      "name": "save-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the save template (Save {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Save {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "save",
+      "legacyName": null
+    },
+    {
+      "name": "save-off-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the saveOff template (Save {amount} · {pct}% off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Save {amount} · {pct}% off",
+      "invalidBehaviour": "ignore",
+      "stringKey": "saveOff",
+      "legacyName": null
+    },
+    {
+      "name": "save-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the saveAria template (Save {amount}, {pct} percent off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Save {amount}, {pct} percent off",
+      "invalidBehaviour": "ignore",
+      "stringKey": "saveAria",
+      "legacyName": null
+    },
+    {
+      "name": "save-amount-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the saveAmountAria template (Save {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Save {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "saveAmountAria",
+      "legacyName": null
+    },
+    {
+      "name": "lowest-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the lowest template (Lowest in 30 days {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Lowest in 30 days {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "lowest",
+      "legacyName": null
+    },
+    {
+      "name": "lowest-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the lowestAria template (Lowest price in 30 days: {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Lowest price in 30 days: {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "lowestAria",
+      "legacyName": null
+    },
+    {
+      "name": "mrp-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the mrp template (MRP {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "MRP {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "mrp",
+      "legacyName": null
+    },
+    {
+      "name": "mrp-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the mrpAria template (MRP {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "MRP {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "mrpAria",
+      "legacyName": null
+    },
+    {
+      "name": "was-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the was template (Was {amount} on {date}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Was {amount} on {date}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "was",
+      "legacyName": null
+    },
+    {
+      "name": "was-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the wasAria template (Was {amount} on {date}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Was {amount} on {date}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "wasAria",
+      "legacyName": null
+    },
+    {
+      "name": "unit-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the unit template ({amount} / {denominator}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{amount} / {denominator}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unit",
+      "legacyName": null
+    },
+    {
+      "name": "unit-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the unitAria template ({amount} per {denominator}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{amount} per {denominator}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "unitAria",
+      "legacyName": null
+    },
+    {
+      "name": "delivery-pending-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the deliveryPending template (Delivery charge calculated at checkout); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery charge calculated at checkout",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deliveryPending",
+      "legacyName": null
+    },
+    {
+      "name": "delivery-exact-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the deliveryExact template (Delivery {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deliveryExact",
+      "legacyName": null
+    },
+    {
+      "name": "delivery-range-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the deliveryRange template (Delivery {low} – {high} by zone); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery {low} – {high} by zone",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deliveryRange",
+      "legacyName": null
+    },
+    {
+      "name": "delivery-range-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the deliveryRangeAria template (Delivery {low} to {high} by zone); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery {low} to {high} by zone",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deliveryRangeAria",
+      "legacyName": null
+    },
+    {
+      "name": "delivery-free-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the deliveryFree template (Free delivery · {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Free delivery · {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deliveryFree",
+      "legacyName": null
+    },
+    {
+      "name": "delivery-free-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the deliveryFreeAria template (Free delivery, {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Free delivery, {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "deliveryFreeAria",
+      "legacyName": null
+    },
+    {
+      "name": "tax-included-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the taxIncluded template (VAT included); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "VAT included",
+      "invalidBehaviour": "ignore",
+      "stringKey": "taxIncluded",
+      "legacyName": null
+    },
+    {
+      "name": "tax-added-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the taxAdded template (VAT added at checkout); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "VAT added at checkout",
+      "invalidBehaviour": "ignore",
+      "stringKey": "taxAdded",
+      "legacyName": null
+    },
+    {
+      "name": "subtotal-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the subtotal template (Subtotal); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Subtotal",
+      "invalidBehaviour": "ignore",
+      "stringKey": "subtotal",
+      "legacyName": null
+    },
+    {
+      "name": "before-delivery-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the beforeDelivery template (before delivery); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "before delivery",
+      "invalidBehaviour": "ignore",
+      "stringKey": "beforeDelivery",
+      "legacyName": null
+    },
+    {
+      "name": "row-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the rowAria template ({label} {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label} {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "rowAria",
+      "legacyName": null
+    },
+    {
+      "name": "row-before-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the rowBeforeAria template ({label} {amount}, before delivery); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label} {amount}, before delivery",
+      "invalidBehaviour": "ignore",
+      "stringKey": "rowBeforeAria",
+      "legacyName": null
+    },
+    {
+      "name": "minus-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the minusAria template (minus {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "minus {amount}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "minusAria",
+      "legacyName": null
+    },
+    {
+      "name": "changed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the changed template (Was {was} · Now {now}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Was {was} · Now {now}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "changed",
+      "legacyName": null
+    },
+    {
+      "name": "changed-up-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the changedUpAria template (Price increased. Was {was}, now {now}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Price increased. Was {was}, now {now}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "changedUpAria",
+      "legacyName": null
+    },
+    {
+      "name": "changed-down-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the changedDownAria template (Price decreased. Was {was}, now {now}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Price decreased. Was {was}, now {now}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "changedDownAria",
+      "legacyName": null
+    },
+    {
+      "name": "emi-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the emi template (EMI {monthly} × {months} months); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "EMI {monthly} × {months} months",
+      "invalidBehaviour": "ignore",
+      "stringKey": "emi",
+      "legacyName": null
+    },
+    {
+      "name": "emi-total-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the emiTotal template (Total payable {total} · Extra cost {extra} over cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Total payable {total} · Extra cost {extra} over cash price",
+      "invalidBehaviour": "ignore",
+      "stringKey": "emiTotal",
+      "legacyName": null
+    },
+    {
+      "name": "emi-zero-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the emiZero template (Total payable {total} · {pct}% EMI — same as cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Total payable {total} · {pct}% EMI — same as cash price",
+      "invalidBehaviour": "ignore",
+      "stringKey": "emiZero",
+      "legacyName": null
+    },
+    {
+      "name": "emi-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the emiAria template (EMI {monthly} times {months} months. Total payable {total}. Extra cost {extra} over cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "EMI {monthly} times {months} months. Total payable {total}. Extra cost {extra} over cash price",
+      "invalidBehaviour": "ignore",
+      "stringKey": "emiAria",
+      "legacyName": null
+    },
+    {
+      "name": "emi-zero-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the emiZeroAria template (EMI {monthly} times {months} months. Total payable {total}, zero percent, same as cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "EMI {monthly} times {months} months. Total payable {total}, zero percent, same as cash price",
+      "invalidBehaviour": "ignore",
+      "stringKey": "emiZeroAria",
+      "legacyName": null
+    },
+    {
+      "name": "emi-terms-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the emiTerms template (EMI terms); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "EMI terms",
+      "invalidBehaviour": "ignore",
+      "stringKey": "emiTerms",
+      "legacyName": null
+    },
+    {
+      "name": "taka-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the takaAria template ({amount} taka); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{amount} taka",
+      "invalidBehaviour": "ignore",
+      "stringKey": "takaAria",
+      "legacyName": null
+    },
+    {
+      "name": "taka-poisha-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Instance override for the takaPoishaAria template ({amount} taka {poisha} poisha); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{amount} taka {poisha} poisha",
+      "invalidBehaviour": "ignore",
+      "stringKey": "takaPoishaAria",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "context",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "context",
+      "enumValues": [
+        "card",
+        "card-wide",
+        "detail",
+        "sticky-bar",
+        "cart-line",
+        "cart-subtotal",
+        "summary-row",
+        "summary-total"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "card",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presentational surface context selecting the price typography role; invalid falls back to card.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "state",
+      "enumValues": [
+        "available",
+        "pending",
+        "unavailable",
+        "changed",
+        "free"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host price state; absent derives available from a valid amount or range, else unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "amountPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "amount-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Price, line total or row amount as integer poisha. Absent, invalid or zero renders unavailable, never zero or free.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "amountMinPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "amount-min-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Range low end in integer poisha; both ends required, card/card-wide/detail only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "amountMaxPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "amount-max-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Range high end in integer poisha; min above max renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "from",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "from",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "From-pricing claim; renders only with cheapest-purchasable, never with a reference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cheapestPurchasable",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "cheapest-purchasable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host attestation that the cheapest variant is purchasable at amount-poisha.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "referencePoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "reference-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reference price in integer poisha; renders nothing without a valid reference-kind.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "referenceKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "reference-kind",
+      "enumValues": [
+        "lowest-30d",
+        "mrp",
+        "previous"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reference gate: only lowest-30d earns percent/save; mrp and previous are unstruck labelled figures only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "referenceAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "reference-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing datetime required for previous; the date is visible on every surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "previousAmountPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "previous-amount-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Was figure for the changed state, integer poisha, host-supplied and never remembered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "freeReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "free-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required reason for state free; free without a reason renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unitAmountPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "unit-amount-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Unit price in integer poisha, host-derived; the component never divides a pack price.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unitDenominator",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "unit-denominator",
+      "enumValues": [
+        "kg",
+        "g",
+        "l",
+        "ml",
+        "piece",
+        "pack",
+        "100g",
+        "100ml"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed unit denominator; always shown beside the unit amount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variableWeight",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "variable-weight",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Variable-weight goods: the estimated range is the large figure, unit price the anchor.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "delivery-state",
+      "enumValues": [
+        "pending",
+        "exact",
+        "range",
+        "free"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Delivery fee state; absent on detail renders the pending line, never Free.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "delivery-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact delivery fee in integer poisha; absent fee degrades to pending on detail.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryMinPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "delivery-min-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Delivery fee range low end in integer poisha.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryMaxPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "delivery-max-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Delivery fee range high end in integer poisha.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryFreeReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-free-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required reason for free delivery; without it the line degrades to pending.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "taxState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "tax-state",
+      "enumValues": [
+        "included",
+        "added",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "VAT state caption on detail and summary-total; no rate or amount is computed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiMonthlyPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "emi-monthly-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Lender-quoted instalment in integer poisha; detail only, never derived by division.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiMonths",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "emi-months",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instalment count, 2 to 60; detail only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiTotalPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "emi-total-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Total payable over the term in integer poisha; below cash price suppresses the EMI block.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiLender",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-lender",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Optional lender name shown under the EMI figures.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiTermsHref",
+      "type": "url",
+      "access": "read-write",
+      "attribute": "emi-terms-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Allowlisted EMI terms URL: https or same-origin relative only; other values render no link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system for money and percent; absent means Latin for money class. Grouping is lakh in both.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Copy locale; invalid falls through to ancestor lang, then English. Bangla is unreviewed and falls back labelled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit colour scheme; absent follows host tokens and OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "columnDecimals",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "column-decimals",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Force two decimals on every amount for column consistency in cart and summary contexts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sign",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "sign",
+      "enumValues": [
+        "minus"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Minus sign slot content for summary-row discount rows; the slot is reserved on every ledger row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host row label for cart-subtotal and summary contexts, rendered as text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Inert aria-hidden skeleton block at the reserved height; host container carries aria-busy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fallbackNoteLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "fallback-note-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the fallbackNote template (Bangla translation is in review; showing English.); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "pending-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the pending template (Price updating); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unavailableLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unavailable-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the unavailable template (Price unavailable); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "freeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "free-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the free template (Free · {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "freeAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "free-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the freeAria template (Free, {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fromLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "from-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the from template (From {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fromAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "from-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the fromAria template (From {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "rangeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "range-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the range template ({low} – {high}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "rangeAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "range-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the rangeAria template ({low} to {high}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "estimatedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "estimated-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the estimated template (Estimated {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "estimatedAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "estimated-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the estimatedAria template (Estimated {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "offLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "off-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the off template ({pct}% off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "percentAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "percent-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the percentAria template ({pct} percent off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "saveLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "save-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the save template (Save {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "saveOffLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "save-off-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the saveOff template (Save {amount} · {pct}% off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "saveAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "save-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the saveAria template (Save {amount}, {pct} percent off); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "saveAmountAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "save-amount-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the saveAmountAria template (Save {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "lowestLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "lowest-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the lowest template (Lowest in 30 days {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "lowestAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "lowest-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the lowestAria template (Lowest price in 30 days: {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "mrpLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "mrp-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the mrp template (MRP {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "mrpAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "mrp-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the mrpAria template (MRP {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "wasLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "was-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the was template (Was {amount} on {date}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "wasAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "was-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the wasAria template (Was {amount} on {date}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unitLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unit-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the unit template ({amount} / {denominator}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unitAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unit-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the unitAria template ({amount} per {denominator}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryPendingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-pending-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the deliveryPending template (Delivery charge calculated at checkout); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryExactLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-exact-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the deliveryExact template (Delivery {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryRangeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-range-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the deliveryRange template (Delivery {low} – {high} by zone); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryRangeAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-range-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the deliveryRangeAria template (Delivery {low} to {high} by zone); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryFreeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-free-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the deliveryFree template (Free delivery · {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "deliveryFreeAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-free-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the deliveryFreeAria template (Free delivery, {reason}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "taxIncludedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tax-included-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the taxIncluded template (VAT included); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "taxAddedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tax-added-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the taxAdded template (VAT added at checkout); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "subtotalLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "subtotal-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the subtotal template (Subtotal); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "beforeDeliveryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "before-delivery-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the beforeDelivery template (before delivery); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "rowAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "row-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the rowAria template ({label} {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "rowBeforeAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "row-before-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the rowBeforeAria template ({label} {amount}, before delivery); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "minusAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "minus-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the minusAria template (minus {amount}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "changedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "changed-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the changed template (Was {was} · Now {now}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "changedUpAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "changed-up-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the changedUpAria template (Price increased. Was {was}, now {now}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "changedDownAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "changed-down-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the changedDownAria template (Price decreased. Was {was}, now {now}); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the emi template (EMI {monthly} × {months} months); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiTotalLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-total-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the emiTotal template (Total payable {total} · Extra cost {extra} over cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiZeroLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-zero-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the emiZero template (Total payable {total} · {pct}% EMI — same as cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the emiAria template (EMI {monthly} times {months} months. Total payable {total}. Extra cost {extra} over cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiZeroAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-zero-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the emiZeroAria template (EMI {monthly} times {months} months. Total payable {total}, zero percent, same as cash price); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "emiTermsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "emi-terms-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the emiTerms template (EMI terms); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "takaAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "taka-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the takaAria template ({amount} taka); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "takaPoishaAriaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "taka-poisha-aria-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Instance override for the takaPoishaAria template ({amount} taka {poisha} poisha); placeholder set must match or the override is ignored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host string catalog keyed by template key; instance label attributes win over the catalog, which wins over built-in English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [],
+  "events": [],
+  "strings": [
+    {
+      "key": "fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Template string fallbackNote: Bangla translation is in review; showing English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pending",
+      "placeholders": [],
+      "description": {
+        "en": "Template string pending: Price updating",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template string unavailable: Price unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "free",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template string free: Free · {reason}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "freeAria",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template string freeAria: Free, {reason}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "from",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string from: From {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fromAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string fromAria: From {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "range",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Template string range: {low} – {high}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "rangeAria",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Template string rangeAria: {low} to {high}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "estimated",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string estimated: Estimated {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "estimatedAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string estimatedAria: Estimated {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "off",
+      "placeholders": [
+        "pct"
+      ],
+      "description": {
+        "en": "Template string off: {pct}% off",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "percentAria",
+      "placeholders": [
+        "pct"
+      ],
+      "description": {
+        "en": "Template string percentAria: {pct} percent off",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "save",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string save: Save {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "saveOff",
+      "placeholders": [
+        "amount",
+        "pct"
+      ],
+      "description": {
+        "en": "Template string saveOff: Save {amount} · {pct}% off",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "saveAria",
+      "placeholders": [
+        "amount",
+        "pct"
+      ],
+      "description": {
+        "en": "Template string saveAria: Save {amount}, {pct} percent off",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "saveAmountAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string saveAmountAria: Save {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "lowest",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string lowest: Lowest in 30 days {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "lowestAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string lowestAria: Lowest price in 30 days: {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "mrp",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string mrp: MRP {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "mrpAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string mrpAria: MRP {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "was",
+      "placeholders": [
+        "amount",
+        "date"
+      ],
+      "description": {
+        "en": "Template string was: Was {amount} on {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wasAria",
+      "placeholders": [
+        "amount",
+        "date"
+      ],
+      "description": {
+        "en": "Template string wasAria: Was {amount} on {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unit",
+      "placeholders": [
+        "amount",
+        "denominator"
+      ],
+      "description": {
+        "en": "Template string unit: {amount} / {denominator}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unitAria",
+      "placeholders": [
+        "amount",
+        "denominator"
+      ],
+      "description": {
+        "en": "Template string unitAria: {amount} per {denominator}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryPending",
+      "placeholders": [],
+      "description": {
+        "en": "Template string deliveryPending: Delivery charge calculated at checkout",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryExact",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string deliveryExact: Delivery {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryRange",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Template string deliveryRange: Delivery {low} – {high} by zone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryRangeAria",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Template string deliveryRangeAria: Delivery {low} to {high} by zone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryFree",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template string deliveryFree: Free delivery · {reason}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryFreeAria",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template string deliveryFreeAria: Free delivery, {reason}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "taxIncluded",
+      "placeholders": [],
+      "description": {
+        "en": "Template string taxIncluded: VAT included",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "taxAdded",
+      "placeholders": [],
+      "description": {
+        "en": "Template string taxAdded: VAT added at checkout",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "subtotal",
+      "placeholders": [],
+      "description": {
+        "en": "Template string subtotal: Subtotal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "beforeDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Template string beforeDelivery: before delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "rowAria",
+      "placeholders": [
+        "label",
+        "amount"
+      ],
+      "description": {
+        "en": "Template string rowAria: {label} {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "rowBeforeAria",
+      "placeholders": [
+        "label",
+        "amount"
+      ],
+      "description": {
+        "en": "Template string rowBeforeAria: {label} {amount}, before delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "minusAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string minusAria: minus {amount}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "changed",
+      "placeholders": [
+        "was",
+        "now"
+      ],
+      "description": {
+        "en": "Template string changed: Was {was} · Now {now}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "changedUpAria",
+      "placeholders": [
+        "was",
+        "now"
+      ],
+      "description": {
+        "en": "Template string changedUpAria: Price increased. Was {was}, now {now}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "changedDownAria",
+      "placeholders": [
+        "was",
+        "now"
+      ],
+      "description": {
+        "en": "Template string changedDownAria: Price decreased. Was {was}, now {now}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emi",
+      "placeholders": [
+        "monthly",
+        "months"
+      ],
+      "description": {
+        "en": "Template string emi: EMI {monthly} × {months} months",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emiTotal",
+      "placeholders": [
+        "total",
+        "extra"
+      ],
+      "description": {
+        "en": "Template string emiTotal: Total payable {total} · Extra cost {extra} over cash price",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emiZero",
+      "placeholders": [
+        "total",
+        "pct"
+      ],
+      "description": {
+        "en": "Template string emiZero: Total payable {total} · {pct}% EMI — same as cash price",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emiAria",
+      "placeholders": [
+        "monthly",
+        "months",
+        "total",
+        "extra"
+      ],
+      "description": {
+        "en": "Template string emiAria: EMI {monthly} times {months} months. Total payable {total}. Extra cost {extra} over cash price",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emiZeroAria",
+      "placeholders": [
+        "monthly",
+        "months",
+        "total"
+      ],
+      "description": {
+        "en": "Template string emiZeroAria: EMI {monthly} times {months} months. Total payable {total}, zero percent, same as cash price",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emiTerms",
+      "placeholders": [],
+      "description": {
+        "en": "Template string emiTerms: EMI terms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "takaAria",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string takaAria: {amount} taka",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "takaPoishaAria",
+      "placeholders": [
+        "amount",
+        "poisha"
+      ],
+      "description": {
+        "en": "Template string takaPoishaAria: {amount} taka {poisha} poisha",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Price and total figures",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Reference, unit, delivery and state text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-sale-soft",
+      "role": {
+        "en": "Discount chip background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-sale-text",
+      "role": {
+        "en": "Chip, save line and sticky percent text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "EMI block hairline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "EMI terms link",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Loading skeleton block",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Type stack",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Stack gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Row gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Adjacent line gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Price row and chip padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "EMI block spacing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Chip and skeleton radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Card price with lowest-30d discount chip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "detail-save",
+      "label": {
+        "en": "Detail save line with basis, delivery and VAT",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-detail-save",
+      "presetId": "detail-save"
+    },
+    {
+      "id": "mrp",
+      "label": {
+        "en": "MRP reference, unstruck, no percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-mrp",
+      "presetId": "mrp"
+    },
+    {
+      "id": "previous",
+      "label": {
+        "en": "Dated previous price, unstruck, no percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-previous",
+      "presetId": "previous"
+    },
+    {
+      "id": "unlabelled-reference",
+      "label": {
+        "en": "Reference without kind renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-unlabelled-reference",
+      "presetId": "unlabelled-reference"
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Price updating",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "price-tag-pending",
+      "presetId": "pending"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Price unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "price-tag-unavailable",
+      "presetId": "unavailable"
+    },
+    {
+      "id": "changed-up",
+      "label": {
+        "en": "Price increased, equal prominence",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-changed-up",
+      "presetId": "changed-up"
+    },
+    {
+      "id": "changed-down",
+      "label": {
+        "en": "Price decreased, equal prominence",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-changed-down",
+      "presetId": "changed-down"
+    },
+    {
+      "id": "free",
+      "label": {
+        "en": "Free with reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-free",
+      "presetId": "free"
+    },
+    {
+      "id": "range",
+      "label": {
+        "en": "Price range",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-range",
+      "presetId": "range"
+    },
+    {
+      "id": "from",
+      "label": {
+        "en": "From pricing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-from",
+      "presetId": "from"
+    },
+    {
+      "id": "unit",
+      "label": {
+        "en": "Unit price per kg",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-unit",
+      "presetId": "unit"
+    },
+    {
+      "id": "delivery-pending",
+      "label": {
+        "en": "Delivery pending on detail",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-delivery-pending",
+      "presetId": "delivery-pending"
+    },
+    {
+      "id": "emi",
+      "label": {
+        "en": "EMI with extra cost",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-emi",
+      "presetId": "emi"
+    },
+    {
+      "id": "emi-zero",
+      "label": {
+        "en": "EMI at cash price, gated 0 percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-emi-zero",
+      "presetId": "emi-zero"
+    },
+    {
+      "id": "summary-row",
+      "label": {
+        "en": "Summary discount row with sign slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-tag-summary-row",
+      "presetId": "summary-row"
+    },
+    {
+      "id": "long-amount",
+      "label": {
+        "en": "Lakh-grouped long amount at 320px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "long-text",
+      "scenarioId": "price-tag-long-amount",
+      "presetId": "long-amount"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "price-tag-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL test mode",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-tag-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Card price with lowest-30d discount chip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "detail-save",
+      "label": {
+        "en": "Detail save line with basis, delivery and VAT",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-detail-save",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "mrp",
+      "label": {
+        "en": "MRP reference, unstruck, no percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-mrp",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "previous",
+      "label": {
+        "en": "Dated previous price, unstruck, no percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-previous",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unlabelled-reference",
+      "label": {
+        "en": "Reference without kind renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-unlabelled-reference",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Price updating",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Price unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "changed-up",
+      "label": {
+        "en": "Price increased, equal prominence",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-changed-up",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "changed-down",
+      "label": {
+        "en": "Price decreased, equal prominence",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-changed-down",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "free",
+      "label": {
+        "en": "Free with reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-free",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "range",
+      "label": {
+        "en": "Price range",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-range",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "from",
+      "label": {
+        "en": "From pricing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-from",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unit",
+      "label": {
+        "en": "Unit price per kg",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-unit",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "delivery-pending",
+      "label": {
+        "en": "Delivery pending on detail",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-delivery-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "emi",
+      "label": {
+        "en": "EMI with extra cost",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-emi",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "emi-zero",
+      "label": {
+        "en": "EMI at cash price, gated 0 percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-emi-zero",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "summary-row",
+      "label": {
+        "en": "Summary discount row with sign slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-summary-row",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-amount",
+      "label": {
+        "en": "Lakh-grouped long amount at 320px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-long-amount",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-tag-loading",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "amount-poisha",
+        "value": "125000"
+      },
+      {
+        "name": "reference-poisha",
+        "value": "160000"
+      },
+      {
+        "name": "reference-kind",
+        "value": "lowest-30d"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "emi-terms",
+      "presetId": "emi",
+      "action": "navigate",
+      "target": "emi-terms",
+      "expectEvent": null,
+      "expectDetailKeys": []
+    }
+  ],
+  "guidance": [
+    {
+      "id": "kind-or-nothing",
+      "rule": {
+        "en": "Always declare reference-kind; a reference without a kind renders nothing by design.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "price-tag-typical",
+      "dontScenarioId": "price-tag-unlabelled-reference",
+      "consequence": {
+        "en": "Unlabelled was-prices are the inflated-MRP pattern; the API makes them unrepresentable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "lowest-30d-attestation",
+      "rule": {
+        "en": "Use lowest-30d only from recorded 30-day price history for the same seller and variant.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "price-tag-detail-save",
+      "dontScenarioId": "price-tag-mrp",
+      "consequence": {
+        "en": "The component cannot verify history; a false basis makes the floored percent a false claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "poisha-not-float",
+      "rule": {
+        "en": "Send integer poisha with the -poisha suffix; migrate legacy float taka server-side by multiplying by 100 once.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "price-tag-typical",
+      "dontScenarioId": "price-tag-unavailable",
+      "consequence": {
+        "en": "Float, grouped, signed or Bengali-digit attribute values render unavailable, never a guessed figure.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Percent and save render only from a lowest-30d reference above the price, floored and capped at 99.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "reference-poisha",
+        "reference-kind",
+        "amount-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "MRP and previous references render unstruck with their label (previous dated) and earn no percent or save, so no withheld saving is implied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "reference-kind",
+        "reference-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Absent, invalid or zero price renders unavailable, never zero, free or a default.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "amount-poisha",
+        "state"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Pending delivery is stated as pending and never as Free; Free item and free delivery render only with a reason in the same block.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "delivery-state",
+        "delivery-free-reason",
+        "free-reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "EMI renders detail-only from monthly, months and total together, states extra cost exactly, and shows 0 percent only when total equals cash price.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "emi-monthly-poisha",
+        "emi-months",
+        "emi-total-poisha",
+        "context"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Range and from-pricing carry no reference, percent or save; from renders only when the cheapest variant is purchasable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "amount-min-poisha",
+        "amount-max-poisha",
+        "from",
+        "cheapest-purchasable"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Static text with no role and no aria-label on spans; visual block is aria-hidden and a visually hidden spelled template carries the claim once, in visual order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Non-interactive except the EMI terms link, a real anchor with a 44px hit height; data patches never move focus and a focused terms link is refocused after a patch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Accessible names spell taka and poisha, the floored percent, reference kind and date, delivery, tax and EMI totals; the taka glyph is aria-hidden in every amount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "The only target is the EMI terms link at 44px minimum height with the double focus ring.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Amounts are bidi-isolated and internally LTR; layout uses logical properties and ledger amounts sit at inline-end with the sign slot beside the figures.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Chip becomes Canvas with a CanvasText border, text is CanvasText, the EMI hairline and skeleton keep CanvasText edges, the terms link is LinkText; forced-color-adjust is never used.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "No animation or transition in any state; a price patch is an instant text swap, satisfying reduced motion by construction.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "The component owns no live region; cart hosts announce changed prices politely using the changed template, never assertively.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla strings are unreviewed and absent (BN_REVIEWED=false); bn locale renders labelled English fallback with lang en and a visible note on detail, and no Bangla support is claimed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed strings through the strings property or per-string label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "File is 28,420 bytes raw / 8,595 gzip against the tier s design target (2,600 gzip / 7,000 raw): completeness first per apply-rulings R-01, no minification or golfing; caps to be re-ratified from the measured corpus before validator enforcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (apply-rulings R-02 alias form).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or leave theme unset and let tokens carry the scheme.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "MRP and previous references render unstruck, deviating from component-price-tag section 3 strikethrough, per the honesty audit G06 closing move: struck figures imply the saving the percent ban withholds. The changed-state was figure stays struck at equal size and weight because it is a real prior charged price with direction spoken.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Sticky-bar reference keeps its kind label visible, where the spec anatomy shows the amount only, so the percent basis is labelled on the bar as well.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "The component cannot verify that a lowest-30d reference is a real 30-day low for the same seller and variant; that attestation is host data.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set lowest-30d only from recorded price history; otherwise use dated previous or MRP.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Scenario IDs in states, presets and guidance are coined by this seat and pending the demo-data seats; no demo fixture exists yet.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Runtime behaviour is unverified until CI browser checks run; this seat performed static scans only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-product-card",
+    "bz-cart-line-item",
+    "bz-price-summary"
+  ],
+  "preview": {
+    "schematic": "price-block",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 390,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "price": "amount-poisha",
+      "old-price": "reference-poisha",
+      "currency": "",
+      "size": "context"
+    },
+    "events": {},
+    "category": "Product"
+  }
+}

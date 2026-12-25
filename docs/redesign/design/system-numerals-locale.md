@@ -666,7 +666,7 @@ const bzMoney = (poisha, sys, colDecimals) => {
 const bzCount = (n, sys) => bzDig(bzGroup(n), sys);
 const bzPct = (reference, amount) =>
   Math.min(99, Number((BigInt(reference) - BigInt(amount)) * 100n / BigInt(reference)));
-const bzFold = (s) => String(s).replace(/[০-৯٠-٩۰-۹０-９]/g, (c) => {
+const bzFold = (s) => String(s).replace(/[\u09E6-\u09EF\u0660-\u0669\u06F0-\u06F9\uFF10-\uFF19]/g, (c) => {
   const n = c.codePointAt(0);
   const base = n >= 0x9E6 && n <= 0x9EF ? 0x9E6
     : n >= 0x660 && n <= 0x669 ? 0x660

@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-skeleton-card",
+  "slug": "skeleton-card",
+  "name": {
+    "en": "Skeleton Card",
+    "bn": "কঙ্কাল কার্ড"
+  },
+  "group": "feedback",
+  "order": 20,
+  "specFamily": "skeleton-loading",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "skeleton-card.js",
+  "spec": "docs/redesign/design/component-skeleton-loading.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Box-for-box loading placeholder for predictable layouts, silent and non-interactive, that never previews data.",
+      "bn": "অনুমেয় লেআউটের জন্য হুবহু মাপের লোডিং কঙ্কাল।"
+    },
+    "body": {
+      "en": "Eight closed kinds copy the arriving component geometry: product 204px standard and 174px compact bodies, 144px list-row, reserved-row review/seller/order/option, and panel line/text with a host-declared line count. One phase-locked sheen per card pauses offscreen and stops at the 8000ms long-wait threshold. Busy semantics, status text and escape belong to the host loading region; absent or invalid input renders nothing.",
+      "bn": "আটটি নির্দিষ্ট ধরন আসন্ন উপাদানের মাপ হুবহু নকল করে; ভুল ইনপুটে কিছুই দেখায় না।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "skeleton",
+      "loading",
+      "placeholder",
+      "shimmer"
+    ],
+    "bn": [
+      "লোডিং",
+      "কঙ্কাল"
+    ],
+    "banglish": [
+      "loading skeleton",
+      "placeholder"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "product",
+        "list-row",
+        "review",
+        "seller",
+        "order",
+        "option",
+        "line",
+        "text"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Declared arriving layout; required, no default or generic shape. Product body is 204px standard, 174px compact, list-row form above a 320px container and nothing below 128px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "product",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": "variant"
+    },
+    {
+      "name": "lines",
+      "type": "int",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 8
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Reserved line count, required for line/text kinds and banned on card kinds; never clamped or defaulted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "4",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": "lines"
+    },
+    {
+      "name": "chrome",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "card",
+        "rationale": null
+      },
+      "enumValues": [
+        "card",
+        "plain"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Card chrome, or plain inside an already-bordered panel; plain drops border/surface paint only, geometry unchanged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "card",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce replaces the shimmer with flat static blocks; no value countermands an OS reduce setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": {},
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone colour-scheme precedence via the alias block; invalid values follow host tokens and OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "product",
+        "list-row",
+        "review",
+        "seller",
+        "order",
+        "option",
+        "line",
+        "text"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Declared arriving layout; required, no default or generic shape. Product body is 204px standard, 174px compact, list-row form above a 320px container and nothing below 128px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "lines",
+      "type": "int",
+      "access": "read-write",
+      "attribute": "lines",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reserved line count, required for line/text kinds and banned on card kinds; never clamped or defaulted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "chrome",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "chrome",
+      "enumValues": [
+        "card",
+        "plain"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "card",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Card chrome, or plain inside an already-bordered panel; plain drops border/surface paint only, geometry unchanged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce replaces the shimmer with flat static blocks; no value countermands an OS reduce setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone colour-scheme precedence via the alias block; invalid values follow host tokens and OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [],
+  "events": [],
+  "strings": [],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Card surface for card kinds",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Sheen band only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "All skeleton blocks",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Card border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Option-kind selectable boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-xs",
+      "role": {
+        "en": "Text bars",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Order thumb blocks",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "CTA, media well, tile and action blocks; line/text clip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Card kinds and product media top corners",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Review helpful-row block",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": {
+        "en": "Avatar, radio and line discs",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "1400ms sheen sweep period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Sheen sweep easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-z-base",
+      "role": "semantic"
+    }
+  ],
+  "icons": [],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Product standard",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "skeleton-card-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "compact",
+      "label": {
+        "en": "Product compact",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "skeleton-card-compact",
+      "presetId": "compact"
+    },
+    {
+      "id": "list-row",
+      "label": {
+        "en": "List row 144px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "skeleton-card-list-row",
+      "presetId": "list-row"
+    },
+    {
+      "id": "reserved",
+      "label": {
+        "en": "Review, seller, order, option",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "skeleton-card-reserved",
+      "presetId": "reserved"
+    },
+    {
+      "id": "line-text",
+      "label": {
+        "en": "Line and text in a panel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "skeleton-card-line-text",
+      "presetId": "line-text"
+    },
+    {
+      "id": "plain-chrome",
+      "label": {
+        "en": "Plain chrome in a panel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "skeleton-card-plain-chrome",
+      "presetId": "plain-chrome"
+    },
+    {
+      "id": "static",
+      "label": {
+        "en": "Reduced-motion static blocks",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "skeleton-card-static",
+      "presetId": "static"
+    },
+    {
+      "id": "long-wait",
+      "label": {
+        "en": "Long-wait static at 8000ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "skeleton-card-long-wait",
+      "presetId": "long-wait"
+    },
+    {
+      "id": "invalid",
+      "label": {
+        "en": "Absent or invalid kind renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "skeleton-card-invalid",
+      "presetId": "invalid"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Product standard",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-typical",
+      "isDefault": true,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated wait: the host resolves to a product card or an error state; no network is called.",
+          "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+        }
+      }
+    },
+    {
+      "id": "compact",
+      "label": {
+        "en": "Product compact",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-compact",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "list-row",
+      "label": {
+        "en": "List row 144px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-list-row",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "reserved",
+      "label": {
+        "en": "Review, seller, order, option",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-reserved",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "line-text",
+      "label": {
+        "en": "Line and text in a panel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-line-text",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "plain-chrome",
+      "label": {
+        "en": "Plain chrome in a panel",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-plain-chrome",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "static",
+      "label": {
+        "en": "Reduced-motion static blocks",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-static",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-wait",
+      "label": {
+        "en": "Long-wait static at 8000ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-long-wait",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 8000,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated long wait: shimmer stops at 8000ms while the host shows its long-wait panel and escape; no network is called.",
+          "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+        }
+      }
+    },
+    {
+      "id": "invalid",
+      "label": {
+        "en": "Absent or invalid kind renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "skeleton-card-invalid",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "kind",
+        "value": "product"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [],
+  "interactions": [],
+  "guidance": [
+    {
+      "id": "region-owns-the-clock",
+      "rule": {
+        "en": "Compose inside one host loading region: aria-busy on the region container from 0ms, reveal the skeleton at 400ms, announce the specific label at 1000ms, show still-working plus escape at 3000ms, and the long-wait panel at 8000ms. Never add per-card status or live regions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "skeleton-card-typical",
+      "dontScenarioId": "skeleton-card-invalid",
+      "consequence": {
+        "en": "Per-card announcements repeat the same wait once per skeleton and bury the one specific label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "count-is-the-page-size",
+      "rule": {
+        "en": "Render exactly the page size requested, capped at one viewport plus one row; replace skeletons in place on resolve and remove surplus cells in the same frame.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "skeleton-card-typical",
+      "dontScenarioId": "skeleton-card-compact",
+      "consequence": {
+        "en": "Extra skeletons claim a result size the host does not know.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "first-load-only",
+      "rule": {
+        "en": "Use skeleton only for first load of predictable layout. Refresh keeps previous content labelled updating; empty and error outcomes swap the whole region to that state, never to skeleton.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "skeleton-card-list-row",
+      "dontScenarioId": "skeleton-card-invalid",
+      "consequence": {
+        "en": "Blanking known content or dressing failure as loading hides facts the shopper already had.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No badge, chip, wishlist disc, star, check, avatar face, price digit or sale/semantic colour is ever drawn; blocks occupy boxes without previewing data, at fixed bar widths on every card.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Absent or invalid kind, lines misuse and invalid chrome/motion render nothing: no default shape, no clamped line count, no reserved space, no aria.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind",
+        "lines",
+        "chrome",
+        "motion"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No percent, countdown, determinate or indeterminate progress exists in this component; the only time claim is the 8000ms shimmer stop, and timeout or error presentation is host-set, never painted by the skeleton.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Order thumb strip is a constant three neutral blocks reserving the 56px strip measure on every order skeleton; it asserts no item count (spec conflict C6).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Whole card is aria-hidden with no focusable or interactive descendant and no accessible name; busy semantics live on the one host region container.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Never in the tab order and never captures keys; escape, retry and check-status are host region buttons.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "No name, label or text exists to override; the host region specific label is the accessible name of the wait.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "Silent at every threshold; the host region announces once at 1000ms, 3000ms and 8000ms, and on resolution or error. No chatty live region here.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "No touch target; pointer-events none so taps pass through and the card never looks tappable, hoverable or selectable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Card Canvas with ButtonBorder border; blocks Canvas with 1px dashed GrayText outline inside the box; sheen removed; no forced-color-adjust none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; bars align inline-start and the sheen sweep mirrors to travel in reading direction.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion by media query or motion=reduce replaces the sheen with flat static blocks at identical geometry; text escalation timing is unchanged. Data-saver low is static the same way.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier s target breached per apply-ruling R-01: measured 14788 bytes raw, 5099 bytes gzip (level 9) against the 2600-byte gzip target; eight exact geometries, container-query forms, phase-lock/pause/long-wait machinery and the alias block cannot fit the tier in readable single-file source. Completeness first; no minification to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement (R-01).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Reveal and text escalation are host-region owned: mounting this card is the reveal, so a host that mounts at pending start must itself hold the 0-400ms quiet window, and 1000/3000ms specific text, still-working and escape render in the region status row, not here. bz-spinner, bz-progress and bz-loading-region are deferred components (audit scope ruling); this file implements only the skeleton share of the clock, including the 8000ms shimmer stop.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Mount at 400ms inside a region that owns aria-busy, the status row and the escape.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Theme attribute is carried for alias-block consistency with sibling components although the skeleton spec states loading components do not read a theme attribute; explicit theme sets colour scheme only and does not override host --bz-* tokens on ancestors (R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Reserved-row kinds: inter-section gaps (12px; option detail gap 8px per spec) are not stated in the spec and no total height is claimed for review/seller/order. The option icon-tile form has no declaring attribute in the API, so only the radio form renders. Line-kind bar widths cycle the four-value sequence for lines 5-8, which the spec does not enumerate. Bangla title-track growth is absorbed by the host grid row stretching skeleton and real card identically; skeleton tracks themselves stay at the spec minimums.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "content-visibility is not applied: the intrinsic-size estimate is host-pattern owned and a wrong estimate would shift layout; offscreen cost is bounded by IntersectionObserver and visibility pause instead. Phase lock assumes the canonical 1400ms shimmer period.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Static verification only in this seat: no local build, test or server was run, so geometry, phase lock and pause behaviour are runtime-unverified until CI and the browser matrix exercise them.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Numerals non-carrier by decision: the card renders no number, text or strings in any state, so it must not carry the bz-num block (numerals spec section 8.1: a component that renders no number must not carry the block). Container thresholds 128/168/240/320/360px mirror the real product card geometry switch (skeleton spec section 4).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-product-card",
+    "bz-empty-state",
+    "bz-toast-stack"
+  ],
+  "preview": {
+    "schematic": "product-card",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 240,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "variant": "kind",
+      "lines": "lines"
+    },
+    "events": {},
+    "category": "Feedback & State"
+  }
+}

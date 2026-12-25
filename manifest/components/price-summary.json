@@ -1,0 +1,4017 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-price-summary",
+  "slug": "price-summary",
+  "name": {
+    "en": "Price Summary",
+    "bn": "মূল্যের সারসংক্ষেপ"
+  },
+  "group": "cart",
+  "order": 40,
+  "specFamily": "price-summary",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": {
+    "en": "Shared by cart and checkout surfaces.",
+    "bn": "কার্ট ও চেকআউটে ব্যবহৃত হয়।"
+  },
+  "file": "price-summary.js",
+  "spec": "docs/redesign/design/component-price-summary.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "The money ledger: per-parcel delivery, realised discounts, fees, tax, total and the COD split, verified to the poisha.",
+      "bn": "টাকার হিসাব যাচাই করে দেখায়।"
+    },
+    "body": {
+      "en": "Controlled ledger over structured parcels, discounts and fees. Pending charges are named in words, an incomplete total is never called Total, COD due leads as a hero, cashback is never subtracted, and any reconciliation mismatch suppresses every figure. The host owns every number and gate.",
+      "bn": "হোস্ট সব সংখ্যা দেয়; মিল না হলে কোনো সংখ্যা দেখায় না।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "order summary",
+      "price summary",
+      "total",
+      "cash on delivery",
+      "delivery charge",
+      "coupon",
+      "checkout",
+      "cart"
+    ],
+    "bn": [
+      "অর্ডারের সারসংক্ষেপ",
+      "মোট",
+      "ডেলিভারি চার্জ"
+    ],
+    "banglish": [
+      "total",
+      "cod",
+      "delivery charge",
+      "order summary"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "checkout",
+        "rationale": "Presentational default"
+      },
+      "enumValues": [
+        "cart",
+        "checkout",
+        "confirmation"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Surface variant; heading and tax-pending behaviour follow it.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "checkout",
+      "invalidBehaviour": {
+        "en": "Unknown value renders checkout.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "2",
+        "rationale": "Presentational default"
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Heading level so the panel nests in the host outline.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2",
+      "invalidBehaviour": {
+        "en": "Unknown value renders level 2.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "catalog",
+        "value": "Order summary",
+        "rationale": "Built-in heading template"
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Heading text override; wins over the strings catalog.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Order summary",
+      "invalidBehaviour": {
+        "en": "Blank uses the variant heading template.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "total-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-authoritative sum of known rows in integer poisha; verified zero-tolerance against rows.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "116000",
+      "invalidBehaviour": {
+        "en": "Absent or invalid renders unavailable; mismatch renders error with no figures.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-total-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Was figure for the total-change block.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "131000",
+      "invalidBehaviour": {
+        "en": "Absent, invalid or equal to total renders no change block.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "change-reason",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "delivery-zone",
+        "delivery-method",
+        "coupon-applied",
+        "coupon-removed",
+        "price-changed",
+        "fee-added",
+        "tax-updated",
+        "quantity-changed",
+        "seller-changed",
+        "address-changed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed reason for the total change; catalog sentence renders.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "delivery-zone",
+      "invalidBehaviour": {
+        "en": "Missing or invalid renders the generic review sentence; was/now still shows.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "change-requires-acknowledgement",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host gate: acknowledgement button renders and panel force-opens until acknowledged.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "change-acknowledged",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Controlled acknowledgement state; host clears the gate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "payment-kind",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "cod",
+        "partial-advance",
+        "prepaid",
+        "pay-now"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed payment kind; split hero renders for cod and partial-advance only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "cod",
+      "invalidBehaviour": {
+        "en": "Absent or unknown renders no hero and no split claims.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pay-now-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact amount paid now in integer poisha; zero renders as the word Nothing in the COD hero.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "6000",
+      "invalidBehaviour": {
+        "en": "Absent with a COD kind errors the split block only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "due-on-delivery-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact amount handed to the rider in integer poisha; hero figure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "110000",
+      "invalidBehaviour": {
+        "en": "Absent with a COD kind errors the split block only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "advance-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Why an advance is collected; required when pay-now is positive.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Delivery charge advance",
+      "invalidBehaviour": {
+        "en": "Missing with a positive advance errors the split block.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "advance-refund-terms",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Refund terms for the advance; required when pay-now is positive.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Refunded if cancelled before dispatch.",
+      "invalidBehaviour": {
+        "en": "Missing with a positive advance errors the split block; no bare advance renders.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "inspection-terms",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Optional host inspection copy; no default claim exists.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "You may inspect the parcel before paying.",
+      "invalidBehaviour": {
+        "en": "Absent renders nothing.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "paid-method-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host method label for the paid line.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "mobile banking",
+      "invalidBehaviour": {
+        "en": "Absent renders the paid line without a method.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tax-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "included",
+        "added",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Declared tax state; never hedged, rate never computed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "none",
+      "invalidBehaviour": {
+        "en": "Absent or invalid renders a pending VAT row and an incomplete total.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tax-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Summable VAT row when added; caption figure when included, excluded from reconciliation.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "16300",
+      "invalidBehaviour": {
+        "en": "Added without a positive amount degrades to pending VAT, never to none.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tax-basis-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host qualifier for the added VAT row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "15% on items subtotal",
+      "invalidBehaviour": {
+        "en": "Absent renders no qualifier.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "savings-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Savings line amount; renders only when reconciled to visible discount rows plus any basis-stated free-delivery value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "15000",
+      "invalidBehaviour": {
+        "en": "Unreconciled savings suppress the line only; cashback never counts.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "savings-basis-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Basis statement required when savings exceed visible discount rows.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "includes free delivery on Parcel 1",
+      "invalidBehaviour": {
+        "en": "Absent with excess savings suppresses the line.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cashback-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Post-purchase cashback credit in integer poisha; renders below the total, unsigned, never subtracted and never in savings.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "5000",
+      "invalidBehaviour": {
+        "en": "Absent, invalid or zero renders no cashback row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cashback-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "catalog",
+        "value": "Cashback after delivery",
+        "rationale": "Built-in template"
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Cashback row label override, for example naming the funder.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Cashback after delivery",
+      "invalidBehaviour": {
+        "en": "Blank uses the catalog label.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cashback-credit-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host credit-window words for cashback.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "within 7 days of delivery",
+      "invalidBehaviour": {
+        "en": "Absent still states not deducted from today's total.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "refund-pending-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Refund-pending amount in confirmation; never netted against the total.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "12000",
+      "invalidBehaviour": {
+        "en": "Absent, invalid or zero renders no refund row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "refund-timeline-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host refund timeline words.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "expected by 12 Jan",
+      "invalidBehaviour": {
+        "en": "Absent renders the refund-pending label alone.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Header becomes a toggle; collapsed line keeps pending qualifiers.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": true,
+        "rationale": "Open by default"
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Controlled open state when collapsible; toggle event requests change.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence means open; acknowledgement requirement force-opens regardless.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "column-decimals",
+      "type": "boolean",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Forces two decimals on every amount in the column; derivation may also force it, never off.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Skeleton before first figures; refresh keeps the old ledger with an updating line.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-declared error; no figures render.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "",
+      "invalidBehaviour": {
+        "en": "Presence-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Locale input; absent resolves ancestor lang, document lang, then English. Bangla is draft and falls back labelled.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": {
+        "en": "Unknown resolves from lang attributes.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "latn",
+        "rationale": "Latin digits for money by default"
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Digit system for amounts and counts; lakh grouping identical.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": {
+        "en": "Unknown renders latn.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "strings",
+      "type": "json",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string overrides including aria templates; placeholder set must match exactly.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "{\"total\":\"Total\"}",
+      "invalidBehaviour": {
+        "en": "Malformed JSON or placeholder mismatch uses the English template.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "parcels",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Structured parcels array as JSON; property preferred. Each parcel: id, itemsSubtotalPoisha, delivery state machine, optional seller, counts, per-parcel due.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "[]",
+      "invalidBehaviour": {
+        "en": "Absent, malformed, duplicate ids or invalid subtotal renders unavailable, never a partial ledger.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "discounts",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Structured discounts array as JSON; property preferred. Realised poisha only; percent renders only with cap and realised amount.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "[]",
+      "invalidBehaviour": {
+        "en": "Malformed or duplicate ids render unavailable; unlabelled coupon errors with figures suppressed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "fees",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Structured fees array as JSON; property preferred. Closed kinds; other requires a host label.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "[]",
+      "invalidBehaviour": {
+        "en": "Malformed or duplicate ids render unavailable; unlabelled other fee does not render.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Explicit colour scheme; host tokens on ancestors still win per R-02.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "dark",
+      "invalidBehaviour": {
+        "en": "Unknown follows colour scheme.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "cart",
+        "checkout",
+        "confirmation"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "checkout",
+        "rationale": "Presentational default"
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Surface variant; heading and tax-pending behaviour follow it.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "2",
+        "rationale": "Presentational default"
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading level so the panel nests in the host outline.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "headingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "catalog",
+        "value": "Order summary",
+        "rationale": "Built-in heading template"
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading text override; wins over the strings catalog.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "totalPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "total-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-authoritative sum of known rows in integer poisha; verified zero-tolerance against rows.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "previousTotalPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "previous-total-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Was figure for the total-change block.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "changeReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "change-reason",
+      "enumValues": [
+        "delivery-zone",
+        "delivery-method",
+        "coupon-applied",
+        "coupon-removed",
+        "price-changed",
+        "fee-added",
+        "tax-updated",
+        "quantity-changed",
+        "seller-changed",
+        "address-changed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed reason for the total change; catalog sentence renders.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "changeRequiresAcknowledgement",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "change-requires-acknowledgement",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host gate: acknowledgement button renders and panel force-opens until acknowledged.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "changeAcknowledged",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "change-acknowledged",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled acknowledgement state; host clears the gate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "paymentKind",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "payment-kind",
+      "enumValues": [
+        "cod",
+        "partial-advance",
+        "prepaid",
+        "pay-now"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed payment kind; split hero renders for cod and partial-advance only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "payNowPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "pay-now-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact amount paid now in integer poisha; zero renders as the word Nothing in the COD hero.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "dueOnDeliveryPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "due-on-delivery-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact amount handed to the rider in integer poisha; hero figure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "advanceReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "advance-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Why an advance is collected; required when pay-now is positive.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "advanceRefundTerms",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "advance-refund-terms",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Refund terms for the advance; required when pay-now is positive.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "inspectionTerms",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "inspection-terms",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Optional host inspection copy; no default claim exists.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "paidMethodLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "paid-method-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host method label for the paid line.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "taxState",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tax-state",
+      "enumValues": [
+        "included",
+        "added",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Declared tax state; never hedged, rate never computed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "taxPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tax-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Summable VAT row when added; caption figure when included, excluded from reconciliation.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "taxBasisLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tax-basis-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host qualifier for the added VAT row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "savingsPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "savings-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Savings line amount; renders only when reconciled to visible discount rows plus any basis-stated free-delivery value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "savingsBasisLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "savings-basis-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Basis statement required when savings exceed visible discount rows.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "cashbackPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cashback-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Post-purchase cashback credit in integer poisha; renders below the total, unsigned, never subtracted and never in savings.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "cashbackLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cashback-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "catalog",
+        "value": "Cashback after delivery",
+        "rationale": "Built-in template"
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Cashback row label override, for example naming the funder.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "cashbackCreditLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cashback-credit-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host credit-window words for cashback.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "refundPendingPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "refund-pending-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Refund-pending amount in confirmation; never netted against the total.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "refundTimelineLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "refund-timeline-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host refund timeline words.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "collapsible",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Header becomes a toggle; collapsed line keeps pending qualifiers.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "open",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": true,
+        "rationale": "Open by default"
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled open state when collapsible; toggle event requests change.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "columnDecimals",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "column-decimals",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Forces two decimals on every amount in the column; derivation may also force it, never off.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Skeleton before first figures; refresh keeps the old ledger with an updating line.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-declared error; no figures render.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale input; absent resolves ancestor lang, document lang, then English. Bangla is draft and falls back labelled.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "latn",
+        "rationale": "Latin digits for money by default"
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system for amounts and counts; lakh grouping identical.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "strings",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string overrides including aria templates; placeholder set must match exactly.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "parcels",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "parcels",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured parcels array as JSON; property preferred. Each parcel: id, itemsSubtotalPoisha, delivery state machine, optional seller, counts, per-parcel due.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "discounts",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "discounts",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured discounts array as JSON; property preferred. Realised poisha only; percent renders only with cap and realised amount.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "fees",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "fees",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured fees array as JSON; property preferred. Closed kinds; other requires a host label.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit colour scheme; host tokens on ancestors still win per R-02.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "assurance",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders under the recap.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "contentKind": "text",
+      "description": {
+        "en": "Host assurance lines under the recap; claim must name guarantor, scope, limit and remedy. Money content is never slotted.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted links join tab order after the ledger.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "actions",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders after the panel body.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Host place-order or continue actions in desktop column composition; one primary action rule is the host's.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted controls join tab order in DOM position.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "retry",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders in the unavailable state.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Host retry control in the unavailable state only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted control joins tab order after the message.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-price-summary-acknowledge",
+      "description": {
+        "en": "Buyer acknowledged a total change. The host clears the gate by updating attributes; the component never dismisses the block itself.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "changeReason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "delivery-zone",
+            "delivery-method",
+            "coupon-applied",
+            "coupon-removed",
+            "price-changed",
+            "fee-added",
+            "tax-updated",
+            "quantity-changed",
+            "seller-changed",
+            "address-changed",
+            null
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed change reason, identity first; null when the host supplied none.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "previousTotalPoisha",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Was total in integer poisha.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "totalPoisha",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Now total in integer poisha.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Currency code.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-price-summary-toggle",
+      "description": {
+        "en": "Buyer requested the collapsible panel open or closed. Controlled: the host may veto by preventing default or by not updating open.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Host keeps the panel in its current open state.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "open",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested open state.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "heading",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template heading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "headingCart",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template headingCart; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "headingConfirmation",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template headingConfirmation; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template fallbackNote; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "updating",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template updating; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template loading; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "empty",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template empty; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template unavailable; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "error",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template error; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "splitError",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template splitError; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "detailsLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template detailsLabel; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "toggleName",
+      "placeholders": [
+        "heading",
+        "summary"
+      ],
+      "description": {
+        "en": "Whole template toggleName; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "parcel",
+      "placeholders": [
+        "i",
+        "n"
+      ],
+      "description": {
+        "en": "Whole template parcel; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "parcelSeller",
+      "placeholders": [
+        "i",
+        "n",
+        "seller"
+      ],
+      "description": {
+        "en": "Whole template parcelSeller; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "itemsCount",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template itemsCount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "itemsCountOne",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template itemsCountOne; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "unavailableItems",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template unavailableItems; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "unavailableItemOne",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template unavailableItemOne; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "itemsSubtotal",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template itemsSubtotal; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template delivery; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pickup",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pickup; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "free",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template free; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingAddress",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingAddress; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingZone",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingZone; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingMethod",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingMethod; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingSeller; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingGeneric; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingPayment",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingPayment; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "rangeQualifier",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template rangeQualifier; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "wasFreeNowAmount",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template wasFreeNowAmount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "wasAmountNowFree",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template wasAmountNowFree; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "wasAmountNowAmount",
+      "placeholders": [
+        "was",
+        "now"
+      ],
+      "description": {
+        "en": "Whole template wasAmountNowAmount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeCod",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feeCod; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feePayment",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feePayment; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeService",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feeService; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeWrap",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feeWrap; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeInstallation",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template feeInstallation; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "coupon",
+      "placeholders": [
+        "code"
+      ],
+      "description": {
+        "en": "Whole template coupon; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "voucher",
+      "placeholders": [
+        "code"
+      ],
+      "description": {
+        "en": "Whole template voucher; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "sellerDiscount",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template sellerDiscount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "platformDiscount",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template platformDiscount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "percentCap",
+      "placeholders": [
+        "percent",
+        "cap"
+      ],
+      "description": {
+        "en": "Whole template percentCap; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "minSpendMet",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template minSpendMet; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "scopeParcel",
+      "placeholders": [
+        "i"
+      ],
+      "description": {
+        "en": "Whole template scopeParcel; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "scopeOrder",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template scopeOrder; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "discountPending",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template discountPending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "discountInvalidated",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template discountInvalidated; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "discountInvalidatedReason",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template discountInvalidatedReason; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "taxIncluded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template taxIncluded; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "taxIncludedAmount",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template taxIncludedAmount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "taxLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template taxLabel; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "taxPending",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template taxPending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "total",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template total; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "totalPaid",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template totalPaid; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "totalBefore",
+      "placeholders": [
+        "pending"
+      ],
+      "description": {
+        "en": "Whole template totalBefore; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "knownTotal",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template knownTotal; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingQualifier",
+      "placeholders": [
+        "pending"
+      ],
+      "description": {
+        "en": "Whole template pendingQualifier; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingQualifierCalc",
+      "placeholders": [
+        "pending"
+      ],
+      "description": {
+        "en": "Whole template pendingQualifierCalc; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingDelivery; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingFees",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingFees; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingVat",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingVat; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingDiscount",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingDiscount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingShortDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingShortDelivery; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingShortVat",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingShortVat; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "pendingShortDiscount",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template pendingShortDiscount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "payOnDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template payOnDelivery; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "payOnDeliveryBefore",
+      "placeholders": [
+        "pending"
+      ],
+      "description": {
+        "en": "Whole template payOnDeliveryBefore; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "handToRider",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template handToRider; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "payNow",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template payNow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "nothing",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template nothing; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "parcelDue",
+      "placeholders": [
+        "i",
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template parcelDue; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "recap",
+      "placeholders": [
+        "now",
+        "due"
+      ],
+      "description": {
+        "en": "Whole template recap; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "recapNothing",
+      "placeholders": [
+        "due"
+      ],
+      "description": {
+        "en": "Whole template recapNothing; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "paid",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template paid; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "paidBy",
+      "placeholders": [
+        "amount",
+        "method"
+      ],
+      "description": {
+        "en": "Whole template paidBy; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "dueLine",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template dueLine; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "refundPending",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template refundPending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "refundPendingTimeline",
+      "placeholders": [
+        "timeline"
+      ],
+      "description": {
+        "en": "Whole template refundPendingTimeline; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "savings",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template savings; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "cashback",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template cashback; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "cashbackNotDeducted",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template cashbackNotDeducted; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "cashbackCredit",
+      "placeholders": [
+        "credit"
+      ],
+      "description": {
+        "en": "Whole template cashbackCredit; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "changed",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template changed; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "wasLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template wasLabel; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "nowLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template nowLabel; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonDeliveryZone",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonDeliveryZone; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonDeliveryMethod",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonDeliveryMethod; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonCouponApplied",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonCouponApplied; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonCouponRemoved",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonCouponRemoved; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonPriceChanged",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonPriceChanged; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonFeeAdded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonFeeAdded; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonTaxUpdated",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonTaxUpdated; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonQuantityChanged",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonQuantityChanged; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonSellerChanged",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonSellerChanged; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonAddressChanged",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonAddressChanged; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "reasonGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template reasonGeneric; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "acknowledge",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template acknowledge; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenAmount",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenAmount; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenAmountPoisha",
+      "placeholders": [
+        "amount",
+        "poisha"
+      ],
+      "description": {
+        "en": "Whole template spokenAmountPoisha; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenRow",
+      "placeholders": [
+        "label",
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenRow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenMinus",
+      "placeholders": [
+        "label",
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenMinus; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenPending",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template spokenPending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenFree",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template spokenFree; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenRange",
+      "placeholders": [
+        "label",
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Whole template spokenRange; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenTotal",
+      "placeholders": [
+        "label",
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenTotal; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenTotalPending",
+      "placeholders": [
+        "label",
+        "amount",
+        "pending"
+      ],
+      "description": {
+        "en": "Whole template spokenTotalPending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenDue",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenDue; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenDuePending",
+      "placeholders": [
+        "amount",
+        "pending"
+      ],
+      "description": {
+        "en": "Whole template spokenDuePending; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenPayNow",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenPayNow; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenPayNowNothing",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template spokenPayNowNothing; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenRecap",
+      "placeholders": [
+        "now",
+        "due"
+      ],
+      "description": {
+        "en": "Whole template spokenRecap; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenRecapNothing",
+      "placeholders": [
+        "due"
+      ],
+      "description": {
+        "en": "Whole template spokenRecapNothing; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenChangedUp",
+      "placeholders": [
+        "was",
+        "now",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template spokenChangedUp; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenChangedDown",
+      "placeholders": [
+        "was",
+        "now",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template spokenChangedDown; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenSavings",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenSavings; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "spokenCashback",
+      "placeholders": [
+        "label",
+        "amount"
+      ],
+      "description": {
+        "en": "Whole template spokenCashback; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "listJoin",
+      "placeholders": [
+        "a",
+        "b"
+      ],
+      "description": {
+        "en": "Whole template listJoin; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "listJoinMany",
+      "placeholders": [
+        "a",
+        "b",
+        "c"
+      ],
+      "description": {
+        "en": "Whole template listJoinMany; placeholder set must match exactly or the English default is used.",
+        "bn": "সম্পূর্ণ টেমপ্লেট; প্লেসহোল্ডার মিলতে হবে।"
+      }
+    },
+    {
+      "key": "feeSelectedByYou",
+      "placeholders": [],
+      "description": {
+        "en": "Template for feeSelectedByYou: Selected by you",
+        "bn": "feeSelectedByYou টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "reconciliation-failed",
+      "consequence": {
+        "en": "Full error state; no figures at all, including the hero. Zero poisha tolerance.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "code": "duplicate-id",
+      "consequence": {
+        "en": "Unavailable state; identity collision is a data failure, never a partial ledger.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "code": "malformed-data",
+      "consequence": {
+        "en": "Unavailable state for malformed JSON or schema violations.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "code": "split-unverified",
+      "consequence": {
+        "en": "Split block alone errors; ledger figures still render, recap suppressed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "code": "unlabelled-discount",
+      "consequence": {
+        "en": "Coupon or voucher without code or label errors with figures suppressed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Token --bz-border used by this component.",
+        "bn": "টোকেন --bz-border এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Token --bz-border-strong used by this component.",
+        "bn": "টোকেন --bz-border-strong এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Token --bz-danger-text used by this component.",
+        "bn": "টোকেন --bz-danger-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Token --bz-focus-inner used by this component.",
+        "bn": "টোকেন --bz-focus-inner এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Token --bz-focus-ring used by this component.",
+        "bn": "টোকেন --bz-focus-ring এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Token --bz-font used by this component.",
+        "bn": "টোকেন --bz-font এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-font-mono",
+      "role": {
+        "en": "Token --bz-font-mono used by this component.",
+        "bn": "টোকেন --bz-font-mono এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-header-h-compact",
+      "role": {
+        "en": "Token --bz-header-h-compact used by this component.",
+        "bn": "টোকেন --bz-header-h-compact এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Token --bz-primary used by this component.",
+        "bn": "টোকেন --bz-primary এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Token --bz-primary-soft used by this component.",
+        "bn": "টোকেন --bz-primary-soft এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Token --bz-primary-text used by this component.",
+        "bn": "টোকেন --bz-primary-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Token --bz-radius-lg used by this component.",
+        "bn": "টোকেন --bz-radius-lg এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Token --bz-radius-md used by this component.",
+        "bn": "টোকেন --bz-radius-md এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-sale-text",
+      "role": {
+        "en": "Token --bz-sale-text used by this component.",
+        "bn": "টোকেন --bz-sale-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-shadow-1",
+      "role": {
+        "en": "Token --bz-shadow-1 used by this component.",
+        "bn": "টোকেন --bz-shadow-1 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Token --bz-space-1 used by this component.",
+        "bn": "টোকেন --bz-space-1 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Token --bz-space-2 used by this component.",
+        "bn": "টোকেন --bz-space-2 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Token --bz-space-3 used by this component.",
+        "bn": "টোকেন --bz-space-3 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Token --bz-space-5 used by this component.",
+        "bn": "টোকেন --bz-space-5 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Token --bz-space-6 used by this component.",
+        "bn": "টোকেন --bz-space-6 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Token --bz-space-7 used by this component.",
+        "bn": "টোকেন --bz-space-7 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Token --bz-surface-muted used by this component.",
+        "bn": "টোকেন --bz-surface-muted এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-surface-raised",
+      "role": {
+        "en": "Token --bz-surface-raised used by this component.",
+        "bn": "টোকেন --bz-surface-raised এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Token --bz-text used by this component.",
+        "bn": "টোকেন --bz-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Token --bz-text-muted used by this component.",
+        "bn": "টোকেন --bz-text-muted এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Token --bz-warning-text used by this component.",
+        "bn": "টোকেন --bz-warning-text এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Token --bz-warning-tint used by this component.",
+        "bn": "টোকেন --bz-warning-tint এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "pay-cod",
+      "usage": {
+        "en": "COD split hero and confirmation due line, 20px; keep in RTL",
+        "bn": "আইকন pay-cod এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "cash-note",
+      "usage": {
+        "en": "Pay-now line in the split hero, 16px; keep in RTL",
+        "bn": "আইকন cash-note এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "truck",
+      "usage": {
+        "en": "Delivery and pickup rows, 16px; flips in RTL",
+        "bn": "আইকন truck এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "box",
+      "usage": {
+        "en": "Parcel heading, 16px; keep in RTL",
+        "bn": "আইকন box এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "ticket",
+      "usage": {
+        "en": "Coupon and voucher discount rows, 16px; keep in RTL",
+        "bn": "আইকন ticket এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "receipt",
+      "usage": {
+        "en": "Total row in confirmation variant only, 16px; keep in RTL",
+        "bn": "আইকন receipt এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Pending rows, decrease change block, refund pending, 16-18px; keep in RTL",
+        "bn": "আইকন info-circle এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Total-change increase only, paired with words, 18px; keep in RTL",
+        "bn": "আইকন warning-triangle এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Free delivery or fee with reason, paid line, 16px; keep in RTL",
+        "bn": "আইকন check-disc এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Reconciliation error state, 18px; keep in RTL",
+        "bn": "আইকন error-cross এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Collapse toggle, 18px; keep in RTL",
+        "bn": "আইকন chevron-down এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "key": "coins",
+      "usage": {
+        "en": "Cashback row below the total, 16px; keep in RTL",
+        "bn": "আইকন coins এই কাজে ব্যবহৃত হয়।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "standard",
+      "label": {
+        "en": "Complete COD with advance and refund terms",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-standard",
+      "presetId": "standard"
+    },
+    {
+      "id": "pure-cod",
+      "label": {
+        "en": "Pure COD, pay now nothing",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-pure-cod",
+      "presetId": "pure-cod"
+    },
+    {
+      "id": "pending-delivery",
+      "label": {
+        "en": "Pending delivery, total before delivery",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-pending-delivery",
+      "presetId": "pending-delivery"
+    },
+    {
+      "id": "multi-parcel",
+      "label": {
+        "en": "Three parcels, free, exact and pending delivery",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-multi-parcel",
+      "presetId": "multi-parcel"
+    },
+    {
+      "id": "pending-fee-tax",
+      "label": {
+        "en": "Pending COD fee and undeclared VAT, known total",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-pending-fee-tax",
+      "presetId": "pending-fee-tax"
+    },
+    {
+      "id": "coupon",
+      "label": {
+        "en": "Coupon percent with cap and realised amount",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-coupon",
+      "presetId": "coupon"
+    },
+    {
+      "id": "invalidated-coupon",
+      "label": {
+        "en": "Invalidated coupon with change block",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-invalidated-coupon",
+      "presetId": "invalidated-coupon"
+    },
+    {
+      "id": "change-acknowledge",
+      "label": {
+        "en": "Total increase requiring acknowledgement",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-change-acknowledge",
+      "presetId": "change-acknowledge"
+    },
+    {
+      "id": "reconciliation-error",
+      "label": {
+        "en": "Rows do not sum, no figures",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-reconciliation-error",
+      "presetId": "reconciliation-error"
+    },
+    {
+      "id": "collapsed",
+      "label": {
+        "en": "Collapsed mobile summary with pending qualifier",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-collapsed",
+      "presetId": "collapsed"
+    },
+    {
+      "id": "confirmation",
+      "label": {
+        "en": "Confirmation paid, due and refund pending",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-confirmation",
+      "presetId": "confirmation"
+    },
+    {
+      "id": "cashback",
+      "label": {
+        "en": "Cashback below total, not deducted",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-cashback",
+      "presetId": "cashback"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty cart",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Totals unavailable",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-unavailable",
+      "presetId": "unavailable"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "price-summary-loading",
+      "presetId": "loading"
+    }
+  ],
+  "presets": [
+    {
+      "id": "standard",
+      "label": {
+        "en": "Complete COD with advance and refund terms",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-standard",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "pure-cod",
+      "label": {
+        "en": "Pure COD, pay now nothing",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-pure-cod",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending-delivery",
+      "label": {
+        "en": "Pending delivery, total before delivery",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-pending-delivery",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "multi-parcel",
+      "label": {
+        "en": "Three parcels, free, exact and pending delivery",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-multi-parcel",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending-fee-tax",
+      "label": {
+        "en": "Pending COD fee and undeclared VAT, known total",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-pending-fee-tax",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "coupon",
+      "label": {
+        "en": "Coupon percent with cap and realised amount",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-coupon",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "invalidated-coupon",
+      "label": {
+        "en": "Invalidated coupon with change block",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-invalidated-coupon",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "change-acknowledge",
+      "label": {
+        "en": "Total increase requiring acknowledgement",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-change-acknowledge",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "reconciliation-error",
+      "label": {
+        "en": "Rows do not sum, no figures",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-reconciliation-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "collapsed",
+      "label": {
+        "en": "Collapsed mobile summary with pending qualifier",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-collapsed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "confirmation",
+      "label": {
+        "en": "Confirmation paid, due and refund pending",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-confirmation",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "cashback",
+      "label": {
+        "en": "Cashback below total, not deducted",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-cashback",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty cart",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Totals unavailable",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "price-summary-loading",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "standard",
+    "attributes": [
+      {
+        "name": "variant",
+        "value": "checkout"
+      },
+      {
+        "name": "total-poisha",
+        "value": "116000"
+      },
+      {
+        "name": "payment-kind",
+        "value": "cod"
+      },
+      {
+        "name": "pay-now-poisha",
+        "value": "6000"
+      },
+      {
+        "name": "due-on-delivery-poisha",
+        "value": "110000"
+      },
+      {
+        "name": "advance-reason",
+        "value": "Delivery charge advance"
+      },
+      {
+        "name": "advance-refund-terms",
+        "value": "Refunded to your mobile banking account if cancelled before dispatch."
+      },
+      {
+        "name": "tax-state",
+        "value": "none"
+      },
+      {
+        "name": "savings-poisha",
+        "value": "15000"
+      },
+      {
+        "name": "parcels",
+        "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+      },
+      {
+        "name": "discounts",
+        "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+      },
+      {
+        "name": "fees",
+        "value": "[]"
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-price-summary-toggle",
+      "target": "open",
+      "detailKey": "open"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "acknowledge-change",
+      "presetId": "change-acknowledge",
+      "action": "activate",
+      "target": "I understand",
+      "expectEvent": "bz-price-summary-acknowledge",
+      "expectDetailKeys": [
+        "changeReason",
+        "previousTotalPoisha",
+        "totalPoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "toggle-panel",
+      "presetId": "collapsed",
+      "action": "activate",
+      "target": "Order summary",
+      "expectEvent": "bz-price-summary-toggle",
+      "expectDetailKeys": [
+        "open"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "pending-never-free",
+      "rule": {
+        "en": "A charge not yet known is a named pending row; Free renders only with its reason in the same row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "price-summary-pending-delivery",
+      "dontScenarioId": "price-summary-standard",
+      "consequence": {
+        "en": "Free or zero over an unknown charge is drip pricing and understates the COD due.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "id": "split-leads",
+      "rule": {
+        "en": "State pay-now and due-on-delivery as hero figures with advance refund terms; never make the buyer derive the rider amount.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "price-summary-standard",
+      "dontScenarioId": "price-summary-pure-cod",
+      "consequence": {
+        "en": "A derived or bare advance hides money the buyer must have ready.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "id": "cashback-below-total",
+      "rule": {
+        "en": "Cashback is post-purchase credit below the total, never subtracted and never inside savings.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "price-summary-cashback",
+      "dontScenarioId": "price-summary-coupon",
+      "consequence": {
+        "en": "Subtracted cashback understates today's total.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Pending delivery and fees render named pending words, never Free, never zero, never omitted.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "parcels",
+        "fees"
+      ]
+    },
+    {
+      "claim": {
+        "en": "An incomplete total is labelled by its exclusions; no attribute combination yields a bare Total over pending rows.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "parcels",
+        "fees",
+        "tax-state",
+        "discounts"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Host total and COD split are verified to the poisha; mismatch suppresses figures, never adjusts them.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "total-poisha",
+        "pay-now-poisha",
+        "due-on-delivery-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Discounts state realised poisha; percent renders only with cap and realised amount.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "discounts"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Cashback renders below the total and is never subtracted or counted in savings.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "cashback-poisha",
+        "savings-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No default delivery fee, tax, discount, total or terms exist; absent data is pending or unavailable.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "parcels",
+        "tax-state"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Section labelled by its heading; ledger is a list of rows; parcel groups nest under parcel headings.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Each row carries one visually-hidden template with the currency word spoken; taka glyphs, minus signs and icons are aria-hidden.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "The component owns no live region; the host announces total changes politely. Split recap is aria-hidden while the hero is exposed and exposed when collapsed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Toggle and acknowledgement are 44px buttons with the double focus ring; region patches preserve focus by id.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "language",
+      "note": {
+        "en": "Bangla catalog is draft with zero reviewed strings; bn renders labelled English fallback with lang en. Numerals latn by default, beng selectable, lakh grouping identical.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Hero and change blocks gain CanvasText borders; pending words, Free with reason and was/now are text, never colour alone. No animation in any mode.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog is draft and unreviewed (BN_REVIEWED=false, reviewed count zero); bn locale renders labelled English fallback and no Bangla-support claim is made.",
+        "bn": "বাংলা খসড়া; পর্যালোচনা না হওয়া পর্যন্ত ইংরেজি বিকল্প দেখায়।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed templates through the strings property or attribute.",
+        "bn": "হোস্ট পর্যালোচিত টেমপ্লেট দিতে পারে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size 57915 bytes, 995 lines, 16045 gzip bytes exceeds the tier m target of 3500 gzip; per coordinator ruling R-01 completeness comes first, tiers are targets, and caps are re-ratified from the measured corpus. No golfing was used.",
+        "bn": "আকার tier m লক্ষ্যের বেশি; R-01 অনুযায়ী সম্পূর্ণতা আগে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set bz tokens on ancestors (R-02 alias pattern).",
+        "bn": "থিম হোস্ট টোকেন বদলায় না।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or omit theme and let colour scheme decide.",
+        "bn": "হোস্ট টোকেন থিম অনুযায়ী দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Scenario and preset ids are coined by this applier seat pending the demo-data seats; fixtures must be reconciled there.",
+        "bn": "সিনারিও আইডি পরে মিলিয়ে নিতে হবে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Savings above visible discount rows are accepted only with a host basis label; the free-delivery value inside that excess cannot be verified from structured data.",
+        "bn": "সাশ্রয়ের ভিত্তি হোস্টকে জানাতে হয়।"
+      },
+      "workaround": {
+        "en": "State the free-delivery value and parcel in savings-basis-label.",
+        "bn": "ভিত্তি লেবেলে পরিমাণ জানান।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Tall-panel internal scroll engages under a bz-shell container at 900px and up (checkout composition); without that named ancestor container the panel stays in flow. Stickiness of the summary column stays a host recipe.",
+        "bn": "লম্বা প্যানেল স্ক্রল ভিউপোর্ট অনুযায়ী।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Runtime behaviour is unverified until CI browser checks run; only static scans were performed by this seat.",
+        "bn": "CI ছাড়া রানটাইম যাচাই হয়নি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-cart-drawer",
+    "bz-coupon-box",
+    "bz-delivery-options",
+    "bz-payment-picker"
+  ],
+  "preview": {
+    "schematic": "price-line",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 400,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "subtotal": "parcels",
+      "delivery": "parcels",
+      "discount": "discounts",
+      "cod": "payment-kind",
+      "currency": null,
+      "open": "open"
+    },
+    "events": {
+      "bz-price-summary-acknowledge-change": "bz-price-summary-acknowledge"
+    },
+    "category": "Cart & Checkout"
+  }
+}

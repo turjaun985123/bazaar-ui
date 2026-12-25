@@ -1,0 +1,2909 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-cart-drawer",
+  "slug": "cart-drawer",
+  "name": {
+    "en": "Cart Drawer",
+    "bn": "কার্ট ড্রয়ার"
+  },
+  "group": "cart",
+  "order": 20,
+  "specFamily": "cart-drawer",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "cart-drawer.js",
+  "spec": "docs/redesign/design/component-cart-drawer.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Modal cart review with per-parcel subtotals and an amount-in-label checkout action.",
+      "bn": "পার্সেল অনুযায়ী কার্ট দেখা ও চেকআউট।"
+    },
+    "body": {
+      "en": "Reviews a cart before checkout: parcel sections with slotted line items, host-supplied summary figures checked to the poisha, and a checkout action that always names its amount basis. It is not checkout, not a coupon surface, and computes no price, fee, or threshold.",
+      "bn": "চেকআউটের আগে কার্ট দেখার মোডাল; নিজে কোনো দাম হিসাব করে না।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "cart",
+      "drawer",
+      "checkout",
+      "parcel"
+    ],
+    "bn": [
+      "কার্ট",
+      "ড্রয়ার",
+      "চেকআউট"
+    ],
+    "banglish": [
+      "cart",
+      "drawer",
+      "checkout"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-owned open state; presence opens the modal drawer.",
+        "bn": "হোস্টের নিয়ন্ত্রণে খোলা অবস্থা।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "item-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Total units; absent or invalid omits the heading count, never zero.",
+        "bn": "মোট পণ্যের সংখ্যা; না থাকলে শিরোনামে সংখ্যা থাকে না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "subtotal-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host subtotal in integer poisha after item discounts, before delivery unless total is known.",
+        "bn": "ছাড়ের পরের সাবটোটাল, পয়সায়।"
+      },
+      "example": "258000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "subtotal"
+    },
+    {
+      "name": "savings-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Item-discount savings in poisha; absent or zero omits the row.",
+        "bn": "পণ্যের ছাড়ে সাশ্রয়, পয়সায়।"
+      },
+      "example": "12000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host delivery total in poisha; never pooled or derived by the drawer.",
+        "bn": "ডেলিভারি মোট, পয়সায়; ড্রয়ার নিজে হিসাব করে না।"
+      },
+      "example": "6000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "total-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host payable total in poisha including delivery; shown only when reconciled.",
+        "bn": "ডেলিভারিসহ মোট, পয়সায়।"
+      },
+      "example": "264000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "checkout-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "ready",
+        "rationale": null
+      },
+      "enumValues": [
+        "ready",
+        "blocked",
+        "pending"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Checkout state; an unknown value blocks checkout.",
+        "bn": "চেকআউটের অবস্থা।"
+      },
+      "example": "ready",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "blocked-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "unavailable-items",
+        "price-changed",
+        "delivery-unavailable",
+        "minimum-order",
+        "total-unavailable",
+        "summary-mismatch"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Why checkout is blocked; invalid renders the total-unavailable copy.",
+        "bn": "চেকআউট বন্ধের কারণ।"
+      },
+      "example": "unavailable-items",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "empty-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "first-run",
+        "rationale": null
+      },
+      "enumValues": [
+        "first-run",
+        "cleared"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Empty-cart cause copy selector.",
+        "bn": "খালি কার্টের কারণ।"
+      },
+      "example": "first-run",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "has-wishlist",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host asserts a wishlist exists for the cleared-cart copy.",
+        "bn": "উইশলিস্ট আছে বলে হোস্ট জানায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hide-single-parcel-header",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Hide the parcel header when there is exactly one parcel.",
+        "bn": "একটি পার্সেল হলে শিরোনাম লুকায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted loading; checkout blocks with a loading reason.",
+        "bn": "লোড হচ্ছে বলে হোস্ট জানায়।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted stale prices; freshness line needs checked-at.",
+        "bn": "দাম পুরনো হতে পারে।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "checked-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset datetime of the last price check.",
+        "bn": "শেষ দাম যাচাইয়ের সময়।"
+      },
+      "example": "2026-12-24T20:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Drawer heading level; invalid renders level 2.",
+        "bn": "শিরোনামের স্তর।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; Bangla draft strings never render, labelled English fallback applies.",
+        "bn": "ভাষা নির্বাচন; খসড়া বাংলা দেখানো হয় না।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system; default Latin for money, Bengali for Bangla prose counts.",
+        "bn": "সংখ্যার ধরন।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Motion preference; reduce forces instant end states.",
+        "bn": "মোশন পছন্দ।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Colour scheme; host tokens still win over the explicit theme in this build.",
+        "bn": "রঙের ধরন।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "parcels",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 50
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Per-parcel host data as JSON; invalid renders the summary error form.",
+        "bn": "পার্সেল অনুযায়ী হোস্টের তথ্য।"
+      },
+      "example": "[{\"id\":\"p1\",\"sellerId\":\"s1\",\"sellerName\":\"Demo Seller\",\"itemCount\":3,\"subtotalPoisha\":258000,\"deliveryState\":\"pending\"}]",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Overrides the heading template.",
+        "bn": "শিরোনামের লেখা বদলায়।"
+      },
+      "example": "Your cart",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-heading",
+      "legacyName": "heading"
+    },
+    {
+      "name": "close-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Accessible name of the close button.",
+        "bn": "বন্ধ বোতামের নাম।"
+      },
+      "example": "Close cart",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-close",
+      "legacyName": null
+    },
+    {
+      "name": "checkout-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Checkout verb; amount and basis are always appended.",
+        "bn": "চেকআউটের ক্রিয়াপদ।"
+      },
+      "example": "Checkout",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-checkout",
+      "legacyName": null
+    },
+    {
+      "name": "continue-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Continue-shopping action label.",
+        "bn": "কেনাকাটা চালিয়ে যাওয়ার লেখা।"
+      },
+      "example": "Continue shopping",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-continue",
+      "legacyName": null
+    },
+    {
+      "name": "empty-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Empty-cart heading.",
+        "bn": "খালি কার্টের শিরোনাম।"
+      },
+      "example": "Your cart is empty",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-empty-heading",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "open",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-owned open state; presence opens the modal drawer.",
+        "bn": "হোস্টের নিয়ন্ত্রণে খোলা অবস্থা।"
+      }
+    },
+    {
+      "name": "itemCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "item-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Total units; absent or invalid omits the heading count, never zero.",
+        "bn": "মোট পণ্যের সংখ্যা; না থাকলে শিরোনামে সংখ্যা থাকে না।"
+      }
+    },
+    {
+      "name": "subtotalPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "subtotal-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host subtotal in integer poisha after item discounts, before delivery unless total is known.",
+        "bn": "ছাড়ের পরের সাবটোটাল, পয়সায়।"
+      }
+    },
+    {
+      "name": "savingsPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "savings-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Item-discount savings in poisha; absent or zero omits the row.",
+        "bn": "পণ্যের ছাড়ে সাশ্রয়, পয়সায়।"
+      }
+    },
+    {
+      "name": "deliveryPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "delivery-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host delivery total in poisha; never pooled or derived by the drawer.",
+        "bn": "ডেলিভারি মোট, পয়সায়; ড্রয়ার নিজে হিসাব করে না।"
+      }
+    },
+    {
+      "name": "totalPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "total-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host payable total in poisha including delivery; shown only when reconciled.",
+        "bn": "ডেলিভারিসহ মোট, পয়সায়।"
+      }
+    },
+    {
+      "name": "checkoutState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "checkout-state",
+      "enumValues": [
+        "ready",
+        "blocked",
+        "pending"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "ready",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Checkout state; an unknown value blocks checkout.",
+        "bn": "চেকআউটের অবস্থা।"
+      }
+    },
+    {
+      "name": "blockedReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "blocked-reason",
+      "enumValues": [
+        "unavailable-items",
+        "price-changed",
+        "delivery-unavailable",
+        "minimum-order",
+        "total-unavailable",
+        "summary-mismatch"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Why checkout is blocked; invalid renders the total-unavailable copy.",
+        "bn": "চেকআউট বন্ধের কারণ।"
+      }
+    },
+    {
+      "name": "emptyReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "empty-reason",
+      "enumValues": [
+        "first-run",
+        "cleared"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "first-run",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Empty-cart cause copy selector.",
+        "bn": "খালি কার্টের কারণ।"
+      }
+    },
+    {
+      "name": "hasWishlist",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "has-wishlist",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host asserts a wishlist exists for the cleared-cart copy.",
+        "bn": "উইশলিস্ট আছে বলে হোস্ট জানায়।"
+      }
+    },
+    {
+      "name": "hideSingleParcelHeader",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "hide-single-parcel-header",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Hide the parcel header when there is exactly one parcel.",
+        "bn": "একটি পার্সেল হলে শিরোনাম লুকায়।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-asserted loading; checkout blocks with a loading reason.",
+        "bn": "লোড হচ্ছে বলে হোস্ট জানায়।"
+      }
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "stale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-asserted stale prices; freshness line needs checked-at.",
+        "bn": "দাম পুরনো হতে পারে।"
+      }
+    },
+    {
+      "name": "checkedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "checked-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset datetime of the last price check.",
+        "bn": "শেষ দাম যাচাইয়ের সময়।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Drawer heading level; invalid renders level 2.",
+        "bn": "শিরোনামের স্তর।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; Bangla draft strings never render, labelled English fallback applies.",
+        "bn": "ভাষা নির্বাচন; খসড়া বাংলা দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system; default Latin for money, Bengali for Bangla prose counts.",
+        "bn": "সংখ্যার ধরন।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Motion preference; reduce forces instant end states.",
+        "bn": "মোশন পছন্দ।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "auto",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Colour scheme; host tokens still win over the explicit theme in this build.",
+        "bn": "রঙের ধরন।"
+      }
+    },
+    {
+      "name": "headingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overrides the heading template.",
+        "bn": "শিরোনামের লেখা বদলায়।"
+      }
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "close-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Accessible name of the close button.",
+        "bn": "বন্ধ বোতামের নাম।"
+      }
+    },
+    {
+      "name": "checkoutLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "checkout-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Checkout verb; amount and basis are always appended.",
+        "bn": "চেকআউটের ক্রিয়াপদ।"
+      }
+    },
+    {
+      "name": "continueLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "continue-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Continue-shopping action label.",
+        "bn": "কেনাকাটা চালিয়ে যাওয়ার লেখা।"
+      }
+    },
+    {
+      "name": "emptyHeadingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "empty-heading-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Empty-cart heading.",
+        "bn": "খালি কার্টের শিরোনাম।"
+      }
+    },
+    {
+      "name": "parcels",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "parcels",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": 50,
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable parcel identity; slot is items-{id}.",
+              "bn": "পার্সেলের পরিচয়।"
+            }
+          },
+          {
+            "name": "sellerId",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Seller identity for events; never displayed raw.",
+              "bn": "বিক্রেতার পরিচয়।"
+            }
+          },
+          {
+            "name": "sellerName",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Seller display name, bidi-isolated.",
+              "bn": "বিক্রেতার নাম।"
+            }
+          },
+          {
+            "name": "itemCount",
+            "type": "integer",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Total units in this parcel.",
+              "bn": "এই পার্সেলে মোট পণ্য।"
+            }
+          },
+          {
+            "name": "subtotalPoisha",
+            "type": "money-poisha",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Payable parcel subtotal in poisha, host-computed.",
+              "bn": "পার্সেলের সাবটোটাল, পয়সায়।"
+            }
+          },
+          {
+            "name": "savingsPoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Parcel item-discount savings in poisha.",
+              "bn": "পার্সেলের সাশ্রয়।"
+            }
+          },
+          {
+            "name": "unavailableCount",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Units excluded from the subtotal.",
+              "bn": "বাদ যাওয়া পণ্যের সংখ্যা।"
+            }
+          },
+          {
+            "name": "unavailablePoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Value of excluded lines in poisha.",
+              "bn": "বাদ যাওয়া পণ্যের মূল্য।"
+            }
+          },
+          {
+            "name": "deliveryState",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "pending",
+              "exact",
+              "free",
+              "unavailable"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Per-parcel delivery state; free needs a reason, exact needs an amount.",
+              "bn": "ডেলিভারির অবস্থা।"
+            }
+          },
+          {
+            "name": "deliveryPoisha",
+            "type": "money-poisha",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Parcel delivery charge in poisha when exact.",
+              "bn": "পার্সেলের ডেলিভারি খরচ।"
+            }
+          },
+          {
+            "name": "deliveryReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Reason for free or unavailable delivery.",
+              "bn": "ডেলিভারির কারণ।"
+            }
+          },
+          {
+            "name": "etaLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-formatted delivery date label.",
+              "bn": "ডেলিভারির তারিখের লেখা।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Per-parcel host data; subtotals are never pooled or derived by the drawer.",
+        "bn": "পার্সেলের তথ্য; ড্রয়ার নিজে যোগ করে না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Flat host string catalog merged per key over English defaults; host Bangla renders as supplied.",
+        "bn": "হোস্টের লেখার তালিকা।"
+      }
+    },
+    {
+      "name": "returnFocus",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [],
+        "maxItems": null
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Element or selector to focus on close, overriding the recorded invoker.",
+        "bn": "বন্ধ হলে কোথায় ফোকাস যাবে।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "signature": "show()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Open the drawer as a host decision.",
+        "bn": "ড্রয়ার খোলে।"
+      }
+    },
+    {
+      "name": "close",
+      "signature": "close()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Close the drawer as a host decision, with no close request.",
+        "bn": "ড্রয়ার বন্ধ করে।"
+      }
+    },
+    {
+      "name": "toggle",
+      "signature": "toggle()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Toggle the drawer; the open event origin is toggle.",
+        "bn": "ড্রয়ার খোলে বা বন্ধ করে।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "free-delivery",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Zero height; no placeholder.",
+        "bn": "কিছু দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host-computed free-delivery progress; hidden when empty or loading.",
+        "bn": "ফ্রি ডেলিভারির অগ্রগতি।"
+      },
+      "keyboardNote": {
+        "en": "Interactive content is in the trap after the close button.",
+        "bn": "ফোকাসের ক্রমে থাকে।"
+      }
+    },
+    {
+      "name": "items",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Empty state when no count or items exist.",
+        "bn": "খালি অবস্থা দেখায়।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Ungrouped line items when parcels is absent.",
+        "bn": "পার্সেল ছাড়া পণ্যের তালিকা।"
+      },
+      "keyboardNote": {
+        "en": "Line-item controls stay in DOM trap order.",
+        "bn": "ফোকাসের ক্রমে থাকে।"
+      }
+    },
+    {
+      "name": "notice",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Zero height.",
+        "bn": "কিছু দেখায় না।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Undo, acknowledgement, or blocked-reason detail inside the modal.",
+        "bn": "মোডালের ভিতরে নোটিশ।"
+      },
+      "keyboardNote": {
+        "en": "First interactive slot after progress; undo receives focus after removal.",
+        "bn": "সরানোর পর ফোকাস পায়।"
+      }
+    },
+    {
+      "name": "coupon",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Zero height; no coupon affordance is invented.",
+        "bn": "কিছু দেখায় না।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Host coupon component; hidden when empty or loading.",
+        "bn": "কুপনের অংশ।"
+      },
+      "keyboardNote": {
+        "en": "In trap order after line items.",
+        "bn": "ফোকাসের ক্রমে থাকে।"
+      }
+    },
+    {
+      "name": "empty-actions",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Primary continue action only.",
+        "bn": "শুধু প্রধান বোতাম।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Secondary empty-state action supplied by the host.",
+        "bn": "খালি অবস্থার দ্বিতীয় কাজ।"
+      },
+      "keyboardNote": {
+        "en": "After the primary empty action in trap order.",
+        "bn": "ফোকাসের ক্রমে থাকে।"
+      }
+    },
+    {
+      "name": "assurance",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "No assurance line; no claim is invented.",
+        "bn": "কোনো দাবি দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Structured host trust claim only.",
+        "bn": "হোস্টের আস্থার দাবি।"
+      },
+      "keyboardNote": null
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-cart-open",
+      "description": {
+        "en": "After the dialog opens and focus lands on the heading; once per completed open.",
+        "bn": "খোলার পর একবার।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-cart-close"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "host",
+            "toggle"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Who opened the drawer.",
+            "bn": "কে খুলেছে।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-close-request",
+      "description": {
+        "en": "On an internal dismissal gesture; preventing it vetoes the close.",
+        "bn": "বন্ধের অনুরোধ।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing it keeps the drawer open with focus and scroll untouched; the host must show the reason in the notice slot.",
+        "bn": "আটকালে ড্রয়ার খোলা থাকে; কারণ দেখাতে হয়।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-cart-continue"
+        ],
+        "before": [
+          "bz-cart-close"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "escape",
+            "backdrop",
+            "close-button",
+            "continue",
+            "swipe"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Dismissal path.",
+            "bn": "বন্ধের পথ।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-close",
+      "description": {
+        "en": "After the dialog closes and focus has returned.",
+        "bn": "বন্ধের পর।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-cart-close-request"
+        ],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "escape",
+            "backdrop",
+            "close-button",
+            "continue",
+            "swipe",
+            "host"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Why it closed.",
+            "bn": "কেন বন্ধ হলো।"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "host",
+            "gesture"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Host decision or shopper gesture.",
+            "bn": "কার সিদ্ধান্তে।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-checkout",
+      "description": {
+        "en": "On checkout activation when ready; never when blocked, pending, or empty. The drawer does not close itself.",
+        "bn": "চেকআউটের উদ্দেশ্য।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "subtotalPoisha",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host subtotal echoed in poisha.",
+            "bn": "সাবটোটাল, পয়সায়।"
+          }
+        },
+        {
+          "key": "totalPoisha",
+          "type": "money-poisha",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Reconciled total in poisha, or null when delivery is pending.",
+            "bn": "মোট, পয়সায়, অথবা নেই।"
+          }
+        },
+        {
+          "key": "deliveryState",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "exact",
+            "free",
+            "pending",
+            "unavailable",
+            "mixed",
+            "unknown"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Aggregate delivery state; per-parcel states stay separate.",
+            "bn": "ডেলিভারির অবস্থা।"
+          }
+        },
+        {
+          "key": "itemCount",
+          "type": "integer",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Total units, or null when the host did not supply a count.",
+            "bn": "মোট পণ্য।"
+          }
+        },
+        {
+          "key": "parcelIds",
+          "type": "array",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Parcel identities in host order.",
+            "bn": "পার্সেলের পরিচয়।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Fixed currency.",
+            "bn": "মুদ্রা।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-continue",
+      "description": {
+        "en": "On continue-shopping activation, before the close request.",
+        "bn": "কেনাকাটা চালিয়ে যাওয়া।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-cart-close-request"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "fromEmpty",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "True when activated from the empty state.",
+            "bn": "খালি অবস্থা থেকে কিনা।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-error",
+      "description": {
+        "en": "On entering an error state, once per entry.",
+        "bn": "ত্রুটির অবস্থায় ঢুকলে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "code",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "already-open",
+            "summary-mismatch",
+            "invalid-parcels"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Error code.",
+            "bn": "ত্রুটির কোড।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-heading.",
+        "bn": "লেখার ছাঁচ label-heading।"
+      }
+    },
+    {
+      "key": "label-heading-count-one",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-heading-count-one.",
+        "bn": "লেখার ছাঁচ label-heading-count-one।"
+      }
+    },
+    {
+      "key": "label-heading-count-other",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-heading-count-other.",
+        "bn": "লেখার ছাঁচ label-heading-count-other।"
+      }
+    },
+    {
+      "key": "label-close",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-close.",
+        "bn": "লেখার ছাঁচ label-close।"
+      }
+    },
+    {
+      "key": "label-checkout",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-checkout.",
+        "bn": "লেখার ছাঁচ label-checkout।"
+      }
+    },
+    {
+      "key": "label-checkout-total",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string label-checkout-total.",
+        "bn": "লেখার ছাঁচ label-checkout-total।"
+      }
+    },
+    {
+      "key": "label-checkout-subtotal",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string label-checkout-subtotal.",
+        "bn": "লেখার ছাঁচ label-checkout-subtotal।"
+      }
+    },
+    {
+      "key": "label-continue",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-continue.",
+        "bn": "লেখার ছাঁচ label-continue।"
+      }
+    },
+    {
+      "key": "label-empty-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-empty-heading.",
+        "bn": "লেখার ছাঁচ label-empty-heading।"
+      }
+    },
+    {
+      "key": "label-empty-first",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-empty-first.",
+        "bn": "লেখার ছাঁচ label-empty-first।"
+      }
+    },
+    {
+      "key": "label-empty-cleared",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-empty-cleared.",
+        "bn": "লেখার ছাঁচ label-empty-cleared।"
+      }
+    },
+    {
+      "key": "label-empty-wishlist",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-empty-wishlist.",
+        "bn": "লেখার ছাঁচ label-empty-wishlist।"
+      }
+    },
+    {
+      "key": "label-subtotal",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-subtotal.",
+        "bn": "লেখার ছাঁচ label-subtotal।"
+      }
+    },
+    {
+      "key": "label-subtotal-before",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-subtotal-before.",
+        "bn": "লেখার ছাঁচ label-subtotal-before।"
+      }
+    },
+    {
+      "key": "label-subtotal-after",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-subtotal-after.",
+        "bn": "লেখার ছাঁচ label-subtotal-after।"
+      }
+    },
+    {
+      "key": "label-savings",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-savings.",
+        "bn": "লেখার ছাঁচ label-savings।"
+      }
+    },
+    {
+      "key": "label-delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-delivery.",
+        "bn": "লেখার ছাঁচ label-delivery।"
+      }
+    },
+    {
+      "key": "label-delivery-parcels",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-delivery-parcels.",
+        "bn": "লেখার ছাঁচ label-delivery-parcels।"
+      }
+    },
+    {
+      "key": "label-delivery-pending",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-delivery-pending.",
+        "bn": "লেখার ছাঁচ label-delivery-pending।"
+      }
+    },
+    {
+      "key": "label-delivery-confirm",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-delivery-confirm.",
+        "bn": "লেখার ছাঁচ label-delivery-confirm।"
+      }
+    },
+    {
+      "key": "label-free",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-free.",
+        "bn": "লেখার ছাঁচ label-free।"
+      }
+    },
+    {
+      "key": "label-total",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-total.",
+        "bn": "লেখার ছাঁচ label-total।"
+      }
+    },
+    {
+      "key": "label-not-included-one",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-not-included-one.",
+        "bn": "লেখার ছাঁচ label-not-included-one।"
+      }
+    },
+    {
+      "key": "label-not-included-other",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-not-included-other.",
+        "bn": "লেখার ছাঁচ label-not-included-other।"
+      }
+    },
+    {
+      "key": "label-parcels",
+      "placeholders": [
+        "count",
+        "sellers"
+      ],
+      "description": {
+        "en": "Template string label-parcels.",
+        "bn": "লেখার ছাঁচ label-parcels।"
+      }
+    },
+    {
+      "key": "label-items-one",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-items-one.",
+        "bn": "লেখার ছাঁচ label-items-one।"
+      }
+    },
+    {
+      "key": "label-items-other",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Template string label-items-other.",
+        "bn": "লেখার ছাঁচ label-items-other।"
+      }
+    },
+    {
+      "key": "label-items-unavailable",
+      "placeholders": [
+        "count",
+        "unavailable"
+      ],
+      "description": {
+        "en": "Template string label-items-unavailable.",
+        "bn": "লেখার ছাঁচ label-items-unavailable।"
+      }
+    },
+    {
+      "key": "label-parcel-savings",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string label-parcel-savings.",
+        "bn": "লেখার ছাঁচ label-parcel-savings।"
+      }
+    },
+    {
+      "key": "label-delivery-free",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Template string label-delivery-free.",
+        "bn": "লেখার ছাঁচ label-delivery-free।"
+      }
+    },
+    {
+      "key": "label-taka",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template string label-taka.",
+        "bn": "লেখার ছাঁচ label-taka।"
+      }
+    },
+    {
+      "key": "label-blocked-unavailable-one",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-unavailable-one.",
+        "bn": "লেখার ছাঁচ label-blocked-unavailable-one।"
+      }
+    },
+    {
+      "key": "label-blocked-unavailable-other",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-unavailable-other.",
+        "bn": "লেখার ছাঁচ label-blocked-unavailable-other।"
+      }
+    },
+    {
+      "key": "label-blocked-price",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-price.",
+        "bn": "লেখার ছাঁচ label-blocked-price।"
+      }
+    },
+    {
+      "key": "label-blocked-delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-delivery.",
+        "bn": "লেখার ছাঁচ label-blocked-delivery।"
+      }
+    },
+    {
+      "key": "label-blocked-minimum",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-minimum.",
+        "bn": "লেখার ছাঁচ label-blocked-minimum।"
+      }
+    },
+    {
+      "key": "label-blocked-total",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-total.",
+        "bn": "লেখার ছাঁচ label-blocked-total।"
+      }
+    },
+    {
+      "key": "label-blocked-mismatch",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-blocked-mismatch.",
+        "bn": "লেখার ছাঁচ label-blocked-mismatch।"
+      }
+    },
+    {
+      "key": "label-loading",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-loading.",
+        "bn": "লেখার ছাঁচ label-loading।"
+      }
+    },
+    {
+      "key": "label-already-open",
+      "placeholders": [],
+      "description": {
+        "en": "Template string label-already-open.",
+        "bn": "লেখার ছাঁচ label-already-open।"
+      }
+    },
+    {
+      "key": "label-stale",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Whole template label-stale; placeholder set must match exactly or the English default is used.",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "already-open",
+      "consequence": {
+        "en": "A second drawer renders an error line and does not open; close the first cart first.",
+        "bn": "দ্বিতীয় ড্রয়ার খোলে না।"
+      }
+    },
+    {
+      "code": "summary-mismatch",
+      "consequence": {
+        "en": "Summary figures are suppressed and checkout blocks until the host figures reconcile to the poisha.",
+        "bn": "হিসাব না মিললে চেকআউট বন্ধ।"
+      }
+    },
+    {
+      "code": "invalid-parcels",
+      "consequence": {
+        "en": "Summary is suppressed and checkout blocks until parcel data is valid; items remain reviewable.",
+        "bn": "পার্সেলের তথ্য ভুল হলে চেকআউট বন্ধ।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Hairlines",
+        "bn": "সরু রেখা"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Empty scene dashed parcel",
+        "bn": "খালি দৃশ্যের রেখা"
+      }
+    },
+    {
+      "name": "--bz-control-h-primary",
+      "role": {
+        "en": "Checkout CTA height",
+        "bn": "বোতামের উচ্চতা"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error text",
+        "bn": "ত্রুটির লেখা"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error surface",
+        "bn": "ত্রুটির পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "en": "Exit and scrim duration",
+        "bn": "বন্ধের সময়"
+      }
+    },
+    {
+      "name": "--bz-duration-4",
+      "role": {
+        "en": "Enter duration",
+        "bn": "খোলার সময়"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Drawer enter easing",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "--bz-ease-exit",
+      "role": {
+        "en": "Drawer exit easing",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring",
+        "bn": "ফোকাসের ভিতরের রেখা"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring",
+        "bn": "ফোকাসের বাইরের রেখা"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Font stack",
+        "bn": "হরফ"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Text on checkout CTA",
+        "bn": "বোতামের লেখা"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Checkout CTA fill",
+        "bn": "চেকআউট বোতাম"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Empty scene arch fill",
+        "bn": "খালি দৃশ্যের রং"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Continue link",
+        "bn": "লিংকের রং"
+      }
+    },
+    {
+      "name": "--bz-scrim",
+      "role": {
+        "en": "Backdrop",
+        "bn": "পেছনের আবরণ"
+      }
+    },
+    {
+      "name": "--bz-shadow-4",
+      "role": {
+        "en": "Panel shadow in light mode",
+        "bn": "ছায়া"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Savings text",
+        "bn": "সাশ্রয়ের লেখা"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Close button and disabled CTA fill",
+        "bn": "বোতামের রং"
+      }
+    },
+    {
+      "name": "--bz-surface-overlay",
+      "role": {
+        "en": "Panel fill",
+        "bn": "প্যানেলের রং"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Primary text",
+        "bn": "প্রধান লেখা"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Secondary text",
+        "bn": "গৌণ লেখা"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Blocked reason text",
+        "bn": "সতর্ক লেখা"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Blocked reason surface",
+        "bn": "সতর্ক পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-space-10",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-7",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-8",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "close",
+      "usage": {
+        "en": "Close button",
+        "bn": "বন্ধ বোতাম"
+      }
+    },
+    {
+      "key": "empty-cart",
+      "usage": {
+        "en": "Empty-cart scene at 144px; flips in RTL",
+        "bn": "খালি কার্টের দৃশ্য"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Summary error line",
+        "bn": "ত্রুটির রেখা"
+      }
+    },
+    {
+      "key": "truck",
+      "usage": {
+        "en": "Per-parcel delivery row; flips in RTL",
+        "bn": "ডেলিভারির রেখা"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Blocked reason line",
+        "bn": "সতর্ক রেখা"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Checkout pending spinner",
+        "bn": "বন্ধ বোতাম"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "single-pending",
+      "label": {
+        "en": "Single parcel, delivery pending",
+        "bn": "এক পার্সেল, ডেলিভারি বাকি"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-single-pending",
+      "presetId": "single-pending"
+    },
+    {
+      "id": "single-exact-total",
+      "label": {
+        "en": "Single parcel, exact total",
+        "bn": "এক পার্সেল, মোট জানা"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-single-exact-total",
+      "presetId": "single-exact-total"
+    },
+    {
+      "id": "two-parcels",
+      "label": {
+        "en": "Two parcels, one free with reason",
+        "bn": "দুই পার্সেল"
+      },
+      "kind": "edge",
+      "scenarioId": "cart-two-parcels",
+      "presetId": "two-parcels"
+    },
+    {
+      "id": "empty-first-run",
+      "label": {
+        "en": "Empty, first run",
+        "bn": "খালি কার্ট"
+      },
+      "kind": "empty",
+      "scenarioId": "cart-empty-first-run",
+      "presetId": "empty-first-run"
+    },
+    {
+      "id": "empty-cleared",
+      "label": {
+        "en": "Empty, cleared with wishlist",
+        "bn": "সব সরানো হয়েছে"
+      },
+      "kind": "empty",
+      "scenarioId": "cart-empty-cleared",
+      "presetId": "empty-cleared"
+    },
+    {
+      "id": "blocked-unavailable",
+      "label": {
+        "en": "Blocked: unavailable item",
+        "bn": "বন্ধ: পণ্য নেই"
+      },
+      "kind": "error",
+      "scenarioId": "cart-blocked-unavailable",
+      "presetId": "blocked-unavailable"
+    },
+    {
+      "id": "pending-checkout",
+      "label": {
+        "en": "Pending checkout, amount retained",
+        "bn": "চেকআউট চলছে"
+      },
+      "kind": "edge",
+      "scenarioId": "cart-pending-checkout",
+      "presetId": "pending-checkout"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "লোড হচ্ছে"
+      },
+      "kind": "loading",
+      "scenarioId": "cart-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "summary-mismatch",
+      "label": {
+        "en": "Summary mismatch",
+        "bn": "হিসাব মেলে না"
+      },
+      "kind": "error",
+      "scenarioId": "cart-summary-mismatch",
+      "presetId": "summary-mismatch"
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla fallback and RTL frame",
+        "bn": "বাংলা ও ডান-বাম"
+      },
+      "kind": "rtl",
+      "scenarioId": "cart-bangla-rtl",
+      "presetId": "bangla-rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "single-pending",
+      "label": {
+        "en": "Single parcel, delivery pending",
+        "bn": "এক পার্সেল, ডেলিভারি বাকি"
+      },
+      "scenarioId": "cart-single-pending",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "single-exact-total",
+      "label": {
+        "en": "Single parcel, exact total",
+        "bn": "এক পার্সেল, মোট জানা"
+      },
+      "scenarioId": "cart-single-exact-total",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "two-parcels",
+      "label": {
+        "en": "Two parcels, one free with reason",
+        "bn": "দুই পার্সেল"
+      },
+      "scenarioId": "cart-two-parcels",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty-first-run",
+      "label": {
+        "en": "Empty, first run",
+        "bn": "খালি কার্ট"
+      },
+      "scenarioId": "cart-empty-first-run",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty-cleared",
+      "label": {
+        "en": "Empty, cleared with wishlist",
+        "bn": "সব সরানো হয়েছে"
+      },
+      "scenarioId": "cart-empty-cleared",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "blocked-unavailable",
+      "label": {
+        "en": "Blocked: unavailable item",
+        "bn": "বন্ধ: পণ্য নেই"
+      },
+      "scenarioId": "cart-blocked-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending-checkout",
+      "label": {
+        "en": "Pending checkout, amount retained",
+        "bn": "চেকআউট চলছে"
+      },
+      "scenarioId": "cart-pending-checkout",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "লোড হচ্ছে"
+      },
+      "scenarioId": "cart-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "summary-mismatch",
+      "label": {
+        "en": "Summary mismatch",
+        "bn": "হিসাব মেলে না"
+      },
+      "scenarioId": "cart-summary-mismatch",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla fallback and RTL frame",
+        "bn": "বাংলা ও ডান-বাম"
+      },
+      "scenarioId": "cart-bangla-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "single-pending",
+    "attributes": [
+      {
+        "name": "open",
+        "value": ""
+      },
+      {
+        "name": "item-count",
+        "value": "3"
+      },
+      {
+        "name": "subtotal-poisha",
+        "value": "258000"
+      }
+    ],
+    "slots": [
+      {
+        "name": "items",
+        "fixtureId": "cart-single-pending-items"
+      }
+    ],
+    "properties": [
+      {
+        "name": "parcels",
+        "value": [
+          {
+            "id": "p1",
+            "sellerId": "s1",
+            "sellerName": "Demo Seller",
+            "itemCount": 3,
+            "subtotalPoisha": 258000,
+            "deliveryState": "pending"
+          }
+        ]
+      }
+    ]
+  },
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "open-close-button",
+      "presetId": "single-pending",
+      "action": "close",
+      "target": "label-close",
+      "expectEvent": "bz-cart-close-request",
+      "expectDetailKeys": [
+        "reason"
+      ]
+    },
+    {
+      "id": "checkout-subtotal",
+      "presetId": "single-pending",
+      "action": "activate",
+      "target": "label-checkout-subtotal",
+      "expectEvent": "bz-cart-checkout",
+      "expectDetailKeys": [
+        "subtotalPoisha",
+        "totalPoisha",
+        "deliveryState",
+        "itemCount",
+        "parcelIds",
+        "currency"
+      ]
+    },
+    {
+      "id": "checkout-total",
+      "presetId": "single-exact-total",
+      "action": "activate",
+      "target": "label-checkout-total",
+      "expectEvent": "bz-cart-checkout",
+      "expectDetailKeys": [
+        "subtotalPoisha",
+        "totalPoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "continue-shopping",
+      "presetId": "single-pending",
+      "action": "activate",
+      "target": "label-continue",
+      "expectEvent": "bz-cart-continue",
+      "expectDetailKeys": [
+        "fromEmpty"
+      ]
+    },
+    {
+      "id": "empty-continue",
+      "presetId": "empty-first-run",
+      "action": "activate",
+      "target": "label-continue",
+      "expectEvent": "bz-cart-continue",
+      "expectDetailKeys": [
+        "fromEmpty"
+      ]
+    },
+    {
+      "id": "escape-close",
+      "presetId": "single-pending",
+      "action": "dismiss",
+      "target": "label-heading",
+      "expectEvent": "bz-cart-close-request",
+      "expectDetailKeys": [
+        "reason"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "host-figures",
+      "rule": {
+        "en": "Supply exact integer-poisha figures per parcel; never ask the drawer to pool sellers or derive a total.",
+        "bn": "পার্সেল অনুযায়ী সঠিক পয়সার হিসাব দিন।"
+      },
+      "doScenarioId": "cart-two-parcels",
+      "dontScenarioId": "cart-summary-mismatch",
+      "consequence": {
+        "en": "Unreconciled figures suppress the summary and block checkout.",
+        "bn": "হিসাব না মিললে চেকআউট বন্ধ থাকে।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Free delivery is claimed only with a host reason; otherwise it renders as to be confirmed.",
+        "bn": "কারণ ছাড়া ফ্রি ডেলিভারি বলা হয় না।"
+      },
+      "gate": [
+        "parcels"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The checkout label says Total only for a reconciled total including delivery; otherwise it says Subtotal.",
+        "bn": "মোট জানা না থাকলে সাবটোটাল লেখা থাকে।"
+      },
+      "gate": [
+        "total-poisha",
+        "delivery-poisha",
+        "subtotal-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Absent or invalid money renders unavailable, never zero or free.",
+        "bn": "তথ্য না থাকলে শূন্য দেখায় না।"
+      },
+      "gate": [
+        "subtotal-poisha"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Native dialog named by the heading including count; parcel sections named by seller.",
+        "bn": "শিরোনাম দিয়ে ডায়ালগের নাম।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab cycles inside the modal including slotted content; Escape requests close on the topmost overlay only.",
+        "bn": "ট্যাব মোডালের ভিতরে ঘোরে।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Amounts spell taka in the accessible name; the checkout name keeps verb, basis, and amount in visible order.",
+        "bn": "পরিমাণের নামে টাকা বলা হয়।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "Polite status announces becoming empty; summary error uses role alert only on transition while open.",
+        "bn": "খালি হলে জানানো হয়।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Close, continue, and checkout targets are at least 44px.",
+        "bn": "বোতাম কমপক্ষে ৪৪ পিক্সেল।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion gives instant end states with identical focus and dismissal.",
+        "bn": "কম মোশনে সঙ্গে সঙ্গে শেষ অবস্থা।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Panel separates by a CanvasText border with a transparent scrim.",
+        "bn": "বর্ডার দিয়ে আলাদা বোঝা যায়।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Panel anchors inline-end; truck and empty scene flip, close does not.",
+        "bn": "ডান-বামে প্যানেল উল্টো দিকে থাকে।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla string table is absent until speaker review; Bangla locale renders labelled English fallback unless the host supplies strings.",
+        "bn": "বাংলা লেখা এখনো পর্যালোচিত নয়।"
+      },
+      "workaround": {
+        "en": "Supply reviewed host strings through the strings property.",
+        "bn": "হোস্ট নিজের লেখা দিতে পারে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "File exceeds the tier l size budget; see the applier report for measured bytes.",
+        "bn": "ফাইল আকারের সীমা ছাড়িয়েছে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Loading skeletons are not rendered in this build; loading blocks checkout with a reason line. The stale freshness line renders only with stale plus a valid checked-at offset datetime.",
+        "bn": "লোডিংয়ে কঙ্কাল-আকৃতি দেখায় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Parcel sections rebuild when parcel HTML changes; slotted light-DOM nodes themselves are not recreated.",
+        "bn": "পার্সেলের অংশ নতুন করে তৈরি হয়।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-cart-line-item",
+    "bz-coupon-box",
+    "bz-price-summary",
+    "bz-market-header"
+  ],
+  "preview": {
+    "schematic": "message-stack",
+    "schematicVariant": null,
+    "liveEligible": false,
+    "stage": {
+      "defaultWidthPx": 420,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "subtotal": "subtotal-poisha",
+      "heading": "heading-label",
+      "currency": "",
+      "free-shipping-threshold": ""
+    },
+    "events": {
+      "bz-drawer-open": "bz-cart-open",
+      "bz-drawer-close": "bz-cart-close",
+      "bz-checkout-click": "bz-cart-checkout",
+      "bz-continue-shopping": "bz-cart-continue"
+    },
+    "category": "Cart & Checkout"
+  }
+}

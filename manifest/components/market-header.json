@@ -1,0 +1,3389 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-market-header",
+  "slug": "market-header",
+  "name": {
+    "en": "Market Header",
+    "bn": "মার্কেট হেডার"
+  },
+  "group": "navigation",
+  "order": 10,
+  "specFamily": "market-header",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "market-header.js",
+  "spec": "docs/redesign/design/component-market-header.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Sticky marketplace chrome with logo, location, search slot, wishlist, notifications, account and cart actions under one badge grammar.",
+      "bn": "লোগো, এলাকা, সার্চ ও কার্টসহ আটকে থাকা মার্কেট হেডার।"
+    },
+    "body": {
+      "en": "Use once as page chrome inside a full-inline-size bz-shell container. It owns rows, triggers, badges, disclosure panels and compaction; search, category menu, account panel, notification list and location picker are slotted standalone components. At tablet widths it is complete for wishlist and account, so the fixed bottom nav hides from container 768 up. No data defaults: unconfigured actions, brands and counts render nothing invented.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "header",
+      "navigation",
+      "cart badge",
+      "search bar",
+      "sticky"
+    ],
+    "bn": [
+      "হেডার",
+      "নেভিগেশন",
+      "কার্ট"
+    ],
+    "banglish": [
+      "header",
+      "uporer bar",
+      "cart"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": "Presentational anatomy choice; commerce header unless checkout is asserted."
+      },
+      "enumValues": [
+        "default",
+        "checkout"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "default renders logo, location, search, actions and category row; checkout renders logo, step slot and help only, even if other attributes are configured.",
+        "bn": "ধরন: সাধারণ বা চেকআউট।"
+      },
+      "example": "default",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "sticky",
+        "rationale": "Sticky chrome is the marketplace default; contained is the embedded/showcase form."
+      },
+      "enumValues": [
+        "sticky",
+        "contained"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "sticky sticks to the viewport top (utility strip scrolls away on desktop) and may compact; contained is in-flow with no compaction. Invalid renders contained.",
+        "bn": "আটকে থাকা বা ভেতরে থাকা।"
+      },
+      "example": "sticky",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "compact-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": "Scroll-driven compaction with 120px engage / 96px release hysteresis."
+      },
+      "enumValues": [
+        "auto",
+        "compact",
+        "expanded"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "auto compacts on scroll; compact/expanded force the state where compaction is enabled (sticky, default kind, container 400+ except tablet). Actual state reflects as data-state. Property reflects to the attribute.",
+        "bn": "সংকুচিত অবস্থা।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "value",
+      "type": "enum",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "home",
+        "wishlist",
+        "notifications",
+        "account",
+        "cart",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Current destination id, host-controlled. Filled icon, weight 700, underline bar and aria-current page. Absent or unknown renders none, never home. Property reflects.",
+        "bn": "বর্তমান গন্তব্য।"
+      },
+      "example": "cart",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "open-panel",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "none",
+        "category",
+        "account",
+        "notifications",
+        "location"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Absent means uncontrolled internal panel state. Present means host-controlled: trigger, Escape and outside pointer emit bz-header-panel-change requests and the visible panel changes only when the host writes the new value. One panel at a time. Property reflects; setting null removes the attribute and returns to uncontrolled.",
+        "bn": "খোলা প্যানেল, হোস্টের নিয়ন্ত্রণে।"
+      },
+      "example": "none",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "brand-name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Wordmark fallback text and mark-only accessible-name source. No default brand; logo slot takes precedence. Rendered as real text, weight 700, no accent dot.",
+        "bn": "দোকানের নাম; কোনো ডিফল্ট নেই।"
+      },
+      "example": "Example Shop",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "brand"
+    },
+    {
+      "name": "home-href",
+      "type": "url",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Logo link target. Absent renders a button emitting bz-header-select id home. Rejected hrefs degrade to the button form and never reach the DOM.",
+        "bn": "হোম লিংক।"
+      },
+      "example": "/",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "wishlist-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible wishlist label; presence configures the action. Labelled at container 768+, absent below (bottom-nav destination).",
+        "bn": "উইশলিস্টের লেবেল।"
+      },
+      "example": "Wishlist",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cart-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible cart label; presence configures the action at every width in default kind, icon-only with the label in a visually hidden span below 768.",
+        "bn": "কার্টের লেবেল।"
+      },
+      "example": "Cart",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "notifications-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible bell label; presence configures the action. Hosts render it for signed-in users and omit it for guests; auth is never inferred from the bell.",
+        "bn": "নোটিফিকেশনের লেবেল।"
+      },
+      "example": "Notifications",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "category-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Category disclosure trigger label. The trigger renders only when this label and the category-panel slot are both present; there is no category select event.",
+        "bn": "বিভাগের লেবেল।"
+      },
+      "example": "All categories",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "help-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Checkout help action label; renders only in checkout kind.",
+        "bn": "সাহায্যের লেবেল।"
+      },
+      "example": "Help",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "account-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Guest, pending and error visible label, by account-state. No default account label.",
+        "bn": "অ্যাকাউন্টের লেবেল।"
+      },
+      "example": "Sign in",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "account-label"
+    },
+    {
+      "name": "account-name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Signed-in display name label, truncated visually at 72px with the full name in the accessible name. Rendered as supplied; never derived from email or phone.",
+        "bn": "সাইন-ইন করা নাম।"
+      },
+      "example": "Example Name",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "account-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "guest",
+        "signed-in",
+        "pending",
+        "error"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted account state, required for the account action to render. Absent or invalid renders no account action, never a guessed guest. Pending reserves geometry with a skeleton label; error keeps the trigger active with an error-cross mark.",
+        "bn": "অ্যাকাউন্টের অবস্থা।"
+      },
+      "example": "guest",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "location-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Location prompt (unknown state) or locality label (set/unserviceable), rendered verbatim and bidi-isolated. Never an IP guess presented as chosen.",
+        "bn": "এলাকার লেবেল।"
+      },
+      "example": "Choose area",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "location-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "unknown",
+        "set",
+        "pending",
+        "unserviceable"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted location state, required for the location trigger. Pending shows spinner-arc with aria-busy; unserviceable adds warning-triangle beside the label. The header never requests geolocation.",
+        "bn": "এলাকার অবস্থা।"
+      },
+      "example": "unknown",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "location-required",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Pricing-dependent surfaces: show the location chip on mobile and at tablet widths, where the bell leaves the header to keep search above its floor.",
+        "bn": "এলাকা আবশ্যক।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "wishlist-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Link form when no panel is slotted. Relative and http/https only; rejected values degrade to a button emitting bz-header-select with href null.",
+        "bn": "উইশলিস্ট লিংক।"
+      },
+      "example": "/wishlist",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cart-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Link form for cart, or omit for a button emitting bz-header-select so the host can open its cart drawer.",
+        "bn": "কার্ট লিংক।"
+      },
+      "example": "/cart",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "notifications-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Link form when the notifications-panel slot is unassigned; assigning the panel converts the bell to a disclosure trigger.",
+        "bn": "নোটিফিকেশন লিংক।"
+      },
+      "example": "/notifications",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "account-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Link form when the account-panel slot is unassigned; assigning the panel converts the action to a disclosure trigger.",
+        "bn": "অ্যাকাউন্ট লিংক।"
+      },
+      "example": "/account",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "location-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Link form when the location-panel slot is unassigned; assigning the panel converts the trigger to a disclosure.",
+        "bn": "এলাকার লিংক।"
+      },
+      "example": "/location",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "help-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Checkout help link form, or omit for a button emitting bz-header-select id help.",
+        "bn": "সাহায্যের লিংক।"
+      },
+      "example": "/help",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cart-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Total units in cart, never distinct lines, never a dot. Absent or invalid means unknown and renders no badge; 0 renders no badge with a confirmed-empty phrase; 100+ shows 99+ visually with the exact number in the accessible name. Same host value must feed the bottom-nav cart badge.",
+        "bn": "কার্টে মোট পণ্য।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": "cart-count"
+    },
+    {
+      "name": "wishlist-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Distinct wishlist entries. Count and dot never co-render; count wins. A non-zero count never lights the bottom-nav wishlist dot by derivation.",
+        "bn": "উইশলিস্টে মোট আইটেম।"
+      },
+      "example": "2",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": "wishlist-count"
+    },
+    {
+      "name": "notifications-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact unread non-offer notification count. Offers are excluded and the accessible name states the exclusion. A known count must not be downgraded to a dot.",
+        "bn": "অপঠিত নোটিফিকেশন, অফার বাদে।"
+      },
+      "example": "4",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "wishlist-dot",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "New wishlist activity exists with no quantity claim. Suppressed when a count is present.",
+        "bn": "উইশলিস্টে নতুন কার্যকলাপ।"
+      },
+      "example": "",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "notifications-dot",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Unread non-offer notifications exist with no quantity claim. Suppressed when a count is present.",
+        "bn": "অপঠিত নোটিফিকেশন আছে।"
+      },
+      "example": "",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "account-dot",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Account action needed, stated in words in the account panel or page. No account count badge exists.",
+        "bn": "অ্যাকাউন্টে পদক্ষেপ প্রয়োজন।"
+      },
+      "example": "",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Every header-owned trigger and the logo become aria-disabled with tab order retained; search and panel wrappers are inert; an open panel closes with focus on its trigger; no events fire. Presence-only: disabled=false is still disabled.",
+        "bn": "নিষ্ক্রিয় অবস্থা।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Initial identity resolution: exact row geometry with skeleton logo and action columns, aria-busy on the header, triggers inert, no guessed label or count, no spinner in the bar.",
+        "bn": "লোড হচ্ছে।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host error copy rendered as a row below the main/category row. Empty string renders nothing. role alert only when the error appears after initial render. Never auto-expires; the host clears it.",
+        "bn": "ত্রুটির বার্তা।"
+      },
+      "example": "Header data could not be loaded.",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-dismissible",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Shows the error-row dismiss button, which emits cancelable bz-header-error-dismiss; the component never dismisses its own error.",
+        "bn": "ত্রুটি বন্ধ করা যাবে।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Theme precedence: theme attribute, then host --bz-* tokens, then OS prefers-color-scheme. Alias fallbacks carry canonical light-dark values; an explicit theme does not override host-set --bz-* tokens on ancestors.",
+        "bn": "থিম।"
+      },
+      "example": "light",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": "OS reduced-motion always wins; there is no full value."
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "reduce removes badge pop, chevron rotation and paint transitions with identical end states. Compaction is an instant swap in both modes.",
+        "bn": "গতি কমানো।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Resolved from locale attribute, ancestor lang, document lang, then English."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Component chrome locale. Built-in Bangla is draft and unreviewed, so bn renders labelled English fallback until speaker review is recorded; host strings and labels render as supplied.",
+        "bn": "ভাষা।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": null,
+        "rationale": "Badge digits stay Latin tabular; prose numerals follow the host setting, Bengali digits for bn prose by default."
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Numeral system for counts inside accessible-name phrases, lakh-grouped. Visual badge digits are always Latin.",
+        "bn": "সংখ্যার ধরন।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "default",
+        "checkout"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": "Presentational anatomy choice; commerce header unless checkout is asserted."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of kind with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "mode",
+      "enumValues": [
+        "sticky",
+        "contained"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "sticky",
+        "rationale": "Sticky chrome is the marketplace default; contained is the embedded/showcase form."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of mode with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "compactState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "compact-state",
+      "enumValues": [
+        "auto",
+        "compact",
+        "expanded"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": "Scroll-driven compaction with 120px engage / 96px release hysteresis."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of compact-state with pre-upgrade capture. Reflects to the attribute; setting null removes it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": [
+        "home",
+        "wishlist",
+        "notifications",
+        "account",
+        "cart",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of value with pre-upgrade capture. Reflects to the attribute; setting null removes it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "openPanel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "open-panel",
+      "enumValues": [
+        "none",
+        "category",
+        "account",
+        "notifications",
+        "location"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of open-panel with pre-upgrade capture. Reflects to the attribute; setting null removes it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "brandName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "brand-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of brand-name with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "home-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of home-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "wishlistLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "wishlist-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of wishlist-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cartLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cart-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of cart-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "notificationsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "notifications-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of notifications-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "categoryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "category-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of category-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "helpLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "help-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of help-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "accountLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "account-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of account-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "accountName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "account-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of account-name with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "accountState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "account-state",
+      "enumValues": [
+        "guest",
+        "signed-in",
+        "pending",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of account-state with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locationLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "location-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of location-label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locationState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "location-state",
+      "enumValues": [
+        "unknown",
+        "set",
+        "pending",
+        "unserviceable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of location-state with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locationRequired",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "location-required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of location-required with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "wishlistHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "wishlist-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of wishlist-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cartHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cart-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of cart-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "notificationsHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "notifications-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of notifications-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "accountHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "account-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of account-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locationHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "location-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of location-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "helpHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "help-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of help-href with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cartCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "cart-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of cart-count with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins. Count properties accept an integer or null for unknown.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "wishlistCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "wishlist-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of wishlist-count with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins. Count properties accept an integer or null for unknown.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "notificationsCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "notifications-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of notifications-count with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins. Count properties accept an integer or null for unknown.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "wishlistDot",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "wishlist-dot",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of wishlist-dot with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "notificationsDot",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "notifications-dot",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of notifications-dot with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "accountDot",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "account-dot",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of account-dot with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of disabled with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of loading with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of error with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorDismissible",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "error-dismissible",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of error-dismissible with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of theme with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": "OS reduced-motion always wins; there is no full value."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of motion with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": "Resolved from locale attribute, ancestor lang, document lang, then English."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of locale with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": null,
+        "rationale": "Badge digits stay Latin tabular; prose numerals follow the host setting, Bengali digits for bn prose by default."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of numerals with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Flat host string catalog merged per key over built-in English defaults; placeholder-mismatched overrides are rejected per key. Host Bangla templates render as supplied; built-in Bangla draft never renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Actual compact state, mirroring the component-owned data-state attribute (expanded/compact) on the host.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "logo",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "brand-name wordmark text, or an empty reserved logo region when neither is configured; never a demo brand.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "media",
+      "description": {
+        "en": "Host mark or lockup, max 32px block size, max 120px inline (160px at container 1024+), never mirrored in RTL, no interactive descendants. In the mobile compact row the logo slot moves into the 44px compact wrapper when logo-compact is unassigned.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Non-interactive by contract; the lockup link or button is the single target.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "logo-compact",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "The logo slot constrained to the 44px compact wrapper, else brand-name truncated to 72px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "media",
+      "description": {
+        "en": "Mark-only form for the mobile compact row, 44px target, mark max 28px block size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Non-interactive by contract.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "search",
+      "required": true,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Empty reserved column at the same geometry; a commerce header without search is a host defect and is never repaired by inventing a field or collapsing to an icon.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "bz-search-bar kind header or a host equivalent honouring the same contract. Full-row on mobile, inline from tablet up, retained in the compact state; search is never collapsed to an icon. Opening a header panel sets the assigned element open property to false when present.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted search controls join the tab order between location and the action group; the search popup and header panels are mutually exclusive.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "utility",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "No utility strip; sticky offset is 0.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Desktop-only host links and language control in a 44px strip that scrolls away while main and category rows stick. Direct anchors are styled to 44px targets; no badge, count or unsubstantiated claim copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "First in DOM order; tabbing into the scrolled-away strip scrolls the page back and defers compaction.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "category-links",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Category row carries the trigger alone, or no row when neither trigger nor links are configured.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "interactive",
+      "description": {
+        "en": "Host category anchors beside the desktop trigger, each at least 44px block size, horizontal scroll when they overflow, host sets aria-current page on the current link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Links follow the category trigger and panel in tab order; focus scrolling reveals every link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "category-panel",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "No category trigger renders; a label without a panel renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "bz-category-menu disclosure navigation panel, full shell-column width flush under the header. Slotted panel only: menu internals are a standalone component, deferred-or-build-later. Never role menu or menuitem.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Tab moves from the trigger into the panel; Escape closes and returns focus to the trigger; fine-pointer hover intent opens after 180ms and closes after 240ms.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "account-panel",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Account action is a link or select-event button instead of a disclosure.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host account menu or sign-in panel in a wrapper capped at min(320px, viewport minus gutters), anchored to the action inline-end edge. The panel states the account dot reason in words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Tab moves from the trigger into the panel; focus leaving trigger and panel closes it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "notifications-panel",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Bell is a link or select-event button instead of a disclosure.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host notification list, capped at min(380px, viewport minus gutters), full column width below container 768. Slotted panel only: list internals are deferred-or-build-later. Items carry real host timestamps; absent data renders the panel empty state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Tab moves from the trigger into the panel; Escape closes and returns focus to the bell.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "location-panel",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Location trigger is a link or select-event button instead of a disclosure.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host location picker, capped at min(420px, viewport minus gutters), anchored inline-start, full column width below container 768. Manual selection has equal status beside any current-location action; an IP guess is never presented as chosen.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Tab moves from the trigger into the panel; Escape closes and returns focus to the trigger.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "step",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Empty flexing step region in checkout kind.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Checkout progress text or stepper, host-owned, checkout kind only. The header sets no type inside the slot.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Host-owned; non-interactive or host-managed stops only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-header-select",
+      "description": {
+        "en": "Primary unmodified activation of a link-form or button-form action that is not the current destination: home, wishlist, notifications, account, cart, location or help. Modified clicks emit nothing and keep native behaviour; re-activating the current destination emits nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default vetoes navigation so the host router can take over.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "id",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "home",
+            "wishlist",
+            "notifications",
+            "account",
+            "cart",
+            "location",
+            "help"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Unlocalised action identity, first in the payload.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "href",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "The allowlisted href for link form, or null for button form. Never a rejected href.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-header-panel-change",
+      "description": {
+        "en": "A panel opened, closed, or in controlled open-panel mode was requested. One panel at a time; opening a panel closes the others and the search popup. Reason link covers activating a link inside a panel.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default keeps the current panel; in controlled mode an ignored request also keeps the visible panel and aria-expanded mirrors visibility, never the request.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "panel",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "none",
+            "category",
+            "account",
+            "notifications",
+            "location"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested or actual open panel.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousPanel",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "none",
+            "category",
+            "account",
+            "notifications",
+            "location"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Panel open before the change or request.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "trigger",
+            "hover",
+            "escape",
+            "outside",
+            "focus-leave",
+            "host",
+            "search",
+            "link"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "What caused the change or request.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-header-compact-change",
+      "description": {
+        "en": "Actual compact state changed; the shell updates height tokens from data-state. Compaction is an instant swap with hysteresis, never hide-on-scroll, deferred while focus or an open panel sits in a collapsing region.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "compact",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "New actual compact state.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousCompact",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous compact state.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "scroll",
+            "host"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Scroll-driven or host-forced change.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-header-error-dismiss",
+      "description": {
+        "en": "Error-row dismiss button activated. The host clears the error attribute; the component never dismisses its own error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default signals the host keeps the error; the component changes nothing either way.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": []
+    }
+  ],
+  "strings": [
+    {
+      "key": "actionsNavLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Actions nav landmark name; must differ from category, bottom-nav and breadcrumb labels. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "categoryNavLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Category row nav landmark name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "homePhrase",
+      "placeholders": [
+        "brand"
+      ],
+      "description": {
+        "en": "Mark-only logo accessible name template. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "locationPrefix",
+      "placeholders": [],
+      "description": {
+        "en": "Desktop location trigger prefix line. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "accountPhrase",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Signed-in account accessible-name phrase with the full display name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "accountPendingPhrase",
+      "placeholders": [],
+      "description": {
+        "en": "Pending account accessible name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cartBadgeOne",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Cart exact-count phrase, singular. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cartBadgeOther",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Cart exact-count phrase, plural; exact number, never the capped 99+ form. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cartBadgeEmpty",
+      "placeholders": [],
+      "description": {
+        "en": "Cart confirmed-empty phrase. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wishlistBadgeOne",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Wishlist exact-count phrase, singular. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wishlistBadgeOther",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Wishlist exact-count phrase, plural. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wishlistBadgeEmpty",
+      "placeholders": [],
+      "description": {
+        "en": "Wishlist confirmed-empty phrase. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wishlistDotPhrase",
+      "placeholders": [],
+      "description": {
+        "en": "Wishlist dot phrase: new activity, no quantity claim. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notificationsBadgeOne",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Bell exact-count phrase, singular, stating offers are excluded. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notificationsBadgeOther",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Bell exact-count phrase, plural, stating offers are excluded. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notificationsBadgeEmpty",
+      "placeholders": [],
+      "description": {
+        "en": "Bell confirmed-empty phrase, stating offers are excluded. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notificationsDotPhrase",
+      "placeholders": [],
+      "description": {
+        "en": "Bell dot phrase, stating offers are excluded. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notificationsScopePhrase",
+      "placeholders": [],
+      "description": {
+        "en": "Bell scope phrase appended when the count is unknown, stating offers are excluded (audit C-04). Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "accountDotPhrase",
+      "placeholders": [],
+      "description": {
+        "en": "Account dot phrase: action needed, stated in the account surface. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "categoryPanelLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Category panel label for host composition; the slotted menu renders its own nav landmark. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "accountPanelLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Account panel region label. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notificationsPanelLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Notifications panel region label. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "locationPanelLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Location panel region label. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorDismissLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Error-row dismiss button name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface-raised",
+      "role": {
+        "en": "Bar background and badge ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Utility strip, hover wash, skeleton bars, disabled bar wash",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Pressed wash",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Wordmark, action icon and label, locality",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Location prefix, utility text, disabled and pending actions",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Bar bottom hairline, utility and error-row hairlines",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Location chip border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Count and dot badge fill, current underline, open category trigger",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Badge text and open category trigger foreground",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Panel-open trigger wash, category trigger rest background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Current and open trigger foreground, category trigger rest foreground",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Location unserviceable mark",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Account error mark and error-row icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error row background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-sticky-bottom",
+      "role": {
+        "en": "Sticky bar separation shadow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font stack, Bangla faces appended structurally",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-gutter",
+      "role": {
+        "en": "Shell gutter floor for row inline padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shell-max",
+      "role": {
+        "en": "Content column cap, 1200px default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-header-h-compact",
+      "role": {
+        "en": "Panel max block size offset from the compact header height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px minimum target floor",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-nav",
+      "role": {
+        "en": "52px action target block size",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-xs",
+      "role": {
+        "en": "Skeleton bar radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Action, logo, trigger and link radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Count badge and location chip radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": {
+        "en": "Dot badge radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Icon-to-label gap",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Action gap and panel offset below the bar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Inline padding and icon gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Chip and category-link inline padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Row column gap, category trigger padding, panel clearance",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Background paint transition and chevron rotation",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "en": "Badge pop duration; category hover close delay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Paint, pop and chevron easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-popover",
+      "role": {
+        "en": "Panel stacking band, above sticky chrome below modal dialogs",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-sticky",
+      "role": {
+        "en": "Sticky bar stacking band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Linear easing for spinner and skeleton sheen",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing step 3 (6px) for compact padding and badge offsets",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-base",
+      "role": {
+        "en": "Local stacking base for badge and focus layers",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "heart",
+      "usage": {
+        "en": "Wishlist action, 24px, keep in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "heart-fill",
+      "usage": {
+        "en": "Wishlist current destination or open panel, 24px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "bell",
+      "usage": {
+        "en": "Notifications action, 24px, keep; fill never means has unread",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "bell-fill",
+      "usage": {
+        "en": "Notifications current destination or open panel, 24px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "user",
+      "usage": {
+        "en": "Account action, 24px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "user-fill",
+      "usage": {
+        "en": "Account current destination or open panel, 24px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cart",
+      "usage": {
+        "en": "Cart action, 24px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cart-fill",
+      "usage": {
+        "en": "Cart current destination, 24px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pin",
+      "usage": {
+        "en": "Location trigger, 20px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pin-fill",
+      "usage": {
+        "en": "Location set or panel open, 20px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "menu",
+      "usage": {
+        "en": "Category trigger, 20px desktop and 24px tablet, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Category and location disclosure affordance, 16px, keep, rotates when category panel opens",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "help",
+      "usage": {
+        "en": "Checkout help action, 24px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Location unserviceable, 16px, keep, paired with host words",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Account error and error row, 16px, keep",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "close",
+      "usage": {
+        "en": "Error row dismiss, 20px, keep; canonical close key",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Location pending, 18px, keep, static under reduced motion",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Unknown-key fallback only, never rendered by design",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Full desktop header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "market-header-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "mobile",
+      "label": {
+        "en": "Mobile expanded and compact",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "market-header-mobile",
+      "presetId": "mobile"
+    },
+    {
+      "id": "tablet",
+      "label": {
+        "en": "Tablet complete header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "market-header-tablet",
+      "presetId": "tablet"
+    },
+    {
+      "id": "checkout",
+      "label": {
+        "en": "Checkout kind",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "market-header-checkout",
+      "presetId": "checkout"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Unconfigured header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "market-header-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading identity",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "market-header-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error row",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "market-header-error",
+      "presetId": "error"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "market-header-rtl",
+      "presetId": "rtl"
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long brand, locality and labels",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "long-text",
+      "scenarioId": "market-header-long-text",
+      "presetId": "long-text"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Full desktop header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "mobile",
+      "label": {
+        "en": "Mobile expanded and compact",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-mobile",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "tablet",
+      "label": {
+        "en": "Tablet complete header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-tablet",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "checkout",
+      "label": {
+        "en": "Checkout kind",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-checkout",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Unconfigured header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading identity",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error row",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL header",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-rtl",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long brand, locality and labels",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-long-text",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "brand-name",
+        "value": "Example Shop"
+      },
+      {
+        "name": "home-href",
+        "value": "/"
+      },
+      {
+        "name": "wishlist-label",
+        "value": "Wishlist"
+      },
+      {
+        "name": "notifications-label",
+        "value": "Notifications"
+      },
+      {
+        "name": "account-state",
+        "value": "guest"
+      },
+      {
+        "name": "account-label",
+        "value": "Sign in"
+      },
+      {
+        "name": "cart-label",
+        "value": "Cart"
+      },
+      {
+        "name": "cart-count",
+        "value": "3"
+      },
+      {
+        "name": "category-label",
+        "value": "All categories"
+      }
+    ],
+    "slots": [
+      {
+        "name": "search"
+      },
+      {
+        "name": "category-panel"
+      }
+    ],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-header-panel-change",
+      "target": "open-panel",
+      "detailKey": "panel"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "select-cart",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "Cart",
+      "expectEvent": "bz-header-select",
+      "expectDetailKeys": [
+        "id",
+        "href"
+      ]
+    },
+    {
+      "id": "toggle-category",
+      "presetId": "typical",
+      "action": "toggle",
+      "target": "All categories",
+      "expectEvent": "bz-header-panel-change",
+      "expectDetailKeys": [
+        "panel",
+        "previousPanel",
+        "reason"
+      ]
+    },
+    {
+      "id": "escape-panel",
+      "presetId": "typical",
+      "action": "keyboard",
+      "target": "Escape inside account panel",
+      "expectEvent": "bz-header-panel-change",
+      "expectDetailKeys": [
+        "panel",
+        "previousPanel",
+        "reason"
+      ]
+    },
+    {
+      "id": "dismiss-error",
+      "presetId": "error",
+      "action": "dismiss",
+      "target": "Dismiss error",
+      "expectEvent": "bz-header-error-dismiss",
+      "expectDetailKeys": []
+    },
+    {
+      "id": "compact-scroll",
+      "presetId": "mobile",
+      "action": "wait",
+      "target": "Scroll past 120px",
+      "expectEvent": "bz-header-compact-change",
+      "expectDetailKeys": [
+        "compact",
+        "previousCompact",
+        "reason"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "one-cart-value",
+      "rule": {
+        "en": "Feed the header cart badge and the bottom-nav cart badge from one host value; the two badges must never disagree.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "market-header-mobile",
+      "dontScenarioId": "market-header-cart-disagreement",
+      "consequence": {
+        "en": "Two different cart counts on one screen destroy trust in both.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "tablet-completeness",
+      "rule": {
+        "en": "Configure wishlist and account labels so the tablet header is complete, then hide the fixed bottom nav from container 768 up.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "market-header-tablet",
+      "dontScenarioId": "market-header-tablet-incomplete",
+      "consequence": {
+        "en": "An incomplete tablet header forces the shell to keep the bottom nav and own badge-source agreement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "pending-not-guest",
+      "rule": {
+        "en": "Assert account-state pending while auth is unknown, never guest, so sign-in never flashes before the display name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "market-header-loading",
+      "dontScenarioId": "market-header-guest-flash",
+      "consequence": {
+        "en": "A guest flash tells a signed-in shopper they are signed out.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "bell-offers-excluded",
+      "rule": {
+        "en": "Count only unread non-offer notifications in the bell badge; offers carry their own surface and never pop the bell.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "market-header-typical",
+      "dontScenarioId": "market-header-bell-offers",
+      "consequence": {
+        "en": "Marketing must not manufacture delivery-failure urgency.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No brand, label, count, account state or location is invented: unconfigured actions render nothing and absent counts claim nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "brand-name",
+        "cart-count",
+        "account-state",
+        "location-state"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Badge numbers are exact host data, capped only visually at 99+ with the true number in the accessible name; invalid counts render as unknown, never zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "cart-count",
+        "wishlist-count",
+        "notifications-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The bell counts unread non-offer notifications only and its accessible name states the offers exclusion in every badge state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "notifications-count",
+        "notifications-dot"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Location shows the host locality verbatim or the host prompt; the header never requests geolocation and never presents an IP guess as chosen.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "location-label",
+        "location-state"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Checkout kind strips search, actions, category and utility by construction, even when configured.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "One banner header, a labelled actions nav and a separate labelled category nav; DOM order equals visual and tab order per container width; panel wrappers follow their triggers inside the shadow root so aria-controls resolves intra-root.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Native anchors and buttons only, no roving tabindex, no menu role or aria-haspopup; disclosures are non-modal, Escape closes the topmost layer and returns focus to the trigger, a modal layer on the shared overlay stack consumes Escape first.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Names come from content: visible label first, then a visually hidden badge or state phrase; no aria-label override on actions, so voice control label-in-name holds. The badge element is aria-hidden and the header owns no live region.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Every target is at least 44px; actions are 52px block size with a 4px joined-group gap and at least 12px glyph separation; utility and category links are 44px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Forced-colors block ships unconditionally with Canvas, ButtonText, Highlight and GrayText mappings; current and open states stay distinguishable without colour; forced-color-adjust none appears nowhere.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Compaction is an instant swap in full and reduced motion; badge pop fires once on a visible count increase and is removed under reduced motion with identical end state; no flying add-to-cart.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; cart and cart-fill flip, heart, user, bell, pin, menu, chevron and the logo mark keep; mixed-direction names and localities are bidi-isolated.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "scaling",
+      "note": {
+        "en": "Rows are sized Bangla-first and grow by min-block-size at 200 percent text scale; labels truncate with the full accessible name retained, never hidden to make room.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "The header announces nothing; the surface that caused a badge change announces once. The error row is role alert only when it appears after initial render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l is breached at this revision: 1360 lines, 65204 bytes raw, 17380 bytes gzip against the 4500-byte design tier. Per apply ruling R-01 completeness and correctness come first and the measured size is reported honestly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement; do not minify or golf to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Category panel tab order: the panel wrapper follows the desktop category trigger before the category links, but at tablet widths the trigger sits in the main row while the wrapper stays in the category row, so tab reaches the panel after the actions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Hosts needing strict tablet order can keep the category panel closed until activation and rely on Escape focus return; a single slot cannot sit after two triggers.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Compaction reading-position stability relies on browser scroll anchoring; no same-frame scroll compensation fallback is implemented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Verify the marked-element offset check in target browsers; add compensation only where anchoring is proven absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so bn locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied labels and templates render as given.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (apply ruling R-02 alias pattern).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or omit ancestor tokens and let the alias fallbacks carry the canonical values.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The content column follows --bz-shell-max only; a shell that switches to --bz-shell-wide must also set --bz-shell-max for the header to align.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set --bz-shell-max to the wide value on listing surfaces.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Panel-change reason link is an addition to the spec reason enum for activating a link inside a panel.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Hosts switching on reason should treat link as a close request like outside.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Search, category-menu and notification-list internals are slotted standalone components, deferred-or-build-later; the header guarantees only the wrapper geometry, disclosure behaviour and mutual exclusion with the search popup.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Compose bz-search-bar, bz-category-menu and the notification centre into the named slots when those components land.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "related": [
+    "bz-mobile-bottom-nav",
+    "bz-category-rail",
+    "bz-breadcrumb-trail",
+    "bz-market-footer"
+  ],
+  "preview": {
+    "schematic": "header-rows",
+    "schematicVariant": null,
+    "liveEligible": false,
+    "stage": {
+      "defaultWidthPx": 1200,
+      "fullBleed": true,
+      "sticky": true
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "brand": "brand-name",
+      "cart-count": "cart-count",
+      "wishlist-count": "wishlist-count",
+      "account-label": "account-label"
+    },
+    "events": {
+      "bz-logo-click": "bz-header-select",
+      "bz-cart-click": "bz-header-select",
+      "bz-wishlist-click": "bz-header-select",
+      "bz-account-click": "bz-header-select"
+    },
+    "category": "Navigation & Layout"
+  },
+  "parts": [
+    {
+      "name": "bar",
+      "description": {
+        "en": "The header bar element wrapping utility, main, category and error rows",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ]
+}

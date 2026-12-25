@@ -93,5 +93,47 @@ docs/redesign/design/.
 
 ## Phase 3 — applier seats (100 ordered)
 
-Status: not started. Starts only after Phase 2 integration.
-Started: 0. Completed: 0. Failed: 0.
+Status: complete. Seat plan per scope ratification: components
+1-42 (32 existing + 10 build), showcase 43-57,
+systems/validator/browser-check 58-70, docs/art 71-75,
+verification/defect-hunt 76-100. Waves of 6.
+Started: 100. Completed: 100. Failed: 0. Seats 11
+(image-gallery), 46 (components index), 68 (Bangla strings)
+and 71 (README/claim register) were blocked by
+execution-risk flags, then completed 2026-12-25 on the
+owner's explicit go-ahead naming those scopes. Seat 99
+(CI/Pages gate) and seat 100 (final gate report) are the
+final gate coordinator's own execution and report.
+
+Coordinator integration pass (2026-12-25): 6 integration fix
+seats started and completed with disjoint file ownership,
+clearing all 157 genuine validator violations (308 total to
+151, every remaining violation in blocked README.md 97 +
+components/image-gallery.js 54, plus 4 NOT-RUN evidence
+items). Parts schema landed (R-25), API-005 predicate
+corrected (R-26), search index synced to 302 entries / 177
+icon entries, manifest token/icon declarations synced
+(manifest-check drift back to the single blocked gallery
+finding), token-audit drift back to baseline 40 (gallery 38
++ foundations-colour computed-rgb specimens 2). Library
+gzip 629,744. No push at that point: tree was red by design until the
+four blocked seats landed on user go-ahead.
+
+Final gate integration (2026-12-25): the four blocked seats
+landed (validator 151 to 4), then 3 final integration seats
+(A validator BLOCKED-entry removal + README gallery API +
+size re-ratification to 654,162 gzip library total; B
+components index page + stale blocked-reference cleanup +
+gallery mounted in product pattern; C validator NOT-RUN
+closing evidence, ruling R-29) brought the validator to
+0 violations, 2 delegated, 0 not-run, exit 0, with
+icon-registry, token-audit, manifest-check, event-check
+and numerals-check all clean. Extra seats beyond the 300
+ordered: 6 coordinator integration + 3 final integration
+= 9, recorded here, never counted into the 300. Emoji
+hits 0. Bangla remains unreviewed everywhere
+(BN_REVIEWED=false, 42 catalogs); no native review is
+claimed. The integrated slice pushes once to main; CI and
+Pages verdicts are reported in the final gate report
+(seat 100), and design quality remains the owner's
+verdict from the live site and screenshot artifact.

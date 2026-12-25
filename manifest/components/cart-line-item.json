@@ -1,0 +1,5583 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-cart-line-item",
+  "slug": "cart-line-item",
+  "name": {
+    "en": "Cart Line Item",
+    "bn": "কার্টের পণ্যের সারি"
+  },
+  "group": "cart",
+  "order": 10,
+  "specFamily": "cart-line-item",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "cart-line-item.js",
+  "spec": "docs/redesign/design/component-cart-line-item.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "One cart line with honest price, stock, quantity and recovery states.",
+      "bn": "সৎ দাম, স্টক, পরিমাণ ও পুনরুদ্ধার অবস্থাসহ একটি কার্ট সারি।"
+    },
+    "body": {
+      "en": "Renders one product, variant, seller and parcel scope with was and now price changes, exact stock exceptions, editable quantity and remove or save intents. Parcel fees, payable subtotals, undo toasts and checkout gating are host composition, never pooled or invented by the line.",
+      "bn": "একটি পণ্য, ভ্যারিয়েন্ট, বিক্রেতা ও পার্সেলের সীমা দেখায়। পার্সেল চার্জ, মোট ও আনডু হোস্টের কাজ।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "cart item",
+      "quantity",
+      "save for later"
+    ],
+    "bn": [
+      "কার্ট",
+      "পরিমাণ"
+    ],
+    "banglish": [
+      "cart",
+      "poriman"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "entity-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Cart line identity echoed first in every event, never rendered.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "line-1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "product-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Product identity echoed in events.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "prod-1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "product-id"
+    },
+    {
+      "name": "variant-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Resolved variant identity echoed in events.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "var-1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "seller-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Seller scope identity echoed in events.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "seller-1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "parcel-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Parcel scope identity echoed in events; lines never pool across parcels.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "parcel-1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Product name as text; absent renders item name unavailable, never a default name.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cotton T-shirt",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "name"
+    },
+    {
+      "name": "href",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Product page link; https or same-origin relative only, invalid renders plain text.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "/products/1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Resolved variant copy; absent is the variant-missing exception.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Size L, Black",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "variant"
+    },
+    {
+      "name": "variant-swatch",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "One or two hex swatch colours beside the visible variant name, never alone.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "#1D2A23",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sku",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Labelled code in the meta row, never used as the title.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "SKU-1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "seller-name",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Seller scope name; suppressed when grouped under a parcel header.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Dhaka Store",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "node-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Fulfilment node segment stated by the host.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Ships from Dhaka",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "grouped",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Parcel header states the seller; suppresses the line seller row.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "card",
+        "rationale": null
+      },
+      "enumValues": [
+        "card",
+        "panel"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome only: standalone card or panel line with inset divider.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "panel",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Title heading level, independent of type size.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "image",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Photo URL, allowlisted; failure falls back to the no-photo placeholder.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "/img/1.jpg",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "art-key",
+      "type": "art-key",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Product illustration key; renders with a visible illustration disclosure chip.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "prod-fashion",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unit-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Current unit price in integer poisha; absent or invalid is price unavailable, never zero.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "129000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "price"
+    },
+    {
+      "name": "previous-unit-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Unit price at add or last acknowledgement; distinct from a reference price.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "119000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "price-changed-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "When the price change was checked, offset datetime.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T10:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "acknowledged",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Buyer acknowledged the price increase or seller change; clears the gate.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reference-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Reference unit price; renders only with a valid reference-kind and above the unit price.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "149000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": "old-price"
+    },
+    {
+      "name": "reference-kind",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "lowest-30d",
+        "mrp",
+        "previous"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Reference claim kind; absent suppresses the reference entirely.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "mrp",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "price-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "available",
+        "pending",
+        "unavailable",
+        "free"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host price state; changed derives from was and now figures.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "available",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "free-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Required reason for a free line; free without a reason is price unavailable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller gift",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "line-total-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-stated line total in integer poisha; never derived by multiplication.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "258000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "line-discount-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Stated seller discount inside the line total.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "10000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity",
+      "type": "int",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Committed quantity; no default, absent renders quantity unavailable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-min",
+      "type": "int",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Smallest committable quantity; no default.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-max",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Largest committable quantity; absent means no known cap, never an invented bound.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "5",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": "max-quantity"
+    },
+    {
+      "name": "quantity-step",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "1",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Pack grid increment.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-min-reason",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "minimum-order",
+        "pack",
+        "seller"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Binding minimum reason named in the limit hint.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "pack",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-max-reason",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "stock",
+        "per-order",
+        "per-customer",
+        "seller",
+        "promotion"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Binding maximum reason named in the limit hint.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "stock",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-readonly",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Quantity value display with no stepper controls.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "confirm",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "sync",
+        "rationale": null
+      },
+      "enumValues": [
+        "sync",
+        "async"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Async reserves the stepper spinner slot so pending never shifts layout.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "async",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Quantity request awaiting host confirmation; pending money is never settled money.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-pending-value",
+      "type": "int",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Requested quantity shown muted while pending.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-pending-seq",
+      "type": "int",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Sequence of the pending quantity request.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "quantity-error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host rejection reason shown after quantity rollback.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Only 2 available",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-mode",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Fulfilment mode; absent or invalid renders stock not confirmed, never silent in-stock.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "in-stock",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Exact available-to-promise count for this seller, variant and node.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-count-kind",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "available",
+        "rationale": null
+      },
+      "enumValues": [
+        "available",
+        "allocation"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Count meaning: available units or remaining orderable allocation slots.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "available",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-checked-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "When stock was checked; with server-now it proves freshness.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T10:00:00+06:00",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "server-now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host server time for freshness ceilings; the component never reads the client clock for a claim.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T10:05:00+06:00",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-previous-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Stock count recorded at add time for the was and now statement.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "5",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-previous-mode",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Stock mode recorded at add time.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "in-stock",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "low-stock-threshold",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": "5",
+        "rationale": {
+          "en": "The threshold only derives a low label from an exact stated count; it asserts no stock fact.",
+          "bn": "এই সীমা শুধু সঠিক সংখ্যা থেকে কম স্টকের লেবেল তৈরি করে; এটি স্টকের তথ্য বানায় না।"
+        }
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 10
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Policy threshold 1 to 10 deriving the exact low-stock statement from a stated count.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "5",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "ships-at",
+      "type": "date",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Absolute dispatch or expected date for orderable modes.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2027-01-12",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "money-timing-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "When money is taken for an orderable mode; absent renders not stated.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Pay on delivery",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "slip-rights-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Cancellation rights if the dispatch date slips; absent renders not stated.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cancel for a full refund if delayed",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hold-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "none",
+        "rationale": null
+      },
+      "enumValues": [
+        "none",
+        "held"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host reservation overlay; cart alone is never a reservation.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "none",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hold-expires-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Absolute expiry of a host stock hold.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25T12:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "hold-scope-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Scope words for a host stock hold.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Held for this order",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-stock-confirmation",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Render the plain in-stock statement; default is exception-first.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-exception",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "ships-separately",
+        "pickup-only",
+        "dispatch-date",
+        "zone-unavailable",
+        "cod-unavailable"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Line-specific delivery exception only; parcel fee and terms stay in the parcel header.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "ships-separately",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "delivery-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host template instance for the delivery exception.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Ships separately",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "identity-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "variant-missing",
+        "delisted",
+        "seller-changed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Identity exception; the tombstone line stays visible and readable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "delisted",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "payable",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "true",
+        "false"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host payable override; false excludes the line from the payable total with a stated reason.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "false",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "payable-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Stated reason where the host excludes the line from payable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Seller paused orders",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "actions",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "remove save",
+        "rationale": null
+      },
+      "enumValues": [
+        "remove save",
+        "remove",
+        "save",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Which of remove and save-for-later render; none is order-review composition.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "remove save",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pending-action",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "remove",
+        "save"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Remove or save awaiting host confirmation.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "remove",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "action-error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host remove or save failure reason shown on the line.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Could not save this item",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole line inert while a host operation is in flight; facts stay readable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "First-load skeleton only; never replaces a rendered line during revalidation.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit digit system for money and prose; absent uses class defaults, codes stay Latin.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Canonical locale attribute; ancestor lang is read only as a declaration. Post-spec addition per audit N-04.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Theme precedence over host tokens and operating system scheme.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses transitions and the spinner to end states.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "entityId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "entity-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Cart line identity echoed first in every event, never rendered.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "productId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "product-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Product identity echoed in events.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Resolved variant identity echoed in events.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "sellerId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "seller-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Seller scope identity echoed in events.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "parcelId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "parcel-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Parcel scope identity echoed in events; lines never pool across parcels.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "title",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Product name as text; absent renders item name unavailable, never a default name.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Product page link; https or same-origin relative only, invalid renders plain text.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Resolved variant copy; absent is the variant-missing exception.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantSwatch",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-swatch",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "One or two hex swatch colours beside the visible variant name, never alone.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "sku",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sku",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Labelled code in the meta row, never used as the title.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "sellerName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "seller-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Seller scope name; suppressed when grouped under a parcel header.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "nodeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "node-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Fulfilment node segment stated by the host.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "grouped",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "grouped",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Parcel header states the seller; suppresses the line seller row.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "surface",
+      "enumValues": [
+        "card",
+        "panel"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "card",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Chrome only: standalone card or panel line with inset divider.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Title heading level, independent of type size.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "image",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Photo URL, allowlisted; failure falls back to the no-photo placeholder.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "artKey",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "art-key",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Product illustration key; renders with a visible illustration disclosure chip.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "unitPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "unit-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Current unit price in integer poisha; absent or invalid is price unavailable, never zero.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "previousUnitPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "previous-unit-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Unit price at add or last acknowledgement; distinct from a reference price.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "priceChangedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "price-changed-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "When the price change was checked, offset datetime.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "acknowledged",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "acknowledged",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Buyer acknowledged the price increase or seller change; clears the gate.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "referencePoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "reference-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reference unit price; renders only with a valid reference-kind and above the unit price.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "referenceKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "reference-kind",
+      "enumValues": [
+        "lowest-30d",
+        "mrp",
+        "previous"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reference claim kind; absent suppresses the reference entirely.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "priceState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "price-state",
+      "enumValues": [
+        "available",
+        "pending",
+        "unavailable",
+        "free"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host price state; changed derives from was and now figures.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "freeReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "free-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required reason for a free line; free without a reason is price unavailable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "lineTotalPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "line-total-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-stated line total in integer poisha; never derived by multiplication.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "lineDiscountPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "line-discount-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stated seller discount inside the line total.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantity",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "quantity",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Committed quantity; no default, absent renders quantity unavailable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityMin",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "quantity-min",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Smallest committable quantity; no default.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityMax",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "quantity-max",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Largest committable quantity; absent means no known cap, never an invented bound.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityStep",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "quantity-step",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": 1,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Pack grid increment.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityMinReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "quantity-min-reason",
+      "enumValues": [
+        "minimum-order",
+        "pack",
+        "seller"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Binding minimum reason named in the limit hint.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityMaxReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "quantity-max-reason",
+      "enumValues": [
+        "stock",
+        "per-order",
+        "per-customer",
+        "seller",
+        "promotion"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Binding maximum reason named in the limit hint.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityReadonly",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "quantity-readonly",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Quantity value display with no stepper controls.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "confirm",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "confirm",
+      "enumValues": [
+        "sync",
+        "async"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "sync",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Async reserves the stepper spinner slot so pending never shifts layout.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityPending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "quantity-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Quantity request awaiting host confirmation; pending money is never settled money.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityPendingValue",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "quantity-pending-value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Requested quantity shown muted while pending.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityPendingSeq",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "quantity-pending-seq",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sequence of the pending quantity request.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "quantityError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "quantity-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host rejection reason shown after quantity rollback.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockMode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "stock-mode",
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Fulfilment mode; absent or invalid renders stock not confirmed, never silent in-stock.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "stock-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact available-to-promise count for this seller, variant and node.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockCountKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "stock-count-kind",
+      "enumValues": [
+        "available",
+        "allocation"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "available",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Count meaning: available units or remaining orderable allocation slots.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockCheckedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "stock-checked-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "When stock was checked; with server-now it proves freshness.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "serverNow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "server-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host server time for freshness ceilings; the component never reads the client clock for a claim.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockPreviousCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "stock-previous-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stock count recorded at add time for the was and now statement.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockPreviousMode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "stock-previous-mode",
+      "enumValues": [
+        "in-stock",
+        "preorder",
+        "backorder",
+        "made-to-order",
+        "out-of-stock",
+        "discontinued",
+        "unknown"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stock mode recorded at add time.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "lowStockThreshold",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "low-stock-threshold",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": 5,
+        "rationale": {
+          "en": "The threshold only derives a low label from an exact stated count; it asserts no stock fact.",
+          "bn": "এই সীমা শুধু সঠিক সংখ্যা থেকে কম স্টকের লেবেল তৈরি করে; এটি স্টকের তথ্য বানায় না।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Policy threshold 1 to 10 deriving the exact low-stock statement from a stated count.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "shipsAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "ships-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Absolute dispatch or expected date for orderable modes.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "moneyTimingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "money-timing-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "When money is taken for an orderable mode; absent renders not stated.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "slipRightsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "slip-rights-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Cancellation rights if the dispatch date slips; absent renders not stated.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "holdState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "hold-state",
+      "enumValues": [
+        "none",
+        "held"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "none",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host reservation overlay; cart alone is never a reservation.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "holdExpiresAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hold-expires-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Absolute expiry of a host stock hold.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "holdScopeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hold-scope-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Scope words for a host stock hold.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "showStockConfirmation",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "show-stock-confirmation",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Render the plain in-stock statement; default is exception-first.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "deliveryException",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "delivery-exception",
+      "enumValues": [
+        "ships-separately",
+        "pickup-only",
+        "dispatch-date",
+        "zone-unavailable",
+        "cod-unavailable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Line-specific delivery exception only; parcel fee and terms stay in the parcel header.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "deliveryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "delivery-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host template instance for the delivery exception.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "identityState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "identity-state",
+      "enumValues": [
+        "variant-missing",
+        "delisted",
+        "seller-changed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Identity exception; the tombstone line stays visible and readable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "payable",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": "payable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only derived payable boolean; the payable attribute is the host override input.",
+        "bn": "শুধু পড়ার উদ্ভূত পেয়েবল মান; payable বৈশিষ্ট্য হোস্টের ওভাররাইড।"
+      }
+    },
+    {
+      "name": "payableReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "payable-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stated reason where the host excludes the line from payable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "actions",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "actions",
+      "enumValues": [
+        "remove save",
+        "remove",
+        "save",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "remove save",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Which of remove and save-for-later render; none is order-review composition.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "pendingAction",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "pending-action",
+      "enumValues": [
+        "remove",
+        "save"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Remove or save awaiting host confirmation.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "actionError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "action-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host remove or save failure reason shown on the line.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole line inert while a host operation is in flight; facts stay readable.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "First-load skeleton only; never replaces a rendered line during revalidation.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit digit system for money and prose; absent uses class defaults, codes stay Latin.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Canonical locale attribute; ancestor lang is read only as a declaration. Post-spec addition per audit N-04.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Theme precedence over host tokens and operating system scheme.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses transitions and the spinner to end states.",
+        "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host template catalog by locale; whole templates only. Unreviewed Bangla drafts are never embedded or rendered.",
+        "bn": "হোস্টের টেমপ্লেট ক্যাটালগ; অপর্যালোচিত বাংলা খসড়া কখনো দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "checkoutBlocked",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "True while acknowledgement, insufficient stock or out-of-bounds quantity gates checkout.",
+        "bn": "স্বীকৃতি, কম স্টক বা সীমার বাইরের পরিমাণ চেকআউট আটকালে সত্য।"
+      }
+    },
+    {
+      "name": "derivedState",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "available",
+        "needs-acknowledgement",
+        "insufficient",
+        "unavailable",
+        "quantity-unavailable",
+        "pending"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived line state for host summary and gating.",
+        "bn": "হোস্টের সারাংশ ও গেটিংয়ের জন্য উদ্ভূত অবস্থা।"
+      }
+    },
+    {
+      "name": "dataQuality",
+      "type": "array",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [],
+        "maxItems": 16
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stable validator-facing data-quality codes; never buyer copy.",
+        "bn": "যাচাইকারীর জন্য স্থিতিশীল ডেটা-মানের কোড; ক্রেতার লেখা নয়।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Delegates to the title link, else the stepper input, else remove.",
+        "bn": "শিরোনাম লিংক, নয়তো পরিমাণ ইনপুট, নয়তো সরানো বোতামে ফোকাস যায়।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "media",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "Photo, then disclosed illustration placeholder, then no-photo placeholder in the same box.",
+        "bn": "ছবি, নয়তো প্রকাশিত ইলাস্ট্রেশন, নয়তো ছবি নেই প্লেসহোল্ডার।"
+      },
+      "contentKind": "media",
+      "description": {
+        "en": "Host media overriding photo and art precedence; non-interactive by contract.",
+        "bn": "হোস্টের মিডিয়া; ইন্টারঅ্যাক্টিভ নয়।"
+      },
+      "keyboardNote": null
+    },
+    {
+      "name": "recovery",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; reduce-to-available is rendered by the line itself on insufficient lines.",
+        "bn": "কিছু দেখায় না; কম স্টকে লাইন নিজে কমানোর বোতাম দেখায়।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Host recovery actions in binding order after reduce: other variants, other sellers, notify-me, similar items.",
+        "bn": "হোস্টের পুনরুদ্ধার কাজ নির্দিষ্ট ক্রমে।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions follow the exception statement in tab order.",
+        "bn": "স্লটের কাজ ব্যতিক্রম বিবৃতির পরে ট্যাব ক্রমে আসে।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-quantity-change",
+      "description": {
+        "en": "Quantity request by step, entry, repeat or recovery reduce; host commits, marks pending or vetoes by inaction.",
+        "bn": "পরিমাণ বদলের অনুরোধ; হোস্ট নিশ্চিত, অপেক্ষমাণ বা বাতিল করে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "parcelId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key parcelId.",
+            "bn": "parcelId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value.",
+            "bn": "value বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue.",
+            "bn": "previousValue বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "increment",
+            "decrement",
+            "entry",
+            "repeat",
+            "recovery"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        },
+        {
+          "key": "seq",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key seq.",
+            "bn": "seq বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-quantity-limit",
+      "description": {
+        "en": "Limit button or arrow against a bound; emits only this event.",
+        "bn": "সীমায় পৌঁছালে শুধু এই ইভেন্ট যায়।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "bound",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "min",
+            "max"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key bound.",
+            "bn": "bound বিবরণ কী।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value.",
+            "bn": "value বিবরণ কী।"
+          }
+        },
+        {
+          "key": "limit",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key limit.",
+            "bn": "limit বিবরণ কী।"
+          }
+        },
+        {
+          "key": "effectiveLimit",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key effectiveLimit.",
+            "bn": "effectiveLimit বিবরণ কী।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key reason.",
+            "bn": "reason বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-quantity-invalid",
+      "description": {
+        "en": "Entry commit fails parsing or bounds; typed text stays for correction.",
+        "bn": "লেখা পরিমাণ ভুল হলে সংশোধনের জন্য থেকে যায়।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key code.",
+            "bn": "code বিবরণ কী।"
+          }
+        },
+        {
+          "key": "attempted",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key attempted.",
+            "bn": "attempted বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-remove",
+      "description": {
+        "en": "Remove intent from button, stepper trash at one, or typed zero; host executes and answers with the fixed 10 second undo toast. No confirmation dialog.",
+        "bn": "সরানোর অনুরোধ; হোস্ট ১০ সেকেন্ডের আনডু দেখায়।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing it keeps the line exactly as rendered.",
+        "bn": "বাধা দিলে লাইন আগের মতোই থাকে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "parcelId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key parcelId.",
+            "bn": "parcelId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue.",
+            "bn": "previousValue বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "button",
+            "stepper",
+            "entry"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-save",
+      "description": {
+        "en": "Save-for-later intent; host moves the line only after confirmed save and answers with the fixed 10 second undo toast.",
+        "bn": "পরে রাখার অনুরোধ; নিশ্চিত হলে হোস্ট সরায় ও আনডু দেখায়।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing it keeps the line in the cart.",
+        "bn": "বাধা দিলে লাইন কার্টেই থাকে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "parcelId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key parcelId.",
+            "bn": "parcelId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key quantity.",
+            "bn": "quantity বিবরণ কী।"
+          }
+        },
+        {
+          "key": "unitPoisha",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key unitPoisha.",
+            "bn": "unitPoisha বিবরণ কী।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key currency.",
+            "bn": "currency বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-acknowledge",
+      "description": {
+        "en": "Acknowledge a price increase or seller change; host records it and sets acknowledged.",
+        "bn": "দাম বৃদ্ধি বা বিক্রেতা বদল স্বীকার করা।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing it keeps the acknowledgement gate rendered.",
+        "bn": "বাধা দিলে স্বীকৃতির গেট থেকে যায়।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key entityId.",
+            "bn": "entityId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "price-increase",
+            "seller-change"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key kind.",
+            "bn": "kind বিবরণ কী।"
+          }
+        },
+        {
+          "key": "previousUnitPoisha",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousUnitPoisha.",
+            "bn": "previousUnitPoisha বিবরণ কী।"
+          }
+        },
+        {
+          "key": "unitPoisha",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key unitPoisha.",
+            "bn": "unitPoisha বিবরণ কী।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key currency.",
+            "bn": "currency বিবরণ কী।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "titleUnavail",
+      "placeholders": [],
+      "description": {
+        "en": "Template for titleUnavail: Item name unavailable",
+        "bn": "titleUnavail টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerUnavail",
+      "placeholders": [],
+      "description": {
+        "en": "Template for sellerUnavail: Seller unavailable",
+        "bn": "sellerUnavail টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "each",
+      "placeholders": [],
+      "description": {
+        "en": "Template for each: each",
+        "bn": "each টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "was",
+      "placeholders": [],
+      "description": {
+        "en": "Template for was: Was",
+        "bn": "was টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "now",
+      "placeholders": [],
+      "description": {
+        "en": "Template for now: Now",
+        "bn": "now টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceUnavail",
+      "placeholders": [],
+      "description": {
+        "en": "Template for priceUnavail: Price unavailable",
+        "bn": "priceUnavail টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceUpdating",
+      "placeholders": [],
+      "description": {
+        "en": "Template for priceUpdating: Price updating",
+        "bn": "priceUpdating টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "free",
+      "placeholders": [],
+      "description": {
+        "en": "Template for free: Free",
+        "bn": "free টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "total",
+      "placeholders": [],
+      "description": {
+        "en": "Template for total: Line total",
+        "bn": "total টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "excluded",
+      "placeholders": [],
+      "description": {
+        "en": "Template for excluded: Not included in total",
+        "bn": "excluded টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "totalUnavail",
+      "placeholders": [],
+      "description": {
+        "en": "Template for totalUnavail: Total unavailable",
+        "bn": "totalUnavail টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "discount",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template for discount: Includes {amount} seller discount",
+        "bn": "discount টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "updating",
+      "placeholders": [],
+      "description": {
+        "en": "Template for updating: Updating",
+        "bn": "updating টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removeName",
+      "placeholders": [
+        "title"
+      ],
+      "description": {
+        "en": "Template for removeName: Remove {title} from cart",
+        "bn": "removeName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "save",
+      "placeholders": [],
+      "description": {
+        "en": "Template for save: Save for later",
+        "bn": "save টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "saveName",
+      "placeholders": [
+        "title"
+      ],
+      "description": {
+        "en": "Template for saveName: Save {title} for later",
+        "bn": "saveName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyFor",
+      "placeholders": [
+        "title"
+      ],
+      "description": {
+        "en": "Template for qtyFor: Quantity for {title}",
+        "bn": "qtyFor টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "decrease",
+      "placeholders": [
+        "title"
+      ],
+      "description": {
+        "en": "Template for decrease: Decrease quantity of {title}",
+        "bn": "decrease টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "increase",
+      "placeholders": [
+        "title"
+      ],
+      "description": {
+        "en": "Template for increase: Increase quantity of {title}",
+        "bn": "increase টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyUnavail",
+      "placeholders": [],
+      "description": {
+        "en": "Template for qtyUnavail: Quantity unavailable",
+        "bn": "qtyUnavail টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyDisplay",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for qtyDisplay: Qty {n}",
+        "bn": "qtyDisplay টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyUpdating",
+      "placeholders": [],
+      "description": {
+        "en": "Template for qtyUpdating: Updating quantity",
+        "bn": "qtyUpdating টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyUpdatingTo",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for qtyUpdatingTo: Updating quantity to {n}",
+        "bn": "qtyUpdatingTo টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyAnnounce",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for qtyAnnounce: Quantity {n}",
+        "bn": "qtyAnnounce টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "qtyBack",
+      "placeholders": [
+        "value"
+      ],
+      "description": {
+        "en": "Template for qtyBack: Quantity back to {value}",
+        "bn": "qtyBack টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitStock",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for limitStock: Only {max} available",
+        "bn": "limitStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitPerOrder",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for limitPerOrder: Limit {max} per order",
+        "bn": "limitPerOrder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitPerCustomer",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for limitPerCustomer: Limit {max} per customer",
+        "bn": "limitPerCustomer টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitSellerMax",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for limitSellerMax: Seller limit {max}",
+        "bn": "limitSellerMax টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitPromo",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for limitPromo: Offer applies up to {max}",
+        "bn": "limitPromo টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitMinOrder",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Template for limitMinOrder: Minimum order {min}",
+        "bn": "limitMinOrder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitPack",
+      "placeholders": [
+        "step"
+      ],
+      "description": {
+        "en": "Template for limitPack: Sold in packs of {step}",
+        "bn": "limitPack টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitSellerMin",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Template for limitSellerMin: Seller minimum {min}",
+        "bn": "limitSellerMin টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitMax",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for limitMax: Maximum is {max}",
+        "bn": "limitMax টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "limitMin",
+      "placeholders": [
+        "min"
+      ],
+      "description": {
+        "en": "Template for limitMin: Minimum is {min}",
+        "bn": "limitMin টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "entryNaN",
+      "placeholders": [],
+      "description": {
+        "en": "Template for entryNaN: Enter a whole number",
+        "bn": "entryNaN টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "entryGrid",
+      "placeholders": [
+        "step"
+      ],
+      "description": {
+        "en": "Template for entryGrid: Order in multiples of {step}",
+        "bn": "entryGrid টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "boundAbove",
+      "placeholders": [
+        "max"
+      ],
+      "description": {
+        "en": "Template for boundAbove: Only {max} available now — reduce quantity to {max} or less",
+        "bn": "boundAbove টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "boundGrid",
+      "placeholders": [
+        "above",
+        "below",
+        "step"
+      ],
+      "description": {
+        "en": "Template for boundGrid: Now sold in packs of {step} — choose {below} or {above}",
+        "bn": "boundGrid টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ack",
+      "placeholders": [],
+      "description": {
+        "en": "Template for ack: Keep at new price",
+        "bn": "ack টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ackName",
+      "placeholders": [
+        "now",
+        "title"
+      ],
+      "description": {
+        "en": "Template for ackName: Keep {title} at the new price, {now} taka each",
+        "bn": "ackName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ackSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Template for ackSeller: Keep with new seller",
+        "bn": "ackSeller টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceIncreased",
+      "placeholders": [
+        "now",
+        "was"
+      ],
+      "description": {
+        "en": "Template for priceIncreased: Price increased from {was} to {now} each since you added it",
+        "bn": "priceIncreased টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sellerChanged",
+      "placeholders": [
+        "seller"
+      ],
+      "description": {
+        "en": "Template for sellerChanged: Seller changed since you added it — now sold by {seller}",
+        "bn": "sellerChanged টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "inStock",
+      "placeholders": [],
+      "description": {
+        "en": "Template for inStock: In stock",
+        "bn": "inStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "low",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for low: Only {n} left",
+        "bn": "low টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "insufficient",
+      "placeholders": [
+        "m",
+        "n"
+      ],
+      "description": {
+        "en": "Template for insufficient: Only {n} left — your cart has {m}",
+        "bn": "insufficient টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "out",
+      "placeholders": [],
+      "description": {
+        "en": "Template for out: Out of stock",
+        "bn": "out টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "discontinued",
+      "placeholders": [],
+      "description": {
+        "en": "Template for discontinued: Discontinued — this seller will not restock this item",
+        "bn": "discontinued টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unknown",
+      "placeholders": [],
+      "description": {
+        "en": "Template for unknown: Stock not confirmed",
+        "bn": "unknown টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unknownNote",
+      "placeholders": [],
+      "description": {
+        "en": "Template for unknownNote: The seller has not confirmed stock for this item",
+        "bn": "unknownNote টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "preorder",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for preorder: Preorder · ships {date}",
+        "bn": "preorder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "backorder",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for backorder: Backorder · expected {date}",
+        "bn": "backorder টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "made-to-order",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for made-to-order: Made to order · ships {date}",
+        "bn": "made-to-order টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "allocLow",
+      "placeholders": [
+        "mode",
+        "n"
+      ],
+      "description": {
+        "en": "Template for allocLow: Only {n} {mode} slots left",
+        "bn": "allocLow টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "allocFull",
+      "placeholders": [
+        "mode"
+      ],
+      "description": {
+        "en": "Template for allocFull: {mode} allocation full",
+        "bn": "allocFull টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "shipsNa",
+      "placeholders": [],
+      "description": {
+        "en": "Template for shipsNa: Shipping date not stated",
+        "bn": "shipsNa টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "moneyNa",
+      "placeholders": [],
+      "description": {
+        "en": "Template for moneyNa: Payment timing not stated — check before ordering",
+        "bn": "moneyNa টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "slipNa",
+      "placeholders": [],
+      "description": {
+        "en": "Template for slipNa: Cancellation rights if the date slips are not stated",
+        "bn": "slipNa টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "checked",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for checked: Checked {time}",
+        "bn": "checked টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "wasCount",
+      "placeholders": [
+        "p"
+      ],
+      "description": {
+        "en": "Template for wasCount: Was {p} when you added it",
+        "bn": "wasCount টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "held",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for held: Reserved for you until {time}",
+        "bn": "held টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "holdEnded",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Template for holdEnded: Your reservation ended at {time}",
+        "bn": "holdEnded টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reduce",
+      "placeholders": [
+        "n"
+      ],
+      "description": {
+        "en": "Template for reduce: Reduce to {n}",
+        "bn": "reduce টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reduceName",
+      "placeholders": [
+        "n",
+        "title"
+      ],
+      "description": {
+        "en": "Template for reduceName: Reduce {title} to {n}, the available quantity",
+        "bn": "reduceName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "delivShips",
+      "placeholders": [],
+      "description": {
+        "en": "Template for delivShips: This item ships separately",
+        "bn": "delivShips টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "delivPickup",
+      "placeholders": [],
+      "description": {
+        "en": "Template for delivPickup: Pickup only for this item",
+        "bn": "delivPickup টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "delivZone",
+      "placeholders": [],
+      "description": {
+        "en": "Template for delivZone: This item cannot ship to the chosen zone",
+        "bn": "delivZone টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "delivDispatch",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Template for delivDispatch: Dispatches {date}",
+        "bn": "delivDispatch টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "delivCod",
+      "placeholders": [],
+      "description": {
+        "en": "Template for delivCod: Cash on delivery is not available for this item",
+        "bn": "delivCod টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "variantMissing",
+      "placeholders": [],
+      "description": {
+        "en": "Template for variantMissing: This size is no longer available",
+        "bn": "variantMissing টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "delisted",
+      "placeholders": [],
+      "description": {
+        "en": "Template for delisted: This item is no longer listed",
+        "bn": "delisted টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "illustration",
+      "placeholders": [],
+      "description": {
+        "en": "Template for illustration: Illustration",
+        "bn": "illustration টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noPhoto",
+      "placeholders": [],
+      "description": {
+        "en": "Template for noPhoto: No photo",
+        "bn": "noPhoto টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "refLowest",
+      "placeholders": [],
+      "description": {
+        "en": "Template for refLowest: Lowest in 30 days",
+        "bn": "refLowest টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "refMrp",
+      "placeholders": [],
+      "description": {
+        "en": "Template for refMrp: MRP",
+        "bn": "refMrp টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "preorderNa",
+      "placeholders": [],
+      "description": {
+        "en": "Template string preorderNa.",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "key": "backorderNa",
+      "placeholders": [],
+      "description": {
+        "en": "Template string backorderNa.",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "key": "madeToOrderNa",
+      "placeholders": [],
+      "description": {
+        "en": "Template string madeToOrderNa.",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "not_a_number",
+      "consequence": {
+        "en": "Enter a whole number; committed quantity is unchanged.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "below_min",
+      "consequence": {
+        "en": "Quantity stays committed; enter at least the stated minimum.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "above_max",
+      "consequence": {
+        "en": "Quantity stays committed; enter at most the stated maximum.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "off_grid",
+      "consequence": {
+        "en": "Quantity stays committed; order in the stated pack multiples.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "title-missing",
+      "consequence": {
+        "en": "Title unavailable renders; no invented product name.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "variant-missing",
+      "consequence": {
+        "en": "Line stays visible, excluded from payable, with recovery actions.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "seller-missing",
+      "consequence": {
+        "en": "Seller unavailable renders in ungrouped mode.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "price-invalid",
+      "consequence": {
+        "en": "Price unavailable renders and the line is excluded from payable.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "reference-unlabelled",
+      "consequence": {
+        "en": "Unlabelled reference is suppressed; unit price is unaffected.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "quantity-invalid",
+      "consequence": {
+        "en": "Quantity unavailable renders; remove and save stay live.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "quantity-outside-bounds",
+      "consequence": {
+        "en": "Stated quantity is shown unclamped and checkout is blocked.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "stock-count-invalid",
+      "consequence": {
+        "en": "Count is suppressed; no invented stock claim renders.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "stock-freshness-unprovable",
+      "consequence": {
+        "en": "Perishable stock claim downgrades to stock not confirmed.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "delivery-kind-invalid",
+      "consequence": {
+        "en": "Delivery row is suppressed; parcel terms stand.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "total-missing",
+      "consequence": {
+        "en": "Total unavailable renders; never derived by multiplication.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    },
+    {
+      "code": "total-mismatch",
+      "consequence": {
+        "en": "Host total renders as stated; validator flags fixture arithmetic.",
+        "bn": "ক্রেতাকে সঠিক পরের কাজ জানানো হয়।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Line border and inset dividers",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Control boundaries and unknown exception border",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Out-of-stock statement and remove hover",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Remove hover fill",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Remove-button hover paint transition (120ms micro feedback)",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring band",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring band",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Type stack with Bangla faces appended",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-info-text",
+      "role": {
+        "en": "Orderable-mode statement",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Control hover fills",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Save label and control hover",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Line radius",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Media and button radius",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Stepper and disclosure chip radius",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Held and in-stock confirmation",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Line background and disclosure chip",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Media well and stepper input",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Title, prices and statements",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Meta, reference, was figure and excluded total",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Low, insufficient and acknowledgement statements",
+        "bn": "কার্ট সারিতে এই টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-14",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "bookmark",
+      "usage": {
+        "en": "Save for later",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Held and in-stock confirmation",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Orderable modes",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Out of stock and entry error",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Unknown, discontinued and identity exceptions",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "minus",
+      "usage": {
+        "en": "Decrease quantity",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "plus",
+      "usage": {
+        "en": "Increase quantity",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Pending quantity and actions",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "store",
+      "usage": {
+        "en": "Seller scope",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "trash",
+      "usage": {
+        "en": "Remove line and stepper at quantity one",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "truck",
+      "usage": {
+        "en": "Delivery exception, flips in RTL",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Low stock, insufficient, price increase and rejection",
+        "bn": "কার্ট সারিতে এই আইকনের ব্যবহার।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "healthy",
+      "label": {
+        "en": "Healthy line",
+        "bn": "সুস্থ সারি"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-healthy",
+      "presetId": "healthy"
+    },
+    {
+      "id": "price-increase",
+      "label": {
+        "en": "Price increase gated",
+        "bn": "দাম বৃদ্ধিতে গেট"
+      },
+      "kind": "edge",
+      "scenarioId": "cart-line-price-increase",
+      "presetId": "price-increase"
+    },
+    {
+      "id": "insufficient",
+      "label": {
+        "en": "Insufficient stock",
+        "bn": "স্টক কম"
+      },
+      "kind": "error",
+      "scenarioId": "cart-line-insufficient",
+      "presetId": "insufficient"
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out of stock",
+        "bn": "স্টক শেষ"
+      },
+      "kind": "error",
+      "scenarioId": "cart-line-out-of-stock",
+      "presetId": "out-of-stock"
+    },
+    {
+      "id": "absent-data",
+      "label": {
+        "en": "Absent data",
+        "bn": "তথ্য অনুপস্থিত"
+      },
+      "kind": "empty",
+      "scenarioId": "cart-line-absent",
+      "presetId": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "লোড হচ্ছে"
+      },
+      "kind": "loading",
+      "scenarioId": "cart-line-loading",
+      "presetId": null
+    },
+    {
+      "id": "long-title",
+      "label": {
+        "en": "Long title",
+        "bn": "লম্বা শিরোনাম"
+      },
+      "kind": "long-text",
+      "scenarioId": "cart-line-long-title",
+      "presetId": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left",
+        "bn": "ডান থেকে বাম"
+      },
+      "kind": "rtl",
+      "scenarioId": "cart-line-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "healthy",
+      "label": {
+        "en": "Healthy line",
+        "bn": "সুস্থ সারি"
+      },
+      "scenarioId": "cart-line-healthy",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "price-increase",
+      "label": {
+        "en": "Price increase",
+        "bn": "দাম বেড়েছে"
+      },
+      "scenarioId": "cart-line-price-increase",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "price-decrease",
+      "label": {
+        "en": "Price decrease",
+        "bn": "দাম কমেছে"
+      },
+      "scenarioId": "cart-line-price-decrease",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "low-stock",
+      "label": {
+        "en": "Low stock",
+        "bn": "স্টক কম"
+      },
+      "scenarioId": "cart-line-low-stock",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "insufficient",
+      "label": {
+        "en": "Insufficient stock",
+        "bn": "স্টক অপর্যাপ্ত"
+      },
+      "scenarioId": "cart-line-insufficient",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out of stock",
+        "bn": "স্টক শেষ"
+      },
+      "scenarioId": "cart-line-out-of-stock",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "preorder",
+      "label": {
+        "en": "Preorder",
+        "bn": "প্রি-অর্ডার"
+      },
+      "scenarioId": "cart-line-preorder",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unknown-stock",
+      "label": {
+        "en": "Stock not confirmed",
+        "bn": "স্টক নিশ্চিত নয়"
+      },
+      "scenarioId": "cart-line-unknown-stock",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "grouped-parcel",
+      "label": {
+        "en": "Grouped parcel line",
+        "bn": "পার্সেলের সারি"
+      },
+      "scenarioId": "cart-line-grouped",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "quantity-pending",
+      "label": {
+        "en": "Quantity updating simulated",
+        "bn": "পরিমাণ হালনাগাদ সিমুলেশন"
+      },
+      "scenarioId": "cart-line-quantity-pending",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 800,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated host confirmation; it can fail and roll back with a reason.",
+          "bn": "সিমুলেশন; ব্যর্থ হলে কারণসহ ফিরে আসে।"
+        }
+      }
+    }
+  ],
+  "example": {
+    "presetId": "healthy",
+    "attributes": [
+      {
+        "name": "entity-id",
+        "value": "line-1"
+      },
+      {
+        "name": "product-id",
+        "value": "prod-1"
+      },
+      {
+        "name": "variant-id",
+        "value": "var-1"
+      },
+      {
+        "name": "seller-id",
+        "value": "seller-1"
+      },
+      {
+        "name": "parcel-id",
+        "value": "parcel-1"
+      },
+      {
+        "name": "title",
+        "value": "Cotton T-shirt"
+      },
+      {
+        "name": "variant-label",
+        "value": "Size L, Black"
+      },
+      {
+        "name": "seller-name",
+        "value": "Dhaka Store"
+      },
+      {
+        "name": "unit-poisha",
+        "value": "129000"
+      },
+      {
+        "name": "line-total-poisha",
+        "value": "258000"
+      },
+      {
+        "name": "quantity",
+        "value": "2"
+      },
+      {
+        "name": "quantity-min",
+        "value": "1"
+      },
+      {
+        "name": "stock-mode",
+        "value": "in-stock"
+      },
+      {
+        "name": "stock-count",
+        "value": "9"
+      },
+      {
+        "name": "stock-checked-at",
+        "value": "2026-12-25T10:00:00+06:00"
+      },
+      {
+        "name": "server-now",
+        "value": "2026-12-25T10:05:00+06:00"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-quantity-change",
+      "target": "quantity",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "step-up",
+      "presetId": "healthy",
+      "action": "step-up",
+      "target": "increase",
+      "expectEvent": "bz-quantity-change",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue",
+        "source",
+        "seq"
+      ]
+    },
+    {
+      "id": "step-down",
+      "presetId": "healthy",
+      "action": "step-down",
+      "target": "decrease",
+      "expectEvent": "bz-quantity-change",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue",
+        "source",
+        "seq"
+      ]
+    },
+    {
+      "id": "limit",
+      "presetId": "low-stock",
+      "action": "activate",
+      "target": "increase",
+      "expectEvent": "bz-quantity-limit",
+      "expectDetailKeys": [
+        "entityId",
+        "bound",
+        "value",
+        "limit",
+        "effectiveLimit",
+        "reason"
+      ]
+    },
+    {
+      "id": "invalid-entry",
+      "presetId": "healthy",
+      "action": "type",
+      "target": "qtyFor",
+      "expectEvent": "bz-quantity-invalid",
+      "expectDetailKeys": [
+        "entityId",
+        "code",
+        "attempted"
+      ]
+    },
+    {
+      "id": "remove",
+      "presetId": "healthy",
+      "action": "activate",
+      "target": "removeName",
+      "expectEvent": "bz-cart-remove",
+      "expectDetailKeys": [
+        "entityId",
+        "previousValue",
+        "source"
+      ]
+    },
+    {
+      "id": "save",
+      "presetId": "healthy",
+      "action": "activate",
+      "target": "saveName",
+      "expectEvent": "bz-cart-save",
+      "expectDetailKeys": [
+        "entityId",
+        "quantity",
+        "unitPoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "acknowledge",
+      "presetId": "price-increase",
+      "action": "activate",
+      "target": "ackName",
+      "expectEvent": "bz-cart-acknowledge",
+      "expectDetailKeys": [
+        "entityId",
+        "kind",
+        "previousUnitPoisha",
+        "unitPoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "reduce",
+      "presetId": "insufficient",
+      "action": "activate",
+      "target": "reduceName",
+      "expectEvent": "bz-quantity-change",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue",
+        "source",
+        "seq"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "parcel-scope",
+      "rule": {
+        "en": "Group lines by seller parcel and state parcel fees once in the header.",
+        "bn": "বিক্রেতার পার্সেল অনুযায়ী সাজান।"
+      },
+      "doScenarioId": "cart-line-grouped",
+      "dontScenarioId": "cart-line-pooled-sellers",
+      "consequence": {
+        "en": "Pooling sellers invents one delivery promise for separate parcels.",
+        "bn": "বিক্রেতা মেশালে ভুল ডেলিভারি প্রতিশ্রুতি তৈরি হয়।"
+      }
+    },
+    {
+      "id": "undo-not-confirm",
+      "rule": {
+        "en": "Execute remove and save, then offer the fixed 10 second undo; never ask for confirmation.",
+        "bn": "সরানো ও রাখা কার্যকর করে ১০ সেকেন্ডের আনডু দিন।"
+      },
+      "doScenarioId": "cart-line-healthy",
+      "dontScenarioId": "cart-line-confirm-remove",
+      "consequence": {
+        "en": "A confirmation dialog taxes every ordinary cart edit.",
+        "bn": "নিশ্চিতকরণ ডায়ালগ প্রতিটি সম্পাদনায় বাধা দেয়।"
+      }
+    },
+    {
+      "id": "was-now-not-reference",
+      "rule": {
+        "en": "Record previous-unit-poisha at add time; never dress a reference price as a change since add.",
+        "bn": "যোগের সময়ের দাম আলাদা রাখুন।"
+      },
+      "doScenarioId": "cart-line-price-increase",
+      "dontScenarioId": "cart-line-reference-as-change",
+      "consequence": {
+        "en": "Conflating the two facts hides a real increase behind a marketing reference.",
+        "bn": "দুটি তথ্য মেশালে আসল বৃদ্ধি লুকিয়ে যায়।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Reference price renders only with its kind and above the unit price.",
+        "bn": "রেফারেন্স দাম শুধু ধরনসহ দেখায়।"
+      },
+      "gate": [
+        "reference-poisha",
+        "reference-kind",
+        "unit-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Price changed since add renders was and now and gates an increase until acknowledged.",
+        "bn": "দাম বদলালে আগের ও এখনকার দাম দেখায়।"
+      },
+      "gate": [
+        "previous-unit-poisha",
+        "unit-poisha",
+        "acknowledged"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Exact low stock derives only from a fresh stated count at or below the policy threshold.",
+        "bn": "সঠিক কম স্টক শুধু তাজা সংখ্যা থেকে আসে।"
+      },
+      "gate": [
+        "stock-mode",
+        "stock-count",
+        "stock-checked-at",
+        "server-now",
+        "low-stock-threshold"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Free renders only with a stated reason.",
+        "bn": "ফ্রি শুধু কারণসহ দেখায়।"
+      },
+      "gate": [
+        "price-state",
+        "free-reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Reservation wording renders only from a host hold with a future expiry.",
+        "bn": "সংরক্ষণ শুধু হোস্টের হোল্ড থেকে আসে।"
+      },
+      "gate": [
+        "hold-state",
+        "hold-expires-at",
+        "server-now"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Unavailable lines stay visible at full text contrast and leave the payable total.",
+        "bn": "অনুপলব্ধ সারি দৃশ্যমান থাকে ও মোট থেকে বাদ যায়।"
+      },
+      "gate": [
+        "stock-mode",
+        "identity-state",
+        "payable"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Article with host-level heading; DOM order is title, remove, meta, price, exception, stepper, save, total.",
+        "bn": "আর্টিকেল ও নির্দিষ্ট পাঠক্রম।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Stepper is minus, entry, plus; arrows step in entry, Enter commits, Escape reverts uncommitted text.",
+        "bn": "কীবোর্ডে পরিমাণ বদলানো যায়।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Remove, save, acknowledge, reduce and stepper names carry the full product title.",
+        "bn": "নামে পুরো পণ্যের শিরোনাম থাকে।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite quantity region; remove and save announce through the host undo toast only.",
+        "bn": "একটি ঘোষণা অঞ্চল।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Every interactive target is at least 44 by 44 pixels at every container width.",
+        "bn": "প্রতিটি লক্ষ্য অন্তত ৪৪ পিক্সেল।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "No animation on price, stock, quantity or total change; spinner is static under reduced motion.",
+        "bn": "দাম বা স্টক বদলে অ্যানিমেশন নেই।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Exceptions survive by words, icon silhouette and the 3 pixel inline-start border.",
+        "bn": "রং ছাড়াও ব্যতিক্রম বোঝা যায়।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties mirror layout; truck flips, other embedded icons keep.",
+        "bn": "আরটিএলে ট্রাক আইকন উল্টায়।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l breach: measured file exceeds the 12000 raw and 4500 gzip caps; see the applier report ablation. The spec surface cannot fit the tier in readable source.",
+        "bn": "আকারের সীমা ছাড়িয়েছে; প্রতিবেদনে হিসাব আছে।"
+      },
+      "workaround": {
+        "en": "Breach process: trim scope, split, or raise with named cost before release; do not minify to fake the budget.",
+        "bn": "পরিধি কমান, ভাগ করুন বা খরচসহ সীমা বাড়ান।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla strings are unreviewed drafts in this manifest only; the component embeds no Bangla catalog and falls back to labelled English until a host catalog is reviewed.",
+        "bn": "বাংলা খসড়া অপর্যালোচিত; ইংরেজি ফলব্যাক দেখায়।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Product art bodies are not embedded; art-key renders the disclosed illustration placeholder, not the exact prod scene.",
+        "bn": "পণ্যের আর্ট বডি এমবেড করা হয়নি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Alias block uses light-dark fallbacks; a host token set on an ancestor wins over the theme attribute, reversing one precedence level.",
+        "bn": "থিম অগ্রাধিকারে একটি সীমাবদ্ধতা আছে।"
+      },
+      "workaround": {
+        "en": "Set theme without ancestor colour tokens, or theme by tokens alone.",
+        "bn": "টোকেন বা থিম একটি ব্যবহার করুন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Undo toast, focus after removal and checkout gating are host composition; the line emits intents only.",
+        "bn": "আনডু ও চেকআউট গেট হোস্টের কাজ।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Previous reference kind has no reference-at attribute in the cart API, so no date renders beside it.",
+        "bn": "আগের দামের তারিখ দেখায় না।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-cart-drawer",
+    "bz-quantity-stepper",
+    "bz-price-tag",
+    "bz-price-summary",
+    "bz-coupon-box"
+  ],
+  "preview": {
+    "schematic": "stepper-row",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 420,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "name": "title",
+      "variant": "variant-label",
+      "price": "unit-poisha",
+      "old-price": "reference-poisha",
+      "max-quantity": "quantity-max",
+      "currency": null
+    },
+    "events": {
+      "bz-remove-item": "bz-cart-remove"
+    },
+    "category": null
+  },
+  "parts": [
+    {
+      "name": "media",
+      "description": {
+        "en": "Product media frame",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "title",
+      "description": {
+        "en": "Title heading",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "meta",
+      "description": {
+        "en": "Variant, seller and SKU meta row",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "unit-price",
+      "description": {
+        "en": "Unit price row",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "exception",
+      "description": {
+        "en": "Exception statement block",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "stepper",
+      "description": {
+        "en": "Quantity stepper group",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "save",
+      "description": {
+        "en": "Save-for-later button",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "remove",
+      "description": {
+        "en": "Remove button",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "total",
+      "description": {
+        "en": "Line total block",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    }
+  ]
+}

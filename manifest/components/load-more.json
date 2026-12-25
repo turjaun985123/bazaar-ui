@@ -1,0 +1,2431 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-load-more",
+  "slug": "load-more",
+  "name": {
+    "en": "Load More",
+    "bn": "আরও দেখুন"
+  },
+  "group": "discovery",
+  "order": 41,
+  "specFamily": "pagination-load-more",
+  "familyRole": "companion",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "load-more.js",
+  "spec": "docs/redesign/design/component-pagination-load-more.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Appends the next numbered page of a result set from one explicit button, with exact shown-of-total counts only when the host knows them.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Use it on sequential, personal, and embedded lists (orders, notifications, wishlist, Q&A) and as the mobile presentation over the same paginated state in the search/category hybrid, where bz-pagination-bar stays present and crawlable from the first batch. Infinite scroll is banned: activation is the only path to a request, the footer stays reachable after every batch, and absent, invalid, or approximate data never fabricates a total, a progress fraction, or a batch count.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "load more",
+      "append",
+      "next page",
+      "results"
+    ],
+    "bn": [
+      "আরও",
+      "ফলাফল"
+    ],
+    "banglish": [
+      "load more",
+      "aro dekhun",
+      "porer page"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "idle",
+        "rationale": null
+      },
+      "enumValues": [
+        "idle",
+        "loading",
+        "end",
+        "error"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-driven presentation state: idle, loading, end, or error. Absent means idle. Any other value renders nothing. The component never changes it; the host echoes loading, then idle with updated counts, end, or error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "idle",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loaded-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact items currently in the DOM, supplied by the host and never counted or invented by the component. Status line and progress numerator. Present and invalid, or beyond an exact total, suppresses the derived exact claim only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "48",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "total-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact total item count. Absent or approximate suppresses determinate progress and every exact fraction. Zero with zero or absent loaded-count renders nothing; the host empty state owns zero results.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "571",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "count-kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "exact",
+        "rationale": null
+      },
+      "enumValues": [
+        "exact",
+        "approximate"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "exact or approximate. Approximate suppresses exact status fractions, determinate progress, label counts, and exact end totals; the status line states the exact loaded count or labels the total approximate in words. Any other value renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "approximate",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "batch-size",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Nominal next batch size, at least 1. The label count is min(batch-size, total-count minus loaded-count) only when that remainder is exact, so the final partial batch promises only what it delivers. Invalid suppresses the label count only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "24",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "next-page",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Page the next batch represents, 1-based, echoed first in the request event detail. Absent or invalid echoes null; the component never derives it from counts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Next-page URL. A valid value makes the control a real anchor with rel next, crawlable and middle-clickable; the host may cancel the request event to append in place. Relative and absolute https forms only; javascript:, data:, protocol-relative, and credential-bearing URLs fall back to button form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/c/electronics?page=3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Load more",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Control label when no exact next-batch count is known. The visible label is the accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Load more",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.label",
+      "legacyName": null
+    },
+    {
+      "name": "count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Load more ({count} more)",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Control label template with one {count} placeholder, used only when the exact remainder is known. Placeholder mismatch falls back to the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Load more ({count} more)",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.count",
+      "legacyName": null
+    },
+    {
+      "name": "status-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing {loaded} of {total}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact status template with {loaded} and {total} placeholders; also the progressbar aria-valuetext, so the two never disagree. Never rendered for approximate counts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Showing {loaded} of {total}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.status",
+      "legacyName": null
+    },
+    {
+      "name": "status-loaded-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing {loaded} results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Status template with one {loaded} placeholder for unknown or approximate totals: the exact loaded count only, no fabricated denominator.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Showing {loaded} results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.statusLoaded",
+      "legacyName": null
+    },
+    {
+      "name": "status-approx-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "About {total} results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Status template with one {total} placeholder labelling an approximate total in words, used when no loaded count is supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "About {total} results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.statusApprox",
+      "legacyName": null
+    },
+    {
+      "name": "progress-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Results shown",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Accessible name of the determinate progressbar, present only with exact loaded and total counts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Results shown",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.progress",
+      "legacyName": null
+    },
+    {
+      "name": "end-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "You have seen all {total} results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "End-state template with one {total} placeholder, used only when the exact total is known and loaded-count is absent or equals it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "You have seen all {total} results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.end",
+      "legacyName": null
+    },
+    {
+      "name": "end-unknown-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "No more results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "End-state text when no exact total can honestly be stated. The end block replaces the control; there is never a disabled load-more button.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "No more results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.endUnknown",
+      "legacyName": null
+    },
+    {
+      "name": "error-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Could not load more results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Error panel heading. Loaded items stay exactly as they are; retry is always user-activated, never automatic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Could not load more results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.errorHeading",
+      "legacyName": null
+    },
+    {
+      "name": "error-message",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Specific host message for the error body, rendered verbatim as text. Absent uses the catalog body stating the shown results are unchanged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "The connection dropped. Your shown results are unchanged.",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-body-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Your {loaded} shown results are unchanged. Check your connection and try again.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Default error body template with one {loaded} placeholder, used when no error-message is supplied and the loaded count is known.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Your {loaded} shown results are unchanged. Check your connection and try again.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.errorBody",
+      "legacyName": null
+    },
+    {
+      "name": "error-generic-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Your shown results are unchanged. Check your connection and try again.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Default error body when neither error-message nor a loaded count is supplied; no count is invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Your shown results are unchanged. Check your connection and try again.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.errorGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "retry-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Try again",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible retry control label in the error panel. When overridden alone it also becomes the accessible name, preserving label-in-name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Try again",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.retry",
+      "legacyName": null
+    },
+    {
+      "name": "retry-name-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Try again to load more results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Retry accessible name. Keep the visible retry label at its start when overriding both.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Try again to load more results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.retryName",
+      "legacyName": null
+    },
+    {
+      "name": "stale-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing previous results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Stale-results marker label shown above the control while stale is present; the control remains operable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Showing previous results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadMore.stale",
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence only, host-disabled: the control or retry is inert with aria-disabled, label and count stay visible, activation emits nothing, and focus moves deliberately to the component root. The host states the reason in adjacent text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence only. Shows the stale-results marker chip above the control; the control remains fully operable against the stale set.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "en",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome language, en or bn. Resolution: this attribute, nearest ancestor lang, document lang, then English. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome language as supplied, en or bn. Resolution: locale attribute, this attribute, nearest ancestor lang, document lang, then English. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit system for prose counts, decoupled from language. Absent follows language: Bengali digits in Bangla, Latin in English. Counts use lakh grouping; URLs and event details always carry Latin digits. Invalid values are treated as absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Global host theme read by CSS only: light or dark. Not observed component API behaviour beyond the alias block colour scheme.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Global host motion read by CSS only: reduce collapses transitions, removes the active scale, and stops the spinner with identical end states. Not observed component API behaviour beyond paint.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "state",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "state",
+      "enumValues": [
+        "idle",
+        "loading",
+        "end",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "idle",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presentation state; reads back idle when absent. Setting it is the host echo after a request; the component never writes it on activation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loadedCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "loaded-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact loaded item count or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "totalCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "total-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact total item count or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "count-kind",
+      "enumValues": [
+        "exact",
+        "approximate"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "exact, approximate, or null when absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "batchSize",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "batch-size",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Nominal next batch size or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "nextPage",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "next-page",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Next page number or null; echoed first in the request detail.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Next-page URL as supplied, or null. Invalid values render button form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Load more",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Load more template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "count-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Load more ({count} more)",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Load more ({count} more) template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "statusLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "status-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing {loaded} of {total}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Showing {loaded} of {total} template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "statusLoadedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "status-loaded-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing {loaded} results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Showing {loaded} results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "statusApproxLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "status-approx-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "About {total} results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "About {total} results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "progress-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Results shown",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Results shown template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "endLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "end-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "You have seen all {total} results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "You have seen all {total} results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "endUnknownLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "end-unknown-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "No more results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "No more results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorHeadingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-heading-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Could not load more results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Could not load more results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-message",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host error body message or null; see the error-message attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorBodyLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-body-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Your {loaded} shown results are unchanged. Check your connection and try again.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Your {loaded} shown results are unchanged. Check your connection and try again. template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorGenericLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-generic-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Your shown results are unchanged. Check your connection and try again.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Your shown results are unchanged. Check your connection and try again. template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "retry-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Try again",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Try again template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "retryNameLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "retry-name-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Try again to load more results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Try again to load more results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "staleLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "stale-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing previous results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Showing previous results template or label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-disabled state; see the disabled attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "stale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stale-results marker state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Chrome language attribute as supplied, or null; resolution falls through ancestor and document lang to English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system or null when absent and language-derived.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host theme attribute as supplied, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion attribute as supplied, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Flat partial template catalog for the resolved locale, merged per key over built-in defaults. Label attributes win over the catalog. Unknown keys are ignored and placeholder-mismatched templates are rejected per key. Host strings render as given; the host asserts their review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "end-actions",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "The end block states the fact without host content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host escape actions in the end state (back to top, clear filters, browse categories) at 44px targets in ghost or link-button form. Named slot only; there is no default slot, so light-DOM fallback anchors for no-JS are suppressed after upgrade.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions join tab order after the end text; focus landing on the end block itself is the component successor when the control is replaced.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-load-more-request",
+      "description": {
+        "en": "The control is activated in idle state, or retry in error state, before any navigation. Cancelable: preventDefault stops anchor navigation so the host can append in place. Never fires while loading, disabled, at the end, or on invalid or empty data (no-op suppression). The component never writes state or counts, never appends, and never retries on its own.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "The host handles the append in place and prevents anchor navigation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "nextPage",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Identity first: page the next batch represents, 1-based, or null when the host did not supply it. Latin digits in data always.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "loadedCount",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact items shown when activated, or null when unknown.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "totalCount",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact total, or null when unknown or approximate; an approximate total is never echoed as exact.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "initial",
+            "retry"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "initial for the idle control, retry for the error-panel retry control.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "seq",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Per-instance monotonically increasing sequence from 1, the event-manifest append-race guard; hosts discard stale responses by it. Resets only on disconnect and reconnect.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "loadMore.label",
+      "placeholders": [],
+      "description": {
+        "en": "Control label without an exact batch count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.count",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Control label with the exact next-batch count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.status",
+      "placeholders": [
+        "loaded",
+        "total"
+      ],
+      "description": {
+        "en": "Exact status line and progressbar valuetext; never rendered for approximate counts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.statusLoaded",
+      "placeholders": [
+        "loaded"
+      ],
+      "description": {
+        "en": "Status line stating only the exact loaded count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.statusApprox",
+      "placeholders": [
+        "total"
+      ],
+      "description": {
+        "en": "Status line labelling an approximate total in words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.progress",
+      "placeholders": [],
+      "description": {
+        "en": "Progressbar accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.end",
+      "placeholders": [
+        "total"
+      ],
+      "description": {
+        "en": "End-state text with the exact total.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.endUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "End-state text without a total claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.errorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Error panel heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.errorBody",
+      "placeholders": [
+        "loaded"
+      ],
+      "description": {
+        "en": "Default error body stating the shown results are unchanged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.errorGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Default error body without a count claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.retry",
+      "placeholders": [],
+      "description": {
+        "en": "Visible retry label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.retryName",
+      "placeholders": [],
+      "description": {
+        "en": "Retry accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadMore.stale",
+      "placeholders": [],
+      "description": {
+        "en": "Stale-results marker label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Resting control and retry fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Host-disabled fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Progress track and pressed well",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Labels, end text, error body",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Status line and disabled label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Control and retry boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Progress fill and hover border step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Hover fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Hover label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "End-state check icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error heading, icon, and panel edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error panel surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Stale marker icon and text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Stale marker surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font list, Bangla faces appended outside it",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Progress track block size",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Status-to-track gap and stale chip padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Icon gap, status margin, end and action gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Track-to-control gap and end block padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Error panel padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Control inline padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Error panel radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Control, retry, track, and stale chip radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "48px minimum control and retry height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px minimum slotted end-action height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Hover paint and active scale transition",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Paint, scale, and progress easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Spinner rotation easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Resting control icon slot, 20px, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Pending control icon slot, 20px, static under reduced motion",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "End-state icon, 20px, in success text colour",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Error panel heading 20px and stale marker 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "refresh",
+      "usage": {
+        "en": "Retry control icon, 18px, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Showing 48 of 571 with exact progress",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "load-more-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "final-partial",
+      "label": {
+        "en": "Final partial batch promises only the remainder",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "load-more-final-partial",
+      "presetId": "final-partial"
+    },
+    {
+      "id": "unknown-total",
+      "label": {
+        "en": "Unknown total, loaded count only, no progress",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "load-more-unknown-total",
+      "presetId": "unknown-total"
+    },
+    {
+      "id": "approximate",
+      "label": {
+        "en": "Approximate total labelled in words, no exact fraction",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "load-more-approximate",
+      "presetId": "approximate"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading preserves the label, spinner in the reserved slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "load-more-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error panel keeps loaded items and offers retry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "load-more-error",
+      "presetId": "error"
+    },
+    {
+      "id": "end",
+      "label": {
+        "en": "End block states the exact total, control replaced",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "load-more-end",
+      "presetId": "end"
+    },
+    {
+      "id": "end-unknown",
+      "label": {
+        "en": "End block without an invented total",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "load-more-end-unknown",
+      "presetId": "end-unknown"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Zero results renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "load-more-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "stale",
+      "label": {
+        "en": "Stale results marker, control operable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "load-more-stale",
+      "presetId": "stale"
+    },
+    {
+      "id": "disabled",
+      "label": {
+        "en": "Host-disabled inert pill with label and count visible",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "load-more-disabled",
+      "presetId": "disabled"
+    },
+    {
+      "id": "anchor",
+      "label": {
+        "en": "Anchor form to the next page URL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "load-more-anchor",
+      "presetId": "anchor"
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long labels, Bengali numerals",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "long-text",
+      "scenarioId": "load-more-long-text",
+      "presetId": "long-text"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left layout, progress from inline-start",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "load-more-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "48 of 571",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "final-partial",
+      "label": {
+        "en": "Final partial batch",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-final-partial",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unknown-total",
+      "label": {
+        "en": "Unknown total",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-unknown-total",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "approximate",
+      "label": {
+        "en": "Approximate total",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-approximate",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Simulated loading",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": true,
+        "caption": "Simulated: the label is preserved while pending until the host echoes idle with new counts, end, or error after 1200 ms."
+      }
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error with retry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "end",
+      "label": {
+        "en": "End, exact total",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-end",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "end-unknown",
+      "label": {
+        "en": "End, unknown total",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-end-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No data",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "stale",
+      "label": {
+        "en": "Stale",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-stale",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "disabled",
+      "label": {
+        "en": "Host disabled",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-disabled",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "anchor",
+      "label": {
+        "en": "Anchor form",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-anchor",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Bangla numerals",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "load-more-long-text",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "state",
+        "value": "idle"
+      },
+      {
+        "name": "loaded-count",
+        "value": "48"
+      },
+      {
+        "name": "total-count",
+        "value": "571"
+      },
+      {
+        "name": "batch-size",
+        "value": "24"
+      },
+      {
+        "name": "next-page",
+        "value": "3"
+      },
+      {
+        "name": "href",
+        "value": "/c/electronics?page=3"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-load-more-request",
+      "target": "state",
+      "detailKey": "reason"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "load-next",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "loadMore.count",
+      "expectEvent": "bz-load-more-request",
+      "expectDetailKeys": [
+        "nextPage",
+        "loadedCount",
+        "totalCount",
+        "reason",
+        "seq"
+      ]
+    },
+    {
+      "id": "retry-load",
+      "presetId": "error",
+      "action": "activate",
+      "target": "loadMore.retryName",
+      "expectEvent": "bz-load-more-request",
+      "expectDetailKeys": [
+        "nextPage",
+        "loadedCount",
+        "totalCount",
+        "reason",
+        "seq"
+      ]
+    },
+    {
+      "id": "anchor-next",
+      "presetId": "anchor",
+      "action": "activate",
+      "target": "loadMore.label",
+      "expectEvent": "bz-load-more-request",
+      "expectDetailKeys": [
+        "nextPage",
+        "loadedCount",
+        "totalCount",
+        "reason",
+        "seq"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "explicit-button-never-infinite",
+      "rule": {
+        "en": "Append only from explicit activation of this control; never auto-load near the footer, and keep the footer reachable after every batch. In the public-listing hybrid keep bz-pagination-bar present and crawlable from the first batch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "load-more-typical",
+      "dontScenarioId": "load-more-infinite-scroll",
+      "consequence": {
+        "en": "Auto-loading destroys scroll position, footer reach, back-button depth, and the reader's place; it is banned as a library pattern.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "exact-or-labelled-approximate",
+      "rule": {
+        "en": "Feed exact totals only when the backend is exact; otherwise use count-kind approximate or omit total-count so no exact fraction, progress bar, label count, or end total is invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "load-more-approximate",
+      "dontScenarioId": "load-more-fake-exact",
+      "consequence": {
+        "en": "An approximate total presented as exact promises batches and endpoints that may not exist.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "host-announces-and-keeps-focus",
+      "rule": {
+        "en": "Announce each settled batch once in one polite live region outside the busy container, keep focus on the control across appends, and offer a skip-to-new-results link instead of moving focus into the batch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "load-more-typical",
+      "dontScenarioId": "load-more-focus-jump",
+      "consequence": {
+        "en": "Focus jumps and double announcements lose the reader's place; silence leaves the append undiscovered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "anchor-form-on-public-surfaces",
+      "rule": {
+        "en": "Supply href with the real next-page URL on public surfaces so the batch is crawlable, shareable, and middle-clickable; reserve button form for embedded lists, and place fallback anchors as light-DOM children for no-JS.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "load-more-anchor",
+      "dontScenarioId": "load-more-button-form-public",
+      "consequence": {
+        "en": "Button-only continuation on a crawlable surface breaks shareability, middle-click, and indexing in one move.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No total is fabricated: unknown or approximate totals render no determinate progress, no exact fraction, no label count, and no exact end total.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "total-count",
+        "count-kind",
+        "loaded-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The label count is the exact remainder capped by batch-size, so the final partial batch promises only what it delivers; unknown remainder omits the count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "batch-size",
+        "loaded-count",
+        "total-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The end state replaces the control and states the exact total only when loaded-count is absent or equals it; a disabled load-more button never renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "state",
+        "loaded-count",
+        "total-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Loading preserves the label and counts exactly and never pre-counts the incoming batch; the status line moves only when the host echoes landed items.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "state",
+        "loaded-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Error keeps loaded items untouched, states that fact, and retries only on user activation; no automatic retry, countdown, or invented wait exists.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "state",
+        "error-message"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "One button or link named by its visible label, no landmark. Status line is plain text; the progressbar exists only with exact counts and its valuetext matches the status line. End block is plain text plus host actions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Native Enter and Space per form, DOM order is tab order, no arrow-key model. Focus stays on the control across appends, moves control to retry on error, control to the end block on end, retry to control on the loading echo, and to the component root on host-disable; never dropped to body and never jumped into the appended batch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Whole-template names: the visible label with its exact count parenthetical is the control name; retry is Try again to load more results with label-in-name preserved under host overrides; the progressbar name and valuetext are separate overridable templates.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Control and retry are at least 48px block size and min(100%, 320px) inline, centred; slotted end actions are held to the 44px floor. Targets never shrink for a label or digit count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties only; the control, status, and end block centre identically, progress fills from inline-start, numerals are bidi-isolated, and no icon key flips.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Control and retry map to ButtonFace/ButtonText/ButtonBorder, disabled to GrayText, progress fill to Highlight on a bordered Canvas track, error and stale panels to Canvas with CanvasText borders, focus to a Highlight outline. forced-color-adjust none is absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Hover paint, active scale, and progress fill transitions only; state replacements are instant swaps. Reduced motion stops the spinner arc in its static orientation, removes scale, and steps progress with identical end states.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "The component creates no live region; the host announces each settled batch once, appending the end fact to the final announcement, and announces error once assertively or relies on the focus move to retry, never both. Loading is carried by aria-busy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "The end block carries tabindex=\"-1\" as a programmatic-focus target after the final append; it is never in the tab order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so Bangla locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied strings and labels render as given; numerals stay decoupled and may still be Bengali.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size is 31,800 bytes, 10,112 bytes gzip at level 9, above the s size-tier target (2,600 gzip) for the specified surface in readable single-file source with alias block, strings, and icons. Per apply ruling R-01 completeness and correctness come first, tiers are targets not gate failures, and caps are re-ratified from the measured corpus before validator enforcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (apply ruling R-02 alias form).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Theme through the --bz-* tokens, or set theme where no ancestor tokens are set.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Without JavaScript the element does not upgrade; continuation then depends on host fallback anchors placed as light-DOM children.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Server-render a fallback next-page anchor inside the element.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "No timer exists in the file (acceptance LM-07), so the pending spinner shows immediately instead of after a 400ms flicker delay, no still-working text appears at 1s, and the spinner does not pause offscreen; aria-busy and the preserved label carry the pending state, and long waits are the host escape surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Surface cancel or retry outside the component after the host long-wait threshold.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Present-but-invalid counts, batch-size, or next-page suppress only their derived claim (status, progress, label count, echoed identity) and keep the host state presentation, mirroring pagination-bar total-items handling; invalid state or count-kind and zero-of-zero still render nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Retry is always a button emitting reason retry, even when href is set, so a failed append never silently navigates away from the loaded list.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-pagination-bar",
+    "bz-filter-panel",
+    "bz-sort-select"
+  ],
+  "preview": {
+    "schematic": "load-more-button",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {},
+    "events": {
+      "bz-load-more": "bz-load-more-request"
+    },
+    "category": "Discovery"
+  }
+}

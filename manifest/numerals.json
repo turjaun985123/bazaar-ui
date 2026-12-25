@@ -1,0 +1,1695 @@
+{
+ "schema": "bazaarui-numerals-manifest/1",
+ "generatedBy": "tools/numerals-check.mjs",
+ "spec": [
+  "docs/redesign/design/system-numerals-locale.md (sections 5 classes M/P/C, 6 lakh grouping and money, 7.2 digit fold, 8.1 bz-num v1, 8.3 hash check, 9.5 bz-date v1, 10 test vectors, NUM-01)",
+  "docs/redesign/apply-rulings.md R-04 (digit-fold regex audit; fullwidth range U+FF10-U+FF19)"
+ ],
+ "about": "Replication inventory for the bz-num v1 / bz-date v1 snippets: canonical hashes parsed from the spec, every carrier copy hashed byte-for-byte, every digit-fold regex range audited, and the section 10 vectors run against the canonical logic in isolation. Drift is reported for defect seats; this tool never edits a carrier.",
+ "hashDefinition": "SHA-256 of the bytes between the opening and closing marker lines, exclusive, LF line endings, UTF-8 (body lines joined with LF plus a trailing LF)",
+ "canonical": {
+  "bz-num": {
+   "version": "v1",
+   "openMarker": "/* bz-num v1: numerals/locale pattern, copy verbatim, hash-checked. */",
+   "closeMarker": "/* /bz-num v1 */",
+   "lines": 44,
+   "bytes": 1735,
+   "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf",
+   "declarations": [
+    "BZ_BENG",
+    "bzDig",
+    "bzGroup",
+    "bzMoney",
+    "bzCount",
+    "bzPct",
+    "bzFold",
+    "bzLocale",
+    "bzSys"
+   ]
+  },
+  "bz-date": {
+   "version": "v1",
+   "openMarker": "/* bz-date v1: date/time pattern, copy verbatim, hash-checked. */",
+   "closeMarker": "/* /bz-date v1 */",
+   "lines": 33,
+   "bytes": 2657,
+   "sha256": "2189430fd2d63721244128a5edb739f766df494c2719002e038214dd5622753e",
+   "declarations": [
+    "BZ_WD_EN",
+    "BZ_WD_EN_L",
+    "BZ_MO_EN",
+    "BZ_MO_EN_L",
+    "BZ_WD_BN",
+    "BZ_WD_BN_L",
+    "BZ_MO_BN",
+    "BZ_MO_BN_L",
+    "bzWeekday",
+    "bzCivil",
+    "bzDate",
+    "bzTime"
+   ]
+  }
+ },
+ "summary": {
+  "filesScanned": 63,
+  "componentFiles": 42,
+  "showcaseFiles": 21,
+  "bzNumCarriers": 41,
+  "bzNumMatch": 41,
+  "bzNumDrift": 0,
+  "bzNumUnclosed": 0,
+  "bzDateCarriers": 3,
+  "bzDateMatch": 3,
+  "bzDateDrift": 0,
+  "showcaseCarriers": 0,
+  "nonCarrierComponents": 1,
+  "foldOccurrences": 44,
+  "foldExact": 44,
+  "foldPartial": 0,
+  "foldWrongOrInvalid": 0,
+  "bannedFormatters": 0,
+  "vectorsRun": 149,
+  "vectorsPassed": 149,
+  "vectorsFailed": 0,
+  "invariantsRun": 141,
+  "invariantsPassed": 141,
+  "invariantsFailed": 0
+ },
+ "carriers": [
+  {
+   "file": "components/address-form.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 26,
+     "closeLine": 71,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/breadcrumb-trail.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 12,
+     "closeLine": 57,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/cart-drawer.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 3,
+     "closeLine": 48,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/cart-line-item.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 6,
+     "closeLine": 51,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/category-menu.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 44,
+     "closeLine": 89,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/category-rail.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 43,
+     "closeLine": 88,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/checkout-section.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 55,
+     "closeLine": 100,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/coupon-box.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 50,
+     "closeLine": 95,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/delivery-options.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 88,
+     "closeLine": 133,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/empty-state.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 15,
+     "closeLine": 60,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/error-summary.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 29,
+     "closeLine": 74,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/filter-chips.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 29,
+     "closeLine": 74,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/filter-panel.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 22,
+     "closeLine": 67,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/flash-sale-countdown.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 72,
+     "closeLine": 117,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 118,
+     "closeLine": 152,
+     "lines": 33,
+     "sha256": "2189430fd2d63721244128a5edb739f766df494c2719002e038214dd5622753e"
+    }
+   }
+  },
+  {
+   "file": "components/image-gallery.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 51,
+     "closeLine": 96,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/load-more.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 49,
+     "closeLine": 94,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/market-footer.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 23,
+     "closeLine": 68,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 69,
+     "closeLine": 103,
+     "lines": 33,
+     "sha256": "2189430fd2d63721244128a5edb739f766df494c2719002e038214dd5622753e"
+    }
+   }
+  },
+  {
+   "file": "components/market-header.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 35,
+     "closeLine": 80,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/mobile-bottom-nav.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 26,
+     "closeLine": 71,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/order-lookup.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 105,
+     "closeLine": 150,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/order-timeline.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 212,
+     "closeLine": 257,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/otp-input.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 99,
+     "closeLine": 144,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/pagination-bar.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 39,
+     "closeLine": 84,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/payment-picker.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 118,
+     "closeLine": 163,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/phone-field.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 116,
+     "closeLine": 161,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/price-summary.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 90,
+     "closeLine": 135,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/price-tag.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 55,
+     "closeLine": 100,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/product-card.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 13,
+     "closeLine": 58,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/promo-banner.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 173,
+     "closeLine": 218,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 219,
+     "closeLine": 253,
+     "lines": 33,
+     "sha256": "2189430fd2d63721244128a5edb739f766df494c2719002e038214dd5622753e"
+    }
+   }
+  },
+  {
+   "file": "components/qa-item.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 14,
+     "closeLine": 59,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/quantity-stepper.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 76,
+     "closeLine": 121,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/rating-stars.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 128,
+     "closeLine": 173,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/results-toolbar.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 47,
+     "closeLine": 92,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/review-card.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 18,
+     "closeLine": 63,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/search-bar.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 14,
+     "closeLine": 59,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/seller-card.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 26,
+     "closeLine": 71,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/sort-select.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 43,
+     "closeLine": 88,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/sticky-buy-bar.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 30,
+     "closeLine": 75,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/stock-status.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 94,
+     "closeLine": 139,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/toast-stack.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 79,
+     "closeLine": 124,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/variant-picker.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 98,
+     "closeLine": 143,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  }
+ ],
+ "nonCarriers": [
+  {
+   "file": "components/skeleton-card.js",
+   "finding": "no bz-num block found; owning spec decides whether it renders a number and must carry the pattern"
+  }
+ ],
+ "structuralProblems": [],
+ "foldAudit": [
+  {
+   "file": "components/address-form.js",
+   "line": 47,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/breadcrumb-trail.js",
+   "line": 33,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/cart-drawer.js",
+   "line": 24,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/cart-line-item.js",
+   "line": 27,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/category-menu.js",
+   "line": 65,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/category-rail.js",
+   "line": 64,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/checkout-section.js",
+   "line": 76,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/coupon-box.js",
+   "line": 71,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/delivery-options.js",
+   "line": 109,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/empty-state.js",
+   "line": 36,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/error-summary.js",
+   "line": 50,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/filter-chips.js",
+   "line": 50,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/filter-panel.js",
+   "line": 43,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/flash-sale-countdown.js",
+   "line": 93,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/image-gallery.js",
+   "line": 72,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/load-more.js",
+   "line": 70,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/market-footer.js",
+   "line": 44,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/market-header.js",
+   "line": 56,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/mobile-bottom-nav.js",
+   "line": 47,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/order-lookup.js",
+   "line": 126,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/order-timeline.js",
+   "line": 233,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/otp-input.js",
+   "line": 120,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/pagination-bar.js",
+   "line": 60,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/payment-picker.js",
+   "line": 139,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/phone-field.js",
+   "line": 137,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/price-summary.js",
+   "line": 111,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/price-tag.js",
+   "line": 76,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/product-card.js",
+   "line": 34,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/promo-banner.js",
+   "line": 194,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/qa-item.js",
+   "line": 35,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/quantity-stepper.js",
+   "line": 97,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/rating-stars.js",
+   "line": 149,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/results-toolbar.js",
+   "line": 68,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/review-card.js",
+   "line": 39,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/search-bar.js",
+   "line": 35,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/seller-card.js",
+   "line": 47,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/sort-select.js",
+   "line": 64,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/sticky-buy-bar.js",
+   "line": 51,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/stock-status.js",
+   "line": 115,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/toast-stack.js",
+   "line": 100,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/variant-picker.js",
+   "line": 119,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "showcase/pages/component-detail-controls.js",
+   "line": 71,
+   "name": "foldDigits",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x0660",
+    "0x0669",
+    "0x06f0",
+    "0x06f9",
+    "0x09e6",
+    "0x09ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "showcase/pages/foundations-localisation.js",
+   "line": 67,
+   "name": "anonymous",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x0660",
+    "0x06f0",
+    "0x09e6",
+    "0x09ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "showcase/pages/search.js",
+   "line": 52,
+   "name": "anonymous",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x0660",
+    "0x0669",
+    "0x06f0",
+    "0x06f9",
+    "0x09e6",
+    "0x09ef",
+    "0xff10"
+   ]
+  }
+ ],
+ "bannedFormatters": [],
+ "vectors": {
+  "groups": {
+   "money-10.1": {
+    "run": 48,
+    "passed": 48
+   },
+   "percent-10.2": {
+    "run": 10,
+    "passed": 10
+   },
+   "counts-10.2": {
+    "run": 15,
+    "passed": 15
+   },
+   "locale-10.3": {
+    "run": 9,
+    "passed": 9
+   },
+   "numerals-10.3": {
+    "run": 18,
+    "passed": 18
+   },
+   "folding-10.4": {
+    "run": 14,
+    "passed": 14
+   },
+   "dates-10.5": {
+    "run": 28,
+    "passed": 28
+   },
+   "dates-9.3-bands": {
+    "run": 7,
+    "passed": 7
+   }
+  },
+  "run": 149,
+  "passed": 149,
+  "failed": 0,
+  "failures": [],
+  "notRunComponentOwned": [
+   {
+    "vector": "10.1 accessible-name column",
+    "reason": "spoken template is component markup, no snippet function renders it"
+   },
+   {
+    "vector": "10.2 chip suppression below 5, floored 0 unprinted, no-discount state",
+    "reason": "price-tag presentation gates around bzPct"
+   },
+   {
+    "vector": "10.2 badge cap 99+ with exact spoken count",
+    "reason": "badge presentation around bzDig"
+   },
+   {
+    "vector": "10.2 countdown day word and segment boxes",
+    "reason": "countdown component template; segment digits checked"
+   },
+   {
+    "vector": "10.4 phone regrouping and E.164 emission, quantity/amount commit shaping",
+    "reason": "field logic around bzFold; digit folding checked"
+   },
+   {
+    "vector": "10.4 amount fraction and sign validation, search free text, ASCII-only attributes",
+    "reason": "field and attribute validation, never snippet behaviour"
+   },
+   {
+    "vector": "10.5 range compression, year-omission decision, relative gloss",
+    "reason": "surface logic around bzDate; single-date rendering checked"
+   },
+   {
+    "vector": "10.5 naive datetime and impossible date rejection",
+    "reason": "component input validation; bzCivil assumes a valid instant"
+   },
+   {
+    "vector": "10.5 (Asia/Dhaka) deadline suffix",
+    "reason": "surface-owned suffix around the rendered date-time"
+   }
+  ]
+ },
+ "invariants": {
+  "run": 141,
+  "passed": 141,
+  "failed": 0,
+  "failures": []
+ },
+ "deviations": [
+  "components/skeleton-card.js: no bz-num block found; owning spec decides whether it renders a number and must carry the pattern",
+  "showcase: no bz-num/bz-date carrier found; spec 8 requires the amount explorer to carry the same copied snippet, never a second formatter"
+ ]
+}

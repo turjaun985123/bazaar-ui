@@ -1,0 +1,4768 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-sticky-buy-bar",
+  "slug": "sticky-buy-bar",
+  "name": {
+    "en": "Sticky Buy Bar",
+    "bn": "স্টিকি কেনার বার"
+  },
+  "group": "product",
+  "order": 120,
+  "specFamily": "checkout-section-sticky-bars",
+  "familyRole": "companion",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "sticky-buy-bar.js",
+  "spec": "docs/redesign/design/component-checkout-section-sticky-bars.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Product price with basis and the 56px buy commit at the bottom edge.",
+      "bn": "দামের ভিত্তিসহ পণ্যের দাম ও কেনার অ্যাকশন।"
+    },
+    "body": {
+      "en": "Exact, from and range price bases with delivery calculated at checkout; no reference, percent or savings claim in the bar. One-sticky-bar claim priority place-order over buy over compare over bottom nav, safe-area geometry, blocked actions attemptable with a visible reason, absent data labelled unavailable and never invented.",
+      "bn": "সৎ দামের ভিত্তি ও একটি মাত্র স্টিকি বারের নিয়মসহ কেনার বার।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "sticky buy bar",
+      "buy now",
+      "add to cart",
+      "price basis"
+    ],
+    "bn": [
+      "কেনার বার",
+      "দাম"
+    ],
+    "banglish": [
+      "kenar bar",
+      "dam"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "contained",
+        "rationale": null
+      },
+      "enumValues": [
+        "contained",
+        "fixed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Fixed claims the bottom edge in the one-sticky-bar registry; contained is in-flow and never claims; invalid renders contained.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "fixed",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "suppressed",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Shell-set claim loss; hidden, inert, out of tab order and accessibility tree. Registry loss has the same presentation without reflecting this attribute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "keyboard-open",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Shell-set virtual-keyboard state; fixed mode hides instantly, contained ignores it.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host confirmation in flight; label, price and bar box preserved, both actions locked, duplicate activation emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "pending-action",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "primary",
+        "rationale": null
+      },
+      "enumValues": [
+        "primary",
+        "add"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Which action carries the spinner and aria-busy while pending; still-working suffix only after 3s.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "primary",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "added",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host-confirmed add-to-cart echo: check icon and Added name for 1600ms, add action only, focus unmoved.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "subscribed",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host-confirmed restock subscription; notify action becomes Notification set and emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Skeleton geometry at 72px, aria-busy, no price, no verb, no tab stop.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Whole bar disabled with a visible reason; actions stay focusable with aria-disabled and activation emits bz-buy-invalid.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible disabled reason words in the qualifier line and accessible names; absent uses the generic catalog reason.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Not available in your area",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "buy-failed",
+        "add-failed",
+        "notify-failed",
+        "invalid-data"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "In-bar error code; words resolve from templates or error-label. invalid-data renders product unavailable with no figures.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "add-failed",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host error sentence replacing the catalog template for the error code.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Adding failed. Your cart is unchanged; try again.",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "product-id",
+      "type": "id",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Product identity echoed first in every event; missing renders product unavailable and emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "demo-p01",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "product-name",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Product name for accessible names, never truncated there; absent uses no-name templates, never a placeholder.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Cotton T-shirt",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Selected variant identity; absent means no variant selected and is never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "demo-v01",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Selected variant words for the buy accessible name, for example a size and colour.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Size M, Green",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "seller-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Seller identity echoed in events for host correlation; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "demo-s01",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant-kind-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Variant kind words for basis templates, for example size or colour; absent uses no-kind templates.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "size",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "price-basis",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "exact",
+        "from",
+        "range",
+        "unavailable"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Price basis claim; absent or unsubstantiated renders price unavailable, never an exact figure.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "exact",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "price-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact-basis price, integer poisha; zero or absent degrades exact basis to unavailable.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "124900",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "price-min-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "From/range low end, integer poisha; must be positive and below the high end.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "85000",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "price-max-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "From/range high end, integer poisha; min at or above max degrades to unavailable, never exact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "189900",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "in-stock",
+        "out-of-stock",
+        "not-made"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Stock claim; out-of-stock replaces buy and add with notify, not-made routes to choose options, absent asserts nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "in-stock",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host stock fact line for out-of-stock or not-made; no restock date is invented without it.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Out of stock",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-add-to-cart",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Renders the 56 by 56 secondary add-to-cart icon action beside the primary.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted buy destination; ready buy renders a real anchor, rejected href degrades to a button and is never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "/checkout/demo-p01",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Region accessible name host copy; absent uses the catalog Buy actions.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Buy actions",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; bn without host strings renders labelled English fallback, BN_REVIEWED=false.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system for money; lakh grouping in both, Latin default for prices.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence via the light-dark alias block per R-02.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; reduce removes press scale and spinner motion, end states identical.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "system",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-region-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buy actions",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string regionLabel; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "regionLabel",
+      "legacyName": null
+    },
+    {
+      "name": "label-buy-now",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buy now",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string buyNow; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "buyNow",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-options",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Choose options",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string chooseOptions; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "chooseOptions",
+      "legacyName": null
+    },
+    {
+      "name": "label-notify-me",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notify me",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string notifyMe; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "notifyMe",
+      "legacyName": null
+    },
+    {
+      "name": "label-notify-subscribed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notification set",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string notifySubscribed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "notifySubscribed",
+      "legacyName": null
+    },
+    {
+      "name": "label-added",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Added",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string added; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "added",
+      "legacyName": null
+    },
+    {
+      "name": "label-still-working",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Still working",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string stillWorking; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "stillWorking",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-exact",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{amount}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceExact; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceExact",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-from",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "From {amount}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceFrom; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceFrom",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-range",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{low}–{high}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceRange; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceRange",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Price unavailable",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceUnavailable; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-words",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{amount} taka",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceWords; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceWords",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-words-poisha",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{taka} taka {poisha} poisha",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceWordsPoisha; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceWordsPoisha",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-from-words",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "from {amount}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceFromWords; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceFromWords",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-range-words",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{low} to {high}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string priceRangeWords; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "priceRangeWords",
+      "legacyName": null
+    },
+    {
+      "name": "label-delivery-later",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Delivery calculated at checkout",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string deliveryLater; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "deliveryLater",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-variant",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Choose {kind} to see the exact price",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string chooseVariant; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "chooseVariant",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-variant-no-kind",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Choose options to see the exact price",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string chooseVariantNoKind; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "chooseVariantNoKind",
+      "legacyName": null
+    },
+    {
+      "name": "label-depends-variant",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Price depends on {kind}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string dependsVariant; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "dependsVariant",
+      "legacyName": null
+    },
+    {
+      "name": "label-depends-no-kind",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Price depends on the option you choose",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string dependsNoKind; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "dependsNoKind",
+      "legacyName": null
+    },
+    {
+      "name": "label-out-of-stock",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Out of stock",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string outOfStock; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "outOfStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-not-made",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "This combination is not available",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string notMade; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "notMade",
+      "legacyName": null
+    },
+    {
+      "name": "label-product-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Product unavailable",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string productUnavailable; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "productUnavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-disabled-generic",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "This action is unavailable right now.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string disabledGeneric; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "disabledGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-add-to-cart-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Add {name} to cart",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string addToCartName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "addToCartName",
+      "legacyName": null
+    },
+    {
+      "name": "label-add-to-cart-no-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Add to cart",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string addToCartNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "addToCartNoName",
+      "legacyName": null
+    },
+    {
+      "name": "label-added-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{name} added to cart",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string addedName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "addedName",
+      "legacyName": null
+    },
+    {
+      "name": "label-added-no-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Added to cart",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string addedNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "addedNoName",
+      "legacyName": null
+    },
+    {
+      "name": "label-buy-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {name}, {amount}, {delivery}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string buyName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "buyName",
+      "legacyName": null
+    },
+    {
+      "name": "label-buy-name-variant",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {name}, {variant}, {amount}, {delivery}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string buyNameVariant; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "buyNameVariant",
+      "legacyName": null
+    },
+    {
+      "name": "label-buy-name-no-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {amount}, {delivery}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string buyNameNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "buyNameNoName",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label} for {name}, {price}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string chooseName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "chooseName",
+      "legacyName": null
+    },
+    {
+      "name": "label-choose-name-no-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {price}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string chooseNameNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "chooseNameNoName",
+      "legacyName": null
+    },
+    {
+      "name": "label-notify-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label} when {name} is back in stock",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string notifyName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "notifyName",
+      "legacyName": null
+    },
+    {
+      "name": "label-notify-name-no-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label} when this is back in stock",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string notifyNameNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "notifyNameNoName",
+      "legacyName": null
+    },
+    {
+      "name": "label-subscribed-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notification set for {name}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string subscribedName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "subscribedName",
+      "legacyName": null
+    },
+    {
+      "name": "label-subscribed-no-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notification set",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string subscribedNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "subscribedNoName",
+      "legacyName": null
+    },
+    {
+      "name": "label-disabled-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{action}. {reason}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string disabledName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "disabledName",
+      "legacyName": null
+    },
+    {
+      "name": "label-loading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buy actions loading",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string loading; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "loading",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-buy-failed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buying failed. Nothing was charged; try again.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string errorBuyFailed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "errorBuyFailed",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-add-failed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Adding to cart failed. Your cart is unchanged; try again.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string errorAddFailed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "errorAddFailed",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-notify-failed",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Setting the notification failed. No notification was set; try again.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string errorNotifyFailed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "errorNotifyFailed",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-invalid-data",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "This product information could not be shown.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string errorInvalidData; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "errorInvalidData",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "mode",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "mode",
+      "enumValues": [
+        "contained",
+        "fixed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "contained",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Fixed claims the bottom edge in the one-sticky-bar registry; contained is in-flow and never claims; invalid renders contained.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "suppressed",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "suppressed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Shell-set claim loss; hidden, inert, out of tab order and accessibility tree. Registry loss has the same presentation without reflecting this attribute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "keyboardOpen",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "keyboard-open",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Shell-set virtual-keyboard state; fixed mode hides instantly, contained ignores it.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host confirmation in flight; label, price and bar box preserved, both actions locked, duplicate activation emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "pendingAction",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "pending-action",
+      "enumValues": [
+        "primary",
+        "add"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "primary",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Which action carries the spinner and aria-busy while pending; still-working suffix only after 3s.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "added",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "added",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-confirmed add-to-cart echo: check icon and Added name for 1600ms, add action only, focus unmoved.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "subscribed",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "subscribed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-confirmed restock subscription; notify action becomes Notification set and emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Skeleton geometry at 72px, aria-busy, no price, no verb, no tab stop.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole bar disabled with a visible reason; actions stay focusable with aria-disabled and activation emits bz-buy-invalid.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible disabled reason words in the qualifier line and accessible names; absent uses the generic catalog reason.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": [
+        "buy-failed",
+        "add-failed",
+        "notify-failed",
+        "invalid-data"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "In-bar error code; words resolve from templates or error-label. invalid-data renders product unavailable with no figures.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host error sentence replacing the catalog template for the error code.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "productId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "product-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Product identity echoed first in every event; missing renders product unavailable and emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "productName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "product-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Product name for accessible names, never truncated there; absent uses no-name templates, never a placeholder.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Selected variant identity; absent means no variant selected and is never invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Selected variant words for the buy accessible name, for example a size and colour.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "sellerId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "seller-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Seller identity echoed in events for host correlation; never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variantKindLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant-kind-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Variant kind words for basis templates, for example size or colour; absent uses no-kind templates.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "priceBasis",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "price-basis",
+      "enumValues": [
+        "exact",
+        "from",
+        "range",
+        "unavailable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Price basis claim; absent or unsubstantiated renders price unavailable, never an exact figure.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "pricePoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "price-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact-basis price, integer poisha; zero or absent degrades exact basis to unavailable.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "priceMinPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "price-min-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "From/range low end, integer poisha; must be positive and below the high end.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "priceMaxPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "price-max-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "From/range high end, integer poisha; min at or above max degrades to unavailable, never exact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockState",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "stock-state",
+      "enumValues": [
+        "in-stock",
+        "out-of-stock",
+        "not-made"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stock claim; out-of-stock replaces buy and add with notify, not-made routes to choose options, absent asserts nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "stockLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "stock-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host stock fact line for out-of-stock or not-made; no restock date is invented without it.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "showAddToCart",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "show-add-to-cart",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Renders the 56 by 56 secondary add-to-cart icon action beside the primary.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Allowlisted buy destination; ready buy renders a real anchor, rejected href degrades to a button and is never rendered.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Region accessible name host copy; absent uses the catalog Buy actions.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; bn without host strings renders labelled English fallback, BN_REVIEWED=false.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system for money; lakh grouping in both, Latin default for prices.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence via the light-dark alias block per R-02.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; reduce removes press scale and spinner motion, end states identical.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host string catalog, flat or per-locale; label-* attributes win, placeholder sets must match the built-in template.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "labelRegionLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-region-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buy actions",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string regionLabel; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBuyNow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-buy-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buy now",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string buyNow; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseOptions",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-options",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Choose options",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string chooseOptions; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotifyMe",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-notify-me",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notify me",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string notifyMe; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotifySubscribed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-notify-subscribed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notification set",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string notifySubscribed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAdded",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-added",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Added",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string added; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStillWorking",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-still-working",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Still working",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string stillWorking; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceExact",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-exact",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{amount}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceExact; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceFrom",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-from",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "From {amount}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceFrom; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceRange",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-range",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{low}–{high}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceRange; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Price unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceUnavailable; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceWords",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-words",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{amount} taka",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceWords; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceWordsPoisha",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-words-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{taka} taka {poisha} poisha",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceWordsPoisha; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceFromWords",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-from-words",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "from {amount}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceFromWords; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceRangeWords",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-range-words",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{low} to {high}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string priceRangeWords; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDeliveryLater",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-delivery-later",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Delivery calculated at checkout",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string deliveryLater; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseVariant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-variant",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Choose {kind} to see the exact price",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string chooseVariant; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseVariantNoKind",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-variant-no-kind",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Choose options to see the exact price",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string chooseVariantNoKind; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDependsVariant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-depends-variant",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Price depends on {kind}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string dependsVariant; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDependsNoKind",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-depends-no-kind",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Price depends on the option you choose",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string dependsNoKind; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOutOfStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-out-of-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Out of stock",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string outOfStock; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotMade",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-not-made",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "This combination is not available",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string notMade; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelProductUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-product-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Product unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string productUnavailable; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDisabledGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-disabled-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "This action is unavailable right now.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string disabledGeneric; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAddToCartName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-add-to-cart-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Add {name} to cart",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string addToCartName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAddToCartNoName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-add-to-cart-no-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Add to cart",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string addToCartNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAddedName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-added-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{name} added to cart",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string addedName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAddedNoName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-added-no-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Added to cart",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string addedNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBuyName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-buy-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {name}, {amount}, {delivery}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string buyName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBuyNameVariant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-buy-name-variant",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {name}, {variant}, {amount}, {delivery}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string buyNameVariant; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBuyNameNoName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-buy-name-no-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {amount}, {delivery}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string buyNameNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label} for {name}, {price}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string chooseName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelChooseNameNoName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-choose-name-no-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label}, {price}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string chooseNameNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotifyName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-notify-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label} when {name} is back in stock",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string notifyName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelNotifyNameNoName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-notify-name-no-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{label} when this is back in stock",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string notifyNameNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSubscribedName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-subscribed-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notification set for {name}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string subscribedName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSubscribedNoName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-subscribed-no-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Notification set",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string subscribedNoName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDisabledName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-disabled-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{action}. {reason}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string disabledName; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelLoading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buy actions loading",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string loading; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorBuyFailed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-buy-failed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Buying failed. Nothing was charged; try again.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string errorBuyFailed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorAddFailed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-add-failed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Adding to cart failed. Your cart is unchanged; try again.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string errorAddFailed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorNotifyFailed",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-notify-failed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Setting the notification failed. No notification was set; try again.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string errorNotifyFailed; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorInvalidData",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-invalid-data",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "This product information could not be shown.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string errorInvalidData; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focusPrimary",
+      "signature": "focusPrimary()",
+      "returns": "Element|null",
+      "sensitivity": "public",
+      "description": {
+        "en": "Focuses the primary action when the bar is visible; used by the claim registry on focus transfer.",
+        "bn": "প্রধান অ্যাকশনে ফোকাস দেয়।"
+      }
+    },
+    {
+      "name": "focus",
+      "signature": "focus()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Delegates to focusPrimary.",
+        "bn": "প্রধান অ্যাকশনে ফোকাস দেয়।"
+      }
+    }
+  ],
+  "slots": [],
+  "events": [
+    {
+      "name": "bz-checkout-continue",
+      "description": {
+        "en": "Ready buy activation, source buy-now, exact poisha the buyer saw plus currency; cancelable as the href-navigation veto, host confirms by routing or pending.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": true,
+      "vetoMeaning": "Preventing stops href navigation; without href nothing local moves.",
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "buy-now"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        },
+        {
+          "key": "pricePoisha",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key pricePoisha.",
+            "bn": "pricePoisha বিবরণ কী।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key currency.",
+            "bn": "currency বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-cart-add",
+      "description": {
+        "en": "Add-to-cart intent, quantity 1, exact poisha plus currency; never while pending, loading, blocked, disabled or out of stock.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key quantity.",
+            "bn": "quantity বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "sticky-buy-bar"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        },
+        {
+          "key": "pricePoisha",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key pricePoisha.",
+            "bn": "pricePoisha বিবরণ কী।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key currency.",
+            "bn": "currency বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-restock-subscribe",
+      "description": {
+        "en": "Notify-me activation in the out-of-stock replacement action; host confirms via subscribed.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "sticky-buy-bar"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-buy-invalid",
+      "description": {
+        "en": "Blocked activation attempt: variant required, price unavailable, not-made combination, disabled, or product unavailable with identity present; host answers with picker, section message or focus, never a toast-only error.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "productId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key productId.",
+            "bn": "productId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "variantId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variantId.",
+            "bn": "variantId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "sellerId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key sellerId.",
+            "bn": "sellerId বিবরণ কী।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "variant-required",
+            "price-unavailable",
+            "not-made",
+            "disabled",
+            "product-unavailable"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key reason.",
+            "bn": "reason বিবরণ কী।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "sticky-buy-bar"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key source.",
+            "bn": "source বিবরণ কী।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "regionLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Template for regionLabel: Buy actions",
+        "bn": "regionLabel টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "buyNow",
+      "placeholders": [],
+      "description": {
+        "en": "Template for buyNow: Buy now",
+        "bn": "buyNow টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseOptions",
+      "placeholders": [],
+      "description": {
+        "en": "Template for chooseOptions: Choose options",
+        "bn": "chooseOptions টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notifyMe",
+      "placeholders": [],
+      "description": {
+        "en": "Template for notifyMe: Notify me",
+        "bn": "notifyMe টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notifySubscribed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for notifySubscribed: Notification set",
+        "bn": "notifySubscribed টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "added",
+      "placeholders": [],
+      "description": {
+        "en": "Template for added: Added",
+        "bn": "added টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stillWorking",
+      "placeholders": [],
+      "description": {
+        "en": "Template for stillWorking: Still working",
+        "bn": "stillWorking টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceExact",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template for priceExact: {amount}",
+        "bn": "priceExact টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceFrom",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template for priceFrom: From {amount}",
+        "bn": "priceFrom টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceRange",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Template for priceRange: {low}–{high}",
+        "bn": "priceRange টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for priceUnavailable: Price unavailable",
+        "bn": "priceUnavailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceWords",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template for priceWords: {amount} taka",
+        "bn": "priceWords টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceWordsPoisha",
+      "placeholders": [
+        "taka",
+        "poisha"
+      ],
+      "description": {
+        "en": "Template for priceWordsPoisha: {taka} taka {poisha} poisha",
+        "bn": "priceWordsPoisha টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceFromWords",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Template for priceFromWords: from {amount}",
+        "bn": "priceFromWords টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "priceRangeWords",
+      "placeholders": [
+        "low",
+        "high"
+      ],
+      "description": {
+        "en": "Template for priceRangeWords: {low} to {high}",
+        "bn": "priceRangeWords টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryLater",
+      "placeholders": [],
+      "description": {
+        "en": "Template for deliveryLater: Delivery calculated at checkout",
+        "bn": "deliveryLater টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseVariant",
+      "placeholders": [
+        "kind"
+      ],
+      "description": {
+        "en": "Template for chooseVariant: Choose {kind} to see the exact price",
+        "bn": "chooseVariant টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseVariantNoKind",
+      "placeholders": [],
+      "description": {
+        "en": "Template for chooseVariantNoKind: Choose options to see the exact price",
+        "bn": "chooseVariantNoKind টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dependsVariant",
+      "placeholders": [
+        "kind"
+      ],
+      "description": {
+        "en": "Template for dependsVariant: Price depends on {kind}",
+        "bn": "dependsVariant টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dependsNoKind",
+      "placeholders": [],
+      "description": {
+        "en": "Template for dependsNoKind: Price depends on the option you choose",
+        "bn": "dependsNoKind টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "outOfStock",
+      "placeholders": [],
+      "description": {
+        "en": "Template for outOfStock: Out of stock",
+        "bn": "outOfStock টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notMade",
+      "placeholders": [],
+      "description": {
+        "en": "Template for notMade: This combination is not available",
+        "bn": "notMade টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "productUnavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Template for productUnavailable: Product unavailable",
+        "bn": "productUnavailable টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "disabledGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Template for disabledGeneric: This action is unavailable right now.",
+        "bn": "disabledGeneric টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "addToCartName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for addToCartName: Add {name} to cart",
+        "bn": "addToCartName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "addToCartNoName",
+      "placeholders": [],
+      "description": {
+        "en": "Template for addToCartNoName: Add to cart",
+        "bn": "addToCartNoName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "addedName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for addedName: {name} added to cart",
+        "bn": "addedName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "addedNoName",
+      "placeholders": [],
+      "description": {
+        "en": "Template for addedNoName: Added to cart",
+        "bn": "addedNoName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "buyName",
+      "placeholders": [
+        "label",
+        "name",
+        "amount",
+        "delivery"
+      ],
+      "description": {
+        "en": "Template for buyName: {label}, {name}, {amount}, {delivery}",
+        "bn": "buyName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "buyNameVariant",
+      "placeholders": [
+        "label",
+        "name",
+        "variant",
+        "amount",
+        "delivery"
+      ],
+      "description": {
+        "en": "Template for buyNameVariant: {label}, {name}, {variant}, {amount}, {delivery}",
+        "bn": "buyNameVariant টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "buyNameNoName",
+      "placeholders": [
+        "label",
+        "amount",
+        "delivery"
+      ],
+      "description": {
+        "en": "Template for buyNameNoName: {label}, {amount}, {delivery}",
+        "bn": "buyNameNoName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseName",
+      "placeholders": [
+        "label",
+        "name",
+        "price"
+      ],
+      "description": {
+        "en": "Template for chooseName: {label} for {name}, {price}",
+        "bn": "chooseName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chooseNameNoName",
+      "placeholders": [
+        "label",
+        "price"
+      ],
+      "description": {
+        "en": "Template for chooseNameNoName: {label}, {price}",
+        "bn": "chooseNameNoName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notifyName",
+      "placeholders": [
+        "label",
+        "name"
+      ],
+      "description": {
+        "en": "Template for notifyName: {label} when {name} is back in stock",
+        "bn": "notifyName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notifyNameNoName",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Template for notifyNameNoName: {label} when this is back in stock",
+        "bn": "notifyNameNoName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "subscribedName",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Template for subscribedName: Notification set for {name}",
+        "bn": "subscribedName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "subscribedNoName",
+      "placeholders": [],
+      "description": {
+        "en": "Template for subscribedNoName: Notification set",
+        "bn": "subscribedNoName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "disabledName",
+      "placeholders": [
+        "action",
+        "reason"
+      ],
+      "description": {
+        "en": "Template for disabledName: {action}. {reason}",
+        "bn": "disabledName টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Template for loading: Buy actions loading",
+        "bn": "loading টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorBuyFailed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errorBuyFailed: Buying failed. Nothing was charged; try again.",
+        "bn": "errorBuyFailed টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorAddFailed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errorAddFailed: Adding to cart failed. Your cart is unchanged; try again.",
+        "bn": "errorAddFailed টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorNotifyFailed",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errorNotifyFailed: Setting the notification failed. No notification was set; try again.",
+        "bn": "errorNotifyFailed টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorInvalidData",
+      "placeholders": [],
+      "description": {
+        "en": "Template for errorInvalidData: This product information could not be shown.",
+        "bn": "errorInvalidData টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "buy-failed",
+      "consequence": {
+        "en": "Nothing was charged; try again.",
+        "bn": "ত্রুটির পরিণতি ও পরের পদক্ষেপ বারেই বলা হয়।"
+      }
+    },
+    {
+      "code": "add-failed",
+      "consequence": {
+        "en": "Cart unchanged; try again.",
+        "bn": "ত্রুটির পরিণতি ও পরের পদক্ষেপ বারেই বলা হয়।"
+      }
+    },
+    {
+      "code": "notify-failed",
+      "consequence": {
+        "en": "No notification was set; try again.",
+        "bn": "ত্রুটির পরিণতি ও পরের পদক্ষেপ বারেই বলা হয়।"
+      }
+    },
+    {
+      "code": "invalid-data",
+      "consequence": {
+        "en": "Product information could not be shown.",
+        "bn": "ত্রুটির পরিণতি ও পরের পদক্ষেপ বারেই বলা হয়।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-control-h-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-font",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-gutter",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-shadow-sticky-top",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-surface-raised",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-z-sticky",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "cart",
+      "usage": {
+        "en": "Add-to-cart icon action, flips in RTL",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "bell",
+      "usage": {
+        "en": "Notify-me action beside its label",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Added echo and subscribed state",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "In-bar error qualifier",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Pending spinner, static under reduced motion",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Unknown-key fallback, never passed deliberately",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "exact",
+      "label": {
+        "en": "Exact price, buy ready",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "sticky-buy-bar-exact",
+      "presetId": "exact"
+    },
+    {
+      "id": "from",
+      "label": {
+        "en": "From price, choose options",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "sticky-buy-bar-from",
+      "presetId": "from"
+    },
+    {
+      "id": "range",
+      "label": {
+        "en": "Range price, choose options",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "sticky-buy-bar-range",
+      "presetId": "range"
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out of stock, notify replaces buy and add",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "sticky-buy-bar-out-of-stock",
+      "presetId": "out-of-stock"
+    },
+    {
+      "id": "price-unavailable",
+      "label": {
+        "en": "Price unavailable, blocked with reason",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "error",
+      "scenarioId": "sticky-buy-bar-price-unavailable",
+      "presetId": "price-unavailable"
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Pending, label and price preserved",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "sticky-buy-bar-pending",
+      "presetId": "pending"
+    },
+    {
+      "id": "suppressed",
+      "label": {
+        "en": "Suppressed by a higher sticky claim",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "sticky-buy-bar-suppressed",
+      "presetId": "suppressed"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "sticky-buy-bar-loading",
+      "presetId": "loading"
+    }
+  ],
+  "presets": [
+    {
+      "id": "exact",
+      "label": {
+        "en": "Exact price with add-to-cart",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-exact",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "from",
+      "label": {
+        "en": "From price",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-from",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "range",
+      "label": {
+        "en": "Range price",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-range",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "out-of-stock",
+      "label": {
+        "en": "Out of stock notify",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-out-of-stock",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "price-unavailable",
+      "label": {
+        "en": "Price unavailable",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-price-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Pending buy",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "suppressed",
+      "label": {
+        "en": "Claim suppressed",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-suppressed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "sticky-buy-bar-loading",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "exact",
+    "attributes": [
+      {
+        "name": "mode",
+        "value": "fixed"
+      },
+      {
+        "name": "product-id",
+        "value": "demo-p01"
+      },
+      {
+        "name": "product-name",
+        "value": "Cotton T-shirt"
+      },
+      {
+        "name": "variant-id",
+        "value": "demo-v01"
+      },
+      {
+        "name": "variant-label",
+        "value": "Size M, Green"
+      },
+      {
+        "name": "price-basis",
+        "value": "exact"
+      },
+      {
+        "name": "price-poisha",
+        "value": "124900"
+      },
+      {
+        "name": "stock-state",
+        "value": "in-stock"
+      },
+      {
+        "name": "show-add-to-cart",
+        "value": ""
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-checkout-continue",
+      "target": "pending",
+      "detailKey": "pricePoisha"
+    },
+    {
+      "event": "bz-cart-add",
+      "target": "added",
+      "detailKey": "pricePoisha"
+    },
+    {
+      "event": "bz-restock-subscribe",
+      "target": "subscribed",
+      "detailKey": "productId"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "buy",
+      "presetId": "exact",
+      "action": "activate",
+      "target": "primary",
+      "expectEvent": "bz-checkout-continue",
+      "expectDetailKeys": [
+        "productId",
+        "variantId",
+        "sellerId",
+        "source",
+        "pricePoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "add",
+      "presetId": "exact",
+      "action": "activate",
+      "target": "add",
+      "expectEvent": "bz-cart-add",
+      "expectDetailKeys": [
+        "productId",
+        "variantId",
+        "sellerId",
+        "quantity",
+        "source",
+        "pricePoisha",
+        "currency"
+      ]
+    },
+    {
+      "id": "choose",
+      "presetId": "from",
+      "action": "activate",
+      "target": "primary",
+      "expectEvent": "bz-buy-invalid",
+      "expectDetailKeys": [
+        "productId",
+        "variantId",
+        "sellerId",
+        "reason",
+        "source"
+      ]
+    },
+    {
+      "id": "notify",
+      "presetId": "out-of-stock",
+      "action": "activate",
+      "target": "primary",
+      "expectEvent": "bz-restock-subscribe",
+      "expectDetailKeys": [
+        "productId",
+        "variantId",
+        "sellerId",
+        "source"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "one-sticky-bar",
+      "rule": {
+        "en": "Exactly one full-width claimant owns the bottom edge: place-order over buy over compare over bottom nav.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "sticky-buy-bar-suppressed",
+      "dontScenarioId": "sticky-buy-bar-two-bars",
+      "consequence": {
+        "en": "Two visible sticky bars stack commits and cover content and focus.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "no-default-variant",
+      "rule": {
+        "en": "From and range bases say Choose options; a Buy now label over an unselected variant is banned.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "sticky-buy-bar-from",
+      "dontScenarioId": "sticky-buy-bar-invented-variant",
+      "consequence": {
+        "en": "The tap would commit to a product that does not exist yet.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "id": "no-percent-in-bar",
+      "rule": {
+        "en": "No reference price, percent or savings claim renders in the bar; percent gating belongs to the price tag, lowest-30d only.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "doScenarioId": "sticky-buy-bar-exact",
+      "dontScenarioId": "sticky-buy-bar-percent",
+      "consequence": {
+        "en": "A struck figure beside the commit is pressure, not information.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Exact price renders only from a positive integer price-poisha under exact basis.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "price-basis",
+        "price-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "From and range render only with positive min below max; equal or inverted ends degrade to unavailable, never exact.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "price-basis",
+        "price-min-poisha",
+        "price-max-poisha"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No reference, percent, savings, delivery promise, stock count or sold count renders in the bar.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "price-basis"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Out-of-stock notify states the host stock fact; no restock date is invented.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "stock-state",
+        "stock-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Blocked and disabled actions carry a visible reason and stay attemptable; native disabled never renders.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "disabled",
+        "disabled-reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Missing product identity renders product unavailable with no figures and emits nothing.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "product-id"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Region landmark labelled Buy actions or host label; stack is non-focusable text, tab order add then primary.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Real button or anchor actions; suppressed and keyboard-open fixed bars are inert and absent from tab order; claim focus transfer lands on the winner primary or page heading.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Buy name states label, product, variant, amount in taka words and delivery basis; blocked names append the reason; taka glyph and icons are aria-hidden.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Double ring 2px inner plus 3px outer; forced colours Highlight outline; focused action never obscured by the bar itself.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Primary at least 56px block size, add-to-cart 56 by 56, bar min-block-size 72px plus safe-area; below 360px container the bar stacks instead of truncating.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Claim swaps are instant cuts; reduced motion removes press scale and spinner motion; still-working suffix only after 3s of pending.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier s breach per R-01 completeness-first: measured 37209 raw bytes, 769 lines, 11598 gzip (gzip -9 -n) against tier s caps 7000 raw and 2600 gzip; no golfing applied.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Re-ratify per-component cap from measured corpus before validator enforcement.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla strings are unreviewed (BN_REVIEWED=false); bn locale without host strings renders labelled English fallback and no Bangla claim is made.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Supply reviewed host strings catalog or label-* attributes.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Alias block uses light-dark fallbacks per R-02; a host --bz-* token on an ancestor wins over the theme attribute.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Set theme without ancestor colour tokens, or theme by tokens alone.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Claim arbitration covers claimants registered in bz.sticky-claim.v1; bottom nav and compare tray do not register yet, so the shell must still set suppressed on them, and clearance tokens --bz-sticky-bar-h and scroll padding stay shell-owned.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Shell sets suppressed on non-registering claimants and publishes clearance from the 72px plus safe-area contract.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "bz-checkout-continue is cancelable as the href-navigation veto, departing from the event manifest money-intent list; without href the veto moves nothing local.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Scenario and preset IDs in this entry are coined for this seat pending showcase scenario modules; runtime is static-only and unverified in a browser.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Showcase seat wires the coined scenarios and browser-check asserts controls, claim swap and focus transfer.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    }
+  ],
+  "related": [
+    "bz-product-card",
+    "bz-price-tag",
+    "bz-variant-picker",
+    "bz-mobile-bottom-nav",
+    "bz-cart-drawer"
+  ],
+  "preview": {
+    "schematic": "sticky-buy-bar",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 390,
+      "fullBleed": true,
+      "sticky": true
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {},
+    "events": {
+      "bz-buy-now": "bz-checkout-continue",
+      "bz-add-to-cart": "bz-cart-add",
+      "bz-buy-blocked": "bz-buy-invalid",
+      "bz-buy-notify": "bz-restock-subscribe"
+    },
+    "category": null
+  },
+  "parts": [
+    {
+      "name": "bar",
+      "description": {
+        "en": "Sticky bar region wrapping price stack and actions",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "stack",
+      "description": {
+        "en": "Price and qualifier stack",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "price",
+      "description": {
+        "en": "Price line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "qualifier",
+      "description": {
+        "en": "Price qualifier line below the price",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "add",
+      "description": {
+        "en": "Add-to-cart button",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "primary",
+      "description": {
+        "en": "Primary buy action element created for the current mode",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ]
+}

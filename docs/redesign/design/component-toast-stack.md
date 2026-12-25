@@ -857,7 +857,7 @@ plural surgery outside `Intl.PluralRules` selection.
 | `kindInfo` | "Information" | "তথ্য" |
 | `kindWarning` | "Warning" | "সতর্কতা" |
 | `kindError` | "Error" | "ত্রুটি" |
-| `announce` | "{kindWord}: {title}. {message}" | "{kindWord}: {title}। {message}" |
+| `announce` | "{kindWord}: {title}. {message}" | "{kindWord}: {title} (U+0964) {message}" |
 | `announceTitleOnly` | "{kindWord}: {title}" | "{kindWord}: {title}" |
 | `undoAvailable` | "Undo available for 10 seconds." | "১০ সেকেন্ডের মধ্যে পূর্বাবস্থায় ফেরানো যাবে।" |
 | `dismiss` | "Dismiss: {title}" | "বন্ধ করুন: {title}" |

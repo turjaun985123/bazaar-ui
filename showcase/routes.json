@@ -1,0 +1,6688 @@
+{
+  "schemaVersion": 1,
+  "description": "BazaarUI showcase route manifest (applier seat 44). Ten templates; concrete routes expand shipped components only. Proposed components have no route. Canonical detail route carries the slug; tag forms are aliases resolved by history replacement (showcase/toggles.js resolveRouteAlias). Bangla titles/headings are draft and unreviewed: while bnReview is unreviewed the shell renders the English text, marked, and makes no Bangla-support claim. Counts below are a snapshot; consumers compute counts from the routes array, never from typed literals in copy.",
+  "specTimeConcreteRoutes": 51,
+  "countsNote": "51 was the spec-time expansion (32 shipped detail routes, 6 patterns). Phase 3 audit scope ratification builds 10 more components (42 shipped) and withholds the compare pattern (5 publishable patterns), so the applied expansion is 61 concrete routes including the privacy page. See deviations in the seat report.",
+  "counts": {
+    "templates": 10,
+    "concreteRoutes": 61,
+    "componentDetailRoutes": 42,
+    "foundationsPages": 8,
+    "patternPages": 5,
+    "proposedComponents": 29,
+    "withheldPatterns": 1
+  },
+  "templates": [
+    {
+      "routeId": "home",
+      "pattern": "#/",
+      "kind": "authored",
+      "source": "shell table"
+    },
+    {
+      "routeId": "components-index",
+      "pattern": "#/components",
+      "kind": "authored",
+      "source": "shell table"
+    },
+    {
+      "routeId": "component-detail",
+      "pattern": "#/components/<slug>",
+      "kind": "generated",
+      "source": "component manifest, shipped only"
+    },
+    {
+      "routeId": "foundations-index",
+      "pattern": "#/foundations",
+      "kind": "authored",
+      "source": "shell table"
+    },
+    {
+      "routeId": "foundations-page",
+      "pattern": "#/foundations/<fslug>",
+      "kind": "generated",
+      "source": "foundations manifest, 8 entries"
+    },
+    {
+      "routeId": "patterns-index",
+      "pattern": "#/patterns",
+      "kind": "authored",
+      "source": "shell table"
+    },
+    {
+      "routeId": "pattern-page",
+      "pattern": "#/patterns/<pslug>",
+      "kind": "generated",
+      "source": "pattern manifest, publishable entries only"
+    },
+    {
+      "routeId": "search",
+      "pattern": "#/search",
+      "kind": "authored",
+      "source": "shell table"
+    },
+    {
+      "routeId": "privacy",
+      "pattern": "#/privacy",
+      "kind": "authored",
+      "source": "shell table"
+    },
+    {
+      "routeId": "unknown",
+      "pattern": "catch-all",
+      "kind": "authored",
+      "source": "shell table",
+      "title": {
+        "en": "Page not found - BazaarUI",
+        "bn": "পৃষ্ঠা পাওয়া যায়নি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Page not found",
+        "bn": "পৃষ্ঠা পাওয়া যায়নি",
+        "bnReview": "unreviewed"
+      },
+      "module": "shell",
+      "navSection": "none",
+      "screenshot": "sampled",
+      "note": "Bad hash stays in the address bar; no redirect home; global query keys still apply."
+    }
+  ],
+  "globalQueryKeys": [
+    {
+      "key": "theme",
+      "values": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "default": "persisted, else system",
+      "write": "replace"
+    },
+    {
+      "key": "lang",
+      "values": [
+        "en",
+        "bn"
+      ],
+      "default": "persisted, else en",
+      "write": "replace"
+    },
+    {
+      "key": "numerals",
+      "values": [
+        "latn",
+        "beng"
+      ],
+      "default": "persisted, else per-surface Default (key absent)",
+      "write": "replace"
+    },
+    {
+      "key": "dir",
+      "values": [
+        "ltr",
+        "rtl"
+      ],
+      "default": "persisted, else ltr; rtl is a labelled test mode",
+      "write": "replace"
+    },
+    {
+      "key": "motion",
+      "values": [
+        "system",
+        "reduce"
+      ],
+      "default": "persisted, else system; no full option",
+      "write": "replace"
+    }
+  ],
+  "queryRegistry": {
+    "closed": true,
+    "precedence": "URL > persisted > OS (theme/motion only) > default; a URL parameter never persists by itself",
+    "unknownKeys": "stripped by history replacement on load, never echoed unescaped",
+    "duplicateKeys": "first occurrence wins; later duplicates stripped",
+    "malformedQuery": "dropped whole; route renders with defaults; nothing throws",
+    "refusedKeys": [
+      "density",
+      "variant",
+      "state",
+      "family",
+      "surface",
+      "grey",
+      "test",
+      "page"
+    ],
+    "stageSlugs": {
+      "compact": 320,
+      "phone": 390,
+      "tablet": 768,
+      "desktop": 1024,
+      "full": null
+    },
+    "iconsNsValues": [
+      "core-nav",
+      "core-actions",
+      "status",
+      "media",
+      "category",
+      "payment",
+      "trust",
+      "empty",
+      "product",
+      "promo"
+    ],
+    "freeTextMaxChars": 80,
+    "hashMaxChars": 2048
+  },
+  "groups": [
+    {
+      "key": "navigation",
+      "order": 1,
+      "label": {
+        "en": "Navigation and layout",
+        "bn": "নেভিগেশন ও লেআউট",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "discovery",
+      "order": 2,
+      "label": {
+        "en": "Discovery and listing",
+        "bn": "খোঁজ ও তালিকা",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "product",
+      "order": 3,
+      "label": {
+        "en": "Product detail",
+        "bn": "পণ্যের বিবরণ",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "cart",
+      "order": 4,
+      "label": {
+        "en": "Cart",
+        "bn": "কার্ট",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "checkout",
+      "order": 5,
+      "label": {
+        "en": "Checkout and payment",
+        "bn": "চেকআউট ও পেমেন্ট",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "forms",
+      "order": 6,
+      "label": {
+        "en": "Forms and verification",
+        "bn": "ফর্ম ও যাচাই",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "orders",
+      "order": 7,
+      "label": {
+        "en": "Orders, delivery and returns",
+        "bn": "অর্ডার, ডেলিভারি ও রিটার্ন",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "feedback",
+      "order": 8,
+      "label": {
+        "en": "Feedback and state",
+        "bn": "ফিডব্যাক ও অবস্থা",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "trust",
+      "order": 9,
+      "label": {
+        "en": "Trust and engagement",
+        "bn": "আস্থা ও সম্পৃক্ততা",
+        "bnReview": "unreviewed"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "routeId": "home",
+      "path": "/",
+      "hash": "#/",
+      "slug": null,
+      "module": "showcase/pages/home.js",
+      "page": "home",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "BazaarUI - Single-file Web Components for ecommerce marketplaces",
+        "bn": "BazaarUI - ইকমার্স মার্কেটপ্লেসের জন্য একক-ফাইল ওয়েব কম্পোনেন্ট",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "BazaarUI",
+        "bn": "BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [],
+      "navSection": "home",
+      "navLabel": {
+        "en": "Home",
+        "bn": "হোম",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 0,
+      "queryKeys": [],
+      "searchEntry": null,
+      "screenshot": "extended",
+      "aliases": [
+        "#top"
+      ],
+      "source": {
+        "manifest": "routes.shell",
+        "key": "home"
+      }
+    },
+    {
+      "routeId": "components-index",
+      "path": "/components",
+      "hash": "#/components",
+      "slug": null,
+      "module": "showcase/pages/components.js",
+      "page": "components",
+      "chunks": [
+        "manifest/index.json"
+      ],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Components - BazaarUI",
+        "bn": "কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Components",
+        "bn": "কম্পোনেন্ট",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Components",
+        "bn": "কম্পোনেন্ট",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 0,
+      "queryKeys": [
+        {
+          "key": "q",
+          "values": "free-text-max-80",
+          "write": "replace"
+        },
+        {
+          "key": "group",
+          "values": [
+            "navigation",
+            "discovery",
+            "product",
+            "cart",
+            "checkout",
+            "forms",
+            "orders",
+            "feedback",
+            "trust"
+          ],
+          "write": "push"
+        },
+        {
+          "key": "status",
+          "values": "comma-list:shipped,new,proposed",
+          "write": "push"
+        },
+        {
+          "key": "sort",
+          "values": [
+            "journey",
+            "name",
+            "recent"
+          ],
+          "write": "push"
+        },
+        {
+          "key": "view",
+          "values": [
+            "grid",
+            "list"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": null,
+      "screenshot": "extended",
+      "aliases": [
+        "#components"
+      ],
+      "source": {
+        "manifest": "routes.shell",
+        "key": "components-index"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/market-header",
+      "hash": "#/components/market-header",
+      "slug": "market-header",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/market-header.json"
+      ],
+      "components": [
+        "market-header"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Market Header - Components - BazaarUI",
+        "bn": "Market Header - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Market Header",
+        "bn": "মার্কেট হেডার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Navigation and layout",
+            "bn": "নেভিগেশন ও লেআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=navigation"
+        },
+        {
+          "label": {
+            "en": "Market Header",
+            "bn": "মার্কেট হেডার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Market Header",
+        "bn": "মার্কেট হেডার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 10,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "market-header"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-market-header",
+        "#/components/bz-market-header"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "market-header",
+        "tag": "bz-market-header",
+        "group": "navigation",
+        "status": "shipped",
+        "file": "components/market-header.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/category-menu",
+      "hash": "#/components/category-menu",
+      "slug": "category-menu",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/category-menu.json"
+      ],
+      "components": [
+        "category-menu"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Category Menu - Components - BazaarUI",
+        "bn": "Category Menu - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Category Menu",
+        "bn": "ক্যাটাগরি মেনু",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Navigation and layout",
+            "bn": "নেভিগেশন ও লেআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=navigation"
+        },
+        {
+          "label": {
+            "en": "Category Menu",
+            "bn": "ক্যাটাগরি মেনু",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Category Menu",
+        "bn": "ক্যাটাগরি মেনু",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 20,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "category-menu"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-category-menu",
+        "#/components/bz-category-menu"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "category-menu",
+        "tag": "bz-category-menu",
+        "group": "navigation",
+        "status": "shipped",
+        "file": "components/category-menu.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/category-rail",
+      "hash": "#/components/category-rail",
+      "slug": "category-rail",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/category-rail.json"
+      ],
+      "components": [
+        "category-rail"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Category Rail - Components - BazaarUI",
+        "bn": "Category Rail - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Category Rail",
+        "bn": "ক্যাটাগরি রেল",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Navigation and layout",
+            "bn": "নেভিগেশন ও লেআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=navigation"
+        },
+        {
+          "label": {
+            "en": "Category Rail",
+            "bn": "ক্যাটাগরি রেল",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Category Rail",
+        "bn": "ক্যাটাগরি রেল",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 30,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "category-rail"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-category-rail",
+        "#/components/bz-category-rail"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "category-rail",
+        "tag": "bz-category-rail",
+        "group": "navigation",
+        "status": "shipped",
+        "file": "components/category-rail.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/breadcrumb-trail",
+      "hash": "#/components/breadcrumb-trail",
+      "slug": "breadcrumb-trail",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/breadcrumb-trail.json"
+      ],
+      "components": [
+        "breadcrumb-trail"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Breadcrumb Trail - Components - BazaarUI",
+        "bn": "Breadcrumb Trail - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Breadcrumb Trail",
+        "bn": "ব্রেডক্রাম্ব ট্রেইল",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Navigation and layout",
+            "bn": "নেভিগেশন ও লেআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=navigation"
+        },
+        {
+          "label": {
+            "en": "Breadcrumb Trail",
+            "bn": "ব্রেডক্রাম্ব ট্রেইল",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Breadcrumb Trail",
+        "bn": "ব্রেডক্রাম্ব ট্রেইল",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 40,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "breadcrumb-trail"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-breadcrumb-trail",
+        "#/components/bz-breadcrumb-trail"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "breadcrumb-trail",
+        "tag": "bz-breadcrumb-trail",
+        "group": "navigation",
+        "status": "shipped",
+        "file": "components/breadcrumb-trail.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/mobile-bottom-nav",
+      "hash": "#/components/mobile-bottom-nav",
+      "slug": "mobile-bottom-nav",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/mobile-bottom-nav.json"
+      ],
+      "components": [
+        "mobile-bottom-nav"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Mobile Bottom Nav - Components - BazaarUI",
+        "bn": "Mobile Bottom Nav - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Mobile Bottom Nav",
+        "bn": "মোবাইল বটম নেভ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Navigation and layout",
+            "bn": "নেভিগেশন ও লেআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=navigation"
+        },
+        {
+          "label": {
+            "en": "Mobile Bottom Nav",
+            "bn": "মোবাইল বটম নেভ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Mobile Bottom Nav",
+        "bn": "মোবাইল বটম নেভ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 50,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "mobile-bottom-nav"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-mobile-bottom-nav",
+        "#/components/bz-mobile-bottom-nav"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "mobile-bottom-nav",
+        "tag": "bz-mobile-bottom-nav",
+        "group": "navigation",
+        "status": "shipped",
+        "file": "components/mobile-bottom-nav.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/market-footer",
+      "hash": "#/components/market-footer",
+      "slug": "market-footer",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/market-footer.json"
+      ],
+      "components": [
+        "market-footer"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Market Footer - Components - BazaarUI",
+        "bn": "Market Footer - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Market Footer",
+        "bn": "মার্কেট ফুটার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Navigation and layout",
+            "bn": "নেভিগেশন ও লেআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=navigation"
+        },
+        {
+          "label": {
+            "en": "Market Footer",
+            "bn": "মার্কেট ফুটার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Market Footer",
+        "bn": "মার্কেট ফুটার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 60,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "market-footer"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-market-footer",
+        "#/components/bz-market-footer"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "market-footer",
+        "tag": "bz-market-footer",
+        "group": "navigation",
+        "status": "shipped",
+        "file": "components/market-footer.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/search-bar",
+      "hash": "#/components/search-bar",
+      "slug": "search-bar",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/search-bar.json"
+      ],
+      "components": [
+        "search-bar"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Search Bar - Components - BazaarUI",
+        "bn": "Search Bar - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Search Bar",
+        "bn": "সার্চ বার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Search Bar",
+            "bn": "সার্চ বার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Search Bar",
+        "bn": "সার্চ বার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 70,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "search-bar"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-search-bar",
+        "#/components/bz-search-bar"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "search-bar",
+        "tag": "bz-search-bar",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/search-bar.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/filter-panel",
+      "hash": "#/components/filter-panel",
+      "slug": "filter-panel",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/filter-panel.json"
+      ],
+      "components": [
+        "filter-panel"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Filter Panel - Components - BazaarUI",
+        "bn": "Filter Panel - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Filter Panel",
+        "bn": "ফিল্টার প্যানেল",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Filter Panel",
+            "bn": "ফিল্টার প্যানেল",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Filter Panel",
+        "bn": "ফিল্টার প্যানেল",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 80,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "filter-panel"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-filter-panel",
+        "#/components/bz-filter-panel"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "filter-panel",
+        "tag": "bz-filter-panel",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/filter-panel.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/filter-chips",
+      "hash": "#/components/filter-chips",
+      "slug": "filter-chips",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/filter-chips.json"
+      ],
+      "components": [
+        "filter-chips"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Filter Chips - Components - BazaarUI",
+        "bn": "Filter Chips - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Filter Chips",
+        "bn": "ফিল্টার চিপ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Filter Chips",
+            "bn": "ফিল্টার চিপ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Filter Chips",
+        "bn": "ফিল্টার চিপ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 90,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "filter-chips"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-filter-chips",
+        "#/components/bz-filter-chips"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "filter-chips",
+        "tag": "bz-filter-chips",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/filter-chips.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/sort-select",
+      "hash": "#/components/sort-select",
+      "slug": "sort-select",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/sort-select.json"
+      ],
+      "components": [
+        "sort-select"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Sort Select - Components - BazaarUI",
+        "bn": "Sort Select - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Sort Select",
+        "bn": "সাজানোর নির্বাচন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Sort Select",
+            "bn": "সাজানোর নির্বাচন",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Sort Select",
+        "bn": "সাজানোর নির্বাচন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 100,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "sort-select"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-sort-select",
+        "#/components/bz-sort-select"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "sort-select",
+        "tag": "bz-sort-select",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/sort-select.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/results-toolbar",
+      "hash": "#/components/results-toolbar",
+      "slug": "results-toolbar",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/results-toolbar.json"
+      ],
+      "components": [
+        "results-toolbar"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Results Toolbar - Components - BazaarUI",
+        "bn": "Results Toolbar - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Results Toolbar",
+        "bn": "ফলাফলের টুলবার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Results Toolbar",
+            "bn": "ফলাফলের টুলবার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Results Toolbar",
+        "bn": "ফলাফলের টুলবার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 110,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "results-toolbar"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-results-toolbar",
+        "#/components/bz-results-toolbar"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "results-toolbar",
+        "tag": "bz-results-toolbar",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/results-toolbar.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/pagination-bar",
+      "hash": "#/components/pagination-bar",
+      "slug": "pagination-bar",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/pagination-bar.json"
+      ],
+      "components": [
+        "pagination-bar"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Pagination Bar - Components - BazaarUI",
+        "bn": "Pagination Bar - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Pagination Bar",
+        "bn": "পৃষ্ঠা বার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Pagination Bar",
+            "bn": "পৃষ্ঠা বার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Pagination Bar",
+        "bn": "পৃষ্ঠা বার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 120,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "pagination-bar"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-pagination-bar",
+        "#/components/bz-pagination-bar"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "pagination-bar",
+        "tag": "bz-pagination-bar",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/pagination-bar.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/load-more",
+      "hash": "#/components/load-more",
+      "slug": "load-more",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/load-more.json"
+      ],
+      "components": [
+        "load-more"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Load More - Components - BazaarUI",
+        "bn": "Load More - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Load More",
+        "bn": "আরও দেখুন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Load More",
+            "bn": "আরও দেখুন",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Load More",
+        "bn": "আরও দেখুন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 130,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "load-more"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-load-more",
+        "#/components/bz-load-more"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "load-more",
+        "tag": "bz-load-more",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/load-more.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/flash-sale-countdown",
+      "hash": "#/components/flash-sale-countdown",
+      "slug": "flash-sale-countdown",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/flash-sale-countdown.json"
+      ],
+      "components": [
+        "flash-sale-countdown"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Flash Sale Countdown - Components - BazaarUI",
+        "bn": "Flash Sale Countdown - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Flash Sale Countdown",
+        "bn": "ফ্ল্যাশ সেল কাউন্টডাউন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Flash Sale Countdown",
+            "bn": "ফ্ল্যাশ সেল কাউন্টডাউন",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Flash Sale Countdown",
+        "bn": "ফ্ল্যাশ সেল কাউন্টডাউন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 140,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "flash-sale-countdown"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-flash-sale-countdown",
+        "#/components/bz-flash-sale-countdown"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "flash-sale-countdown",
+        "tag": "bz-flash-sale-countdown",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/flash-sale-countdown.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/promo-banner",
+      "hash": "#/components/promo-banner",
+      "slug": "promo-banner",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/promo-banner.json"
+      ],
+      "components": [
+        "promo-banner"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Promo Banner - Components - BazaarUI",
+        "bn": "Promo Banner - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Promo Banner",
+        "bn": "প্রমো ব্যানার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Discovery and listing",
+            "bn": "খোঁজ ও তালিকা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=discovery"
+        },
+        {
+          "label": {
+            "en": "Promo Banner",
+            "bn": "প্রমো ব্যানার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Promo Banner",
+        "bn": "প্রমো ব্যানার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 150,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "promo-banner"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-promo-banner",
+        "#/components/bz-promo-banner"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "promo-banner",
+        "tag": "bz-promo-banner",
+        "group": "discovery",
+        "status": "shipped",
+        "file": "components/promo-banner.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/product-card",
+      "hash": "#/components/product-card",
+      "slug": "product-card",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/product-card.json"
+      ],
+      "components": [
+        "product-card"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Product Card - Components - BazaarUI",
+        "bn": "Product Card - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Product Card",
+        "bn": "পণ্যের কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Product Card",
+            "bn": "পণ্যের কার্ড",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Product Card",
+        "bn": "পণ্যের কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 160,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "product-card"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-product-card",
+        "#/components/bz-product-card"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "product-card",
+        "tag": "bz-product-card",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/product-card.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/price-tag",
+      "hash": "#/components/price-tag",
+      "slug": "price-tag",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/price-tag.json"
+      ],
+      "components": [
+        "price-tag"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Price Tag - Components - BazaarUI",
+        "bn": "Price Tag - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Price Tag",
+        "bn": "দামের ট্যাগ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Price Tag",
+            "bn": "দামের ট্যাগ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Price Tag",
+        "bn": "দামের ট্যাগ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 170,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "price-tag"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-price-tag",
+        "#/components/bz-price-tag"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "price-tag",
+        "tag": "bz-price-tag",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/price-tag.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/rating-stars",
+      "hash": "#/components/rating-stars",
+      "slug": "rating-stars",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/rating-stars.json"
+      ],
+      "components": [
+        "rating-stars"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Rating Stars - Components - BazaarUI",
+        "bn": "Rating Stars - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Rating Stars",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Rating Stars",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Rating Stars",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 180,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "rating-stars"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-rating-stars",
+        "#/components/bz-rating-stars"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "rating-stars",
+        "tag": "bz-rating-stars",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/rating-stars.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/stock-status",
+      "hash": "#/components/stock-status",
+      "slug": "stock-status",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/stock-status.json"
+      ],
+      "components": [
+        "stock-status"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Stock Status - Components - BazaarUI",
+        "bn": "Stock Status - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Stock Status",
+        "bn": "মজুত অবস্থা",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Stock Status",
+            "bn": "মজুত অবস্থা",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Stock Status",
+        "bn": "মজুত অবস্থা",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 190,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "stock-status"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-stock-status",
+        "#/components/bz-stock-status"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "stock-status",
+        "tag": "bz-stock-status",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/stock-status.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/image-gallery",
+      "hash": "#/components/image-gallery",
+      "slug": "image-gallery",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/image-gallery.json"
+      ],
+      "components": [
+        "image-gallery"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Image Gallery - Components - BazaarUI",
+        "bn": "Image Gallery - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Image Gallery",
+        "bn": "ছবির গ্যালারি",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Image Gallery",
+            "bn": "ছবির গ্যালারি",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Image Gallery",
+        "bn": "ছবির গ্যালারি",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 200,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "image-gallery"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-image-gallery",
+        "#/components/bz-image-gallery"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "image-gallery",
+        "tag": "bz-image-gallery",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/image-gallery.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/variant-picker",
+      "hash": "#/components/variant-picker",
+      "slug": "variant-picker",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/variant-picker.json"
+      ],
+      "components": [
+        "variant-picker"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Variant Picker - Components - BazaarUI",
+        "bn": "Variant Picker - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Variant Picker",
+        "bn": "ভ্যারিয়েন্ট বাছাই",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Variant Picker",
+            "bn": "ভ্যারিয়েন্ট বাছাই",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Variant Picker",
+        "bn": "ভ্যারিয়েন্ট বাছাই",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 210,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "variant-picker"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-variant-picker",
+        "#/components/bz-variant-picker"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "variant-picker",
+        "tag": "bz-variant-picker",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/variant-picker.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/quantity-stepper",
+      "hash": "#/components/quantity-stepper",
+      "slug": "quantity-stepper",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/quantity-stepper.json"
+      ],
+      "components": [
+        "quantity-stepper"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Quantity Stepper - Components - BazaarUI",
+        "bn": "Quantity Stepper - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Quantity Stepper",
+        "bn": "পরিমাণ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Quantity Stepper",
+            "bn": "পরিমাণ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Quantity Stepper",
+        "bn": "পরিমাণ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 220,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "quantity-stepper"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-quantity-stepper",
+        "#/components/bz-quantity-stepper"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "quantity-stepper",
+        "tag": "bz-quantity-stepper",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/quantity-stepper.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/seller-card",
+      "hash": "#/components/seller-card",
+      "slug": "seller-card",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/seller-card.json"
+      ],
+      "components": [
+        "seller-card"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Seller Card - Components - BazaarUI",
+        "bn": "Seller Card - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Seller Card",
+        "bn": "বিক্রেতার কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Seller Card",
+            "bn": "বিক্রেতার কার্ড",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Seller Card",
+        "bn": "বিক্রেতার কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 230,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "seller-card"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-seller-card",
+        "#/components/bz-seller-card"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "seller-card",
+        "tag": "bz-seller-card",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/seller-card.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/review-card",
+      "hash": "#/components/review-card",
+      "slug": "review-card",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/review-card.json"
+      ],
+      "components": [
+        "review-card"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Review Card - Components - BazaarUI",
+        "bn": "Review Card - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Review Card",
+        "bn": "রিভিউ কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Review Card",
+            "bn": "রিভিউ কার্ড",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Review Card",
+        "bn": "রিভিউ কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 240,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "review-card"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-review-card",
+        "#/components/bz-review-card"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "review-card",
+        "tag": "bz-review-card",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/review-card.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/qa-item",
+      "hash": "#/components/qa-item",
+      "slug": "qa-item",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/qa-item.json"
+      ],
+      "components": [
+        "qa-item"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Q and A Item - Components - BazaarUI",
+        "bn": "Q and A Item - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Q and A Item",
+        "bn": "প্রশ্নোত্তর আইটেম",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=product"
+        },
+        {
+          "label": {
+            "en": "Q and A Item",
+            "bn": "প্রশ্নোত্তর আইটেম",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Q and A Item",
+        "bn": "প্রশ্নোত্তর আইটেম",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 250,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "qa-item"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-qa-item",
+        "#/components/bz-qa-item"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "qa-item",
+        "tag": "bz-qa-item",
+        "group": "product",
+        "status": "shipped",
+        "file": "components/qa-item.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/cart-line-item",
+      "hash": "#/components/cart-line-item",
+      "slug": "cart-line-item",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/cart-line-item.json"
+      ],
+      "components": [
+        "cart-line-item"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Cart Line Item - Components - BazaarUI",
+        "bn": "Cart Line Item - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Cart Line Item",
+        "bn": "কার্টের পণ্যের সারি",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Cart",
+            "bn": "কার্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=cart"
+        },
+        {
+          "label": {
+            "en": "Cart Line Item",
+            "bn": "কার্টের পণ্যের সারি",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Cart Line Item",
+        "bn": "কার্টের পণ্যের সারি",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 260,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "cart-line-item"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-cart-line-item",
+        "#/components/bz-cart-line-item"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "cart-line-item",
+        "tag": "bz-cart-line-item",
+        "group": "cart",
+        "status": "shipped",
+        "file": "components/cart-line-item.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/cart-drawer",
+      "hash": "#/components/cart-drawer",
+      "slug": "cart-drawer",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/cart-drawer.json"
+      ],
+      "components": [
+        "cart-drawer"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Cart Drawer - Components - BazaarUI",
+        "bn": "Cart Drawer - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Cart Drawer",
+        "bn": "কার্ট ড্রয়ার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Cart",
+            "bn": "কার্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=cart"
+        },
+        {
+          "label": {
+            "en": "Cart Drawer",
+            "bn": "কার্ট ড্রয়ার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Cart Drawer",
+        "bn": "কার্ট ড্রয়ার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 270,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "cart-drawer"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-cart-drawer",
+        "#/components/bz-cart-drawer"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "cart-drawer",
+        "tag": "bz-cart-drawer",
+        "group": "cart",
+        "status": "shipped",
+        "file": "components/cart-drawer.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/coupon-box",
+      "hash": "#/components/coupon-box",
+      "slug": "coupon-box",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/coupon-box.json"
+      ],
+      "components": [
+        "coupon-box"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Coupon Box - Components - BazaarUI",
+        "bn": "Coupon Box - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Coupon Box",
+        "bn": "কুপন বাক্স",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Cart",
+            "bn": "কার্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=cart"
+        },
+        {
+          "label": {
+            "en": "Coupon Box",
+            "bn": "কুপন বাক্স",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Coupon Box",
+        "bn": "কুপন বাক্স",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 280,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "coupon-box"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-coupon-box",
+        "#/components/bz-coupon-box"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "coupon-box",
+        "tag": "bz-coupon-box",
+        "group": "cart",
+        "status": "shipped",
+        "file": "components/coupon-box.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/price-summary",
+      "hash": "#/components/price-summary",
+      "slug": "price-summary",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/price-summary.json"
+      ],
+      "components": [
+        "price-summary"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Price Summary - Components - BazaarUI",
+        "bn": "Price Summary - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Price Summary",
+        "bn": "মূল্যের সারসংক্ষেপ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Cart",
+            "bn": "কার্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=cart"
+        },
+        {
+          "label": {
+            "en": "Price Summary",
+            "bn": "মূল্যের সারসংক্ষেপ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Price Summary",
+        "bn": "মূল্যের সারসংক্ষেপ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 290,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "price-summary"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-price-summary",
+        "#/components/bz-price-summary"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "price-summary",
+        "tag": "bz-price-summary",
+        "group": "cart",
+        "status": "shipped",
+        "file": "components/price-summary.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/checkout-section",
+      "hash": "#/components/checkout-section",
+      "slug": "checkout-section",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/checkout-section.json"
+      ],
+      "components": [
+        "checkout-section"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Checkout Section - Components - BazaarUI",
+        "bn": "Checkout Section - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Checkout Section",
+        "bn": "চেকআউট অংশ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Checkout and payment",
+            "bn": "চেকআউট ও পেমেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=checkout"
+        },
+        {
+          "label": {
+            "en": "Checkout Section",
+            "bn": "চেকআউট অংশ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Checkout Section",
+        "bn": "চেকআউট অংশ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 300,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "checkout-section"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-checkout-section",
+        "#/components/bz-checkout-section"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "checkout-section",
+        "tag": "bz-checkout-section",
+        "group": "checkout",
+        "status": "shipped",
+        "file": "components/checkout-section.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/delivery-options",
+      "hash": "#/components/delivery-options",
+      "slug": "delivery-options",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/delivery-options.json"
+      ],
+      "components": [
+        "delivery-options"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Delivery Options - Components - BazaarUI",
+        "bn": "Delivery Options - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Delivery Options",
+        "bn": "ডেলিভারি বিকল্প",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Checkout and payment",
+            "bn": "চেকআউট ও পেমেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=checkout"
+        },
+        {
+          "label": {
+            "en": "Delivery Options",
+            "bn": "ডেলিভারি বিকল্প",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Delivery Options",
+        "bn": "ডেলিভারি বিকল্প",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 310,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "delivery-options"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-delivery-options",
+        "#/components/bz-delivery-options"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "delivery-options",
+        "tag": "bz-delivery-options",
+        "group": "checkout",
+        "status": "shipped",
+        "file": "components/delivery-options.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/payment-picker",
+      "hash": "#/components/payment-picker",
+      "slug": "payment-picker",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/payment-picker.json"
+      ],
+      "components": [
+        "payment-picker"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Payment Picker - Components - BazaarUI",
+        "bn": "Payment Picker - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Payment Picker",
+        "bn": "পেমেন্ট পদ্ধতি",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Checkout and payment",
+            "bn": "চেকআউট ও পেমেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=checkout"
+        },
+        {
+          "label": {
+            "en": "Payment Picker",
+            "bn": "পেমেন্ট পদ্ধতি",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Payment Picker",
+        "bn": "পেমেন্ট পদ্ধতি",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 320,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "payment-picker"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-payment-picker",
+        "#/components/bz-payment-picker"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "payment-picker",
+        "tag": "bz-payment-picker",
+        "group": "checkout",
+        "status": "shipped",
+        "file": "components/payment-picker.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/sticky-buy-bar",
+      "hash": "#/components/sticky-buy-bar",
+      "slug": "sticky-buy-bar",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/sticky-buy-bar.json"
+      ],
+      "components": [
+        "sticky-buy-bar"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Sticky Buy Bar - Components - BazaarUI",
+        "bn": "Sticky Buy Bar - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Sticky Buy Bar",
+        "bn": "স্টিকি কেনার বার",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Checkout and payment",
+            "bn": "চেকআউট ও পেমেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=checkout"
+        },
+        {
+          "label": {
+            "en": "Sticky Buy Bar",
+            "bn": "স্টিকি কেনার বার",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Sticky Buy Bar",
+        "bn": "স্টিকি কেনার বার",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 330,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "sticky-buy-bar"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-sticky-buy-bar",
+        "#/components/bz-sticky-buy-bar"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "sticky-buy-bar",
+        "tag": "bz-sticky-buy-bar",
+        "group": "checkout",
+        "status": "shipped",
+        "file": "components/sticky-buy-bar.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/address-form",
+      "hash": "#/components/address-form",
+      "slug": "address-form",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/address-form.json"
+      ],
+      "components": [
+        "address-form"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Address Form - Components - BazaarUI",
+        "bn": "Address Form - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Address Form",
+        "bn": "ঠিকানার ফর্ম",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Forms and verification",
+            "bn": "ফর্ম ও যাচাই",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=forms"
+        },
+        {
+          "label": {
+            "en": "Address Form",
+            "bn": "ঠিকানার ফর্ম",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Address Form",
+        "bn": "ঠিকানার ফর্ম",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 340,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "address-form"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-address-form",
+        "#/components/bz-address-form"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "address-form",
+        "tag": "bz-address-form",
+        "group": "forms",
+        "status": "shipped",
+        "file": "components/address-form.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/phone-field",
+      "hash": "#/components/phone-field",
+      "slug": "phone-field",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/phone-field.json"
+      ],
+      "components": [
+        "phone-field"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Phone Field - Components - BazaarUI",
+        "bn": "Phone Field - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Phone Field",
+        "bn": "ফোন নম্বর",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Forms and verification",
+            "bn": "ফর্ম ও যাচাই",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=forms"
+        },
+        {
+          "label": {
+            "en": "Phone Field",
+            "bn": "ফোন নম্বর",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Phone Field",
+        "bn": "ফোন নম্বর",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 350,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "phone-field"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-phone-field",
+        "#/components/bz-phone-field"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "phone-field",
+        "tag": "bz-phone-field",
+        "group": "forms",
+        "status": "shipped",
+        "file": "components/phone-field.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/otp-input",
+      "hash": "#/components/otp-input",
+      "slug": "otp-input",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/otp-input.json"
+      ],
+      "components": [
+        "otp-input"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "One-time code (OTP) input - Components - BazaarUI",
+        "bn": "One-time code (OTP) input - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "One-time code (OTP) input",
+        "bn": "কোড প্রবেশ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Forms and verification",
+            "bn": "ফর্ম ও যাচাই",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=forms"
+        },
+        {
+          "label": {
+            "en": "One-time code (OTP) input",
+            "bn": "কোড প্রবেশ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "One-time code (OTP) input",
+        "bn": "কোড প্রবেশ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 360,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "otp-input"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-otp-input",
+        "#/components/bz-otp-input"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "otp-input",
+        "tag": "bz-otp-input",
+        "group": "forms",
+        "status": "shipped",
+        "file": "components/otp-input.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/order-lookup",
+      "hash": "#/components/order-lookup",
+      "slug": "order-lookup",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/order-lookup.json"
+      ],
+      "components": [
+        "order-lookup"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Order Lookup - Components - BazaarUI",
+        "bn": "Order Lookup - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Order Lookup",
+        "bn": "অর্ডার লুকআপ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Orders, delivery and returns",
+            "bn": "অর্ডার, ডেলিভারি ও রিটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=orders"
+        },
+        {
+          "label": {
+            "en": "Order Lookup",
+            "bn": "অর্ডার লুকআপ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Order Lookup",
+        "bn": "অর্ডার লুকআপ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 370,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "order-lookup"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-order-lookup",
+        "#/components/bz-order-lookup"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "order-lookup",
+        "tag": "bz-order-lookup",
+        "group": "orders",
+        "status": "shipped",
+        "file": "components/order-lookup.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/order-timeline",
+      "hash": "#/components/order-timeline",
+      "slug": "order-timeline",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/order-timeline.json"
+      ],
+      "components": [
+        "order-timeline"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Order Timeline - Components - BazaarUI",
+        "bn": "Order Timeline - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Order Timeline",
+        "bn": "অর্ডার টাইমলাইন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Orders, delivery and returns",
+            "bn": "অর্ডার, ডেলিভারি ও রিটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=orders"
+        },
+        {
+          "label": {
+            "en": "Order Timeline",
+            "bn": "অর্ডার টাইমলাইন",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Order Timeline",
+        "bn": "অর্ডার টাইমলাইন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 380,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "order-timeline"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-order-timeline",
+        "#/components/bz-order-timeline"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "order-timeline",
+        "tag": "bz-order-timeline",
+        "group": "orders",
+        "status": "shipped",
+        "file": "components/order-timeline.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/toast-stack",
+      "hash": "#/components/toast-stack",
+      "slug": "toast-stack",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/toast-stack.json"
+      ],
+      "components": [
+        "toast-stack"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Toast Stack - Components - BazaarUI",
+        "bn": "Toast Stack - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Toast Stack",
+        "bn": "টোস্ট স্ট্যাক",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Feedback and state",
+            "bn": "ফিডব্যাক ও অবস্থা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=feedback"
+        },
+        {
+          "label": {
+            "en": "Toast Stack",
+            "bn": "টোস্ট স্ট্যাক",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Toast Stack",
+        "bn": "টোস্ট স্ট্যাক",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 390,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "toast-stack"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-toast-stack",
+        "#/components/bz-toast-stack"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "toast-stack",
+        "tag": "bz-toast-stack",
+        "group": "feedback",
+        "status": "shipped",
+        "file": "components/toast-stack.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/skeleton-card",
+      "hash": "#/components/skeleton-card",
+      "slug": "skeleton-card",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/skeleton-card.json"
+      ],
+      "components": [
+        "skeleton-card"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Skeleton Card - Components - BazaarUI",
+        "bn": "Skeleton Card - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Skeleton Card",
+        "bn": "কঙ্কাল কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Feedback and state",
+            "bn": "ফিডব্যাক ও অবস্থা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=feedback"
+        },
+        {
+          "label": {
+            "en": "Skeleton Card",
+            "bn": "কঙ্কাল কার্ড",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Skeleton Card",
+        "bn": "কঙ্কাল কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 400,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "skeleton-card"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-skeleton-card",
+        "#/components/bz-skeleton-card"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "skeleton-card",
+        "tag": "bz-skeleton-card",
+        "group": "feedback",
+        "status": "shipped",
+        "file": "components/skeleton-card.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/empty-state",
+      "hash": "#/components/empty-state",
+      "slug": "empty-state",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/empty-state.json"
+      ],
+      "components": [
+        "empty-state"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Empty State - Components - BazaarUI",
+        "bn": "Empty State - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Empty State",
+        "bn": "খালি অবস্থা",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Feedback and state",
+            "bn": "ফিডব্যাক ও অবস্থা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=feedback"
+        },
+        {
+          "label": {
+            "en": "Empty State",
+            "bn": "খালি অবস্থা",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Empty State",
+        "bn": "খালি অবস্থা",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 410,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "empty-state"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-empty-state",
+        "#/components/bz-empty-state"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "empty-state",
+        "tag": "bz-empty-state",
+        "group": "feedback",
+        "status": "shipped",
+        "file": "components/empty-state.js"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/error-summary",
+      "hash": "#/components/error-summary",
+      "slug": "error-summary",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/error-summary.json"
+      ],
+      "components": [
+        "error-summary"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Error Summary - Components - BazaarUI",
+        "bn": "Error Summary - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Error Summary",
+        "bn": "ত্রুটি সারসংক্ষেপ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Feedback and state",
+            "bn": "ফিডব্যাক ও অবস্থা",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=feedback"
+        },
+        {
+          "label": {
+            "en": "Error Summary",
+            "bn": "ত্রুটি সারসংক্ষেপ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Error Summary",
+        "bn": "ত্রুটি সারসংক্ষেপ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 420,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "error-summary"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-error-summary",
+        "#/components/bz-error-summary"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "error-summary",
+        "tag": "bz-error-summary",
+        "group": "feedback",
+        "status": "shipped",
+        "file": "components/error-summary.js"
+      }
+    },
+    {
+      "routeId": "foundations-index",
+      "path": "/foundations",
+      "hash": "#/foundations",
+      "slug": null,
+      "module": "shell",
+      "page": "foundations",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 0,
+      "preload": "intent",
+      "title": {
+        "en": "Foundations - BazaarUI",
+        "bn": "ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Foundations",
+        "bn": "ভিত্তি",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Foundations",
+        "bn": "ভিত্তি",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 0,
+      "queryKeys": [],
+      "searchEntry": null,
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "routes.shell",
+        "key": "foundations-index"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/tokens",
+      "hash": "#/foundations/tokens",
+      "slug": "tokens",
+      "module": "showcase/pages/foundations-type.js",
+      "page": "foundations-type",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Tokens - Foundations - BazaarUI",
+        "bn": "টোকেন - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Tokens",
+        "bn": "টোকেন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Tokens",
+            "bn": "টোকেন",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Tokens",
+        "bn": "টোকেন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 10,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        },
+        {
+          "key": "q",
+          "values": "free-text-max-80",
+          "write": "replace"
+        },
+        {
+          "key": "group",
+          "values": "manifest:tokenGroups",
+          "write": "replace"
+        },
+        {
+          "key": "copy",
+          "values": [
+            "name",
+            "var"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "desktop",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "tokens"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#tokens"
+      ],
+      "source": {
+        "manifest": "foundations",
+        "key": "tokens"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/colour",
+      "hash": "#/foundations/colour",
+      "slug": "colour",
+      "module": "showcase/pages/foundations-colour.js",
+      "page": "foundations-colour",
+      "chunks": [
+        "showcase/data/tokens.json"
+      ],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Colour - Foundations - BazaarUI",
+        "bn": "রং - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Colour",
+        "bn": "রং",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Colour",
+            "bn": "রং",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Colour",
+        "bn": "রং",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 20,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        },
+        {
+          "key": "q",
+          "values": "free-text-max-80",
+          "write": "replace"
+        },
+        {
+          "key": "group",
+          "values": "manifest:colourGroups",
+          "write": "replace"
+        },
+        {
+          "key": "sim",
+          "values": [
+            "none",
+            "protanopia",
+            "deuteranopia",
+            "tritanopia",
+            "achromatopsia"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "copy",
+          "values": [
+            "name",
+            "var"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "colour"
+      },
+      "screenshot": "extended",
+      "aliases": [
+        "#colour"
+      ],
+      "source": {
+        "manifest": "foundations",
+        "key": "colour"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/typography",
+      "hash": "#/foundations/typography",
+      "slug": "typography",
+      "module": "showcase/pages/foundations-type.js",
+      "page": "foundations-type",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Typography - Foundations - BazaarUI",
+        "bn": "টাইপোগ্রাফি - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Typography",
+        "bn": "টাইপোগ্রাফি",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Typography",
+            "bn": "টাইপোগ্রাফি",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Typography",
+        "bn": "টাইপোগ্রাফি",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 30,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        },
+        {
+          "key": "q",
+          "values": "free-text-max-80",
+          "write": "replace"
+        },
+        {
+          "key": "copy",
+          "values": [
+            "name",
+            "var"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "typography"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#typography"
+      ],
+      "source": {
+        "manifest": "foundations",
+        "key": "typography"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/icons",
+      "hash": "#/foundations/icons",
+      "slug": "icons",
+      "module": "showcase/pages/foundations-icons.js",
+      "page": "foundations-icons",
+      "chunks": [
+        "showcase/data/icons.json"
+      ],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "never",
+      "title": {
+        "en": "Icons - Foundations - BazaarUI",
+        "bn": "আইকন - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Icons",
+        "bn": "আইকন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Icons",
+            "bn": "আইকন",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Icons",
+        "bn": "আইকন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 40,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        },
+        {
+          "key": "q",
+          "values": "free-text-max-80",
+          "write": "replace"
+        },
+        {
+          "key": "ns",
+          "values": [
+            "core-nav",
+            "core-actions",
+            "status",
+            "media",
+            "category",
+            "payment",
+            "trust",
+            "empty",
+            "product",
+            "promo"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "size",
+          "values": [
+            "14",
+            "16",
+            "18",
+            "20",
+            "22",
+            "24",
+            "28",
+            "32"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "mode",
+          "values": [
+            "light",
+            "dark",
+            "split"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "detail",
+          "values": "manifest:iconKeys",
+          "write": "push"
+        },
+        {
+          "key": "filled",
+          "values": [
+            "all",
+            "outline",
+            "fill"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "rtl",
+          "values": [
+            "all",
+            "flip",
+            "keep"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "icons"
+      },
+      "screenshot": "extended",
+      "aliases": [
+        "#icons"
+      ],
+      "source": {
+        "manifest": "foundations",
+        "key": "icons"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/motion",
+      "hash": "#/foundations/motion",
+      "slug": "motion",
+      "module": "showcase/pages/foundations-type.js",
+      "page": "foundations-type",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Motion - Foundations - BazaarUI",
+        "bn": "গতি - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Motion",
+        "bn": "গতি",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Motion",
+            "bn": "গতি",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Motion",
+        "bn": "গতি",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 50,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        },
+        {
+          "key": "pattern",
+          "values": "manifest:motionPatterns",
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "motion"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "foundations",
+        "key": "motion"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/accessibility",
+      "hash": "#/foundations/accessibility",
+      "slug": "accessibility",
+      "module": "showcase/pages/foundations-type.js",
+      "page": "foundations-type",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Accessibility - Foundations - BazaarUI",
+        "bn": "অ্যাক্সেসযোগ্যতা - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Accessibility",
+        "bn": "অ্যাক্সেসযোগ্যতা",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Accessibility",
+            "bn": "অ্যাক্সেসযোগ্যতা",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Accessibility",
+        "bn": "অ্যাক্সেসযোগ্যতা",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 60,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        },
+        {
+          "key": "surface",
+          "values": [
+            "all",
+            "surface",
+            "fill",
+            "media",
+            "clipped"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "accessibility"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "foundations",
+        "key": "accessibility"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/localisation",
+      "hash": "#/foundations/localisation",
+      "slug": "localisation",
+      "module": "showcase/pages/foundations-localisation.js",
+      "page": "foundations-localisation",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Localisation - Foundations - BazaarUI",
+        "bn": "স্থানীয়করণ - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Localisation",
+        "bn": "স্থানীয়করণ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Localisation",
+            "bn": "স্থানীয়করণ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Localisation",
+        "bn": "স্থানীয়করণ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 70,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "localisation"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "foundations",
+        "key": "localisation"
+      }
+    },
+    {
+      "routeId": "foundations-page",
+      "path": "/foundations/honesty",
+      "hash": "#/foundations/honesty",
+      "slug": "honesty",
+      "module": "showcase/pages/foundations-honesty.js",
+      "page": "foundations-honesty",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Honesty - Foundations - BazaarUI",
+        "bn": "সততা - ভিত্তি - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Honesty",
+        "bn": "সততা",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Foundations",
+            "bn": "ভিত্তি",
+            "bnReview": "unreviewed"
+          },
+          "path": "/foundations"
+        },
+        {
+          "label": {
+            "en": "Honesty",
+            "bn": "সততা",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "foundations",
+      "navLabel": {
+        "en": "Honesty",
+        "bn": "সততা",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 80,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": "manifest:sections",
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "foundation",
+        "id": "honesty"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "foundations",
+        "key": "honesty"
+      }
+    },
+    {
+      "routeId": "patterns-index",
+      "path": "/patterns",
+      "hash": "#/patterns",
+      "slug": null,
+      "module": "shell",
+      "page": "patterns",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 0,
+      "preload": "intent",
+      "title": {
+        "en": "Patterns - BazaarUI",
+        "bn": "প্যাটার্ন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Patterns",
+        "bn": "প্যাটার্ন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [],
+      "navSection": "patterns",
+      "navLabel": {
+        "en": "Patterns",
+        "bn": "প্যাটার্ন",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 0,
+      "queryKeys": [],
+      "searchEntry": null,
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "routes.shell",
+        "key": "patterns-index"
+      }
+    },
+    {
+      "routeId": "pattern-page",
+      "path": "/patterns/results-page",
+      "hash": "#/patterns/results-page",
+      "slug": "results-page",
+      "module": "showcase/pages/pattern-results.js",
+      "page": "pattern-results",
+      "chunks": [
+        "showcase/data/demo.json"
+      ],
+      "components": [
+        "market-header",
+        "category-menu",
+        "category-rail",
+        "search-bar",
+        "filter-panel",
+        "filter-chips",
+        "sort-select",
+        "results-toolbar",
+        "product-card",
+        "pagination-bar",
+        "load-more",
+        "mobile-bottom-nav"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Results page - Patterns - BazaarUI",
+        "bn": "ফলাফলের পৃষ্ঠা - প্যাটার্ন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Results page",
+        "bn": "ফলাফলের পৃষ্ঠা",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Patterns",
+            "bn": "প্যাটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/patterns"
+        },
+        {
+          "label": {
+            "en": "Results page",
+            "bn": "ফলাফলের পৃষ্ঠা",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "patterns",
+      "navLabel": {
+        "en": "Results page",
+        "bn": "ফলাফলের পৃষ্ঠা",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 10,
+      "queryKeys": [
+        {
+          "key": "scenario",
+          "values": "manifest:scenarios",
+          "write": "replace"
+        },
+        {
+          "key": "section",
+          "values": [
+            "demo",
+            "composition",
+            "scenarios",
+            "guidance",
+            "code",
+            "accessibility"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "desktop",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "pattern",
+        "id": "results-page"
+      },
+      "screenshot": "extended",
+      "aliases": [],
+      "source": {
+        "manifest": "patterns",
+        "key": "results-page"
+      }
+    },
+    {
+      "routeId": "pattern-page",
+      "path": "/patterns/product-detail",
+      "hash": "#/patterns/product-detail",
+      "slug": "product-detail",
+      "module": "showcase/pages/pattern-product.js",
+      "page": "pattern-product",
+      "chunks": [
+        "showcase/data/demo.json",
+        "showcase/data/icons.json"
+      ],
+      "components": [
+        "market-header",
+        "breadcrumb-trail",
+        "image-gallery",
+        "price-tag",
+        "rating-stars",
+        "stock-status",
+        "variant-picker",
+        "quantity-stepper",
+        "seller-card",
+        "review-card",
+        "qa-item",
+        "sticky-buy-bar"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Product detail - Patterns - BazaarUI",
+        "bn": "পণ্যের বিবরণ - প্যাটার্ন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Product detail",
+        "bn": "পণ্যের বিবরণ",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Patterns",
+            "bn": "প্যাটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/patterns"
+        },
+        {
+          "label": {
+            "en": "Product detail",
+            "bn": "পণ্যের বিবরণ",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "patterns",
+      "navLabel": {
+        "en": "Product detail",
+        "bn": "পণ্যের বিবরণ",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 20,
+      "queryKeys": [
+        {
+          "key": "scenario",
+          "values": "manifest:scenarios",
+          "write": "replace"
+        },
+        {
+          "key": "section",
+          "values": [
+            "demo",
+            "composition",
+            "scenarios",
+            "guidance",
+            "code",
+            "accessibility"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "desktop",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "pattern",
+        "id": "product-detail"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "patterns",
+        "key": "product-detail"
+      }
+    },
+    {
+      "routeId": "pattern-page",
+      "path": "/patterns/cart",
+      "hash": "#/patterns/cart",
+      "slug": "cart",
+      "module": "showcase/pages/pattern-cart.js",
+      "page": "pattern-cart",
+      "chunks": [
+        "showcase/data/demo.json"
+      ],
+      "components": [
+        "cart-line-item",
+        "cart-drawer",
+        "coupon-box",
+        "price-summary",
+        "quantity-stepper",
+        "empty-state"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Cart - Patterns - BazaarUI",
+        "bn": "কার্ট - প্যাটার্ন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Cart",
+        "bn": "কার্ট",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Patterns",
+            "bn": "প্যাটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/patterns"
+        },
+        {
+          "label": {
+            "en": "Cart",
+            "bn": "কার্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "patterns",
+      "navLabel": {
+        "en": "Cart",
+        "bn": "কার্ট",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 30,
+      "queryKeys": [
+        {
+          "key": "scenario",
+          "values": "manifest:scenarios",
+          "write": "replace"
+        },
+        {
+          "key": "section",
+          "values": [
+            "demo",
+            "composition",
+            "scenarios",
+            "guidance",
+            "code",
+            "accessibility"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "desktop",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "pattern",
+        "id": "cart"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "patterns",
+        "key": "cart"
+      }
+    },
+    {
+      "routeId": "pattern-page",
+      "path": "/patterns/checkout",
+      "hash": "#/patterns/checkout",
+      "slug": "checkout",
+      "module": "showcase/pages/pattern-checkout.js",
+      "page": "pattern-checkout",
+      "chunks": [
+        "showcase/data/demo.json"
+      ],
+      "components": [
+        "checkout-section",
+        "address-form",
+        "phone-field",
+        "delivery-options",
+        "payment-picker",
+        "price-summary",
+        "error-summary",
+        "otp-input"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Checkout - Patterns - BazaarUI",
+        "bn": "চেকআউট - প্যাটার্ন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Checkout",
+        "bn": "চেকআউট",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Patterns",
+            "bn": "প্যাটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/patterns"
+        },
+        {
+          "label": {
+            "en": "Checkout",
+            "bn": "চেকআউট",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "patterns",
+      "navLabel": {
+        "en": "Checkout",
+        "bn": "চেকআউট",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 40,
+      "queryKeys": [
+        {
+          "key": "scenario",
+          "values": "manifest:scenarios",
+          "write": "replace"
+        },
+        {
+          "key": "section",
+          "values": [
+            "demo",
+            "composition",
+            "scenarios",
+            "guidance",
+            "code",
+            "accessibility"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "desktop",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "pattern",
+        "id": "checkout"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "patterns",
+        "key": "checkout"
+      }
+    },
+    {
+      "routeId": "pattern-page",
+      "path": "/patterns/order-tracking",
+      "hash": "#/patterns/order-tracking",
+      "slug": "order-tracking",
+      "module": "showcase/pages/pattern-order-tracking.js",
+      "page": "pattern-order-tracking",
+      "chunks": [
+        "showcase/data/demo.json"
+      ],
+      "components": [
+        "order-lookup",
+        "order-timeline",
+        "phone-field",
+        "empty-state"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Order tracking - Patterns - BazaarUI",
+        "bn": "অর্ডার ট্র্যাকিং - প্যাটার্ন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Order tracking",
+        "bn": "অর্ডার ট্র্যাকিং",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Patterns",
+            "bn": "প্যাটার্ন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/patterns"
+        },
+        {
+          "label": {
+            "en": "Order tracking",
+            "bn": "অর্ডার ট্র্যাকিং",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "patterns",
+      "navLabel": {
+        "en": "Order tracking",
+        "bn": "অর্ডার ট্র্যাকিং",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 50,
+      "queryKeys": [
+        {
+          "key": "scenario",
+          "values": "manifest:scenarios",
+          "write": "replace"
+        },
+        {
+          "key": "section",
+          "values": [
+            "demo",
+            "composition",
+            "scenarios",
+            "guidance",
+            "code",
+            "accessibility"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "desktop",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "pattern",
+        "id": "order-tracking"
+      },
+      "screenshot": "core",
+      "aliases": [],
+      "source": {
+        "manifest": "patterns",
+        "key": "order-tracking"
+      }
+    },
+    {
+      "routeId": "search",
+      "path": "/search",
+      "hash": "#/search",
+      "slug": null,
+      "module": "showcase/pages/search.js",
+      "page": "search",
+      "chunks": [
+        "showcase/data/search-index.json"
+      ],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "never",
+      "title": {
+        "en": "Search - BazaarUI",
+        "bn": "খুঁজুন - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Search",
+        "bn": "খুঁজুন",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [],
+      "navSection": "none",
+      "navLabel": null,
+      "navOrder": null,
+      "queryKeys": [
+        {
+          "key": "q",
+          "values": "free-text-max-80",
+          "write": "replace"
+        },
+        {
+          "key": "kind",
+          "values": [
+            "component",
+            "pattern",
+            "foundation",
+            "token",
+            "icon"
+          ],
+          "write": "push"
+        }
+      ],
+      "searchEntry": null,
+      "screenshot": "extended",
+      "aliases": [],
+      "source": {
+        "manifest": "routes.shell",
+        "key": "search"
+      }
+    },
+    {
+      "routeId": "privacy",
+      "path": "/privacy",
+      "hash": "#/privacy",
+      "slug": null,
+      "module": "showcase/pages/privacy.js",
+      "page": "privacy",
+      "chunks": [],
+      "components": [],
+      "budgetBytes": 35840,
+      "preload": "intent",
+      "title": {
+        "en": "Privacy on this site - BazaarUI",
+        "bn": "Privacy on this site - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Privacy on this site",
+        "bn": "Privacy on this site",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [],
+      "navSection": "none",
+      "navLabel": {
+        "en": "Privacy",
+        "bn": "Privacy",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": null,
+      "queryKeys": [],
+      "searchEntry": null,
+      "screenshot": "sampled",
+      "aliases": [],
+      "source": {
+        "manifest": "routes.shell",
+        "key": "privacy"
+      }
+    }
+  ],
+  "aliases": {
+    "resolution": "history-replace to the canonical target; Back never lands on the alias",
+    "exact": [
+      {
+        "alias": "#top",
+        "target": "#/",
+        "kind": "exact",
+        "evidence": "pre-redesign page top"
+      },
+      {
+        "alias": "#components",
+        "target": "#/components",
+        "kind": "exact",
+        "evidence": "pre-redesign section anchor"
+      },
+      {
+        "alias": "#icons",
+        "target": "#/foundations/icons",
+        "kind": "exact",
+        "evidence": "shell seat"
+      },
+      {
+        "alias": "#colour",
+        "target": "#/foundations/colour",
+        "kind": "exact",
+        "evidence": "colour seat"
+      },
+      {
+        "alias": "#typography",
+        "target": "#/foundations/typography",
+        "kind": "exact",
+        "evidence": "type/spacing seat"
+      },
+      {
+        "alias": "#tokens",
+        "target": "#/foundations/tokens",
+        "kind": "exact",
+        "evidence": "type/spacing seat"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "shipped-tag",
+        "forms": [
+          "#bz-<slug>",
+          "#/components/bz-<slug>"
+        ],
+        "target": "#/components/<slug>",
+        "appliesTo": "shipped slugs in routes[].aliases"
+      },
+      {
+        "kind": "proposed-tag",
+        "forms": [
+          "#bz-<slug>",
+          "#/components/bz-<slug>"
+        ],
+        "target": "#/components?q=bz-<slug>",
+        "appliesTo": "proposedComponents[]; no detail route exists"
+      },
+      {
+        "kind": "section-path",
+        "forms": [
+          "#/components/<slug>/<section>"
+        ],
+        "target": "#/components/<slug>?section=<section>",
+        "sections": [
+          "playground",
+          "code",
+          "states",
+          "api",
+          "accessibility",
+          "guidance",
+          "related"
+        ],
+        "note": "unrecognised section segment is the unknown route, not a dropped segment"
+      },
+      {
+        "kind": "trailing-slash",
+        "forms": [
+          "#/components/"
+        ],
+        "target": "#/components",
+        "note": "exactly one trailing slash; empty interior segments are unknown"
+      }
+    ]
+  },
+  "proposedComponents": [
+    {
+      "slug": "campaign-slot",
+      "tag": "bz-campaign-slot",
+      "group": "discovery",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-campaign-slot",
+      "aliases": [
+        "#bz-campaign-slot",
+        "#/components/bz-campaign-slot"
+      ],
+      "aliasTarget": "#/components?q=bz-campaign-slot",
+      "spec": "docs/redesign/design/component-promo-banner.md"
+    },
+    {
+      "slug": "compare-tray",
+      "tag": "bz-compare-tray",
+      "group": "discovery",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-compare-tray",
+      "aliases": [
+        "#bz-compare-tray",
+        "#/components/bz-compare-tray"
+      ],
+      "aliasTarget": "#/components?q=bz-compare-tray",
+      "spec": "docs/redesign/design/component-compare-tray-table.md"
+    },
+    {
+      "slug": "compare-table",
+      "tag": "bz-compare-table",
+      "group": "discovery",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-compare-table",
+      "aliases": [
+        "#bz-compare-table",
+        "#/components/bz-compare-table"
+      ],
+      "aliasTarget": "#/components?q=bz-compare-table",
+      "spec": "docs/redesign/design/component-compare-tray-table.md"
+    },
+    {
+      "slug": "review-summary",
+      "tag": "bz-review-summary",
+      "group": "product",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-review-summary",
+      "aliases": [
+        "#bz-review-summary",
+        "#/components/bz-review-summary"
+      ],
+      "aliasTarget": "#/components?q=bz-review-summary",
+      "spec": "docs/redesign/design/component-rating-stars-summary.md"
+    },
+    {
+      "slug": "media-viewer",
+      "tag": "bz-media-viewer",
+      "group": "product",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-media-viewer",
+      "aliases": [
+        "#bz-media-viewer",
+        "#/components/bz-media-viewer"
+      ],
+      "aliasTarget": "#/components?q=bz-media-viewer",
+      "spec": "docs/redesign/design/component-media-viewer.md"
+    },
+    {
+      "slug": "wishlist-item",
+      "tag": "bz-wishlist-item",
+      "group": "product",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-wishlist-item",
+      "aliases": [
+        "#bz-wishlist-item",
+        "#/components/bz-wishlist-item"
+      ],
+      "aliasTarget": "#/components?q=bz-wishlist-item",
+      "spec": "docs/redesign/design/component-wishlist.md"
+    },
+    {
+      "slug": "wishlist-list",
+      "tag": "bz-wishlist-list",
+      "group": "product",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-wishlist-list",
+      "aliases": [
+        "#bz-wishlist-list",
+        "#/components/bz-wishlist-list"
+      ],
+      "aliasTarget": "#/components?q=bz-wishlist-list",
+      "spec": "docs/redesign/design/component-wishlist.md"
+    },
+    {
+      "slug": "free-delivery-progress",
+      "tag": "bz-free-delivery-progress",
+      "group": "cart",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-free-delivery-progress",
+      "aliases": [
+        "#bz-free-delivery-progress",
+        "#/components/bz-free-delivery-progress"
+      ],
+      "aliasTarget": "#/components?q=bz-free-delivery-progress",
+      "spec": "docs/redesign/design/component-free-delivery-progress.md"
+    },
+    {
+      "slug": "voucher-card",
+      "tag": "bz-voucher-card",
+      "group": "cart",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-voucher-card",
+      "aliases": [
+        "#bz-voucher-card",
+        "#/components/bz-voucher-card"
+      ],
+      "aliasTarget": "#/components?q=bz-voucher-card",
+      "spec": "docs/redesign/design/component-coupon-voucher-card.md"
+    },
+    {
+      "slug": "voucher-wallet",
+      "tag": "bz-voucher-wallet",
+      "group": "cart",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-voucher-wallet",
+      "aliases": [
+        "#bz-voucher-wallet",
+        "#/components/bz-voucher-wallet"
+      ],
+      "aliasTarget": "#/components?q=bz-voucher-wallet",
+      "spec": "docs/redesign/design/component-voucher-wallet.md"
+    },
+    {
+      "slug": "sticky-place-order-bar",
+      "tag": "bz-sticky-place-order-bar",
+      "group": "checkout",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-sticky-place-order-bar",
+      "aliases": [
+        "#bz-sticky-place-order-bar",
+        "#/components/bz-sticky-place-order-bar"
+      ],
+      "aliasTarget": "#/components?q=bz-sticky-place-order-bar",
+      "spec": "docs/redesign/design/component-checkout-section-sticky-bars.md"
+    },
+    {
+      "slug": "delivery-slot-picker",
+      "tag": "bz-delivery-slot-picker",
+      "group": "checkout",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-delivery-slot-picker",
+      "aliases": [
+        "#bz-delivery-slot-picker",
+        "#/components/bz-delivery-slot-picker"
+      ],
+      "aliasTarget": "#/components?q=bz-delivery-slot-picker",
+      "spec": "docs/redesign/design/component-delivery-slot-picker.md"
+    },
+    {
+      "slug": "address-book",
+      "tag": "bz-address-book",
+      "group": "forms",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-address-book",
+      "aliases": [
+        "#bz-address-book",
+        "#/components/bz-address-book"
+      ],
+      "aliasTarget": "#/components?q=bz-address-book",
+      "spec": "docs/redesign/design/component-address-form-book.md"
+    },
+    {
+      "slug": "verification-panel",
+      "tag": "bz-verification-panel",
+      "group": "forms",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-verification-panel",
+      "aliases": [
+        "#bz-verification-panel",
+        "#/components/bz-verification-panel"
+      ],
+      "aliasTarget": "#/components?q=bz-verification-panel",
+      "spec": "docs/redesign/design/component-otp-verification.md"
+    },
+    {
+      "slug": "newsletter-signup",
+      "tag": "bz-newsletter-signup",
+      "group": "forms",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-newsletter-signup",
+      "aliases": [
+        "#bz-newsletter-signup",
+        "#/components/bz-newsletter-signup"
+      ],
+      "aliasTarget": "#/components?q=bz-newsletter-signup",
+      "spec": "docs/redesign/design/component-newsletter-push-optin.md"
+    },
+    {
+      "slug": "push-optin",
+      "tag": "bz-push-optin",
+      "group": "forms",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-push-optin",
+      "aliases": [
+        "#bz-push-optin",
+        "#/components/bz-push-optin"
+      ],
+      "aliasTarget": "#/components?q=bz-push-optin",
+      "spec": "docs/redesign/design/component-newsletter-push-optin.md"
+    },
+    {
+      "slug": "order-status-header",
+      "tag": "bz-order-status-header",
+      "group": "orders",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-order-status-header",
+      "aliases": [
+        "#bz-order-status-header",
+        "#/components/bz-order-status-header"
+      ],
+      "aliasTarget": "#/components?q=bz-order-status-header",
+      "spec": "docs/redesign/design/component-order-lookup-status.md"
+    },
+    {
+      "slug": "return-terms",
+      "tag": "bz-return-terms",
+      "group": "orders",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-return-terms",
+      "aliases": [
+        "#bz-return-terms",
+        "#/components/bz-return-terms"
+      ],
+      "aliasTarget": "#/components?q=bz-return-terms",
+      "spec": "docs/redesign/design/component-return-refund.md"
+    },
+    {
+      "slug": "return-flow",
+      "tag": "bz-return-flow",
+      "group": "orders",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-return-flow",
+      "aliases": [
+        "#bz-return-flow",
+        "#/components/bz-return-flow"
+      ],
+      "aliasTarget": "#/components?q=bz-return-flow",
+      "spec": "docs/redesign/design/component-return-refund.md"
+    },
+    {
+      "slug": "refund-summary",
+      "tag": "bz-refund-summary",
+      "group": "orders",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-refund-summary",
+      "aliases": [
+        "#bz-refund-summary",
+        "#/components/bz-refund-summary"
+      ],
+      "aliasTarget": "#/components?q=bz-refund-summary",
+      "spec": "docs/redesign/design/component-return-refund.md"
+    },
+    {
+      "slug": "notification-centre",
+      "tag": "bz-notification-centre",
+      "group": "orders",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-notification-centre",
+      "aliases": [
+        "#bz-notification-centre",
+        "#/components/bz-notification-centre"
+      ],
+      "aliasTarget": "#/components?q=bz-notification-centre",
+      "spec": "docs/redesign/design/component-notification-centre.md"
+    },
+    {
+      "slug": "notification-list",
+      "tag": "bz-notification-list",
+      "group": "feedback",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-notification-list",
+      "aliases": [
+        "#bz-notification-list",
+        "#/components/bz-notification-list"
+      ],
+      "aliasTarget": "#/components?q=bz-notification-list",
+      "spec": "docs/redesign/design/component-notification-centre.md"
+    },
+    {
+      "slug": "notification-item",
+      "tag": "bz-notification-item",
+      "group": "feedback",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-notification-item",
+      "aliases": [
+        "#bz-notification-item",
+        "#/components/bz-notification-item"
+      ],
+      "aliasTarget": "#/components?q=bz-notification-item",
+      "spec": "docs/redesign/design/component-notification-centre.md"
+    },
+    {
+      "slug": "spinner",
+      "tag": "bz-spinner",
+      "group": "feedback",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-spinner",
+      "aliases": [
+        "#bz-spinner",
+        "#/components/bz-spinner"
+      ],
+      "aliasTarget": "#/components?q=bz-spinner",
+      "spec": "docs/redesign/design/component-skeleton-loading.md"
+    },
+    {
+      "slug": "progress",
+      "tag": "bz-progress",
+      "group": "feedback",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-progress",
+      "aliases": [
+        "#bz-progress",
+        "#/components/bz-progress"
+      ],
+      "aliasTarget": "#/components?q=bz-progress",
+      "spec": "docs/redesign/design/component-skeleton-loading.md"
+    },
+    {
+      "slug": "loading-region",
+      "tag": "bz-loading-region",
+      "group": "feedback",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-loading-region",
+      "aliases": [
+        "#bz-loading-region",
+        "#/components/bz-loading-region"
+      ],
+      "aliasTarget": "#/components?q=bz-loading-region",
+      "spec": "docs/redesign/design/component-skeleton-loading.md"
+    },
+    {
+      "slug": "alert",
+      "tag": "bz-alert",
+      "group": "feedback",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-alert",
+      "aliases": [
+        "#bz-alert",
+        "#/components/bz-alert"
+      ],
+      "aliasTarget": "#/components?q=bz-alert",
+      "spec": "docs/redesign/design/component-error-summary-alert.md"
+    },
+    {
+      "slug": "trust-badge",
+      "tag": "bz-trust-badge",
+      "group": "trust",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-trust-badge",
+      "aliases": [
+        "#bz-trust-badge",
+        "#/components/bz-trust-badge"
+      ],
+      "aliasTarget": "#/components?q=bz-trust-badge",
+      "spec": "docs/redesign/design/component-trust-badge-assurance.md"
+    },
+    {
+      "slug": "assurance-list",
+      "tag": "bz-assurance-list",
+      "group": "trust",
+      "status": "proposed",
+      "route": null,
+      "indexHref": "#/components?q=bz-assurance-list",
+      "aliases": [
+        "#bz-assurance-list",
+        "#/components/bz-assurance-list"
+      ],
+      "aliasTarget": "#/components?q=bz-assurance-list",
+      "spec": "docs/redesign/design/component-trust-badge-assurance.md"
+    }
+  ],
+  "withheldPatterns": [
+    {
+      "slug": "compare",
+      "status": "withheld",
+      "route": null,
+      "reason": "compare-tray and compare-table are deferred proposed components; the compare pattern does not publish in Phase 3 (audit-scope-ratification section 6.2). It appears in no card, sidebar entry, or search result labelled available."
+    }
+  ],
+  "droppedComponents": [
+    {
+      "slug": "variant-selector",
+      "tag": "bz-variant-selector",
+      "status": "dropped",
+      "route": null,
+      "reason": "Conditional composite dropped by audit-scope-ratification section 4; no manifest entry, card, or route."
+    }
+  ]
+}

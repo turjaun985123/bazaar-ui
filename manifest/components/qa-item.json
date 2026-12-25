@@ -1,0 +1,6757 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-qa-item",
+  "slug": "qa-item",
+  "name": {
+    "en": "Q and A Item",
+    "bn": "প্রশ্নোত্তর আইটেম"
+  },
+  "group": "product",
+  "order": 90,
+  "specFamily": "qa-item",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "qa-item.js",
+  "spec": "docs/redesign/design/component-qa-item.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "One question with every host-supplied answer, source-labelled before the answer text is read.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Use in a product Q and A section. Identity, experience and correctness stay separate: role and interest strips, verified-delivery facts only when host-supplied, asker-chosen wording without correctness claims, controlled helpful votes with explicit count basis, honest unanswered, moderation, duplicate, superseded and unavailable states. It never fetches, reorders, truncates, or invents answers, dates, counts or provenance.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "question",
+      "answer",
+      "q&a",
+      "seller answer",
+      "helpful vote"
+    ],
+    "bn": [
+      "প্রশ্ন",
+      "উত্তর"
+    ],
+    "banglish": [
+      "proshno",
+      "uttor",
+      "qa"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "entity-id",
+      "type": "string",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Question identity, echoed first in every event payload. Missing renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "q_8",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "question",
+      "type": "string",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Question text, escaped plain text with line breaks preserved. Empty renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Is it waterproof?",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "question"
+    },
+    {
+      "name": "asker-name",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Asker display name, bidi-isolated. Absent renders no name, never invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Rahim",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "asker"
+    },
+    {
+      "name": "asker-id",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Asker identity for own-question logic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "u_1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "asked-at",
+      "type": "datetime",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing ISO datetime; naive or future (vs server-now) renders unavailable. Absolute Asia/Dhaka date; relative only against host server-now under 30 days.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2026-12-10T09:00:00+06:00",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "question-applies-to",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "all-variants",
+        "specific",
+        "unknown"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Question variant applicability; unknown/absent renders no line, never upgraded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "specific",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "question-applies-to-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Variant label for specific question applicability.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "256GB variant",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "question-applies-to-id",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Variant id for question applicability.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "var_256",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "asker-role",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "seller",
+        "brand",
+        "marketplace"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Commercial asker role strip on the question where host states it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "seller",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "answers",
+      "type": "json",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of answer objects in host order (schema in spec 11.3). Empty array is genuinely unanswered; absent or invalid is unavailable. Legacy answer/answerer/helpful-count are deleted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "[{\"id\":\"a1\",\"body\":\"Yes, IPX5.\",\"answererId\":\"s9\",\"answererName\":\"TechBazaar\",\"role\":\"seller\",\"verificationScope\":\"seller-account\",\"answeredAt\":\"2026-12-11T10:00:00+06:00\",\"helpfulCount\":18,\"notHelpfulCount\":1,\"countBasis\":\"includes-own\",\"vote\":\"none\"}]",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "answer"
+    },
+    {
+      "name": "moderation-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "published",
+        "pending",
+        "held",
+        "removed",
+        "duplicate",
+        "superseded"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Question moderation state. Absent means published (host list is publication act, conflict C8); unknown value renders unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "published",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "body-visible",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "true",
+        "false"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host field, never inferred: false hides the moderated question body; absent or true shows it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "false",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "moderation-note",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host audience clause for pending/held banner, rendered verbatim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only you can see this until it is approved.",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "removed-by",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "marketplace",
+        "author",
+        "seller",
+        "brand"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Who removed the question; seller removal is rendered in words, never laundered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "marketplace",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "removed-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset datetime of question removal.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2026-12-12T10:00:00+06:00",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "removal-reason",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "spam",
+        "abuse",
+        "personal-data",
+        "off-topic",
+        "legal",
+        "other"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed removal reason category rendered as words.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "spam",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reason-note",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host reason note, required to explain other; absent renders reason not stated.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Duplicate listing claim",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "canonical-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted canonical question URL for duplicate state; invalid renders tombstone form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/qa/q_1",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "canonical-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Canonical link label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "See the original question",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "canonical-external",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence adds external icon to canonical link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "expected-answerer",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "seller",
+        "brand",
+        "marketplace",
+        "community"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Unanswered expected answerer; absent renders no notification claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "seller",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sla",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Structured SLA {percent,windowDays,sampleSize}; all three valid or no line renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{\"percent\":82,\"windowDays\":2,\"sampleSize\":140}",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "current-variant-id",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Viewed variant id; mismatch with answer appliesToId renders variant warning.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "var_128",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "current-variant-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Viewed variant label (host context).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "128GB variant",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "mixed-experience",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence enables ordered/no-verified-purchase lines where experience mixes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "viewer-role",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "guest",
+        "buyer",
+        "seller",
+        "brand",
+        "marketplace",
+        "moderator"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Viewer role driving affordances; absent is guest, least privilege.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "buyer",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "viewer-id",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Viewer identity for own-content detection.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "u_2",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "answer-eligibility",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "eligible",
+        "ineligible"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-computed answer eligibility.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "eligible",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "answer-ineligibility-reason",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Reason shown where answering is ineligible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Only verified buyers can answer",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "ask-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted ask destination; renders a real link in unanswered block.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/ask",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-ask",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence renders ask button emitting bz-qa-ask.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "answer-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted answer destination link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/answer/q_8",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-answer",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence renders answer button emitting bz-qa-answer.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-notify",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence renders notify toggle in unanswered block.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "notify-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "subscribed",
+        "unsubscribed"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Controlled notify state echoed by host.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "unsubscribed",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "appeal-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted appeal destination on tombstones.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/appeal",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-appeal",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence renders appeal button emitting bz-qa-appeal.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sign-in-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Allowlisted sign-in link beside sign-in-to-vote reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/sign-in",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "question-reported",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence echoes reported state on question; content never hidden, no report count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "marketplace-name",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host marketplace name in verification-scope clauses; never hardcoded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bazaar",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "freshness-note",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host freshness claim rendered verbatim as info notice; never generated from age.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Listing changed since this answer",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "surface",
+      "type": "enum",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "row",
+        "rationale": null
+      },
+      "enumValues": [
+        "card",
+        "row"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Card standalone or row in host section panel. Default row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "row",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "last",
+      "type": "boolean",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence removes row divider for last item.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Question heading level 2-4, default 3.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence sets aria-busy and suppresses actions; no fabricated skeleton content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence makes actions aria-disabled; content stays readable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "true",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host reason for disabled state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Q and A is paused",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Specific host error line; component never generates generic failure copy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Vote could not be saved. Try again.",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "en or bn; bn renders labelled English fallback until Bangla review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Digit system decoupled from language; lakh grouping in both.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "server-now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host clock for relative dates and future guard; absent means absolute dates only, no device-clock invention.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2026-12-13T09:00:00+06:00",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "timezone",
+      "type": "string",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "IANA timezone for absolute dates, default Asia/Dhaka.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Asia/Dhaka",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Explicit theme; host-set --bz-* tokens on ancestors still win (R-02 limit).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "light",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "presentational",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Reduce collapses transition durations to zero.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "question-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for question template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "question",
+      "legacyName": null
+    },
+    {
+      "name": "asked-by-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for askedBy template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "askedBy",
+      "legacyName": null
+    },
+    {
+      "name": "asked-by-you-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for askedByYou template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "askedByYou",
+      "legacyName": null
+    },
+    {
+      "name": "role-seller-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for roleSeller template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "roleSeller",
+      "legacyName": null
+    },
+    {
+      "name": "role-brand-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for roleBrand template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "roleBrand",
+      "legacyName": null
+    },
+    {
+      "name": "role-marketplace-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for roleMarketplace template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "roleMarketplace",
+      "legacyName": null
+    },
+    {
+      "name": "role-buyer-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for roleBuyer template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "roleBuyer",
+      "legacyName": null
+    },
+    {
+      "name": "role-community-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for roleCommunity template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "roleCommunity",
+      "legacyName": null
+    },
+    {
+      "name": "role-asker-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for roleAsker template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "roleAsker",
+      "legacyName": null
+    },
+    {
+      "name": "interest-seller-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for interestSeller template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "interestSeller",
+      "legacyName": null
+    },
+    {
+      "name": "interest-brand-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for interestBrand template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "interestBrand",
+      "legacyName": null
+    },
+    {
+      "name": "interest-marketplace-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for interestMarketplace template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "interestMarketplace",
+      "legacyName": null
+    },
+    {
+      "name": "interest-asker-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for interestAsker template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "interestAsker",
+      "legacyName": null
+    },
+    {
+      "name": "interest-community-none-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for interestCommunityNone template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "interestCommunityNone",
+      "legacyName": null
+    },
+    {
+      "name": "scope-seller-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for scopeSeller template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "scopeSeller",
+      "legacyName": null
+    },
+    {
+      "name": "scope-seller-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for scopeSellerPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "scopeSellerPlain",
+      "legacyName": null
+    },
+    {
+      "name": "scope-brand-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for scopeBrand template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "scopeBrand",
+      "legacyName": null
+    },
+    {
+      "name": "scope-brand-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for scopeBrandPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "scopeBrandPlain",
+      "legacyName": null
+    },
+    {
+      "name": "scope-staff-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for scopeStaff template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "scopeStaff",
+      "legacyName": null
+    },
+    {
+      "name": "scope-none-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for scopeNone template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "scopeNone",
+      "legacyName": null
+    },
+    {
+      "name": "source-not-stated-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for sourceNotStated template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "sourceNotStated",
+      "legacyName": null
+    },
+    {
+      "name": "source-unknown-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for sourceUnknown template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "sourceUnknown",
+      "legacyName": null
+    },
+    {
+      "name": "verified-delivery-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for verifiedDelivery template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "verifiedDelivery",
+      "legacyName": null
+    },
+    {
+      "name": "ordered-line-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for orderedLine template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "orderedLine",
+      "legacyName": null
+    },
+    {
+      "name": "no-verified-purchase-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for noVerifiedPurchase template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "noVerifiedPurchase",
+      "legacyName": null
+    },
+    {
+      "name": "incentivised-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for incentivised template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "incentivised",
+      "legacyName": null
+    },
+    {
+      "name": "chosen-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for chosen template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "chosen",
+      "legacyName": null
+    },
+    {
+      "name": "reconfirmed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reconfirmed template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reconfirmed",
+      "legacyName": null
+    },
+    {
+      "name": "reconfirmed-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reconfirmedPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reconfirmedPlain",
+      "legacyName": null
+    },
+    {
+      "name": "edited-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for edited template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "edited",
+      "legacyName": null
+    },
+    {
+      "name": "edited-note-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for editedNote template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "editedNote",
+      "legacyName": null
+    },
+    {
+      "name": "answered-on-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for answeredOn template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "answeredOn",
+      "legacyName": null
+    },
+    {
+      "name": "applies-to-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for appliesTo template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "appliesTo",
+      "legacyName": null
+    },
+    {
+      "name": "applies-all-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for appliesAll template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "appliesAll",
+      "legacyName": null
+    },
+    {
+      "name": "variant-note-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for variantNote template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "variantNote",
+      "legacyName": null
+    },
+    {
+      "name": "question-variant-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for questionVariant template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "questionVariant",
+      "legacyName": null
+    },
+    {
+      "name": "helpful-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for helpful template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "helpful",
+      "legacyName": null
+    },
+    {
+      "name": "not-helpful-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for notHelpful template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "notHelpful",
+      "legacyName": null
+    },
+    {
+      "name": "vote-count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteCount template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteCount",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-helpful-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaHelpful template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaHelpful",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-helpful-count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaHelpfulCount template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaHelpfulCount",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-helpful-pressed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaHelpfulPressed template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaHelpfulPressed",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-helpful-pressed-count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaHelpfulPressedCount template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaHelpfulPressedCount",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-not-helpful-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaNotHelpful template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaNotHelpful",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-not-helpful-count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaNotHelpfulCount template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaNotHelpfulCount",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-not-helpful-pressed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaNotHelpfulPressed template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaNotHelpfulPressed",
+      "legacyName": null
+    },
+    {
+      "name": "vote-aria-not-helpful-pressed-count-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteAriaNotHelpfulPressedCount template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteAriaNotHelpfulPressedCount",
+      "legacyName": null
+    },
+    {
+      "name": "saving-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for saving template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "saving",
+      "legacyName": null
+    },
+    {
+      "name": "vote-closed-superseded-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for voteClosedSuperseded template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voteClosedSuperseded",
+      "legacyName": null
+    },
+    {
+      "name": "own-vote-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for ownVote template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "ownVote",
+      "legacyName": null
+    },
+    {
+      "name": "sign-in-vote-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for signInVote template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "signInVote",
+      "legacyName": null
+    },
+    {
+      "name": "report-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for report template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "report",
+      "legacyName": null
+    },
+    {
+      "name": "reported-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reported template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reported",
+      "legacyName": null
+    },
+    {
+      "name": "report-question-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reportQuestion template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reportQuestion",
+      "legacyName": null
+    },
+    {
+      "name": "report-answer-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reportAnswer template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reportAnswer",
+      "legacyName": null
+    },
+    {
+      "name": "report-answer-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reportAnswerPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reportAnswerPlain",
+      "legacyName": null
+    },
+    {
+      "name": "answer-by-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for answerBy template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "answerBy",
+      "legacyName": null
+    },
+    {
+      "name": "answer-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for answerPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "answerPlain",
+      "legacyName": null
+    },
+    {
+      "name": "unanswered-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for unanswered template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "unanswered",
+      "legacyName": null
+    },
+    {
+      "name": "expected-seller-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for expectedSeller template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "expectedSeller",
+      "legacyName": null
+    },
+    {
+      "name": "expected-brand-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for expectedBrand template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "expectedBrand",
+      "legacyName": null
+    },
+    {
+      "name": "expected-marketplace-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for expectedMarketplace template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "expectedMarketplace",
+      "legacyName": null
+    },
+    {
+      "name": "expected-community-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for expectedCommunity template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "expectedCommunity",
+      "legacyName": null
+    },
+    {
+      "name": "sla-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for sla template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "sla",
+      "legacyName": null
+    },
+    {
+      "name": "answer-action-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for answerAction template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "answerAction",
+      "legacyName": null
+    },
+    {
+      "name": "ask-action-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for askAction template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "askAction",
+      "legacyName": null
+    },
+    {
+      "name": "notify-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for notify template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "notify",
+      "legacyName": null
+    },
+    {
+      "name": "notify-on-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for notifyOn template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "notifyOn",
+      "legacyName": null
+    },
+    {
+      "name": "appeal-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for appeal template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "appeal",
+      "legacyName": null
+    },
+    {
+      "name": "duplicate-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for duplicate template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "duplicate",
+      "legacyName": null
+    },
+    {
+      "name": "duplicate-link-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for duplicateLink template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "duplicateLink",
+      "legacyName": null
+    },
+    {
+      "name": "duplicate-answer-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string duplicateAnswer; placeholders: none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "This answer was merged with another answer.",
+      "invalidBehaviour": "empty",
+      "stringKey": "duplicateAnswer",
+      "legacyName": null
+    },
+    {
+      "name": "superseded-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for superseded template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "superseded",
+      "legacyName": null
+    },
+    {
+      "name": "superseded-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for supersededPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "supersededPlain",
+      "legacyName": null
+    },
+    {
+      "name": "show-superseded-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for showSuperseded template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "showSuperseded",
+      "legacyName": null
+    },
+    {
+      "name": "hide-superseded-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for hideSuperseded template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "hideSuperseded",
+      "legacyName": null
+    },
+    {
+      "name": "under-review-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for underReview template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "underReview",
+      "legacyName": null
+    },
+    {
+      "name": "pending-author-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for pendingAuthor template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "pendingAuthor",
+      "legacyName": null
+    },
+    {
+      "name": "pending-public-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for pendingPublic template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "pendingPublic",
+      "legacyName": null
+    },
+    {
+      "name": "held-author-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for heldAuthor template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "heldAuthor",
+      "legacyName": null
+    },
+    {
+      "name": "removed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for removed template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "removed",
+      "legacyName": null
+    },
+    {
+      "name": "removed-plain-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for removedPlain template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "removedPlain",
+      "legacyName": null
+    },
+    {
+      "name": "removed-by-marketplace-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for removedByMarketplace template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "removedByMarketplace",
+      "legacyName": null
+    },
+    {
+      "name": "removed-by-author-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for removedByAuthor template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "removedByAuthor",
+      "legacyName": null
+    },
+    {
+      "name": "removed-by-seller-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for removedBySeller template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "removedBySeller",
+      "legacyName": null
+    },
+    {
+      "name": "removed-by-brand-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for removedByBrand template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "removedByBrand",
+      "legacyName": null
+    },
+    {
+      "name": "reason-spam-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonSpam template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonSpam",
+      "legacyName": null
+    },
+    {
+      "name": "reason-abuse-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonAbuse template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonAbuse",
+      "legacyName": null
+    },
+    {
+      "name": "reason-personal-data-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonPersonalData template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonPersonalData",
+      "legacyName": null
+    },
+    {
+      "name": "reason-off-topic-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonOffTopic template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonOffTopic",
+      "legacyName": null
+    },
+    {
+      "name": "reason-legal-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonLegal template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonLegal",
+      "legacyName": null
+    },
+    {
+      "name": "reason-other-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonOther template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonOther",
+      "legacyName": null
+    },
+    {
+      "name": "reason-not-stated-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for reasonNotStated template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "reasonNotStated",
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-question-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for unavailableQuestion template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "unavailableQuestion",
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-answer-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for unavailableAnswer template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "unavailableAnswer",
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-body-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for unavailableBody template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "unavailableBody",
+      "legacyName": null
+    },
+    {
+      "name": "date-aria-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for dateAria template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "dateAria",
+      "legacyName": null
+    },
+    {
+      "name": "just-now-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for justNow template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "justNow",
+      "legacyName": null
+    },
+    {
+      "name": "minute-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for minuteOne template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "minuteOne",
+      "legacyName": null
+    },
+    {
+      "name": "minute-other-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for minuteOther template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "minuteOther",
+      "legacyName": null
+    },
+    {
+      "name": "hour-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for hourOne template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "hourOne",
+      "legacyName": null
+    },
+    {
+      "name": "hour-other-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for hourOther template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "hourOther",
+      "legacyName": null
+    },
+    {
+      "name": "day-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for dayOne template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "dayOne",
+      "legacyName": null
+    },
+    {
+      "name": "day-other-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Override for dayOther template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "dayOther",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "entityId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "entity-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors entity-id attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "question",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "question",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors question attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "askerName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "asker-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors asker-name attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "askerId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "asker-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors asker-id attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "askedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "asked-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors asked-at attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "moderationState",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "moderation-state",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors moderation-state attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "expectedAnswerer",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "expected-answerer",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors expected-answerer attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "currentVariantId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "current-variant-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors current-variant-id attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "viewerRole",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "viewer-role",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors viewer-role attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "viewerId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "viewer-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors viewer-id attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "surface",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "surface",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors surface attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors heading-level attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors locale attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors numerals attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "serverNow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "server-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors server-now attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors error attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "marketplaceName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "marketplace-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Mirrors marketplace-name attribute; setting it is host echo.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "answers",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "answers",
+      "enumValues": null,
+      "schema": "Answer objects per spec 11.3: id, body, answererId, answererName, avatarUrl, role, verificationScope, experience, incentivised, answeredAt, editedAt, editNote, reconfirmedAt, reconfirmedByName, appliesTo, appliesToLabel, appliesToId, askerChosen, helpfulCount, notHelpfulCount, countBasis, vote, votePending, voteUnavailableReason, voteError, moderationState, bodyVisible, removedBy, removedAt, removalReason, reasonNote, supersededAt, reported, freshnessNote.",
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Answer array in host order. Empty is unanswered; null/absent is unavailable. Controlled vote/count fields are host echoes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sla",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "sla",
+      "enumValues": null,
+      "schema": "{percent, windowDays, sampleSize}",
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured SLA claim; incomplete renders no line.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template catalog overrides by string key; label attributes win over it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "order-note",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "Nothing renders by default.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host ordering disclosure above the answer stack, for example seller answers shown first.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted content joins tab order in DOM position.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "asker-actions",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "Nothing renders by default.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host actions for own question in the question footer; host owns 44px targets and labels.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted content joins tab order after answers.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "empty-actions",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "Built-in unanswered actions render without host content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Extra unanswered actions after built-ins, for example seller-chat link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted content joins tab order after built-in actions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-qa-vote",
+      "description": {
+        "en": "Helpful/not-helpful intent or retract. Exactly one event; nothing paints until host echoes vote and counts. No body text, names or counts in payload.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Host vetoes the intent; paint stays as echoed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Question identity, first.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "answerId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Answer identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "helpful",
+            "not-helpful",
+            "none"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Target vote; none retracts.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "helpful",
+            "not-helpful",
+            "none"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Echoed vote before activation.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-qa-report",
+      "description": {
+        "en": "Report intent for question or answer. Content is never hidden by reporting; no report counts exist.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Host vetoes the intent; paint stays as echoed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Question identity, first.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "targetType",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "question",
+            "answer"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Reported target.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "answerId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Answer identity or null for question.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-qa-ask",
+      "description": {
+        "en": "Ask intent from unanswered block; component holds no composed text. No composed text is held or carried: the privacy Class D question/answer keys apply only to a host inline-compose surface, which this component does not provide, so neverLog is false for this intent-only form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Context question identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-qa-answer",
+      "description": {
+        "en": "Answer intent; eligibility and composer are host-owned. No composed text is held or carried: the privacy Class D question/answer keys apply only to a host inline-compose surface, which this component does not provide, so neverLog is false for this intent-only form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Question identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-qa-notify",
+      "description": {
+        "en": "Notify toggle intent; subscribed paint follows host echo of notify-state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Question identity, first.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "subscribed",
+            "unsubscribed"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Target notify value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "subscribed",
+            "unsubscribed"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Echoed previous value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-qa-appeal",
+      "description": {
+        "en": "Appeal intent from a removal tombstone.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Question identity, first.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "targetType",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "question",
+            "answer"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Removed target.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "answerId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Answer identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-qa-superseded-toggle",
+      "description": {
+        "en": "Fact event after local superseded disclosure toggles; expansion is presentational.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "entityId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Question identity, first.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "answerId",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Superseded answer identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "expanded",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "New expanded state.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "question",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Question",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "askedBy",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Whole template: Asked by {name}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "askedByYou",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Asked by you",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "roleSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Seller",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "roleBrand",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Brand",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "roleMarketplace",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Marketplace staff",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "roleBuyer",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Buyer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "roleCommunity",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Community member",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "roleAsker",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Asker",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "interestSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Sells this item",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "interestBrand",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Makes this item",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "interestMarketplace",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Does not sell this item",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "interestAsker",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Asked this question",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "interestCommunityNone",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: No verified purchase shown",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "scopeSeller",
+      "placeholders": [
+        "marketplace"
+      ],
+      "description": {
+        "en": "Whole template: Seller account verified by {marketplace}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "scopeSellerPlain",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Seller account verified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "scopeBrand",
+      "placeholders": [
+        "marketplace"
+      ],
+      "description": {
+        "en": "Whole template: Brand account verified by {marketplace}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "scopeBrandPlain",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Brand account verified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "scopeStaff",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Staff account",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "scopeNone",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Role not verified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sourceNotStated",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Source not stated",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sourceUnknown",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Source not stated for this answer. Treat it as unverified.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "verifiedDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Verified delivery",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "orderedLine",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Ordered, delivery not confirmed",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noVerifiedPurchase",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: No verified purchase",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "incentivised",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Incentivised answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chosen",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Chosen by the asker",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reconfirmed",
+      "placeholders": [
+        "date",
+        "name"
+      ],
+      "description": {
+        "en": "Whole template: Reconfirmed by {name} on {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reconfirmedPlain",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template: Reconfirmed on {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "edited",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template: Edited {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "editedNote",
+      "placeholders": [
+        "date",
+        "note"
+      ],
+      "description": {
+        "en": "Whole template: Edited {date}: {note}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "answeredOn",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template: Answered {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "appliesTo",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Whole template: Applies to: {label}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "appliesAll",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Applies to all variants",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "variantNote",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Whole template: Variant note: this answer was for {label}. You are viewing a different variant.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "questionVariant",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Whole template: Asked about: {label}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "helpful",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Helpful",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notHelpful",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Not helpful",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteCount",
+      "placeholders": [
+        "count",
+        "label"
+      ],
+      "description": {
+        "en": "Whole template: {label} ({count})",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaHelpful",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Mark this answer helpful.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaHelpfulCount",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: Mark this answer helpful. {count} people found it helpful.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaHelpfulPressed",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: You marked this answer helpful.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaHelpfulPressedCount",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: You marked this answer helpful. {count} people found it helpful, including you.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaNotHelpful",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Mark this answer not helpful.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaNotHelpfulCount",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: Mark this answer not helpful. {count} people found it not helpful.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaNotHelpfulPressed",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: You marked this answer not helpful.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteAriaNotHelpfulPressedCount",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: You marked this answer not helpful. {count} people found it not helpful, including you.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "saving",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Saving...",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voteClosedSuperseded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Voting closed on superseded answers",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "ownVote",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: You cannot vote on your own answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "signInVote",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Sign in to vote",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "report",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Report",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reported",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Reported",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reportQuestion",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Report this question",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reportAnswer",
+      "placeholders": [
+        "name"
+      ],
+      "description": {
+        "en": "Whole template: Report this answer by {name}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reportAnswerPlain",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Report this answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "answerBy",
+      "placeholders": [
+        "name",
+        "role"
+      ],
+      "description": {
+        "en": "Whole template: Answer by {name}, {role}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "answerPlain",
+      "placeholders": [
+        "role"
+      ],
+      "description": {
+        "en": "Whole template: Answer, {role}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unanswered",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template: No answer yet. Asked {date}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "expectedSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: The seller has been notified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "expectedBrand",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: The brand has been notified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "expectedMarketplace",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Marketplace staff have been notified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "expectedCommunity",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Open for community answers",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sla",
+      "placeholders": [
+        "percent",
+        "sample",
+        "window"
+      ],
+      "description": {
+        "en": "Whole template: The seller answered {percent}% of questions within {window} days (last {sample} questions).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "answerAction",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Answer this question",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "askAction",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Ask a question",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notify",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Notify me when answered",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "notifyOn",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: You will be notified",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "appeal",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Appeal this removal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "duplicate",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: This question was already asked. See the original question and its answers.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "duplicateLink",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: See the original question",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "duplicateAnswer",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: This answer was merged with another answer.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "superseded",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template: Superseded by a newer answer on {date}. Kept for the record.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "supersededPlain",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Superseded by a newer answer. Kept for the record.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "showSuperseded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Show superseded answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hideSuperseded",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Hide superseded answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "underReview",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Under review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pendingAuthor",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Only you can see this until it is approved.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pendingPublic",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: This content is under review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "heldAuthor",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: Only you can see this while it is reviewed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removed",
+      "placeholders": [
+        "by",
+        "date",
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template: Removed by {by} on {date}. Reason: {reason}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removedPlain",
+      "placeholders": [
+        "reason"
+      ],
+      "description": {
+        "en": "Whole template: Removed. Reason: {reason}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removedByMarketplace",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: the marketplace",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removedByAuthor",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: the author",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removedBySeller",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: the seller",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "removedByBrand",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: the brand",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonSpam",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: spam",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonAbuse",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: abuse",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonPersonalData",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: personal data",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonOffTopic",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: off-topic",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonLegal",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: legal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonOther",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: other",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reasonNotStated",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: not stated",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unavailableQuestion",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: This question could not be loaded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unavailableAnswer",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: This answer could not be loaded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "unavailableBody",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: The information received was incomplete. Reload the page or check back later.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dateAria",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Whole template: {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "justNow",
+      "placeholders": [],
+      "description": {
+        "en": "Whole template: just now",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "minuteOne",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: {count} minute ago",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "minuteOther",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: {count} minutes ago",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hourOne",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: {count} hour ago",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "hourOther",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: {count} hours ago",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dayOne",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: {count} day ago",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "dayOther",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Whole template: {count} days ago",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Card edge, dividers, well edge",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Vote pill and action boundaries",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px minimum control height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Unavailable and error text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Tombstone and unavailable fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Pill and report transitions",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Disclosure chevron transition",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Transition easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font list, Bangla faces appended",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Glyph on asker-chosen disc",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Selected vote ring, asker-chosen disc",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Commercial strip, selected vote, info notice",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Role word on commercial strip, actions",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Card corners",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Well corners",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Vote pills and chips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": {
+        "en": "Avatar and marker discs",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Strip and notice corners",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Spacing alias fallback; body CSS uses private alias only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Micro gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Chip gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Inline gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Well padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Card padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Wide card padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Reconfirmed line only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-success-tint",
+      "role": {
+        "en": "Success notice fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Standalone card and vote pill fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Answer and unanswered wells",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Buyer/community strip, avatar, disabled vote fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Question, answer, names, counts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Dates, bylines, secondary meta",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Variant and held notice icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Variant and held notice fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "help",
+      "usage": {
+        "en": "Question marker disc, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "store",
+      "usage": {
+        "en": "Seller and brand strip, 16px; brand interim per spec",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "shield-check",
+      "usage": {
+        "en": "Marketplace strip 16px, reconfirmed 14px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "user",
+      "usage": {
+        "en": "Buyer/community/asker strip and absent avatar, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Verified-delivery chip 14px, chosen disc 12px, reported 14px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "thumb-up",
+      "usage": {
+        "en": "Helpful pill, 18px, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "thumb-down",
+      "usage": {
+        "en": "Not-helpful pill, 18px, never flips",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "flag",
+      "usage": {
+        "en": "Report action, 16px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Unanswered and expected-answerer lines, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "edit",
+      "usage": {
+        "en": "Edited marker, 14px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "eye-off",
+      "usage": {
+        "en": "Moderation and tombstone banners, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Variant-mismatch notice, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Superseded, source-unknown, freshness, duplicate notices, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Superseded disclosure, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "external",
+      "usage": {
+        "en": "Duplicate canonical link leaving page, 14px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Unavailable block, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Seller answer with interest and scope",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "qa-item-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "buyer-delivered",
+      "label": {
+        "en": "Buyer answer with verified-delivery chip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "qa-item-buyer-delivered",
+      "presetId": "buyer-delivered"
+    },
+    {
+      "id": "community-none",
+      "label": {
+        "en": "Community answer, mixed experience lines",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-community-none",
+      "presetId": "community-none"
+    },
+    {
+      "id": "marketplace",
+      "label": {
+        "en": "Marketplace staff answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "qa-item-marketplace",
+      "presetId": "marketplace"
+    },
+    {
+      "id": "conflicting",
+      "label": {
+        "en": "Multiple answers in host order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-conflicting",
+      "presetId": "conflicting"
+    },
+    {
+      "id": "asker-chosen",
+      "label": {
+        "en": "Asker-chosen marker, no correctness claim",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-asker-chosen",
+      "presetId": "asker-chosen"
+    },
+    {
+      "id": "incentivised",
+      "label": {
+        "en": "Incentivised answer label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-incentivised",
+      "presetId": "incentivised"
+    },
+    {
+      "id": "edited-reconfirmed",
+      "label": {
+        "en": "Edited and reconfirmed dates",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-edited-reconfirmed",
+      "presetId": "edited-reconfirmed"
+    },
+    {
+      "id": "variant-mismatch",
+      "label": {
+        "en": "Variant warning notice",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-variant-mismatch",
+      "presetId": "variant-mismatch"
+    },
+    {
+      "id": "unanswered",
+      "label": {
+        "en": "Unanswered with expected answerer and SLA",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "qa-item-unanswered",
+      "presetId": "unanswered"
+    },
+    {
+      "id": "unanswered-plain",
+      "label": {
+        "en": "Unanswered without expected answerer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "qa-item-unanswered-plain",
+      "presetId": "unanswered-plain"
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Pending author view",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-pending",
+      "presetId": "pending"
+    },
+    {
+      "id": "held",
+      "label": {
+        "en": "Held moderator view",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-held",
+      "presetId": "held"
+    },
+    {
+      "id": "removed-answer",
+      "label": {
+        "en": "Removed answer tombstone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "qa-item-removed-answer",
+      "presetId": "removed-answer"
+    },
+    {
+      "id": "removed-question",
+      "label": {
+        "en": "Removed question tombstone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "qa-item-removed-question",
+      "presetId": "removed-question"
+    },
+    {
+      "id": "duplicate",
+      "label": {
+        "en": "Duplicate with canonical link",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-duplicate",
+      "presetId": "duplicate"
+    },
+    {
+      "id": "superseded",
+      "label": {
+        "en": "Superseded collapsed disclosure",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-superseded",
+      "presetId": "superseded"
+    },
+    {
+      "id": "source-unknown",
+      "label": {
+        "en": "Source not stated answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "qa-item-source-unknown",
+      "presetId": "source-unknown"
+    },
+    {
+      "id": "vote-states",
+      "label": {
+        "en": "Vote helpful, pending and unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-vote-states",
+      "presetId": "vote-states"
+    },
+    {
+      "id": "counts",
+      "label": {
+        "en": "Absent, zero and lakh-grouped counts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-counts",
+      "presetId": "counts"
+    },
+    {
+      "id": "reported",
+      "label": {
+        "en": "Reported state without counts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-reported",
+      "presetId": "reported"
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Unavailable answer among valid siblings",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "qa-item-unavailable",
+      "presetId": "unavailable"
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Long Bangla at 320px and RTL mirror",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "qa-item-bangla-rtl",
+      "presetId": "bangla-rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Seller answer with interest and scope",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "buyer-delivered",
+      "label": {
+        "en": "Buyer answer with verified-delivery chip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-buyer-delivered",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "community-none",
+      "label": {
+        "en": "Community answer, mixed experience lines",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-community-none",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "marketplace",
+      "label": {
+        "en": "Marketplace staff answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-marketplace",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "conflicting",
+      "label": {
+        "en": "Multiple answers in host order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-conflicting",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "asker-chosen",
+      "label": {
+        "en": "Asker-chosen marker, no correctness claim",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-asker-chosen",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "incentivised",
+      "label": {
+        "en": "Incentivised answer label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-incentivised",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "edited-reconfirmed",
+      "label": {
+        "en": "Edited and reconfirmed dates",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-edited-reconfirmed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "variant-mismatch",
+      "label": {
+        "en": "Variant warning notice",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-variant-mismatch",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unanswered",
+      "label": {
+        "en": "Unanswered with expected answerer and SLA",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-unanswered",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unanswered-plain",
+      "label": {
+        "en": "Unanswered without expected answerer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-unanswered-plain",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "pending",
+      "label": {
+        "en": "Pending author view",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "held",
+      "label": {
+        "en": "Held moderator view",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-held",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "removed-answer",
+      "label": {
+        "en": "Removed answer tombstone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-removed-answer",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "removed-question",
+      "label": {
+        "en": "Removed question tombstone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-removed-question",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "duplicate",
+      "label": {
+        "en": "Duplicate with canonical link",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-duplicate",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "superseded",
+      "label": {
+        "en": "Superseded collapsed disclosure",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-superseded",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "source-unknown",
+      "label": {
+        "en": "Source not stated answer",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-source-unknown",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "vote-states",
+      "label": {
+        "en": "Vote helpful, pending and unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-vote-states",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "counts",
+      "label": {
+        "en": "Absent, zero and lakh-grouped counts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-counts",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "reported",
+      "label": {
+        "en": "Reported state without counts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-reported",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable",
+      "label": {
+        "en": "Unavailable answer among valid siblings",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Long Bangla at 320px and RTL mirror",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "qa-item-bangla-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "entity-id",
+        "value": "q_8"
+      },
+      {
+        "name": "question",
+        "value": "Is it waterproof?"
+      },
+      {
+        "name": "asker-name",
+        "value": "Rahim"
+      },
+      {
+        "name": "asked-at",
+        "value": "2026-12-10T09:00:00+06:00"
+      },
+      {
+        "name": "viewer-role",
+        "value": "buyer"
+      },
+      {
+        "name": "marketplace-name",
+        "value": "Bazaar"
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "answers",
+        "value": [
+          {
+            "id": "a1",
+            "body": "Yes, IPX5 splash resistant.",
+            "answererId": "s9",
+            "answererName": "TechBazaar",
+            "role": "seller",
+            "verificationScope": "seller-account",
+            "answeredAt": "2026-12-11T10:00:00+06:00",
+            "helpfulCount": 18,
+            "notHelpfulCount": 1,
+            "countBasis": "includes-own",
+            "vote": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-qa-vote",
+      "target": "vote",
+      "detailKey": "value"
+    },
+    {
+      "event": "bz-qa-notify",
+      "target": "notify-state",
+      "detailKey": "value"
+    },
+    {
+      "event": "bz-qa-report",
+      "target": "reported",
+      "detailKey": "targetType"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "vote-helpful",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "voteAriaHelpfulCount",
+      "expectEvent": "bz-qa-vote",
+      "expectDetailKeys": [
+        "entityId",
+        "answerId",
+        "value",
+        "previousValue"
+      ]
+    },
+    {
+      "id": "report-answer",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "reportAnswer",
+      "expectEvent": "bz-qa-report",
+      "expectDetailKeys": [
+        "entityId",
+        "targetType",
+        "answerId"
+      ]
+    },
+    {
+      "id": "notify",
+      "presetId": "unanswered",
+      "action": "activate",
+      "target": "notify",
+      "expectEvent": "bz-qa-notify",
+      "expectDetailKeys": [
+        "entityId",
+        "value",
+        "previousValue"
+      ]
+    },
+    {
+      "id": "expand-superseded",
+      "presetId": "superseded",
+      "action": "activate",
+      "target": "showSuperseded",
+      "expectEvent": "bz-qa-superseded-toggle",
+      "expectDetailKeys": [
+        "entityId",
+        "answerId",
+        "expanded"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "disclose-source-first",
+      "rule": {
+        "en": "Always supply role, verificationScope and marketplace-name for commercial answers; unknown provenance renders source-not-stated, never community.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "qa-item-typical",
+      "dontScenarioId": "qa-item-source-unknown",
+      "consequence": {
+        "en": "Anonymous-by-omission answers look neutral and launder commercial interest.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "count-basis-always",
+      "rule": {
+        "en": "Send countBasis with every count; counts without basis are suppressed, never guessed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "qa-item-counts",
+      "dontScenarioId": "qa-item-typical",
+      "consequence": {
+        "en": "Unlabelled totals cannot be verified against the viewer vote.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "host-order-disclosed",
+      "rule": {
+        "en": "Answers render in host order; disclose seller-first ordering in the order-note slot.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "qa-item-conflicting",
+      "dontScenarioId": "qa-item-typical",
+      "consequence": {
+        "en": "Silent demotion of buyer answers hides host policy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Absent answers is unavailable and empty answers is unanswered; no demo question, zero count or fabricated answer ever renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "answers",
+        "question",
+        "asked-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Verified delivery, incentivised and asker-chosen render only from host fields; seller experience chips are suppressed and correctness is never claimed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "answers"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Expected-answerer and SLA lines render only from complete host data; percent without window and sample never renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "expected-answerer",
+        "sla"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Dates are offset datetimes shown absolute in Asia/Dhaka; relative text only against host server-now, never the device clock.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "asked-at",
+        "server-now"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Article labelled by question heading at heading-level; each answer is a section labelled Answer by name, role word.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Native buttons and links, 44px targets, double focus ring, superseded disclosure with aria-expanded and aria-controls and hidden collapsed body.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Focus is restored by control key across host echoes, and moves to the tombstone banner when the focused control is removed; node identity across re-render is not guaranteed (known limit).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Vote pills are toggle buttons with whole-template accessible names including exact grouped counts; report buttons distinguish question and answerer.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "colour",
+      "note": {
+        "en": "Role, vote and moderation states are carried by words plus shape or weight; forced-colors table from spec section 15 is implemented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "text",
+      "note": {
+        "en": "No truncation or line-clamp on question or answer text; dir auto bodies, bidi-isolated names and counts, logical properties, flag flips in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed (BN_REVIEWED=false), so Bangla locale renders labelled English fallback for component chrome until speaker review is recorded. Host strings and label attributes render as given; numerals stay decoupled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Size, R-01 completeness-first: measured 59465 bytes raw, 16811 bytes gzip, above the m tier target (3500 gzip). The specified role, moderation, vote, date and string surface does not fit the tier in readable single-file source; no minification or golfing was used. Caps to be re-ratified from measured corpus.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (R-02 alias form).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or omit ancestor tokens.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Patching re-renders shadow content and restores focus by control key; focused node identity and scroll anchoring inside a well are not preserved as spec section 12 prefers. Deviation recorded for CI/browser verification.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Brand strip uses store icon interim until a brand key is ratified; inventing a key is banned by spec.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Scenario and preset IDs (qa-item-*) are coined by this applier seat pending demo-data seats; no demo data is embedded in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Runtime behaviour is unverified until CI and live browser checks; only static scans were run by this seat.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-review-card",
+    "bz-seller-card",
+    "bz-trust-badge"
+  ],
+  "preview": {
+    "schematic": "message-stack",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 640,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "question": "question",
+      "asker": "asker-name",
+      "answer": null,
+      "answerer": null,
+      "helpful-count": null
+    },
+    "events": {
+      "bz-helpful-vote": "bz-qa-vote"
+    },
+    "category": "Product"
+  }
+}

@@ -1,0 +1,3780 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-coupon-box",
+  "slug": "coupon-box",
+  "name": {
+    "en": "Coupon Box",
+    "bn": "কুপন বাক্স"
+  },
+  "group": "cart",
+  "order": 30,
+  "specFamily": "coupon-voucher-card",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "coupon-box.js",
+  "spec": "docs/redesign/design/component-coupon-voucher-card.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Shows applied and usable vouchers and accepts a typed coupon code at checkout.",
+      "bn": "চেকআউটে ভাউচার দেখায় ও কুপন কোড নেয়।"
+    },
+    "body": {
+      "en": "The checkout composition point for vouchers: applied rows first, suggestion and picker next, typed code last. It renders host-evaluated realised poisha only and never computes discounts, sums rows, or subtracts cashback from today's total.",
+      "bn": "ভাউচারের চেকআউট কেন্দ্র: প্রয়োগকৃত সারি প্রথমে, কোড শেষে। এটি শুধু হোস্ট-মূল্যায়িত সাশ্রয় দেখায়।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "voucher",
+      "promo code",
+      "discount code"
+    ],
+    "bn": [
+      "ভাউচার",
+      "কুপন কোড"
+    ],
+    "banglish": [
+      "voucher code",
+      "coupon"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "cart-context-id",
+      "type": "id",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host cart identity; suggestion suppression and revalidation key. Absent or invalid: events carry null.",
+        "bn": "হোস্ট কার্টের পরিচয়; পরামর্শ দমন ও পুনঃযাচাইয়ের চাবি।"
+      },
+      "example": "demo-cart",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "applied-saving-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-evaluated total applied discount in integer poisha; component never sums rows. Invalid or absent renders no amount.",
+        "bn": "হোস্ট-মূল্যায়িত মোট প্রয়োগকৃত ছাড়, পয়সায়।"
+      },
+      "example": "10000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "applied-cashback-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-evaluated cashback credit in poisha; never subtracted from today's total. Amount renders only with credit label.",
+        "bn": "ক্যাশব্যাক ক্রেডিট, পয়সায়; আজকের মোট থেকে কাটা হয় না।"
+      },
+      "example": "5000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "applied-cashback-credit-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host words for cashback credit timing and destination; required before a cashback amount renders.",
+        "bn": "ক্যাশব্যাক কখন ও কোথায় জমা হবে তার হোস্ট-বর্ণনা।"
+      },
+      "example": "within 7 days to your account balance",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "applied-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact host count of applied vouchers.",
+        "bn": "প্রয়োগকৃত ভাউচারের সঠিক সংখ্যা।"
+      },
+      "example": "1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "usable-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact host count of vouchers usable for this cart; never the raw wallet total.",
+        "bn": "এই কার্টে ব্যবহারযোগ্য ভাউচারের সংখ্যা।"
+      },
+      "example": "2",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "ineligible-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact host count of collected vouchers not usable for this cart.",
+        "bn": "এই কার্টে ব্যবহারযোগ্য নয় এমন সংগৃহীত ভাউচারের সংখ্যা।"
+      },
+      "example": "1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "has-applied",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host declares applied slot content exists; heading renders only then.",
+        "bn": "প্রয়োগকৃত স্লটে বিষয়বস্তু আছে বলে হোস্ট ঘোষণা করে।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "has-picker",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host declares picker slot content exists.",
+        "bn": "পিকার স্লটে বিষয়বস্তু আছে বলে হোস্ট ঘোষণা করে।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "has-suggestion",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host declares suggestion slot content exists.",
+        "bn": "পরামর্শ স্লটে বিষয়বস্তু আছে বলে হোস্ট ঘোষণা করে।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "suggested-voucher-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Identity of suggested voucher, echoed in dismissal event.",
+        "bn": "প্রস্তাবিত ভাউচারের পরিচয়।"
+      },
+      "example": "demo-voucher-1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "suggestion-ranked-best",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host asserts suggestion is best saving for this cart; only then that line renders.",
+        "bn": "পরামর্শটি সেরা সাশ্রয় বলে হোস্ট নিশ্চিত করে।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "auto-apply-mode",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "policy",
+        "value": "suggest-only",
+        "rationale": {
+          "en": "Suggest-only is the safe resting mode: nothing spends an entitlement without a tap.",
+          "bn": "শুধু পরামর্শই নিরাপদ ডিফল্ট।"
+        }
+      },
+      "enumValues": [
+        "suggest-only",
+        "auto-apply"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Suggest-only by default; auto-apply is host opt-in for collected or public vouchers only, never typed codes.",
+        "bn": "ডিফল্টে শুধু পরামর্শ; স্বয়ংক্রিয় প্রয়োগ হোস্টের পছন্দ।"
+      },
+      "example": "suggest-only",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Disclosure open. Once host sets it, disclosure is host-controlled; otherwise local presentation state.",
+        "bn": "প্রকাশ খোলা আছে কিনা।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "applied-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "applied",
+        "pending",
+        "changed",
+        "invalidated",
+        "restored"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host revalidation state of applied vouchers; drives was/now and invalidated presentation. Invalid renders no state claim.",
+        "bn": "প্রয়োগকৃত ভাউচারের পুনঃযাচাই অবস্থা।"
+      },
+      "example": "invalidated",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "applied-voucher-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Identity echoed in acknowledgement event.",
+        "bn": "স্বীকৃতি ইভেন্টে পাঠানো পরিচয়।"
+      },
+      "example": "demo-voucher-1",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "previous-saving-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Was figure in poisha for pending, changed, or invalidated saving.",
+        "bn": "আগের সাশ্রয়ের পরিমাণ, পয়সায়।"
+      },
+      "example": "10000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "change-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "below-minimum",
+        "cap-reached",
+        "scope-shrank",
+        "fee-changed",
+        "payment-method",
+        "zone-changed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Structured reason templated into was/now copy; unknown renders generic cart-changed line.",
+        "bn": "পরিবর্তনের কাঠামোবদ্ধ কারণ।"
+      },
+      "example": "scope-shrank",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "invalidation-gap-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-computed gap to restore an invalidated voucher, in poisha.",
+        "bn": "ভাউচার ফিরে পেতে প্রয়োজনীয় ঘাটতি, পয়সায়।"
+      },
+      "example": "20000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "invalidation-scope-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Scope words for the invalidation gap line.",
+        "bn": "ঘাটতির আওতার বর্ণনা।"
+      },
+      "example": "items from Demo Seller",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "total-delta-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-supplied total increase after invalidation, in poisha.",
+        "bn": "অকার্যকর হওয়ার পর মোট বৃদ্ধি, পয়সায়।"
+      },
+      "example": "10000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "acknowledgement-required",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host requires acknowledgement of changed or invalidated saving; gate enforcement is host-side.",
+        "bn": "পরিবর্তন স্বীকার করা প্রয়োজন বলে হোস্ট জানায়।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": null
+      },
+      "enumValues": [
+        "idle",
+        "checking",
+        "applied",
+        "error",
+        "locked"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled typed-code outcome. Applied clears the field only on host confirmation.",
+        "bn": "টাইপ করা কোডের হোস্ট-নিয়ন্ত্রিত ফলাফল।"
+      },
+      "example": "error",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "status"
+    },
+    {
+      "name": "code-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "not-recognised",
+        "malformed",
+        "expired-own",
+        "below-minimum",
+        "already-applied",
+        "stack-conflict",
+        "payment-method",
+        "locked",
+        "network-unknown",
+        "account-required"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Structured code error reason; free-text host messages are not accepted. Not-recognised merges unknown, other-account, and revoked codes.",
+        "bn": "কোড ত্রুটির কাঠামোবদ্ধ কারণ।"
+      },
+      "example": "not-recognised",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-severity",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "error",
+        "rationale": null
+      },
+      "enumValues": [
+        "error",
+        "warning"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Warning family for recognised held codes; warning never sets aria-invalid.",
+        "bn": "ত্রুটির মাত্রা: ত্রুটি বা সতর্কতা।"
+      },
+      "example": "error",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-format-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Format in words for the malformed template.",
+        "bn": "কোডের ধরনের বর্ণনা।"
+      },
+      "example": "letters and numbers",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-case",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "preserve",
+        "rationale": null
+      },
+      "enumValues": [
+        "preserve",
+        "insensitive"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host case policy; preserve emits typed case, insensitive folds to uppercase on submit.",
+        "bn": "কোডের হরফের নীতি।"
+      },
+      "example": "preserve",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-format",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "plain",
+        "rationale": null
+      },
+      "enumValues": [
+        "plain",
+        "grouped"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Grouped strips internal spaces and hyphens on submit; plain preserves them.",
+        "bn": "কোডের বিভাজক নীতি।"
+      },
+      "example": "plain",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-gap-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host gap for below-minimum code template, in poisha.",
+        "bn": "ন্যূনতমের ঘাটতি, পয়সায়।"
+      },
+      "example": "20000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-minimum-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Minimum for below-minimum code template, in poisha.",
+        "bn": "ন্যূনতম পরিমাণ, পয়সায়।"
+      },
+      "example": "100000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-scope-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Scope words for below-minimum code template.",
+        "bn": "আওতার বর্ণনা।"
+      },
+      "example": "items from Demo Seller",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-method-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Payment method words for payment-method code template.",
+        "bn": "পরিশোধ পদ্ধতির বর্ণনা।"
+      },
+      "example": "Demo Bank card",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-applied-title",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Entitlement name for applied or stack-conflict templates; a name, never the claim.",
+        "bn": "ভাউচারের নাম।"
+      },
+      "example": "Demo Eid voucher",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-saving-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host realised saving in poisha for applied, already-applied, or stack-conflict templates.",
+        "bn": "বাস্তবায়িত সাশ্রয়, পয়সায়।"
+      },
+      "example": "10000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "code-expired-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Absolute expiry instant with offset, rendered in Asia/Dhaka.",
+        "bn": "মেয়াদ শেষের নির্দিষ্ট সময়।"
+      },
+      "example": "2026-12-31T23:59:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unlock-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Absolute code-entry unlock instant with offset, rendered in Asia/Dhaka.",
+        "bn": "কোড প্রবেশ খোলার নির্দিষ্ট সময়।"
+      },
+      "example": "2026-12-31T23:59:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Disclosure heading level; none renders a plain container.",
+        "bn": "শিরোনামের স্তর।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole-box disable with reason; applied rows stay readable.",
+        "bn": "কারণসহ পুরো বাক্স নিষ্ক্রিয়।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host reason shown while disabled.",
+        "bn": "নিষ্ক্রিয় থাকার কারণ।"
+      },
+      "example": "Checkout is in progress",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Pre-data skeleton only; no claim, count, or amount renders.",
+        "bn": "তথ্য আসার আগের কঙ্কাল অবস্থা।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-declared unavailable state with money effect; no amount renders.",
+        "bn": "হোস্ট-ঘোষিত অনুপলব্ধ অবস্থা।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host error detail shown after the kind word; escaped text.",
+        "bn": "ত্রুটির বিবরণ।"
+      },
+      "example": "Vouchers could not be loaded.",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla is unreviewed and falls back labelled.",
+        "bn": "ভাষা নির্বাচন।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit system; money defaults Latin, prose counts follow language, codes always Latin.",
+        "bn": "অঙ্কের পদ্ধতি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "গতির পছন্দ।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS.",
+        "bn": "থিম নির্বাচন।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "cartContextId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cart-context-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host cart identity; suggestion suppression and revalidation key. Absent or invalid: events carry null.",
+        "bn": "হোস্ট কার্টের পরিচয়; পরামর্শ দমন ও পুনঃযাচাইয়ের চাবি।"
+      }
+    },
+    {
+      "name": "appliedSavingPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "applied-saving-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-evaluated total applied discount in integer poisha; component never sums rows. Invalid or absent renders no amount.",
+        "bn": "হোস্ট-মূল্যায়িত মোট প্রয়োগকৃত ছাড়, পয়সায়।"
+      }
+    },
+    {
+      "name": "appliedCashbackPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "applied-cashback-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-evaluated cashback credit in poisha; never subtracted from today's total. Amount renders only with credit label.",
+        "bn": "ক্যাশব্যাক ক্রেডিট, পয়সায়; আজকের মোট থেকে কাটা হয় না।"
+      }
+    },
+    {
+      "name": "appliedCashbackCreditLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "applied-cashback-credit-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host words for cashback credit timing and destination; required before a cashback amount renders.",
+        "bn": "ক্যাশব্যাক কখন ও কোথায় জমা হবে তার হোস্ট-বর্ণনা।"
+      }
+    },
+    {
+      "name": "appliedCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "applied-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact host count of applied vouchers.",
+        "bn": "প্রয়োগকৃত ভাউচারের সঠিক সংখ্যা।"
+      }
+    },
+    {
+      "name": "usableCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "usable-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact host count of vouchers usable for this cart; never the raw wallet total.",
+        "bn": "এই কার্টে ব্যবহারযোগ্য ভাউচারের সংখ্যা।"
+      }
+    },
+    {
+      "name": "ineligibleCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "ineligible-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact host count of collected vouchers not usable for this cart.",
+        "bn": "এই কার্টে ব্যবহারযোগ্য নয় এমন সংগৃহীত ভাউচারের সংখ্যা।"
+      }
+    },
+    {
+      "name": "hasApplied",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "has-applied",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host declares applied slot content exists; heading renders only then.",
+        "bn": "প্রয়োগকৃত স্লটে বিষয়বস্তু আছে বলে হোস্ট ঘোষণা করে।"
+      }
+    },
+    {
+      "name": "hasPicker",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "has-picker",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host declares picker slot content exists.",
+        "bn": "পিকার স্লটে বিষয়বস্তু আছে বলে হোস্ট ঘোষণা করে।"
+      }
+    },
+    {
+      "name": "hasSuggestion",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "has-suggestion",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host declares suggestion slot content exists.",
+        "bn": "পরামর্শ স্লটে বিষয়বস্তু আছে বলে হোস্ট ঘোষণা করে।"
+      }
+    },
+    {
+      "name": "suggestedVoucherId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "suggested-voucher-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Identity of suggested voucher, echoed in dismissal event.",
+        "bn": "প্রস্তাবিত ভাউচারের পরিচয়।"
+      }
+    },
+    {
+      "name": "suggestionRankedBest",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "suggestion-ranked-best",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host asserts suggestion is best saving for this cart; only then that line renders.",
+        "bn": "পরামর্শটি সেরা সাশ্রয় বলে হোস্ট নিশ্চিত করে।"
+      }
+    },
+    {
+      "name": "autoApplyMode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "auto-apply-mode",
+      "enumValues": [
+        "suggest-only",
+        "auto-apply"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "policy",
+        "value": "suggest-only",
+        "rationale": {
+          "en": "Suggest-only is the safe resting mode: nothing spends an entitlement without a tap.",
+          "bn": "শুধু পরামর্শই নিরাপদ ডিফল্ট।"
+        }
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Suggest-only by default; auto-apply is host opt-in for collected or public vouchers only, never typed codes.",
+        "bn": "ডিফল্টে শুধু পরামর্শ; স্বয়ংক্রিয় প্রয়োগ হোস্টের পছন্দ।"
+      }
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "expanded",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disclosure open. Once host sets it, disclosure is host-controlled; otherwise local presentation state.",
+        "bn": "প্রকাশ খোলা আছে কিনা।"
+      }
+    },
+    {
+      "name": "appliedState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "applied-state",
+      "enumValues": [
+        "applied",
+        "pending",
+        "changed",
+        "invalidated",
+        "restored"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host revalidation state of applied vouchers; drives was/now and invalidated presentation. Invalid renders no state claim.",
+        "bn": "প্রয়োগকৃত ভাউচারের পুনঃযাচাই অবস্থা।"
+      }
+    },
+    {
+      "name": "appliedVoucherId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "applied-voucher-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Identity echoed in acknowledgement event.",
+        "bn": "স্বীকৃতি ইভেন্টে পাঠানো পরিচয়।"
+      }
+    },
+    {
+      "name": "previousSavingPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "previous-saving-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Was figure in poisha for pending, changed, or invalidated saving.",
+        "bn": "আগের সাশ্রয়ের পরিমাণ, পয়সায়।"
+      }
+    },
+    {
+      "name": "changeReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "change-reason",
+      "enumValues": [
+        "below-minimum",
+        "cap-reached",
+        "scope-shrank",
+        "fee-changed",
+        "payment-method",
+        "zone-changed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured reason templated into was/now copy; unknown renders generic cart-changed line.",
+        "bn": "পরিবর্তনের কাঠামোবদ্ধ কারণ।"
+      }
+    },
+    {
+      "name": "invalidationGapPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "invalidation-gap-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-computed gap to restore an invalidated voucher, in poisha.",
+        "bn": "ভাউচার ফিরে পেতে প্রয়োজনীয় ঘাটতি, পয়সায়।"
+      }
+    },
+    {
+      "name": "invalidationScopeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "invalidation-scope-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Scope words for the invalidation gap line.",
+        "bn": "ঘাটতির আওতার বর্ণনা।"
+      }
+    },
+    {
+      "name": "totalDeltaPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "total-delta-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-supplied total increase after invalidation, in poisha.",
+        "bn": "অকার্যকর হওয়ার পর মোট বৃদ্ধি, পয়সায়।"
+      }
+    },
+    {
+      "name": "acknowledgementRequired",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "acknowledgement-required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host requires acknowledgement of changed or invalidated saving; gate enforcement is host-side.",
+        "bn": "পরিবর্তন স্বীকার করা প্রয়োজন বলে হোস্ট জানায়।"
+      }
+    },
+    {
+      "name": "codeState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "code-state",
+      "enumValues": [
+        "idle",
+        "checking",
+        "applied",
+        "error",
+        "locked"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled typed-code outcome. Applied clears the field only on host confirmation.",
+        "bn": "টাইপ করা কোডের হোস্ট-নিয়ন্ত্রিত ফলাফল।"
+      }
+    },
+    {
+      "name": "codeReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "code-reason",
+      "enumValues": [
+        "not-recognised",
+        "malformed",
+        "expired-own",
+        "below-minimum",
+        "already-applied",
+        "stack-conflict",
+        "payment-method",
+        "locked",
+        "network-unknown",
+        "account-required"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured code error reason; free-text host messages are not accepted. Not-recognised merges unknown, other-account, and revoked codes.",
+        "bn": "কোড ত্রুটির কাঠামোবদ্ধ কারণ।"
+      }
+    },
+    {
+      "name": "codeSeverity",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "code-severity",
+      "enumValues": [
+        "error",
+        "warning"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "error",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Warning family for recognised held codes; warning never sets aria-invalid.",
+        "bn": "ত্রুটির মাত্রা: ত্রুটি বা সতর্কতা।"
+      }
+    },
+    {
+      "name": "codeFormatLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "code-format-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Format in words for the malformed template.",
+        "bn": "কোডের ধরনের বর্ণনা।"
+      }
+    },
+    {
+      "name": "codeCase",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "code-case",
+      "enumValues": [
+        "preserve",
+        "insensitive"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "preserve",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host case policy; preserve emits typed case, insensitive folds to uppercase on submit.",
+        "bn": "কোডের হরফের নীতি।"
+      }
+    },
+    {
+      "name": "codeFormat",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "code-format",
+      "enumValues": [
+        "plain",
+        "grouped"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "plain",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Grouped strips internal spaces and hyphens on submit; plain preserves them.",
+        "bn": "কোডের বিভাজক নীতি।"
+      }
+    },
+    {
+      "name": "codeGapPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "code-gap-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host gap for below-minimum code template, in poisha.",
+        "bn": "ন্যূনতমের ঘাটতি, পয়সায়।"
+      }
+    },
+    {
+      "name": "codeMinimumPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "code-minimum-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Minimum for below-minimum code template, in poisha.",
+        "bn": "ন্যূনতম পরিমাণ, পয়সায়।"
+      }
+    },
+    {
+      "name": "codeScopeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "code-scope-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Scope words for below-minimum code template.",
+        "bn": "আওতার বর্ণনা।"
+      }
+    },
+    {
+      "name": "codeMethodLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "code-method-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Payment method words for payment-method code template.",
+        "bn": "পরিশোধ পদ্ধতির বর্ণনা।"
+      }
+    },
+    {
+      "name": "codeAppliedTitle",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "code-applied-title",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Entitlement name for applied or stack-conflict templates; a name, never the claim.",
+        "bn": "ভাউচারের নাম।"
+      }
+    },
+    {
+      "name": "codeSavingPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "code-saving-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host realised saving in poisha for applied, already-applied, or stack-conflict templates.",
+        "bn": "বাস্তবায়িত সাশ্রয়, পয়সায়।"
+      }
+    },
+    {
+      "name": "codeExpiredAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "code-expired-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Absolute expiry instant with offset, rendered in Asia/Dhaka.",
+        "bn": "মেয়াদ শেষের নির্দিষ্ট সময়।"
+      }
+    },
+    {
+      "name": "unlockAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unlock-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Absolute code-entry unlock instant with offset, rendered in Asia/Dhaka.",
+        "bn": "কোড প্রবেশ খোলার নির্দিষ্ট সময়।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "3",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disclosure heading level; none renders a plain container.",
+        "bn": "শিরোনামের স্তর।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-box disable with reason; applied rows stay readable.",
+        "bn": "কারণসহ পুরো বাক্স নিষ্ক্রিয়।"
+      }
+    },
+    {
+      "name": "disabledLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host reason shown while disabled.",
+        "bn": "নিষ্ক্রিয় থাকার কারণ।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Pre-data skeleton only; no claim, count, or amount renders.",
+        "bn": "তথ্য আসার আগের কঙ্কাল অবস্থা।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-declared unavailable state with money effect; no amount renders.",
+        "bn": "হোস্ট-ঘোষিত অনুপলব্ধ অবস্থা।"
+      }
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host error detail shown after the kind word; escaped text.",
+        "bn": "ত্রুটির বিবরণ।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla is unreviewed and falls back labelled.",
+        "bn": "ভাষা নির্বাচন।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system; money defaults Latin, prose counts follow language, codes always Latin.",
+        "bn": "অঙ্কের পদ্ধতি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "গতির পছন্দ।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS.",
+        "bn": "থিম নির্বাচন।"
+      }
+    },
+    {
+      "name": "codeValue",
+      "type": "string",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "class-d",
+      "description": {
+        "en": "Typed coupon code, memory-only and never reflected to an attribute. Never log, persist, analyse, or place in a URL; cleared on host-confirmed application or disconnect.",
+        "bn": "টাইপ করা কোড, শুধু স্মৃতিতে থাকে; কখনো লগ করবেন না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Partial catalog override merged per key; unknown keys ignored, placeholder-mismatched overrides rejected per key.",
+        "bn": "আংশিক স্ট্রিং ক্যাটালগ ওভাররাইড।"
+      }
+    },
+    {
+      "name": "summaryKind",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "loading",
+        "error",
+        "pending",
+        "invalidated",
+        "applied",
+        "usable",
+        "ineligible",
+        "invite"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived collapsed-summary kind currently rendered.",
+        "bn": "বর্তমান সারসংক্ষেপের ধরন।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "applied",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; heading hidden unless was/now lines exist.",
+        "bn": "কিছু দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host-rendered applied voucher rows, first in order. Voucher card is deferred; host supplies rows.",
+        "bn": "প্রয়োগকৃত ভাউচারের সারি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions follow disclosure in tab order.",
+        "bn": "ট্যাব ক্রমে প্রকাশের পরে।"
+      }
+    },
+    {
+      "name": "suggestion",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders and no heading shows.",
+        "bn": "কিছু দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host-rendered suggested voucher; box adds heading, best-saving line only when asserted, and Not now dismissal.",
+        "bn": "প্রস্তাবিত ভাউচার।"
+      },
+      "keyboardNote": {
+        "en": "Suggestion actions precede picker and code entry in tab order.",
+        "bn": "ট্যাব ক্রমে পিকারের আগে।"
+      }
+    },
+    {
+      "name": "picker",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders and no heading shows.",
+        "bn": "কিছু দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host-rendered usable and collected-but-ineligible voucher choices; stacking presentation is host composition while voucher card is deferred.",
+        "bn": "ব্যবহারযোগ্য ভাউচারের পছন্দ।"
+      },
+      "keyboardNote": {
+        "en": "Picker controls precede code entry in tab order.",
+        "bn": "ট্যাব ক্রমে কোড প্রবেশের আগে।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-coupon-toggle",
+      "description": {
+        "en": "Disclosure toggled by user; cancelable so host may veto. Controlled expanded waits for host echo.",
+        "bn": "প্রকাশ টগল করা হয়েছে।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing keeps the previous open state with no visual patch.",
+        "bn": "বাতিল করলে আগের অবস্থা থাকে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "cartContextId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Cart identity or null.",
+            "bn": "কার্ট পরিচয়।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested open state.",
+            "bn": "কাঙ্ক্ষিত খোলা অবস্থা।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous open state.",
+            "bn": "আগের অবস্থা।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "user"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Toggle source.",
+            "bn": "উৎস।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-coupon-code-submit",
+      "description": {
+        "en": "Typed code submitted once at intent. Never-log: code is Class D; hosts must not log, persist, analyse, or place it in a URL. Showcase readout redacts it as [redacted].",
+        "bn": "কোড জমা দেওয়া হয়েছে; কখনো লগ করবেন না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "cartContextId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Cart identity or null.",
+            "bn": "কার্ট পরিচয়।"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Normalised typed code, emitted once. Never log.",
+            "bn": "স্বাভাবিক করা কোড; কখনো লগ নয়।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "enter",
+            "button"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Submit source.",
+            "bn": "জমার উৎস।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-coupon-suggestion-dismiss",
+      "description": {
+        "en": "Not now activated on suggested voucher; dismissal holds for this cart context and voucher stays in picker.",
+        "bn": "পরামর্শ এখন নয় বলা হয়েছে।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing keeps the suggestion visible.",
+        "bn": "বাতিল করলে পরামর্শ থাকে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "cartContextId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Cart identity or null.",
+            "bn": "কার্ট পরিচয়।"
+          }
+        },
+        {
+          "key": "voucherId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Suggested voucher identity or null.",
+            "bn": "ভাউচার পরিচয়।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "button"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Dismissal source.",
+            "bn": "উৎস।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-voucher-acknowledge",
+      "description": {
+        "en": "Acknowledge activated on changed or invalidated saving; host gate enforcement stays host-side.",
+        "bn": "পরিবর্তন স্বীকার করা হয়েছে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "voucherId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Applied voucher identity or null.",
+            "bn": "ভাউচার পরিচয়।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Current realised saving in poisha or null.",
+            "bn": "বর্তমান সাশ্রয়, পয়সায়।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "money-poisha",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous saving in poisha or null.",
+            "bn": "আগের সাশ্রয়, পয়সায়।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "BDT"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Currency for poisha values.",
+            "bn": "মুদ্রা।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "below-minimum",
+            "cap-reached",
+            "scope-shrank",
+            "fee-changed",
+            "payment-method",
+            "zone-changed"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Structured change reason or null.",
+            "bn": "পরিবর্তনের কারণ।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Vouchers and coupon code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "applied",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Applied saving {amount}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "appliedNA",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Applied voucher",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "cashback",
+      "placeholders": [
+        "amount",
+        "credit"
+      ],
+      "description": {
+        "en": "Catalog template rendering: + {amount} cashback after delivery, not deducted today. Credited {credit}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "cashbackNA",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Cashback after delivery is not deducted from today's total.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "usable1",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} voucher usable for this cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "usableN",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} vouchers usable for this cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "inel1",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} collected voucher not usable for this cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "inelN",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} collected vouchers not usable for this cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "invite",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Add a voucher or coupon code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "pending",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Rechecking applied vouchers",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "invalid",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: A voucher no longer applies",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Loading vouchers",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "error",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Vouchers unavailable",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "appliedH",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Applied",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "suggestH",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Suggested voucher",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rankedSaving",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Host-ranked largest saving for this cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "notNow",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Not now",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "pickerH",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Usable for this cart",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "auto",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Collected vouchers may apply automatically; remove one before placing the order if you prefer.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "codeH",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Coupon code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "hint",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Have a code from a seller or campaign? Enter it here.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "codeLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Coupon code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "apply",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Apply code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "checking",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Checking code",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "still",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Still checking",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "enterFirst",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Enter a code first.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "codeApplied",
+      "placeholders": [
+        "title",
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {title} applied. Saving {amount} on this order.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "accepted",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Code accepted. The saving is shown with your applied vouchers.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "notRecog",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That code was not recognised. Check the spelling, or use a voucher above. No saving was applied; your total is unchanged.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "malformed",
+      "placeholders": [
+        "format"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Codes look like {format}. Check what you entered. No saving was applied.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "expired",
+      "placeholders": [
+        "when"
+      ],
+      "description": {
+        "en": "Catalog template rendering: That voucher expired {when}. No saving was applied.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "belowMin",
+      "placeholders": [
+        "gap",
+        "scope",
+        "minimum"
+      ],
+      "description": {
+        "en": "Catalog template rendering: That code needs {gap} more of {scope} to reach its {minimum} minimum. No saving was applied yet.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "already",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: That voucher is already applied above, saving {amount}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "stack",
+      "placeholders": [
+        "title",
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: That code cannot combine with {title}. Remove it first, or keep the larger saving of {amount}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "payMethod",
+      "placeholders": [
+        "method"
+      ],
+      "description": {
+        "en": "Catalog template rendering: That code applies when you pay with {method}. No saving was applied.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "locked",
+      "placeholders": [
+        "when"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Code entry is paused until {when} after several attempts. Your applied vouchers are unaffected.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "lockedNT",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Code entry is paused after several attempts. Your applied vouchers are unaffected.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "network",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: We could not check that code. Your total is unchanged and nothing was applied. Try again, or continue without it.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "account",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Sign in to use that code, so the voucher can be saved to your account. No saving was applied.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "generic",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: That code could not be applied. No saving was applied; your total is unchanged.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "was",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Was {amount}. No current saving is claimed while this is checked.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "wasNow",
+      "placeholders": [
+        "was",
+        "now",
+        "reason"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Saving was {was}, now {now}. {reason}",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rMin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The eligible subtotal fell below the minimum.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rCap",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The voucher cap was reached.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rScope",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Fewer items in this cart are eligible.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rFee",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The delivery fee changed.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rPay",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The payment method changed.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rZone",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: The delivery area changed.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rGen",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your cart changed.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "invLine",
+      "placeholders": [
+        "was"
+      ],
+      "description": {
+        "en": "Catalog template rendering: This voucher no longer applies. Saving was {was}; now there is no saving from it.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "invGap",
+      "placeholders": [
+        "gap",
+        "scope"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Add {gap} more of {scope} to use it again.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "delta",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Your total increased by {amount}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "restored",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Voucher restored. Saving {amount} on this order.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "rechecked",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Voucher rechecked. Saving still {amount}.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "ack",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Acknowledge",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "errorBody",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: No saving has been applied from these vouchers. Your total is unchanged.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    },
+    {
+      "key": "disabled",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Vouchers cannot be changed right now. Applied vouchers stay as shown.",
+        "bn": "ক্যাটালগ টেমপ্লেট (খসড়া বাংলা, পর্যালোচনা বাকি)।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "not-recognised",
+      "consequence": {
+        "en": "No saving applied; total unchanged. Identical for unknown, other-account, and revoked codes.",
+        "bn": "কোনো সাশ্রয় হয়নি; মোট অপরিবর্তিত।"
+      }
+    },
+    {
+      "code": "malformed",
+      "consequence": {
+        "en": "No saving applied; check the entered format.",
+        "bn": "কোনো সাশ্রয় হয়নি।"
+      }
+    },
+    {
+      "code": "expired-own",
+      "consequence": {
+        "en": "No saving applied; voucher expired at the stated instant.",
+        "bn": "কোনো সাশ্রয় হয়নি।"
+      }
+    },
+    {
+      "code": "below-minimum",
+      "consequence": {
+        "en": "No saving applied yet; exact host gap and minimum stated.",
+        "bn": "এখনো কোনো সাশ্রয় হয়নি।"
+      }
+    },
+    {
+      "code": "already-applied",
+      "consequence": {
+        "en": "Voucher already applied above with stated saving; nothing double-applies.",
+        "bn": "ভাউচার আগেই প্রয়োগ করা।"
+      }
+    },
+    {
+      "code": "stack-conflict",
+      "consequence": {
+        "en": "Code cannot combine with the named applied voucher; larger saving stated.",
+        "bn": "একসঙ্গে ব্যবহার করা যায় না।"
+      }
+    },
+    {
+      "code": "payment-method",
+      "consequence": {
+        "en": "No saving applied; code needs the named payment method.",
+        "bn": "কোনো সাশ্রয় হয়নি।"
+      }
+    },
+    {
+      "code": "locked",
+      "consequence": {
+        "en": "Code entry paused until the stated instant; applied vouchers unaffected.",
+        "bn": "কোড প্রবেশ সাময়িক বন্ধ।"
+      }
+    },
+    {
+      "code": "network-unknown",
+      "consequence": {
+        "en": "Total unchanged and nothing applied; retry or continue without it.",
+        "bn": "মোট অপরিবর্তিত।"
+      }
+    },
+    {
+      "code": "account-required",
+      "consequence": {
+        "en": "No saving applied; sign in so voucher can be saved to account.",
+        "bn": "কোনো সাশ্রয় হয়নি।"
+      }
+    },
+    {
+      "code": "unavailable",
+      "consequence": {
+        "en": "No saving applied from these vouchers; total unchanged.",
+        "bn": "কোনো সাশ্রয় হয়নি; মোট অপরিবর্তিত।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Perforation divider hairline",
+        "bn": "বিভাজক রেখা"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Panel and control boundaries",
+        "bn": "প্যানেল ও নিয়ন্ত্রণের সীমানা"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Control height, 44px floor",
+        "bn": "নিয়ন্ত্রণের উচ্চতা"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Code error text and border",
+        "bn": "ত্রুটির লেখা"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Chevron transition duration",
+        "bn": "পরিবর্তনের সময়"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Chevron easing",
+        "bn": "ইজিং"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus inner band",
+        "bn": "ফোকাসের ভেতরের বলয়"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus outer band",
+        "bn": "ফোকাসের বাইরের বলয়"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Text stack with Bangla faces appended",
+        "bn": "লেখার ফন্ট"
+      }
+    },
+    {
+      "name": "--bz-font-mono",
+      "role": {
+        "en": "Code value stack",
+        "bn": "কোডের ফন্ট"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা অপর্যালোচিত।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Field focus border and button hover border",
+        "bn": "ফোকাস সীমানা"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Hover, disabled, and skeleton fill",
+        "bn": "হোভার পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Secondary action label",
+        "bn": "বোতামের লেখা"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Panel radius",
+        "bn": "প্যানেলের কোণ"
+      }
+    },
+    {
+      "name": "--bz-success-text",
+      "role": {
+        "en": "Applied code message",
+        "bn": "সফল বার্তা"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Panel and field fill",
+        "bn": "প্যানেলের পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Claim, summary, and money text",
+        "bn": "মূল লেখা"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Hint, heading, and meta text",
+        "bn": "সহায়ক লেখা"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Warning message and invalidated border",
+        "bn": "সতর্কতার লেখা"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Invalidated block surface",
+        "bn": "অকার্যকর ব্লকের পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    }
+  ],
+  "icons": [
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Applied code success message",
+        "bn": "সফল বার্তা"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Disclosure state, rotates when open",
+        "bn": "প্রকাশের অবস্থা"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Code error and unavailable state",
+        "bn": "ত্রুটি"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Checking code pending state",
+        "bn": "যাচাই চলছে"
+      }
+    },
+    {
+      "key": "ticket",
+      "usage": {
+        "en": "Disclosure heading and code field adornment; canonical over coupon",
+        "bn": "ভাউচারের চিহ্ন"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Warning code result and invalidated voucher",
+        "bn": "সতর্কতা"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Usable vouchers",
+        "bn": "ব্যবহারযোগ্য ভাউচার"
+      },
+      "kind": "typical",
+      "scenarioId": "coupon-box-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "applied",
+      "label": {
+        "en": "Applied saving with cashback",
+        "bn": "প্রয়োগকৃত সাশ্রয় ও ক্যাশব্যাক"
+      },
+      "kind": "typical",
+      "scenarioId": "coupon-box-applied",
+      "presetId": "applied"
+    },
+    {
+      "id": "suggestion",
+      "label": {
+        "en": "Suggested voucher",
+        "bn": "প্রস্তাবিত ভাউচার"
+      },
+      "kind": "typical",
+      "scenarioId": "coupon-box-suggestion",
+      "presetId": "suggestion"
+    },
+    {
+      "id": "code-error",
+      "label": {
+        "en": "Code not recognised",
+        "bn": "কোড চেনা যায়নি"
+      },
+      "kind": "error",
+      "scenarioId": "coupon-box-code-error",
+      "presetId": "code-error"
+    },
+    {
+      "id": "invalidated",
+      "label": {
+        "en": "Voucher no longer applies",
+        "bn": "ভাউচার আর প্রযোজ্য নয়"
+      },
+      "kind": "edge",
+      "scenarioId": "coupon-box-invalidated",
+      "presetId": "invalidated"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading vouchers",
+        "bn": "ভাউচার লোড হচ্ছে"
+      },
+      "kind": "loading",
+      "scenarioId": "coupon-box-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No vouchers yet",
+        "bn": "এখনো ভাউচার নেই"
+      },
+      "kind": "empty",
+      "scenarioId": "coupon-box-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right-to-left layout",
+        "bn": "ডান-থেকে-বাম বিন্যাস"
+      },
+      "kind": "rtl",
+      "scenarioId": "coupon-box-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Usable vouchers",
+        "bn": "ব্যবহারযোগ্য ভাউচার"
+      },
+      "scenarioId": "coupon-box-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "applied",
+      "label": {
+        "en": "Applied saving with cashback",
+        "bn": "প্রয়োগকৃত সাশ্রয়"
+      },
+      "scenarioId": "coupon-box-applied",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "suggestion",
+      "label": {
+        "en": "Suggested voucher",
+        "bn": "প্রস্তাবিত ভাউচার"
+      },
+      "scenarioId": "coupon-box-suggestion",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "code-error",
+      "label": {
+        "en": "Code not recognised (simulated)",
+        "bn": "কোড চেনা যায়নি (অনুকরণ)"
+      },
+      "scenarioId": "coupon-box-code-error",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 600,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated host check; can fail with the not-recognised template.",
+          "bn": "অনুকরণ করা হোস্ট যাচাই।"
+        }
+      }
+    },
+    {
+      "id": "invalidated",
+      "label": {
+        "en": "Voucher no longer applies",
+        "bn": "ভাউচার আর প্রযোজ্য নয়"
+      },
+      "scenarioId": "coupon-box-invalidated",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading vouchers",
+        "bn": "লোড হচ্ছে"
+      },
+      "scenarioId": "coupon-box-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No vouchers yet",
+        "bn": "এখনো ভাউচার নেই"
+      },
+      "scenarioId": "coupon-box-empty",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "cart-context-id",
+        "value": "demo-cart"
+      },
+      {
+        "name": "expanded",
+        "value": ""
+      },
+      {
+        "name": "has-picker",
+        "value": ""
+      },
+      {
+        "name": "usable-count",
+        "value": "2"
+      }
+    ],
+    "slots": [
+      {
+        "name": "picker",
+        "fixtureId": "coupon-picker-demo"
+      }
+    ],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-coupon-toggle",
+      "target": "expanded",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "toggle-disclosure",
+      "presetId": "typical",
+      "action": "toggle",
+      "target": "heading",
+      "expectEvent": "bz-coupon-toggle",
+      "expectDetailKeys": [
+        "cartContextId",
+        "value",
+        "previousValue",
+        "source"
+      ]
+    },
+    {
+      "id": "submit-code",
+      "presetId": "typical",
+      "action": "submit",
+      "target": "apply",
+      "expectEvent": "bz-coupon-code-submit",
+      "expectDetailKeys": [
+        "cartContextId",
+        "code",
+        "source"
+      ]
+    },
+    {
+      "id": "dismiss-suggestion",
+      "presetId": "suggestion",
+      "action": "dismiss",
+      "target": "notNow",
+      "expectEvent": "bz-coupon-suggestion-dismiss",
+      "expectDetailKeys": [
+        "cartContextId",
+        "voucherId",
+        "source"
+      ]
+    },
+    {
+      "id": "acknowledge-invalidation",
+      "presetId": "invalidated",
+      "action": "activate",
+      "target": "ack",
+      "expectEvent": "bz-voucher-acknowledge",
+      "expectDetailKeys": [
+        "voucherId",
+        "value",
+        "previousValue",
+        "currency",
+        "reason"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "host-evaluates",
+      "rule": {
+        "en": "Supply realised poisha from host evaluation; never expect the box to compute or sum discounts.",
+        "bn": "হোস্ট মূল্যায়ন থেকে সাশ্রয় দিন।"
+      },
+      "doScenarioId": "coupon-box-applied",
+      "dontScenarioId": "coupon-box-percent-only",
+      "consequence": {
+        "en": "Percent-only claims without realised amount are coupon theatre.",
+        "bn": "শুধু শতাংশের দাবি বিভ্রান্তিকর।"
+      }
+    },
+    {
+      "id": "never-log-code",
+      "rule": {
+        "en": "Never log, persist, analyse, or place a typed code in a URL.",
+        "bn": "টাইপ করা কোড কখনো লগ করবেন না।"
+      },
+      "doScenarioId": "coupon-box-code-error",
+      "dontScenarioId": "coupon-box-code-logged",
+      "consequence": {
+        "en": "Logged codes leak Class D data and enable enumeration.",
+        "bn": "লগ করা কোড তথ্য ফাঁস করে।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Applied saving amount renders only from host realised poisha.",
+        "bn": "সাশ্রয় শুধু হোস্টের হিসাব থেকে।"
+      },
+      "gate": [
+        "applied-saving-poisha",
+        "has-applied"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Cashback amount renders only with credit timing and destination, and is never deducted today.",
+        "bn": "ক্যাশব্যাক আজ কাটা হয় না।"
+      },
+      "gate": [
+        "applied-cashback-poisha",
+        "applied-cashback-credit-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Best-saving line renders only when host asserts the ranking.",
+        "bn": "সেরা সাশ্রয়ের দাবি হোস্ট নিশ্চিত করে।"
+      },
+      "gate": [
+        "suggestion-ranked-best",
+        "has-suggestion"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Usable count is for this cart only, never the raw wallet total.",
+        "bn": "সংখ্যা শুধু এই কার্টের জন্য।"
+      },
+      "gate": [
+        "usable-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Not-recognised merges unknown, other-account, and revoked codes identically.",
+        "bn": "অচেনা কোডের বার্তা একই।"
+      },
+      "gate": [
+        "code-state",
+        "code-reason"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Disclosure is a heading-wrapped button with aria-expanded and aria-controls; regions order applied, suggestion, picker, code.",
+        "bn": "প্রকাশ বোতাম শিরোনামে মোড়ানো।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab order follows region order; Enter in code field submits code only and never places an order; Escape does not close inline disclosure.",
+        "bn": "এন্টার শুধু কোড জমা দেয়।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Disclosure name spells taka; typed code never appears in any accessible name or announcement.",
+        "bn": "কোড কখনো নামে থাকে না।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite live region announces applied, rechecked, changed, invalidated, restored, and code outcomes; nothing assertive.",
+        "bn": "একটি ভদ্র লাইভ অঞ্চল।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Disclosure 56px, code control and apply 48px, dismissal and acknowledge at least 44px.",
+        "bn": "সব লক্ষ্য অন্তত ৪৪ পিক্সেল।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Chevron rotates and spinner turns by transform only; reduced motion makes both static with identical words.",
+        "bn": "কম গতিতে স্থির।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Borders and text map to CanvasText, focus to Highlight, dashed divider becomes solid; state carried by words and icon shape.",
+        "bn": "জোরপূর্বক রঙে শব্দই সংকেত।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; code field stays LTR by design; ticket and chevron keep orientation.",
+        "bn": "কোড ক্ষেত্র বাম-থেকে-ডান থাকে।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog is unreviewed and absent; bn locale renders labelled English fallback until native-speaker review is recorded.",
+        "bn": "বাংলা এখনো পর্যালোচিত নয়।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed strings through the strings property.",
+        "bn": "হোস্ট নিজের পর্যালোচিত স্ট্রিং দিতে পারে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Voucher card and wallet are deferred; applied, suggestion, and picker rows are host-rendered slot content.",
+        "bn": "ভাউচার কার্ড স্থগিত।"
+      },
+      "workaround": {
+        "en": "Host renders rows in the named slots with its own terms disclosure.",
+        "bn": "হোস্ট স্লটে সারি দেয়।"
+      }
+    },
+    {
+      "limit": {
+        "en": "File exceeds tier m size budget at this revision; see size report and re-tier or trim decision.",
+        "bn": "ফাইল আকারের বাজেট ছাড়িয়েছে।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-cart-drawer",
+    "bz-cart-line-item",
+    "bz-price-summary"
+  ],
+  "preview": {
+    "schematic": "form-fields",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 400,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "legacyNames": {
+    "attributes": {
+      "placeholder": null,
+      "status": "code-state",
+      "message": null,
+      "value": null
+    },
+    "events": {
+      "bz-coupon-apply": "bz-coupon-code-submit",
+      "bz-coupon-remove": "bz-voucher-remove"
+    },
+    "category": null
+  }
+}

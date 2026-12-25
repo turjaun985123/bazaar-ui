@@ -1,0 +1,3333 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-market-footer",
+  "slug": "market-footer",
+  "name": {
+    "en": "Market Footer",
+    "bn": "মার্কেট ফুটার"
+  },
+  "group": "navigation",
+  "order": 50,
+  "specFamily": "market-footer",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "market-footer.js",
+  "spec": "docs/redesign/design/component-market-footer.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Shows who the shop is, what exactly is promised, how to pay, and which policies govern, only from complete host data.",
+      "bn": "দোকান কে, কী প্রতিশ্রুতি, কীভাবে পেমেন্ট ও কোন নীতি প্রযোজ্য তা শুধু সম্পূর্ণ হোস্ট তথ্য থেকে দেখায়।"
+    },
+    "body": {
+      "en": "Use it once at the end of a marketplace page. Assurance claims are structured and gated, payment chips carry required labels with generic icons, identity and legal facts are data-driven with no defaults, and the newsletter is a host component composed into the named slot. A footer with no renderable data renders nothing.",
+      "bn": "পৃষ্ঠার শেষে একবার ব্যবহার করুন। দাবি কাঠামোবদ্ধ ও শর্তসাপেক্ষ, পেমেন্ট চিপে লেবেল আবশ্যক, পরিচয় ও আইনি তথ্যে কোনো ডিফল্ট নেই, নিউজলেটার হোস্টের উপাদান স্লটে বসে।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "footer",
+      "assurance",
+      "legal",
+      "payment methods",
+      "contact"
+    ],
+    "bn": [
+      "ফুটার",
+      "নিশ্চয়তা",
+      "আইনি তথ্য",
+      "পেমেন্ট"
+    ],
+    "banglish": [
+      "footer",
+      "nischoyota",
+      "payment"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "identity",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON object {brandName, legalName, blurb, homeHref}. No default brand or blurb; banned blurb omitted; homeHref allowlisted.",
+        "bn": "পরিচয়ের JSON; কোনো ডিফল্ট ব্র্যান্ড বা বর্ণনা নেই।"
+      },
+      "example": "{\"brandName\":\"Example Shop\"}",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "brand"
+    },
+    {
+      "name": "contact",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, label, value, href, hours, costNote}; closed kinds support-phone, complaints-phone, email, live-chat, help-centre. Phone and email hrefs are derived; chat and help require an allowlisted href.",
+        "bn": "যোগাযোগের মাধ্যমের JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"support\",\"kind\":\"support-phone\",\"label\":\"Support\",\"value\":\"+8801000000000\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "addresses",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, lines, city, postalCode}; closed kinds registered, office, warehouse, returns, each labelled by function.",
+        "bn": "ঠিকানার JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"reg\",\"kind\":\"registered\",\"lines\":[\"Example Road\"],\"city\":\"Dhaka\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claims",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 3
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array, maximum 3 rendered, closed kinds delivery, returns, cod, protection, warranty, authenticity. Each claim requires id, guarantor, scope, bounded limit, remedy, policyLabel and allowlisted policyHref; banned vocabulary, duplicate kinds and expired claims are omitted. validUntil requires a trusted asOf on the claim or the footer as-of.",
+        "bn": "সর্বোচ্চ ৩টি শর্তসহ দাবির JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"returns\",\"kind\":\"returns\",\"guarantor\":\"Example Shop\",\"scope\":\"unused items\",\"limit\":\"7 days\",\"remedy\":\"refund to the payment method\",\"policyLabel\":\"Returns policy\",\"policyHref\":\"/returns\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "columns",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, title, links}; each link requires label and allowlisted href unless disabled with disabledReason. No default columns.",
+        "bn": "লিংক কলামের JSON তালিকা; ডিফল্ট কলাম নেই।"
+      },
+      "example": "[{\"id\":\"help\",\"kind\":\"help\",\"title\":\"Help\",\"links\":[{\"id\":\"track\",\"label\":\"Track order\",\"href\":\"/track\"}]}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "columns"
+    },
+    {
+      "name": "payments",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, label, scopeNote, termsHref, termsLabel, feeNote}; closed kinds cod, mobile-banking, card, bank-transfer, wallet, emi. Label always required; COD requires scopeNote; EMI requires terms; chips are non-interactive generic marks.",
+        "bn": "পেমেন্ট মাধ্যমের JSON তালিকা; লেবেল আবশ্যক।"
+      },
+      "example": "[{\"id\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"scopeNote\":\"Dhaka city, no advance\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "legal",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, label, href, lang, version, effectiveDate}; closed legal kinds, always fully visible, never accordioned.",
+        "bn": "আইনি লিংকের JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"privacy\",\"kind\":\"privacy\",\"label\":\"Privacy Policy\",\"href\":\"/privacy\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "apps",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, platform, label, href}; android links must be on play.google.com and ios links on apps.apple.com over https, one per platform.",
+        "bn": "অ্যাপ লিংকের JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"android\",\"platform\":\"android\",\"label\":\"Get the Android app\",\"href\":\"https://play.google.com/store/apps/details?id=example\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "social",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, handle, href}; closed kinds facebook, instagram, youtube, tiktok, x, linkedin, href domain must match the kind, handle shown as text, no brand marks or counts.",
+        "bn": "সামাজিক লিংকের JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"fb\",\"kind\":\"facebook\",\"handle\":\"@exampleshop\",\"href\":\"https://facebook.com/exampleshop\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "credentials",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON array of {id, kind, value, issuer, validUntil, showInFooter}; closed kinds dbid, trade-licence, tin, bin. Trade licence requires issuer and validUntil and is suppressed when as-of is later; TIN and BIN render only with showInFooter true.",
+        "bn": "নিবন্ধন তথ্যের JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"dbid\",\"kind\":\"dbid\",\"value\":\"EXAMPLE-DBID\"}]",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "copyright",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON object {holder, yearsLabel} or plain host text, rendered verbatim or composed from host parts. The component never inserts a year or substitutes the brand name.",
+        "bn": "কপিরাইটের হোস্ট লেখা; বছর বানানো হয় না।"
+      },
+      "example": "{\"holder\":\"Example Ltd\",\"yearsLabel\":\"2026\"}",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "note"
+    },
+    {
+      "name": "region-note",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Scoped host region note. Banned unqualified vocabulary omits it.",
+        "bn": "অঞ্চলের হোস্ট নোট।"
+      },
+      "example": "Serves Bangladesh",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "note"
+    },
+    {
+      "name": "tax-note",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Scoped host tax note. Banned vocabulary and blanket prices-include-VAT phrasing omit it.",
+        "bn": "করের হোস্ট নোট।"
+      },
+      "example": "Tax treatment is shown per item at checkout",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": "note"
+    },
+    {
+      "name": "back-to-top",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "JSON object {id, href, label}; allowlisted href required, no assumed anchor, click never intercepted.",
+        "bn": "উপরে ফেরার লিংক।"
+      },
+      "example": "{\"href\":\"#top\"}",
+      "invalidBehaviour": "omit-item",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "json",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "JSON object {message, retryLabel}. Renders only when no renderable footer data exists; valid data wins.",
+        "bn": "ত্রুটির অবস্থা; বৈধ তথ্য থাকলে তথ্যই দেখায়।"
+      },
+      "example": "{\"message\":\"Footer links could not be loaded.\",\"retryLabel\":\"Try again\"}",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence only. Skeleton regions with aria-busy and a visually hidden status; no claim, link, chip or credential renders while loading.",
+        "bn": "লোডিং অবস্থা।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "expanded-columns",
+      "type": "json",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "JSON array of column ids controlling mobile accordion expansion below 560px container width. Absent means uncontrolled, first column expanded by default.",
+        "bn": "মোবাইল কলামের খোলা অবস্থা নিয়ন্ত্রণ।"
+      },
+      "example": "[\"help\"]",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Region and column heading level, 2 or 3; claim kind headings sit one level below. Invalid values fall back to 2.",
+        "bn": "শিরোনামের স্তর।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Landmark aria-label for the footer, required by host contract when a page hosts more than one footer.",
+        "bn": "ফুটারের অ্যাক্সেসযোগ্য নাম।"
+      },
+      "example": "Site footer",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Catalog locale en or bn; absent resolves ancestor lang, document lang, then English. Built-in Bangla is draft and renders labelled English fallback.",
+        "bn": "ভাষা নির্বাচন; বাংলা খসড়া।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Digit system latn or beng for dates and hours; phone numbers, credential values and versions stay Latin. Absent follows locale.",
+        "bn": "অঙ্কের ধরন।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "light, dark or system. Explicit theme wins over host tokens in the alias block; system follows prefers-color-scheme.",
+        "bn": "থিম নির্বাচন।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "as-of",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Trusted ISO date or offset datetime used to suppress expired trade licences and as the fallback trusted clock for claim validUntil. The client clock is never read.",
+        "bn": "মেয়াদ যাচাইয়ের বিশ্বস্ত তারিখ।"
+      },
+      "example": "2026-12-25",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": "OS reduced-motion always wins."
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "reduce removes link colour and column-trigger transitions and the skeleton sheen with identical end states. There is no value that countermands an OS reduce setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "identity",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "identity",
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "brandName",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Trading name shown as wordmark; no default.",
+              "bn": "ব্র্যান্ডের নাম।"
+            }
+          },
+          {
+            "name": "legalName",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Registered entity name; labelled when it differs from brandName.",
+              "bn": "আইনি নাম।"
+            }
+          },
+          {
+            "name": "blurb",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host prose; banned vocabulary rejects the whole blurb.",
+              "bn": "বর্ণনা।"
+            }
+          },
+          {
+            "name": "homeHref",
+            "type": "url",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Allowlisted home link for the lockup.",
+              "bn": "হোম লিংক।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Identity object; null clears it. Invalid fields are omitted item by item.",
+        "bn": "পরিচয়ের অবজেক্ট।"
+      }
+    },
+    {
+      "name": "contact",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "contact",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity echoed in link events.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "support-phone",
+              "complaints-phone",
+              "email",
+              "live-chat",
+              "help-centre"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed channel kind.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host label naming the channel purpose.",
+              "bn": "লেবেল।"
+            }
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Display value; phone and email hrefs derive from it.",
+              "bn": "মান।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required allowlisted href for live-chat and help-centre.",
+              "bn": "লিংক।"
+            }
+          },
+          {
+            "name": "hours",
+            "type": "object",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "{alwaysOpen:true} or {daysLabel, opens, closes, timezone}; never inferred.",
+              "bn": "সময়।"
+            }
+          },
+          {
+            "name": "costNote",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host call-cost note.",
+              "bn": "খরচের নোট।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Contact channels in host order; complaints and support are distinct kinds.",
+        "bn": "যোগাযোগের মাধ্যম।"
+      }
+    },
+    {
+      "name": "addresses",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "addresses",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "registered",
+              "office",
+              "warehouse",
+              "returns"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Address function.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "lines",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Address lines as host text.",
+              "bn": "লাইন।"
+            }
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "City line.",
+              "bn": "শহর।"
+            }
+          },
+          {
+            "name": "postalCode",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Postal code as host text.",
+              "bn": "পোস্টাল কোড।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Labelled addresses in host order.",
+        "bn": "ঠিকানা।"
+      }
+    },
+    {
+      "name": "claims",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "claims",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity echoed in link events.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "delivery",
+              "returns",
+              "cod",
+              "protection",
+              "warranty",
+              "authenticity"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed claim kind; heading is the catalog kind name, never host text.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "guarantor",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Who promises, max 60 chars, banned-scanned.",
+              "bn": "প্রতিশ্রুতিদাতা।"
+            }
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "What is covered, max 120 chars, banned-scanned.",
+              "bn": "পরিধি।"
+            }
+          },
+          {
+            "name": "limit",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stated bound, max 80 chars; deferrals such as as applicable and bound-free limits are rejected at runtime.",
+              "bn": "সীমা।"
+            }
+          },
+          {
+            "name": "remedy",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "What happens when it goes wrong, max 160 chars; contact-us-only remedies are rejected.",
+              "bn": "প্রতিকার।"
+            }
+          },
+          {
+            "name": "policyHref",
+            "type": "url",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Allowlisted policy link; a rejected link omits the claim.",
+              "bn": "নীতির লিংক।"
+            }
+          },
+          {
+            "name": "policyLabel",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Policy link text, max 60 chars, banned and claim-verb scanned.",
+              "bn": "নীতির লেবেল।"
+            }
+          },
+          {
+            "name": "validUntil",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "ISO date or offset datetime expiry; requires a trusted asOf on the claim or footer as-of, expired claims render nothing.",
+              "bn": "মেয়াদ শেষ।"
+            }
+          },
+          {
+            "name": "asOf",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Trusted offset datetime proving validUntil unexpired; never the client clock.",
+              "bn": "বিশ্বস্ত বর্তমান সময়।"
+            }
+          }
+        ],
+        "maxItems": 3
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured assurance claims, maximum 3 rendered, duplicate kinds suppressed. Trust badge and assurance list components are deferred; this footer claim schema is the shared shape.",
+        "bn": "শর্তসহ দাবি, সর্বোচ্চ ৩টি।"
+      }
+    },
+    {
+      "name": "columns",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "columns",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable column identity for events and expansion.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": false,
+            "enumValues": [
+              "shop",
+              "help",
+              "company",
+              "seller",
+              "custom"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Column kind identity.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Column heading host text.",
+              "bn": "শিরোনাম।"
+            }
+          },
+          {
+            "name": "links",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Links {id, label, href, lang, external, target, current, disabled, disabledReason}; rejected hrefs and reason-free disabled items are omitted.",
+              "bn": "লিংক।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Link columns in host order; below 560px they are accordions, at 560px and up static headings with all links visible.",
+        "bn": "লিংক কলাম।"
+      }
+    },
+    {
+      "name": "payments",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "payments",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "cod",
+              "mobile-banking",
+              "card",
+              "bank-transfer",
+              "wallet",
+              "emi"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed kind mapped to the generic pay- icon.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Method and optional provider in plain host text, banned-scanned.",
+              "bn": "লেবেল।"
+            }
+          },
+          {
+            "name": "scopeNote",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required for cod: where it applies and any advance split.",
+              "bn": "পরিধির নোট।"
+            }
+          },
+          {
+            "name": "termsHref",
+            "type": "url",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required with termsLabel for emi.",
+              "bn": "শর্তের লিংক।"
+            }
+          },
+          {
+            "name": "termsLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required with termsHref for emi.",
+              "bn": "শর্তের লেবেল।"
+            }
+          },
+          {
+            "name": "feeNote",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host fee fact, banned-scanned.",
+              "bn": "ফির নোট।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Payment methods with required labels and generic icons; chips are never links or buttons.",
+        "bn": "পেমেন্ট মাধ্যম।"
+      }
+    },
+    {
+      "name": "legal",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "legal",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "privacy",
+              "terms",
+              "returns-policy",
+              "refund-policy",
+              "shipping-policy",
+              "warranty-policy",
+              "cookie",
+              "accessibility",
+              "seller-terms",
+              "buyer-protection",
+              "complaints-process"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed legal kind.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Visible label.",
+              "bn": "লেবেল।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Allowlisted href.",
+              "bn": "লিংক।"
+            }
+          },
+          {
+            "name": "lang",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Target language; sets lang and hreflang.",
+              "bn": "ভাষা।"
+            }
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Version suffix from data only.",
+              "bn": "সংস্করণ।"
+            }
+          },
+          {
+            "name": "effectiveDate",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "ISO effective date suffix from data only.",
+              "bn": "কার্যকর তারিখ।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Legal links in host order with optional version, effectiveDate and lang.",
+        "bn": "আইনি লিংক।"
+      }
+    },
+    {
+      "name": "apps",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "apps",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "platform",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "android",
+              "ios"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Platform.",
+              "bn": "প্ল্যাটফর্ম।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host link label.",
+              "bn": "লেবেল।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Official store https URL.",
+              "bn": "লিংক।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Store links on official domains only, one per platform, no ratings or counts.",
+        "bn": "অ্যাপ লিংক।"
+      }
+    },
+    {
+      "name": "social",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "social",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "facebook",
+              "instagram",
+              "youtube",
+              "tiktok",
+              "x",
+              "linkedin"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed network kind; href domain must match.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "handle",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Account handle shown as text.",
+              "bn": "হ্যান্ডল।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Matching-domain https URL.",
+              "bn": "লিংক।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Social links as kind name plus handle text with external icon; no brand marks, colours or follower counts.",
+        "bn": "সামাজিক লিংক।"
+      }
+    },
+    {
+      "name": "credentials",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "credentials",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable identity.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "dbid",
+              "trade-licence",
+              "tin",
+              "bin"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Closed credential kind.",
+              "bn": "ধরন।"
+            }
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Credential value in mono, bidi-isolated.",
+              "bn": "মান।"
+            }
+          },
+          {
+            "name": "issuer",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required for trade-licence.",
+              "bn": "প্রদানকারী।"
+            }
+          },
+          {
+            "name": "validUntil",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "ISO validity date, required for trade-licence.",
+              "bn": "মেয়াদ।"
+            }
+          },
+          {
+            "name": "showInFooter",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Must be true for tin and bin to render.",
+              "bn": "দেখানো হবে কিনা।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Regulatory credentials in the bottom bar, DBID first; expired trade licences suppressed only against host as-of.",
+        "bn": "নিবন্ধন তথ্য।"
+      }
+    },
+    {
+      "name": "copyright",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "copyright",
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "holder",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Copyright holder as host text.",
+              "bn": "ধারক।"
+            }
+          },
+          {
+            "name": "yearsLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host years label.",
+              "bn": "বছর।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "{holder, yearsLabel} object or plain host string; never a computed year.",
+        "bn": "কপিরাইট।"
+      }
+    },
+    {
+      "name": "backToTop",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "back-to-top",
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Identity echoed in link events, else null.",
+              "bn": "পরিচয়।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Allowlisted fragment or path.",
+              "bn": "লিংক।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host label overriding the catalog default.",
+              "bn": "লেবেল।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Back-to-top link object; absent renders nothing.",
+        "bn": "উপরে ফেরা।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "message",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host message stating what failed and the effect.",
+              "bn": "বার্তা।"
+            }
+          },
+          {
+            "name": "retryLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Retry button label; absent renders no button.",
+              "bn": "আবার চেষ্টার লেবেল।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "{message, retryLabel}; shown only with no renderable data.",
+        "bn": "ত্রুটি।"
+      }
+    },
+    {
+      "name": "regionNote",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "region-note",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Region note property mirroring the attribute; setting null clears it.",
+        "bn": "অঞ্চলের নোট।"
+      }
+    },
+    {
+      "name": "taxNote",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "tax-note",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Tax note property mirroring the attribute; blanket VAT phrasing is omitted.",
+        "bn": "করের নোট।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        2,
+        3
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": 2,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading level 2 or 3; getter returns 2 for absent or invalid values.",
+        "bn": "শিরোনামের স্তর।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Landmark label property mirroring the attribute, null when absent.",
+        "bn": "নাম।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale attribute value or null when absent and resolved from ancestors.",
+        "bn": "ভাষা।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numerals attribute value or null when absent and derived from locale.",
+        "bn": "অঙ্ক।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Theme attribute value or null when absent.",
+        "bn": "থিম।"
+      }
+    },
+    {
+      "name": "asOf",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "as-of",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Trusted expiry reference mirroring the as-of attribute.",
+        "bn": "বিশ্বস্ত তারিখ।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Loading state mirroring the presence attribute.",
+        "bn": "লোডিং।"
+      }
+    },
+    {
+      "name": "expandedColumns",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "expanded-columns",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "columnId",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Expanded column id.",
+              "bn": "কলামের পরিচয়।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled expanded column ids. Setting an array makes expansion host-controlled; setting null returns control to the component keeping the last host value. Getter returns null while uncontrolled and never set.",
+        "bn": "খোলা কলাম।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Partial catalog override merged per key; placeholder-mismatched overrides are rejected per key. Host templates render in the resolved locale without draft fallback.",
+        "bn": "স্ট্রিং ক্যাটালগ ওভাররাইড।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": "OS reduced-motion always wins."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Motion attribute value: reduce, or auto when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "logo",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Wordmark alone, or no lockup when no brand name exists.",
+        "bn": "শুধু নাম, বা নাম না থাকলে কিছুই নয়।"
+      },
+      "contentKind": "media",
+      "description": {
+        "en": "Host brand mark constrained to 28px block size, pointer-events none so the lockup link owns the target. The library mark never renders as a host logo; slotted content is aria-hidden by host contract.",
+        "bn": "হোস্টের ব্র্যান্ড চিহ্ন, ২৮ পিক্সেল।"
+      },
+      "keyboardNote": {
+        "en": "Non-interactive by contract; the lockup link is the single target.",
+        "bn": "ইন্টারঅ্যাক্টিভ নয়।"
+      }
+    },
+    {
+      "name": "newsletter",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; no fallback email field is invented and the engage block collapses when no app or social links exist.",
+        "bn": "কিছুই দেখায় না; ভুয়া ইমেইল ক্ষেত্র বানানো হয় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host newsletter component composed into the engage track. The footer owns only the slot boundary: no form wrapping, no submit or consent interception, no email reading. Newsletter signup itself is deferred to its own component.",
+        "bn": "হোস্টের নিউজলেটার উপাদান; ফুটার শুধু স্লটের সীমানা দেয়।"
+      },
+      "keyboardNote": {
+        "en": "Slotted controls sit in DOM order after link columns and before app and social links.",
+        "bn": "ট্যাব ক্রমে কলামের পরে থাকে।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-footer-link-activate",
+      "description": {
+        "en": "A footer link is activated. Identity only: no label, href or contact value is echoed. Canceling the event prevents anchor navigation; otherwise native navigation proceeds.",
+        "bn": "ফুটার লিংক সক্রিয় হলে; শুধু পরিচয় যায়।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default stops the anchor navigation for host routing.",
+        "bn": "নেভিগেশন থামে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "id",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Item id exactly as supplied, or null where the schema has no id.",
+            "bn": "আইটেমের পরিচয় বা null।"
+          }
+        },
+        {
+          "key": "region",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "identity",
+            "assurance",
+            "contact",
+            "column",
+            "engage",
+            "payment-note",
+            "legal",
+            "bottom"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Footer region owning the link; assurance covers claim policy links.",
+            "bn": "লিংকের অঞ্চল।"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Item kind where one exists, else null.",
+            "bn": "ধরন বা null।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-footer-column-toggle",
+      "description": {
+        "en": "A mobile column accordion toggle is requested or performed. In controlled mode the event is the change request and the host must echo expandedColumns; uncontrolled, canceling prevents the flip.",
+        "bn": "মোবাইল কলাম খোলা বা বন্ধের অনুরোধ।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Uncontrolled: the column does not flip. Controlled: host state is untouched either way until echoed.",
+        "bn": "কলাম উল্টায় না।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "columnId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Column identity.",
+            "bn": "কলামের পরিচয়।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested expanded state.",
+            "bn": "চাওয়া অবস্থা।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Expanded state before this action.",
+            "bn": "আগের অবস্থা।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-footer-retry",
+      "description": {
+        "en": "The error-state retry button is activated; the host refetches and sets loading or data.",
+        "bn": "আবার চেষ্টার অনুরোধ।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": []
+    }
+  ],
+  "strings": [
+    {
+      "key": "assurance.heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template assurance.heading. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট assurance.heading; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.line",
+      "placeholders": [
+        "guarantor",
+        "scope",
+        "limit",
+        "remedy"
+      ],
+      "description": {
+        "en": "Catalog template claim.line. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.line; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.kind.delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.kind.delivery. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.kind.delivery; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.kind.returns",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.kind.returns. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.kind.returns; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.kind.cod",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.kind.cod. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.kind.cod; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.kind.protection",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.kind.protection. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.kind.protection; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.kind.warranty",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.kind.warranty. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.kind.warranty; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.kind.authenticity",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.kind.authenticity. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.kind.authenticity; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "claim.validUntil",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Catalog template claim.validUntil. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট claim.validUntil; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "identity.legalNameLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template identity.legalNameLabel. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট identity.legalNameLabel; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "address.kind.registered",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template address.kind.registered. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট address.kind.registered; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "address.kind.office",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template address.kind.office. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট address.kind.office; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "address.kind.warehouse",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template address.kind.warehouse. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট address.kind.warehouse; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "address.kind.returns",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template address.kind.returns. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট address.kind.returns; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "contact.alwaysOpen",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template contact.alwaysOpen. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট contact.alwaysOpen; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "contact.hours",
+      "placeholders": [
+        "days",
+        "opens",
+        "closes",
+        "timezone"
+      ],
+      "description": {
+        "en": "Catalog template contact.hours. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট contact.hours; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "engage.heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template engage.heading. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট engage.heading; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "social.facebook",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template social.facebook. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট social.facebook; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "social.instagram",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template social.instagram. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট social.instagram; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "social.youtube",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template social.youtube. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট social.youtube; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "social.tiktok",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template social.tiktok. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট social.tiktok; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "social.x",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template social.x. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট social.x; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "social.linkedin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template social.linkedin. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট social.linkedin; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "payment.heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template payment.heading. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট payment.heading; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "legal.heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template legal.heading. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট legal.heading; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "legal.suffix",
+      "placeholders": [
+        "version",
+        "date"
+      ],
+      "description": {
+        "en": "Catalog template legal.suffix. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট legal.suffix; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "legal.effective",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Catalog template legal.effective. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট legal.effective; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "credential.dbid",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template credential.dbid. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট credential.dbid; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "credential.tradeLicence",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template credential.tradeLicence. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট credential.tradeLicence; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "credential.tin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template credential.tin. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট credential.tin; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "credential.bin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template credential.bin. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট credential.bin; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "credential.validUntil",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Catalog template credential.validUntil. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট credential.validUntil; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "bottom.backToTop",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template bottom.backToTop. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট bottom.backToTop; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "copyright.line",
+      "placeholders": [
+        "years",
+        "holder"
+      ],
+      "description": {
+        "en": "Catalog template copyright.line. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট copyright.line; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "copyright.holder",
+      "placeholders": [
+        "holder"
+      ],
+      "description": {
+        "en": "Catalog template copyright.holder. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট copyright.holder; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "link.newTab",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template link.newTab. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট link.newTab; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.loading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.loading. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট state.loading; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.errorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.errorHeading. Bangla draft is speaker-review-required and renders labelled English fallback until reviewed.",
+        "bn": "ক্যাটালগ টেমপ্লেট state.errorHeading; বাংলা খসড়া।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Assurance strip, payment chips, retry button, spot paper",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Footer band background",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Skeleton blocks",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Headings, body copy, claim line, chip label and icon, spot ink",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Secondary meta, column and legal links at rest, copyright",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Hairlines and dividers, decorative only",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Payment chip boundary, retry boundary",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Trust spot band, seal stroke and solid dot",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Trust spot stage and seal fill",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Inline links, link hover, contact icons",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error heading and icon",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error panel background",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Text stack with Bangla faces appended",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-font-mono",
+      "role": {
+        "en": "Credential values",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Small gaps and row padding",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Chip and contact gaps, heading margins",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Claim and legal row spacing",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Region padding and claim gaps",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Main grid gap and shell gutter at 768px",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-9",
+      "role": {
+        "en": "Main grid padding and gap at 1200px",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-space-11",
+      "role": {
+        "en": "Main grid block padding at 768px and up",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Skeleton bars and focus corners",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Error panel and retry button",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Payment chips and skeleton chip bars",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px interactive row floor",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Link colour transition",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Accordion chevron rotation",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Transition easing",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-shell-max",
+      "role": {
+        "en": "Inner content maximum width",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-shell-reading",
+      "role": {
+        "en": "Single claim, payment notes and reading measure",
+        "bn": "টোকেনের ভূমিকা।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Linear easing for spinner and skeleton sheen",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-gutter",
+      "role": {
+        "en": "Shell page gutter by viewport band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Skeleton sheen period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Spacing step 1 (2px) for badge offsets and tight gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "trust-delivery",
+      "usage": {
+        "en": "Delivery claim spot, 96px wide and 72px below 560px, keep in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "trust-returns",
+      "usage": {
+        "en": "Returns claim spot, 96px wide and 72px below 560px, keep in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "trust-cod",
+      "usage": {
+        "en": "Cash on delivery claim spot, 96px wide and 72px below 560px, keep in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "shield-check",
+      "usage": {
+        "en": "Buyer protection claim icon at 24px, only inside a complete claim",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "award",
+      "usage": {
+        "en": "Warranty claim icon at 24px, only inside a complete claim",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "verified-seal",
+      "usage": {
+        "en": "Authenticity claim icon at 24px, only inside a complete claim",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "phone",
+      "usage": {
+        "en": "Support and complaints phone contact rows at 18px",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "mail",
+      "usage": {
+        "en": "Email contact row at 18px",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "chat",
+      "usage": {
+        "en": "Live chat contact row at 18px, flips in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "help",
+      "usage": {
+        "en": "Help centre contact row at 18px",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Mobile column accordion disclosure at 18px, rotates when expanded",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Claim policy and EMI terms link marker at 14px, flips in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "external",
+      "usage": {
+        "en": "External column and social link marker at 14px, flips in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "download",
+      "usage": {
+        "en": "App store link row at 18px",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "arrow-up",
+      "usage": {
+        "en": "Back to top link at 18px, keep in RTL",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error panel icon at 20px",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "pay-cod",
+      "usage": {
+        "en": "Cash on delivery payment chip at 18px with required label",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "pay-mobile-banking",
+      "usage": {
+        "en": "Mobile banking payment chip at 18px with required label",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "pay-card",
+      "usage": {
+        "en": "Card payment chip at 18px with required label",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "pay-bank-transfer",
+      "usage": {
+        "en": "Bank transfer payment chip at 18px with required label",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "pay-wallet",
+      "usage": {
+        "en": "Wallet payment chip at 18px with required label",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    },
+    {
+      "key": "pay-emi",
+      "usage": {
+        "en": "EMI payment chip at 18px with required label and terms link",
+        "bn": "ফুটারে এই আইকনের ব্যবহার।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Full footer",
+        "bn": "পূর্ণ ফুটার"
+      },
+      "kind": "typical",
+      "scenarioId": "market-footer-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "claims",
+      "label": {
+        "en": "Assurance claims",
+        "bn": "নিশ্চয়তার দাবি"
+      },
+      "kind": "typical",
+      "scenarioId": "market-footer-claims",
+      "presetId": "claims"
+    },
+    {
+      "id": "mobile-accordion",
+      "label": {
+        "en": "Mobile accordions",
+        "bn": "মোবাইল অ্যাকর্ডিয়ন"
+      },
+      "kind": "edge",
+      "scenarioId": "market-footer-mobile",
+      "presetId": "mobile"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No data",
+        "bn": "তথ্য নেই"
+      },
+      "kind": "empty",
+      "scenarioId": "market-footer-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "লোড হচ্ছে"
+      },
+      "kind": "loading",
+      "scenarioId": "market-footer-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Unavailable",
+        "bn": "পাওয়া যাচ্ছে না"
+      },
+      "kind": "error",
+      "scenarioId": "market-footer-error",
+      "presetId": "error"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left",
+        "bn": "ডান থেকে বাম"
+      },
+      "kind": "rtl",
+      "scenarioId": "market-footer-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Full footer",
+        "bn": "পূর্ণ ফুটার"
+      },
+      "scenarioId": "market-footer-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "claims",
+      "label": {
+        "en": "Assurance claims",
+        "bn": "নিশ্চয়তার দাবি"
+      },
+      "scenarioId": "market-footer-claims",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "mobile",
+      "label": {
+        "en": "Mobile accordions",
+        "bn": "মোবাইল অ্যাকর্ডিয়ন"
+      },
+      "scenarioId": "market-footer-mobile",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No data",
+        "bn": "তথ্য নেই"
+      },
+      "scenarioId": "market-footer-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "লোড হচ্ছে"
+      },
+      "scenarioId": "market-footer-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Unavailable",
+        "bn": "পাওয়া যাচ্ছে না"
+      },
+      "scenarioId": "market-footer-error",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "identity",
+        "value": "{\"brandName\":\"Example Shop\",\"legalName\":\"Example Ltd\"}"
+      },
+      {
+        "name": "claims",
+        "value": "[{\"id\":\"returns\",\"kind\":\"returns\",\"guarantor\":\"Example Shop\",\"scope\":\"unused items\",\"limit\":\"7 days\",\"remedy\":\"refund to the payment method\",\"policyLabel\":\"Returns policy\",\"policyHref\":\"/returns\",\"validUntil\":\"2027-12-31T23:59:00+06:00\",\"asOf\":\"2026-12-24T12:00:00+06:00\"}]"
+      },
+      {
+        "name": "columns",
+        "value": "[{\"id\":\"help\",\"kind\":\"help\",\"title\":\"Help\",\"links\":[{\"id\":\"track\",\"label\":\"Track order\",\"href\":\"/track\"}]}]"
+      },
+      {
+        "name": "payments",
+        "value": "[{\"id\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"scopeNote\":\"Dhaka city, no advance\"}]"
+      },
+      {
+        "name": "legal",
+        "value": "[{\"id\":\"privacy\",\"kind\":\"privacy\",\"label\":\"Privacy Policy\",\"href\":\"/privacy\"}]"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-footer-column-toggle",
+      "target": "expanded-columns",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "toggle-column",
+      "presetId": "mobile",
+      "action": "toggle",
+      "target": "column trigger",
+      "expectEvent": "bz-footer-column-toggle",
+      "expectDetailKeys": [
+        "columnId",
+        "value",
+        "previousValue"
+      ]
+    },
+    {
+      "id": "activate-link",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "column link",
+      "expectEvent": "bz-footer-link-activate",
+      "expectDetailKeys": [
+        "id",
+        "region",
+        "kind"
+      ]
+    },
+    {
+      "id": "retry",
+      "presetId": "error",
+      "action": "activate",
+      "target": "retry button",
+      "expectEvent": "bz-footer-retry",
+      "expectDetailKeys": []
+    }
+  ],
+  "guidance": [
+    {
+      "id": "complete-claims",
+      "rule": {
+        "en": "Supply guarantor, scope, bounded limit, remedy and policy link for every assurance claim; headline-only trust copy is omitted by design.",
+        "bn": "প্রতিটি দাবিতে সব শর্ত দিন।"
+      },
+      "doScenarioId": "market-footer-claims",
+      "dontScenarioId": "market-footer-headline-only",
+      "consequence": {
+        "en": "Incomplete or banned claims render nothing, including their trust spot or shield glyph.",
+        "bn": "অসম্পূর্ণ দাবি দেখায় না।"
+      }
+    },
+    {
+      "id": "labelled-payments",
+      "rule": {
+        "en": "Name every payment method in the chip label and state COD scope and EMI terms; provider names are plain text only, never logos or brand colour.",
+        "bn": "প্রতিটি পেমেন্টের নাম ও শর্ত লিখুন।"
+      },
+      "doScenarioId": "market-footer-typical",
+      "dontScenarioId": "market-footer-unlabelled-chip",
+      "consequence": {
+        "en": "Unlabelled, scope-free COD and terms-free EMI chips are omitted.",
+        "bn": "শর্তহীন চিপ বাদ যায়।"
+      }
+    },
+    {
+      "id": "newsletter-boundary",
+      "rule": {
+        "en": "Compose the newsletter component into the newsletter slot; the footer never collects consent or email itself.",
+        "bn": "নিউজলেটার স্লটে বসান।"
+      },
+      "doScenarioId": "market-footer-typical",
+      "dontScenarioId": "market-footer-fake-field",
+      "consequence": {
+        "en": "An empty slot collapses with no fallback field that subscribes nobody.",
+        "bn": "খালি স্লটে ভুয়া ক্ষেত্র থাকে না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Assurance claim renders only with guarantor, scope, bounded limit, remedy, policy link and unexpired validity where asserted.",
+        "bn": "দাবি শুধু সব শর্তসহ দেখায়।"
+      },
+      "gate": [
+        "claims"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Trust spot and shield glyphs render only beside a complete unbanned claim, at most three, never repeated.",
+        "bn": "আস্থার ছবি শুধু পূর্ণ দাবির পাশে।"
+      },
+      "gate": [
+        "claims"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Payment acceptance renders only with a visible label; COD scope and EMI terms are required facts, not slogans.",
+        "bn": "পেমেন্ট শুধু লেবেল ও শর্তসহ।"
+      },
+      "gate": [
+        "payments"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Identity, credentials, copyright and legal facts render only from host data; no year, entity or licence is invented or read from the client clock.",
+        "bn": "পরিচয় ও আইনি তথ্য শুধু হোস্ট তথ্য থেকে।"
+      },
+      "gate": [
+        "identity",
+        "credentials",
+        "copyright",
+        "legal"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Banned unqualified vocabulary in claims, blurb, payment text and notes rejects that item at runtime in English and drafted Bangla scan entries.",
+        "bn": "নিষিদ্ধ শব্দ থাকলে আইটেম বাদ যায়।"
+      },
+      "gate": [
+        "claims",
+        "identity",
+        "payments",
+        "tax-note"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "One contentinfo landmark, labelled column and legal navs, assurance, contact and payment lists, heading level configurable.",
+        "bn": "একটি ল্যান্ডমার্ক ও লেবেলযুক্ত নেভিগেশন।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab order is DOM order; mobile column triggers are real buttons with aria-expanded and aria-controls; resize across 560px preserves focus. The footer element carries tabindex=\"-1\" as a programmatic focus target so focus is retained, never lost to body, while the loading state replaces content; it is never a tab stop.",
+        "bn": "ট্যাব ক্রম DOM ক্রমেই থাকে।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Link names equal visible text plus specified new-tab and legal suffixes; icons and spots are aria-hidden.",
+        "bn": "লিংকের নাম দৃশ্যমান লেখাই।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Every interactive row is at least 44px; non-interactive payment chips are the single 32px exception and are never focusable.",
+        "bn": "সব লক্ষ্য অন্তত ৪৪ পিক্সেল।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Chevron rotation and hover colour only, collapsing to zero under reduced motion with identical end states.",
+        "bn": "কম গতিতে স্থির।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas, CanvasText, LinkText and Highlight mapping; chips stay bordered, links underlined, spots keep outlines.",
+        "bn": "জোরপূর্বক রঙে শব্দ ও আকৃতিই সংকেত।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; chevron-right, external and chat flip, payment marks, trust spots, phone, mail, download, help and status glyphs keep.",
+        "bn": "RTL-এ যুক্তিসঙ্গত বৈশিষ্ট্য।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l is breached at this revision: 1349 lines, 73152 bytes raw, 21309 bytes gzip level 9, against the 4500-byte gzip tier. The claim, payment, legal, credential and contact validators, alias block, draft Bangla catalog, 19 icons and 3 trust spots cannot fit the tier in readable single-file source; per apply ruling R-01 completeness comes first and caps are re-ratified from the measured corpus.",
+        "bn": "আকারের স্তর l ছাড়িয়েছে; পরিমাপ প্রতিবেদনে আছে।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from measured actuals before validator enforcement; do not minify to fake compliance.",
+        "bn": "পরিমাপ অনুযায়ী সীমা ঠিক করুন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so bn locale renders labelled English fallback for component chrome. Host-supplied strings and content render as given.",
+        "bn": "বাংলা খসড়া, তাই ইংরেজি বিকল্প দেখায়।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property.",
+        "bn": "strings দিয়ে পর্যালোচিত লেখা দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Trust badge, assurance list and newsletter signup components are deferred. This footer carries the shared claim schema and the newsletter slot boundary only; it collects no email and renders no badge wall.",
+        "bn": "ট্রাস্ট ব্যাজ ও নিউজলেটার স্থগিত।"
+      },
+      "workaround": {
+        "en": "Compose a host newsletter into the newsletter slot.",
+        "bn": "স্লটে হোস্টের নিউজলেটার বসান।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Social links render as kind name plus handle text with the external icon; no social icon keys were delivered and none are invented here.",
+        "bn": "সামাজিক আইকন নেই, লেখাই থাকে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "The host element establishes the named bz-shell inline-size container itself, so layout thresholds follow footer width in standalone use; a host shell may set --bz-gutter for the page gutter band.",
+        "bn": "কন্টেইনার ফুটারের প্রস্থ অনুসরণ করে।"
+      },
+      "workaround": {
+        "en": "Place the footer at shell width, or set --bz-gutter on an ancestor for the intended gutter band.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Alias block uses light and dark fallbacks with explicit theme blocks; a host token set on an ancestor can win over the theme attribute in the media-query path, per apply ruling R-02.",
+        "bn": "থিম অগ্রাধিকারে একটি সীমাবদ্ধতা আছে।"
+      },
+      "workaround": {
+        "en": "Set theme without ancestor colour tokens, or theme by tokens alone.",
+        "bn": "টোকেন বা থিম একটি ব্যবহার করুন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Patching is per region and per column: unchanged regions and columns keep node identity, a changed region rebuilds its nodes and restores focus by item id.",
+        "bn": "বদলানো অঞ্চল নতুন করে তৈরি হয়, ফোকাস ফিরে আসে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Claim limit-shape is a runtime minimum, not a quality proof: a digit or bound word is required and deferral limits and contact-us-only remedies are rejected, but host wording inside those bounds is host truth.",
+        "bn": "সীমার মান হোস্টের দায়িত্ব।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Bangla banned-vocabulary scan entries are drafts without morphological variants; a suffixed or reordered Bangla slogan can pass the substring scan.",
+        "bn": "বাংলা নিষিদ্ধ শব্দের রূপভেদ বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Scenario ids are coined for the showcase demo-data modules and do not yet resolve in the repository.",
+        "bn": "দৃশ্যের আইডি এখনো রিপোতে নেই।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-market-header",
+    "bz-mobile-bottom-nav",
+    "bz-payment-picker"
+  ],
+  "preview": {
+    "schematic": "footer-columns",
+    "schematicVariant": null,
+    "liveEligible": false,
+    "stage": {
+      "defaultWidthPx": 1200,
+      "fullBleed": true,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "legacyNames": {
+    "attributes": {
+      "brand": "identity.brandName",
+      "note": null,
+      "columns": "columns"
+    },
+    "events": {},
+    "category": "Navigation & Layout"
+  }
+}

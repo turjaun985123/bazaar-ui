@@ -1,0 +1,2027 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-category-rail",
+  "slug": "category-rail",
+  "name": {
+    "en": "Category Rail",
+    "bn": "ক্যাটাগরি রেল"
+  },
+  "group": "navigation",
+  "order": 20,
+  "specFamily": "category-rail-menu",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "category-rail.js",
+  "spec": "docs/redesign/design/component-category-rail-menu.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Category destinations or a single-select category filter in tile, chip, or list form.",
+      "bn": "টাইল, চিপ বা তালিকা আকারে ক্যাটাগরি গন্তব্য বা একক-নির্বাচন ফিল্টার।"
+    },
+    "body": {
+      "en": "Use navigation mode for category destinations that follow real links, and filter mode where the host refines results in place and confirms selection through value. It is not the header mega-menu and never does multi-select faceting, which belongs to the filter panel.",
+      "bn": "গন্তব্যের জন্য নেভিগেশন মোড, জায়গায় ফলাফল ছাঁকতে ফিল্টার মোড ব্যবহার করুন। এটি মেগা-মেনু নয় এবং বহু-নির্বাচন করে না।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "category",
+      "department",
+      "browse",
+      "filter chips"
+    ],
+    "bn": [
+      "ক্যাটাগরি",
+      "বিভাগ"
+    ],
+    "banglish": [
+      "category",
+      "bibhag"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "tile",
+        "rationale": null
+      },
+      "enumValues": [
+        "tile",
+        "chip",
+        "list"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Presentation: tile, chip, or list. Invalid values fall back to tile.",
+        "bn": "উপস্থাপনা: টাইল, চিপ বা তালিকা।"
+      },
+      "example": "chip",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "scroll",
+        "grid",
+        "wrap"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Overflow layout. Grid is tile-only, wrap is chip-only; invalid pairings fall back to auto.",
+        "bn": "ওভারফ্লো বিন্যাস। ভুল জুটি হলে অটো হবে।"
+      },
+      "example": "scroll",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "navigation",
+        "rationale": null
+      },
+      "enumValues": [
+        "navigation",
+        "filter"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Navigation renders anchors with aria-current and emits nothing; filter renders a radiogroup and emits select intents. Invalid values render the error state.",
+        "bn": "নেভিগেশন লিংক দেখায়; ফিল্টার রেডিও গ্রুপ দেখায়।"
+      },
+      "example": "filter",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "value",
+      "type": "id",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Controlled selected item id. Absent or unmatched means nothing is selected; never defaults to the first item or All.",
+        "bn": "নির্বাচিত আইটেমের আইডি; না থাকলে কিছুই নির্বাচিত নয়।"
+      },
+      "example": "electronics",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Landmark or radiogroup label. Must be unique per page where landmarks repeat; defaults to the catalog Categories string.",
+        "bn": "ল্যান্ডমার্ক বা গ্রুপের নাম।"
+      },
+      "example": "Shop by category",
+      "invalidBehaviour": "ignore",
+      "stringKey": "categories",
+      "legacyName": null
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Optional heading row text. Absent omits the row with no reserved space.",
+        "bn": "ঐচ্ছিক শিরোনাম; না থাকলে সারি থাকবে না।"
+      },
+      "example": "Shop by category",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Heading element level, independent of visual size; none renders a paragraph.",
+        "bn": "শিরোনামের স্তর।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "view-all-href",
+      "type": "url",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "View-all link target; same-site relative or https only. Renders only together with view-all-label.",
+        "bn": "সব দেখার লিংক; লেবেলসহ থাকলেই দেখাবে।"
+      },
+      "example": "/categories",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "view-all-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "View-all link text; renders only together with view-all-href.",
+        "bn": "সব দেখার লিংকের লেখা।"
+      },
+      "example": "View all",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "arrows",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "always",
+        "never"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Scroll arrows in scroll presentations. Auto shows them at container 768 and up on overflow with a fine pointer or focus inside.",
+        "bn": "স্ক্রল তীর দেখানোর নিয়ম।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "density",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": null
+      },
+      "enumValues": [
+        "default",
+        "compact"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Compact reduces the tile disc to 44px and list rows to 44px; chip height never goes below 44px.",
+        "bn": "কমপ্যাক্ট ঘনত্ব; চিপ ৪৪ পিক্সেলের নিচে নয়।"
+      },
+      "example": "compact",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "skeleton-count",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "variant-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 24
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Skeleton placeholder count, clamped 1 to 24. Default is 8 tiles, 6 chips, or 6 list rows by variant.",
+        "bn": "কঙ্কাল প্লেসহোল্ডারের সংখ্যা।"
+      },
+      "example": "8",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole-component disabled: items are aria-disabled and leave the tab order; heading link is inert.",
+        "bn": "পুরো কম্পোনেন্ট নিষ্ক্রিয়।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Hint text shown when disabled.",
+        "bn": "নিষ্ক্রিয় থাকার কারণের লেখা।"
+      },
+      "example": "Categories are paused",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "With no items renders geometry-matched skeletons; with items keeps them interactive and sets aria-busy.",
+        "bn": "লোড হচ্ছে অবস্থা।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence renders the error state; the value is the heading text, empty uses the catalog heading. With items present it renders a notice above the rail.",
+        "bn": "ত্রুটির অবস্থা ও শিরোনাম।"
+      },
+      "example": "Categories could not be loaded",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale for built-in strings; resolution is this attribute, then ancestor lang, then document lang, then English. Bangla built-ins are drafts awaiting speaker review.",
+        "bn": "ভাষা নির্ধারণ; বাংলা লেখা খসড়া।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce forces reduced motion. There is no value that countermands an OS reduce setting.",
+        "bn": "গতি কমানোর সেটিং।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS preference; system follows host tokens then OS.",
+        "bn": "থিম: হালকা, গাঢ় বা সিস্টেম।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "latn",
+        "rationale": "Commerce chrome counts stay Latin unless the host selects Bengali digits."
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Count digit system, decoupled from language: Latin digits by default in commerce chrome, Bengali digits only where the host selects them. Counts are lakh-grouped.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "items",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 64
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Category items as JSON, same schema as the items property. Invalid JSON renders the empty state, never demo data. At most 64 items; duplicate ids keep the first.",
+        "bn": "ক্যাটাগরি আইটেমের JSON তালিকা।"
+      },
+      "example": "[{\"id\":\"all\",\"label\":\"All\",\"iconKey\":\"categories\",\"href\":\"/categories\"}]",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "tile",
+        "chip",
+        "list"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "tile",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presentation: tile, chip, or list. Invalid values fall back to tile.",
+        "bn": "উপস্থাপনা: টাইল, চিপ বা তালিকা।"
+      }
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "layout",
+      "enumValues": [
+        "auto",
+        "scroll",
+        "grid",
+        "wrap"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Overflow layout. Grid is tile-only, wrap is chip-only; invalid pairings fall back to auto.",
+        "bn": "ওভারফ্লো বিন্যাস। ভুল জুটি হলে অটো হবে।"
+      }
+    },
+    {
+      "name": "mode",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "mode",
+      "enumValues": [
+        "navigation",
+        "filter"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "navigation",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Navigation renders anchors with aria-current and emits nothing; filter renders a radiogroup and emits select intents. Invalid values render the error state.",
+        "bn": "নেভিগেশন লিংক দেখায়; ফিল্টার রেডিও গ্রুপ দেখায়।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled selected item id. Absent or unmatched means nothing is selected; never defaults to the first item or All.",
+        "bn": "নির্বাচিত আইটেমের আইডি; না থাকলে কিছুই নির্বাচিত নয়।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Landmark or radiogroup label. Must be unique per page where landmarks repeat; defaults to the catalog Categories string.",
+        "bn": "ল্যান্ডমার্ক বা গ্রুপের নাম।"
+      }
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Optional heading row text. Absent omits the row with no reserved space.",
+        "bn": "ঐচ্ছিক শিরোনাম; না থাকলে সারি থাকবে না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading element level, independent of visual size; none renders a paragraph.",
+        "bn": "শিরোনামের স্তর।"
+      }
+    },
+    {
+      "name": "viewAllHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "view-all-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "View-all link target; same-site relative or https only. Renders only together with view-all-label.",
+        "bn": "সব দেখার লিংক; লেবেলসহ থাকলেই দেখাবে।"
+      }
+    },
+    {
+      "name": "viewAllLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "view-all-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "View-all link text; renders only together with view-all-href.",
+        "bn": "সব দেখার লিংকের লেখা।"
+      }
+    },
+    {
+      "name": "arrows",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "arrows",
+      "enumValues": [
+        "auto",
+        "always",
+        "never"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Scroll arrows in scroll presentations. Auto shows them at container 768 and up on overflow with a fine pointer or focus inside.",
+        "bn": "স্ক্রল তীর দেখানোর নিয়ম।"
+      }
+    },
+    {
+      "name": "density",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "density",
+      "enumValues": [
+        "default",
+        "compact"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Compact reduces the tile disc to 44px and list rows to 44px; chip height never goes below 44px.",
+        "bn": "কমপ্যাক্ট ঘনত্ব; চিপ ৪৪ পিক্সেলের নিচে নয়।"
+      }
+    },
+    {
+      "name": "skeletonCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "skeleton-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "variant-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Skeleton placeholder count, clamped 1 to 24. Default is 8 tiles, 6 chips, or 6 list rows by variant.",
+        "bn": "কঙ্কাল প্লেসহোল্ডারের সংখ্যা।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-component disabled: items are aria-disabled and leave the tab order; heading link is inert.",
+        "bn": "পুরো কম্পোনেন্ট নিষ্ক্রিয়।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Hint text shown when disabled.",
+        "bn": "নিষ্ক্রিয় থাকার কারণের লেখা।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "With no items renders geometry-matched skeletons; with items keeps them interactive and sets aria-busy.",
+        "bn": "লোড হচ্ছে অবস্থা।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence renders the error state; the value is the heading text, empty uses the catalog heading. With items present it renders a notice above the rail.",
+        "bn": "ত্রুটির অবস্থা ও শিরোনাম।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale for built-in strings; resolution is this attribute, then ancestor lang, then document lang, then English. Bangla built-ins are drafts awaiting speaker review.",
+        "bn": "ভাষা নির্ধারণ; বাংলা লেখা খসড়া।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce forces reduced motion. There is no value that countermands an OS reduce setting.",
+        "bn": "গতি কমানোর সেটিং।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS preference; system follows host tokens then OS.",
+        "bn": "থিম: হালকা, গাঢ় বা সিস্টেম।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "latn",
+        "rationale": "Commerce chrome counts stay Latin unless the host selects Bengali digits."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Count digit system or null when absent and Latin by default.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "items",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": 64,
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable unlocalised identity, echoed in events and matched against value. Never the label.",
+              "bn": "স্থিতিশীল আইডি; লেবেল নয়।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Visible host-localised text, rendered bidi-isolated. Empty labels are dropped.",
+              "bn": "দৃশ্যমান লেবেল।"
+            }
+          },
+          {
+            "name": "iconKey",
+            "type": "icon-key",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Registry key only: a cat- key or categories for All. Raw SVG, glyphs, and emoji are invalid. Embedded cat- keys are the nine slice-A keys; other known cat- keys render generic with their family tint, unknown keys render categories with no tint.",
+              "bn": "আইকনের রেজিস্ট্রি কী।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required in navigation mode, ignored in filter mode. Same-site relative or https only; anything else renders the item disabled with a reason. No target is ever set.",
+              "bn": "নেভিগেশন মোডে প্রয়োজনীয় লিংক।"
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Exact host count, zero or greater, rendered tabular and never compacted. Absent omits the number; negative or non-integer counts are omitted. Zero does not disable.",
+              "bn": "সঠিক সংখ্যা; সংক্ষেপ করা হয় না।"
+            }
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-asserted unavailability. Requires disabledReason.",
+              "bn": "হোস্টের দেওয়া অনুপলব্ধ অবস্থা।"
+            }
+          },
+          {
+            "name": "disabledReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required when disabled; shown in the accessible name and as visible text. Missing reason falls back to the catalog unavailable string.",
+              "bn": "অনুপলব্ধতার কারণ।"
+            }
+          },
+          {
+            "name": "tint",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Decorative tint recipe slot override, 1 to 6. Default is the per-key family recipe. Tint never encodes state, rank, or selection.",
+              "bn": "সাজসজ্জার রঙের স্লট; অবস্থা বোঝায় না।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Category items as JSON, same schema as the items property. Invalid JSON renders the empty state, never demo data. At most 64 items; duplicate ids keep the first.",
+        "bn": "ক্যাটাগরি আইটেমের JSON তালিকা।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host string catalog overriding built-in templates by key, including the count template with its noun. Whole templates with named placeholders only.",
+        "bn": "হোস্টের লেখার ক্যাটালগ।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "action",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; the empty message stands alone.",
+        "bn": "কিছুই দেখাবে না।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Optional host action in the empty state only, a real link or button with a 44px target.",
+        "bn": "খালি অবস্থায় হোস্টের ঐচ্ছিক কাজ।"
+      },
+      "keyboardNote": {
+        "en": "Slotted action joins the tab order after the empty message.",
+        "bn": "স্লটের কাজ ট্যাব ক্রমে যোগ হয়।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-category-select",
+      "description": {
+        "en": "Filter mode only: fires once when a different enabled item is committed. Selection does not repaint until the host sets value; committing the selected or a disabled item emits nothing. Navigation mode never emits it.",
+        "bn": "শুধু ফিল্টার মোডে নির্বাচনের ইচ্ছা জানায়।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "id",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Committed category id, unlocalised.",
+            "bn": "নির্বাচিত ক্যাটাগরির আইডি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host value at commit time, or null when nothing was selected.",
+            "bn": "আগের নির্বাচিত আইডি বা null।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-category-retry",
+      "description": {
+        "en": "Fires from the error-state or notice retry button. The component does not clear error or set loading; the host drives both.",
+        "bn": "ত্রুটি থেকে আবার চেষ্টার ইচ্ছা জানায়।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "rail"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Emitting component in the category family.",
+            "bn": "কোন কম্পোনেন্ট পাঠিয়েছে।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "categories",
+      "placeholders": [],
+      "description": {
+        "en": "Default landmark and radiogroup label.",
+        "bn": "ডিফল্ট গ্রুপের নাম।"
+      }
+    },
+    {
+      "key": "current",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Accessible-name suffix for the current category in navigation mode.",
+        "bn": "বর্তমান ক্যাটাগরির নামের অংশ।"
+      }
+    },
+    {
+      "key": "unavailable",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Accessible name for a disabled category.",
+        "bn": "নিষ্ক্রিয় ক্যাটাগরির নাম।"
+      }
+    },
+    {
+      "key": "unavailableReason",
+      "placeholders": [],
+      "description": {
+        "en": "Fallback disabled reason when the host supplies none.",
+        "bn": "ডিফল্ট অনুপলব্ধতার কারণ।"
+      }
+    },
+    {
+      "key": "scrollBack",
+      "placeholders": [],
+      "description": {
+        "en": "Previous scroll arrow label.",
+        "bn": "পেছনে স্ক্রলের নাম।"
+      }
+    },
+    {
+      "key": "scrollForward",
+      "placeholders": [],
+      "description": {
+        "en": "Next scroll arrow label.",
+        "bn": "সামনে স্ক্রলের নাম।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Loading announcement.",
+        "bn": "লোড হচ্ছে ঘোষণা।"
+      }
+    },
+    {
+      "key": "errorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Default error heading.",
+        "bn": "ডিফল্ট ত্রুটির শিরোনাম।"
+      }
+    },
+    {
+      "key": "errorBody",
+      "placeholders": [],
+      "description": {
+        "en": "Error cause and next-action sentence.",
+        "bn": "ত্রুটির কারণ ও পরের কাজ।"
+      }
+    },
+    {
+      "key": "retry",
+      "placeholders": [],
+      "description": {
+        "en": "Retry button label.",
+        "bn": "আবার চেষ্টার বোতাম।"
+      }
+    },
+    {
+      "key": "empty",
+      "placeholders": [],
+      "description": {
+        "en": "Empty-state message; says categories are not available here, never a confirmed zero.",
+        "bn": "খালি অবস্থার বার্তা।"
+      }
+    },
+    {
+      "key": "count",
+      "placeholders": [
+        "label",
+        "count"
+      ],
+      "description": {
+        "en": "Accessible-name count template; the host supplies the noun, otherwise the bare number follows the label.",
+        "bn": "সংখ্যার নামের টেমপ্লেট।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Chip boundary, arrow boundary, disabled-selected ring",
+        "bn": "চিপের সীমানা"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error edge, glyph, and notice icon",
+        "bn": "ত্রুটির রঙ"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error disc and notice fill",
+        "bn": "ত্রুটির পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus band",
+        "bn": "ফোকাসের ভেতরের ব্যান্ড"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus band",
+        "bn": "ফোকাসের বাইরের ব্যান্ড"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Font stack with Bangla faces appended",
+        "bn": "ফন্ট"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Check glyph on the selected badge",
+        "bn": "ব্যাজের চিহ্ন"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Selected ring and check badge fill",
+        "bn": "নির্বাচনের রিং"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Selected chip and list fill; All disc",
+        "bn": "নির্বাচিত পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Glyph on tint in light theme, view-all link, list check",
+        "bn": "আইকনের রঙ"
+      }
+    },
+    {
+      "name": "--bz-shadow-2",
+      "role": {
+        "en": "Scroll arrow elevation",
+        "bn": "তীরের ছায়া"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Chip fill, arrow fill, state panel",
+        "bn": "পৃষ্ঠের রঙ"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Hover fill, skeleton, disabled disc",
+        "bn": "শান্ত পটভূমি"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Label text; glyph on tint in dark theme",
+        "bn": "লেবেলের লেখা"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Count, reason, and hint text",
+        "bn": "গৌণ লেখা"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "120ms micro transition duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Linear easing for spinner and skeleton sheen",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Standard easing curve",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Skeleton sheen period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Spacing step 1 (2px) for badge offsets and tight gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Spacing step 2 (4px) for compact padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing step 3 (6px) for compact padding and badge offsets",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Spacing step 4 (8px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Spacing step 5 (12px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Spacing step 6 (16px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Spacing step 8 (24px) for gaps and scroll padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-base",
+      "role": {
+        "en": "Local stacking base for badge and focus layers",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "cat-appliance",
+      "usage": {
+        "en": "Appliance category glyph",
+        "bn": "গৃহস্থালি যন্ত্রের আইকন"
+      }
+    },
+    {
+      "key": "cat-beauty",
+      "usage": {
+        "en": "Beauty category glyph",
+        "bn": "রূপচর্চার আইকন"
+      }
+    },
+    {
+      "key": "cat-computer",
+      "usage": {
+        "en": "Computer category glyph",
+        "bn": "কম্পিউটারের আইকন"
+      }
+    },
+    {
+      "key": "cat-electronics",
+      "usage": {
+        "en": "Electronics category glyph",
+        "bn": "ইলেকট্রনিক্সের আইকন"
+      }
+    },
+    {
+      "key": "cat-fashion",
+      "usage": {
+        "en": "Fashion category glyph",
+        "bn": "ফ্যাশনের আইকন"
+      }
+    },
+    {
+      "key": "cat-furniture",
+      "usage": {
+        "en": "Furniture category glyph",
+        "bn": "আসবাবপত্রের আইকন"
+      }
+    },
+    {
+      "key": "cat-grocery",
+      "usage": {
+        "en": "Grocery category glyph",
+        "bn": "মুদি বাজারের আইকন"
+      }
+    },
+    {
+      "key": "cat-home-living",
+      "usage": {
+        "en": "Home living category glyph",
+        "bn": "হোম ও লিভিংয়ের আইকন"
+      }
+    },
+    {
+      "key": "cat-phone",
+      "usage": {
+        "en": "Phone category glyph",
+        "bn": "ফোনের আইকন"
+      }
+    },
+    {
+      "key": "categories",
+      "usage": {
+        "en": "All item disc and empty-state glyph",
+        "bn": "সব আইটেমের আইকন"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Selected badge and list check slot",
+        "bn": "নির্বাচনের চিহ্ন"
+      }
+    },
+    {
+      "key": "chevron-left",
+      "usage": {
+        "en": "Scroll-back arrow; flips in RTL",
+        "bn": "পেছনের তীর"
+      }
+    },
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Scroll-forward arrow; flips in RTL",
+        "bn": "সামনের তীর"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error state and notice glyph",
+        "bn": "ত্রুটির আইকন"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Missing or unembedded icon-key fallback",
+        "bn": "ফলব্যাক আইকন"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "tile-navigation",
+      "label": {
+        "en": "Tile navigation",
+        "bn": "টাইল নেভিগেশন"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-tile-navigation",
+      "presetId": "tile-navigation"
+    },
+    {
+      "id": "chip-filter",
+      "label": {
+        "en": "Chip filter",
+        "bn": "চিপ ফিল্টার"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-chip-filter",
+      "presetId": "chip-filter"
+    },
+    {
+      "id": "list-navigation",
+      "label": {
+        "en": "List navigation",
+        "bn": "তালিকা নেভিগেশন"
+      },
+      "kind": "edge",
+      "scenarioId": "category-rail-list-navigation",
+      "presetId": "list-navigation"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty",
+        "bn": "খালি"
+      },
+      "kind": "empty",
+      "scenarioId": "category-rail-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error",
+        "bn": "ত্রুটি"
+      },
+      "kind": "error",
+      "scenarioId": "category-rail-error",
+      "presetId": "error"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading (simulated)",
+        "bn": "লোড হচ্ছে (সিমুলেটেড)"
+      },
+      "kind": "loading",
+      "scenarioId": "category-rail-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "bangla-long-labels",
+      "label": {
+        "en": "Bangla long labels",
+        "bn": "বাংলা লম্বা লেবেল"
+      },
+      "kind": "long-text",
+      "scenarioId": "category-rail-bangla-long-labels",
+      "presetId": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left",
+        "bn": "ডান থেকে বাম"
+      },
+      "kind": "rtl",
+      "scenarioId": "category-rail-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "tile-navigation",
+      "label": {
+        "en": "Tile navigation",
+        "bn": "টাইল নেভিগেশন"
+      },
+      "scenarioId": "category-rail-tile-navigation",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "chip-filter",
+      "label": {
+        "en": "Chip filter",
+        "bn": "চিপ ফিল্টার"
+      },
+      "scenarioId": "category-rail-chip-filter",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "list-navigation",
+      "label": {
+        "en": "List navigation",
+        "bn": "তালিকা নেভিগেশন"
+      },
+      "scenarioId": "category-rail-list-navigation",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty",
+        "bn": "খালি"
+      },
+      "scenarioId": "category-rail-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error",
+        "bn": "ত্রুটি"
+      },
+      "scenarioId": "category-rail-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading (simulated)",
+        "bn": "লোড হচ্ছে (সিমুলেটেড)"
+      },
+      "scenarioId": "category-rail-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": false,
+        "caption": {
+          "en": "Simulated host response resolves to categories after 1200ms.",
+          "bn": "সিমুলেটেড উত্তর ১২০০ মিলিসেকেন্ডে আসে।"
+        }
+      }
+    }
+  ],
+  "example": {
+    "presetId": "tile-navigation",
+    "attributes": [
+      {
+        "name": "variant",
+        "value": "tile"
+      },
+      {
+        "name": "heading",
+        "value": "Shop by category"
+      },
+      {
+        "name": "value",
+        "value": "electronics"
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "items",
+        "value": [
+          {
+            "id": "all",
+            "label": "All",
+            "iconKey": "categories",
+            "href": "/categories"
+          },
+          {
+            "id": "electronics",
+            "label": "Electronics",
+            "iconKey": "cat-electronics",
+            "href": "/categories/electronics"
+          },
+          {
+            "id": "fashion",
+            "label": "Fashion",
+            "iconKey": "cat-fashion",
+            "href": "/categories/fashion"
+          },
+          {
+            "id": "grocery",
+            "label": "Grocery",
+            "iconKey": "cat-grocery",
+            "href": "/categories/grocery"
+          }
+        ]
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-category-select",
+      "target": "value",
+      "detailKey": "id"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "filter-select",
+      "presetId": "chip-filter",
+      "action": "select",
+      "target": "category-item",
+      "expectEvent": "bz-category-select",
+      "expectDetailKeys": [
+        "id",
+        "previousValue"
+      ]
+    },
+    {
+      "id": "error-retry",
+      "presetId": "error",
+      "action": "activate",
+      "target": "retry",
+      "expectEvent": "bz-category-retry",
+      "expectDetailKeys": [
+        "origin"
+      ]
+    },
+    {
+      "id": "navigate-current",
+      "presetId": "tile-navigation",
+      "action": "navigate",
+      "target": "current",
+      "expectEvent": null,
+      "expectDetailKeys": []
+    }
+  ],
+  "guidance": [
+    {
+      "id": "mode-by-semantics",
+      "rule": {
+        "en": "Choose mode by semantics, not presentation: destinations navigate, in-place refinement filters.",
+        "bn": "অর্থ অনুযায়ী মোড বাছুন।"
+      },
+      "doScenarioId": "category-rail-chip-filter",
+      "dontScenarioId": "category-rail-tile-navigation",
+      "consequence": {
+        "en": "Mixing the two promises keyboard and screen-reader behaviour the component does not deliver.",
+        "bn": "ভুল মোডে কীবোর্ড আচরণের প্রতিশ্রুতি ভাঙে।"
+      }
+    },
+    {
+      "id": "host-owns-selection",
+      "rule": {
+        "en": "Confirm filter selection by setting value in the select listener; never expect the rail to repaint itself.",
+        "bn": "নির্বাচন নিশ্চিত করতে value সেট করুন।"
+      },
+      "doScenarioId": "category-rail-chip-filter",
+      "dontScenarioId": "category-rail-empty",
+      "consequence": {
+        "en": "Without the host update the painted selection correctly never moves.",
+        "bn": "হোস্ট আপডেট না করলে নির্বাচন নড়বে না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Counts are exact host integers, never compacted or estimated; absent count shows no number.",
+        "bn": "সংখ্যা সঠিক ও হোস্টের দেওয়া।"
+      },
+      "gate": [
+        "items"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Selection is host-confirmed through value; the rail invents no All item, category, or default selection.",
+        "bn": "নির্বাচন হোস্ট নিশ্চিত করে।"
+      },
+      "gate": [
+        "value",
+        "items"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Tint is decorative only and never encodes state, rank, or selection.",
+        "bn": "রঙ শুধু সাজসজ্জা।"
+      },
+      "gate": [
+        "items"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Navigation mode is a labelled nav landmark of links with zero or one aria-current; filter mode is a radiogroup of radio buttons. The two never mix in one instance.",
+        "bn": "নেভিগেশনে ল্যান্ডমার্ক, ফিল্টারে রেডিও গ্রুপ।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Navigation: every link is a tab stop and arrows are not intercepted. Filter: one roving tab stop, inline arrows move focus only and wrap, Home and End jump, Enter or Space commits. Whole-component disabled removes items and the view-all link from the tab order with tabindex=\"-1\" while keeping their names and reasons in the accessibility tree; filter mode uses one roving tabindex stop.",
+        "bn": "ফিল্টারে এক ট্যাব স্টপ ও তীর কী।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Names come from visible label text plus whole-template count, current, and unavailable suffixes; glyphs are decorative and hidden from assistive technology.",
+        "bn": "নাম লেবেল ও টেমপ্লেট থেকে আসে।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite live region announces loading and error appearance after interaction; selection changes are announced by the host results summary, never here.",
+        "bn": "একটি ভদ্র লাইভ অঞ্চল।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Chips, arrows, retry, and view-all are at least 44px; list rows are 48px, 44px compact; tiles are 68px wide and at least 96px tall.",
+        "bn": "সব লক্ষ্য অন্তত ৪৪ পিক্সেল।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Selection is a 2px Highlight inset outline plus bold plus check in every presentation; tints and fades are removed.",
+        "bn": "নির্বাচন হাইলাইট রেখা ও চিহ্নে বোঝা যায়।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; scroll arrows and fades mirror, category glyphs and the check never flip; arrow keys follow logical direction.",
+        "bn": "RTL-তে তীর উল্টায়, ক্যাটাগরি আইকন নয়।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion by OS or motion=reduce makes programmatic scroll instant and removes press scale and skeleton shimmer; geometry and focus are unchanged.",
+        "bn": "কম গতিতে স্ক্রল তাৎক্ষণিক।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Only the nine slice-A cat- icon keys are embedded at size tier m; the other twelve known cat- keys render the generic glyph with their family tint and label.",
+        "bn": "শুধু নয়টি ক্যাটাগরি আইকন এমবেড করা।"
+      },
+      "workaround": {
+        "en": "Choose embedded keys from the icons list, or accept the generic glyph; identity is carried by the label.",
+        "bn": "এমবেড করা কী বাছুন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are drafts awaiting Bangla-speaker review and count as untranslated until reviewed.",
+        "bn": "বাংলা লেখা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Override any string through the strings property or label attributes.",
+        "bn": "strings দিয়ে বদলান।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Counts render in Latin tabular digits; a host numerals setting for Bengali count digits is not yet wired.",
+        "bn": "সংখ্যা লাতিন অঙ্কে দেখায়।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-category-menu",
+    "bz-market-header",
+    "bz-filter-panel",
+    "bz-breadcrumb-trail",
+    "bz-mobile-bottom-nav"
+  ],
+  "preview": {
+    "schematic": "rail-chips",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "legacyNames": {
+    "attributes": {},
+    "events": {},
+    "category": "Navigation & Layout"
+  }
+}

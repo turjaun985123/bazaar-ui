@@ -1,0 +1,3752 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-search-bar",
+  "slug": "search-bar",
+  "name": {
+    "en": "Search Bar",
+    "bn": "সার্চ বার"
+  },
+  "group": "discovery",
+  "order": 10,
+  "specFamily": "search-bar",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "search-bar.js",
+  "spec": "docs/redesign/design/component-search-bar.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Search combobox with grouped recent, trending, live and sponsored suggestions under one APG pattern.",
+      "bn": "সার্চ বার।"
+    },
+    "body": {
+      "en": "One combobox, one listbox: recent, trending, suggested, live, category, shop and sponsored groups in fixed kind order with sponsored last and labelled. Bangla/Banglish matching is the host/provider contract; labels render verbatim and the typed query is never rewritten. Recent and trending are host assertions with provenance; absent data renders absent and no history is stored. Voice and camera are request events only. Submit is always present and explainable, including for an empty query.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "search",
+      "combobox",
+      "suggestions",
+      "autocomplete",
+      "recent searches"
+    ],
+    "bn": [
+      "খোঁজ",
+      "সার্চ",
+      "খুঁজুন"
+    ],
+    "banglish": [
+      "search",
+      "khujun",
+      "suggestion"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "header",
+        "rationale": "Pill header geometry is the marketplace default; hero and inline are host surface choices."
+      },
+      "enumValues": [
+        "header",
+        "hero",
+        "inline"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "header: pill shell 48px. hero: pill 56px, submit labelled from container 480. inline: 12px radius for form contexts. Invalid renders header geometry.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "hero",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "catalog",
+        "value": "Search products, brands and shops",
+        "rationale": "Strings catalog default; placeholder is never the label."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Accessible name of the combobox input when no visible slotted label is associated.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Search the shop",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label",
+      "legacyName": null
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "catalog",
+        "value": "Search products, brands and shops",
+        "rationale": "Strings catalog default; a hint, never a data claim."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presentational placeholder hint; ellipsises at narrow widths without shrinking the ghost cluster or submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Search products",
+      "invalidBehaviour": "ignore",
+      "stringKey": "placeholder",
+      "legacyName": null
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Hint text under the shell wired via aria-describedby; also carries the disabled reason so a dead field is never silent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Form field name; the component is form-associated and submits the typed value verbatim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "q",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Off unless the host asserts it."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Input and all buttons natively disabled, panel forced closed, no events. Pair with hint to explain why.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Off unless the host asserts it."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted suggestions loading in controlled mode: spinner row at 400ms, specific text by 1s, escape text by 3s; aria-busy on the listbox.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "submit-pending",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Off unless the host asserts it."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted submit pending: duplicate submits suppressed, submit keeps label and width, spinner replaces the glyph after 400ms, aria-disabled on submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Field error message for host-asserted invalidity (for example over max-length); presence renders the error state, empty renders nothing. Provider failure is suggestions-error, not this.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "suggestions-error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Provider failure message for the panel error row with Retry; typed query preserved and submit still works.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "voice",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Opt-in only; absent renders no mic button and no disabled teaser."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Render the mic ghost button. Activation emits bz-search-voice-request only; the component never opens a microphone or permission prompt.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "camera",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Opt-in only; absent renders no camera button and no disabled teaser."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Render the camera ghost button. Activation emits bz-search-camera-request only; capture, upload and analysis are the host's.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "voice-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": "Idle unless the host asserts a capture state."
+      },
+      "enumValues": [
+        "idle",
+        "listening",
+        "processing",
+        "error"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted voice display state: listening treatment plus announcement, processing spinner, error glyph plus host message. No pulsing or waveform is ever rendered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "listening",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "camera-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": "Idle unless the host asserts a capture state."
+      },
+      "enumValues": [
+        "idle",
+        "processing",
+        "error"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-asserted camera display state: processing spinner or error glyph plus host message.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "processing",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "voice-error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host voice error message announced and titled on the mic button when voice-state is error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "camera-error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host camera error message announced and titled on the camera button when camera-state is error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "min-query-length",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": 1,
+        "rationale": "One grapheme is the mechanical floor for live suggestions."
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Below this grapheme count the provider is not called and recent/trending groups show instead; no type-more nag renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "max-length",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host query cap. The component never silently truncates typed text; exceeding the cap is the host's error to assert.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "120",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "autocomplete",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "off",
+        "rationale": "The panel is the completion UI; browser history would compete and leak across sites."
+      },
+      "enumValues": [
+        "off",
+        "on"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "on is honoured only where the panel is disabled by having no groups and no provider.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "off",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Locale resolution: attribute, ancestor lang, document lang, English. Bangla built-ins are draft (BN_REVIEWED=false) and render labelled English fallback unless host strings or labels are supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Prose numeral system for counts and provenance times; never converts the typed query's digits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": "Follows the OS preference unless the host asserts reduce."
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "reduce removes panel and press transforms and makes the spinner static; keyboard and pointer behaviour is identical.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "Explicit theme for the alias block colour-scheme. Known limit: it does not override host-set --bz-* tokens on ancestors (R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "submit-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the submit string. Precedence: strings property, then this attribute, then the built-in English default. Submit segment visible label and accessible name in both labelled and icon-only forms.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "submit",
+      "legacyName": null
+    },
+    {
+      "name": "clear-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the clear string. Precedence: strings property, then this attribute, then the built-in English default. Clear button accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "clear",
+      "legacyName": null
+    },
+    {
+      "name": "voice-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the voice string. Precedence: strings property, then this attribute, then the built-in English default. Mic button accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voice",
+      "legacyName": null
+    },
+    {
+      "name": "camera-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the camera string. Precedence: strings property, then this attribute, then the built-in English default. Camera button accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "camera",
+      "legacyName": null
+    },
+    {
+      "name": "listbox-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the listboxLabel string. Precedence: strings property, then this attribute, then the built-in English default. Listbox accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "listboxLabel",
+      "legacyName": null
+    },
+    {
+      "name": "recent-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the recentHeading string. Precedence: strings property, then this attribute, then the built-in English default. Recent group heading; renders only for host-asserted user history.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "recentHeading",
+      "legacyName": null
+    },
+    {
+      "name": "trending-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the trendingHeading string. Precedence: strings property, then this attribute, then the built-in English default. Trending heading; renders only with host sourceLabel and updatedAt provenance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "trendingHeading",
+      "legacyName": null
+    },
+    {
+      "name": "suggested-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the suggestedHeading string. Precedence: strings property, then this attribute, then the built-in English default. Neutral heading used when a trending claim lacks provenance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "suggestedHeading",
+      "legacyName": null
+    },
+    {
+      "name": "live-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the liveHeading string. Precedence: strings property, then this attribute, then the built-in English default. Live suggestions group heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "liveHeading",
+      "legacyName": null
+    },
+    {
+      "name": "category-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the categoryHeading string. Precedence: strings property, then this attribute, then the built-in English default. Category group heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "categoryHeading",
+      "legacyName": null
+    },
+    {
+      "name": "shop-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the shopHeading string. Precedence: strings property, then this attribute, then the built-in English default. Shop group heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "shopHeading",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-heading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the sponsoredHeading string. Precedence: strings property, then this attribute, then the built-in English default. Sponsored group heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "sponsoredHeading",
+      "legacyName": null
+    },
+    {
+      "name": "sponsored-word-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the sponsoredWord string. Precedence: strings property, then this attribute, then the built-in English default. Visible Sponsored word on every sponsored row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "sponsoredWord",
+      "legacyName": null
+    },
+    {
+      "name": "clear-history-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the clearHistory string. Precedence: strings property, then this attribute, then the built-in English default. Clear-history footer button; emits bz-search-recent-clear, host deletes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "clearHistory",
+      "legacyName": null
+    },
+    {
+      "name": "empty-submit-hint-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the emptySubmitHint string. Precedence: strings property, then this attribute, then the built-in English default. Announced on empty submit instead of emitting an event.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "emptySubmitHint",
+      "legacyName": null
+    },
+    {
+      "name": "cleared-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the cleared string. Precedence: strings property, then this attribute, then the built-in English default. Polite announcement after clearing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "cleared",
+      "legacyName": null
+    },
+    {
+      "name": "loading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the loading string. Precedence: strings property, then this attribute, then the built-in English default. Loading row text before the specific-text threshold.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "loading",
+      "legacyName": null
+    },
+    {
+      "name": "still-searching-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the stillSearching string. Precedence: strings property, then this attribute, then the built-in English default. Loading row text by 1s naming the query.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "stillSearching",
+      "legacyName": null
+    },
+    {
+      "name": "search-anyway-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the searchAnyway string. Precedence: strings property, then this attribute, then the built-in English default. Escape text added to the loading row by 3s.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "searchAnyway",
+      "legacyName": null
+    },
+    {
+      "name": "no-suggestions-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the noSuggestions string. Precedence: strings property, then this attribute, then the built-in English default. Empty-state row and announcement; never invents alternatives.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "noSuggestions",
+      "legacyName": null
+    },
+    {
+      "name": "search-for-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the searchFor string. Precedence: strings property, then this attribute, then the built-in English default. Empty-state footer action submitting the typed text verbatim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "searchFor",
+      "legacyName": null
+    },
+    {
+      "name": "suggestions-available-one-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the suggestionsAvailableOne string. Precedence: strings property, then this attribute, then the built-in English default. Singular results announcement with the exact rendered count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "suggestionsAvailableOne",
+      "legacyName": null
+    },
+    {
+      "name": "suggestions-available-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the suggestionsAvailable string. Precedence: strings property, then this attribute, then the built-in English default. Plural results announcement with the exact rendered count.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "suggestionsAvailable",
+      "legacyName": null
+    },
+    {
+      "name": "suggestions-shown-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the suggestionsShown string. Precedence: strings property, then this attribute, then the built-in English default. Results announcement when the host truncates and supplies totalCount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "suggestionsShown",
+      "legacyName": null
+    },
+    {
+      "name": "retry-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the retry string. Precedence: strings property, then this attribute, then the built-in English default. Retry button in the provider-error row.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "retry",
+      "legacyName": null
+    },
+    {
+      "name": "provider-error-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the providerError string. Precedence: strings property, then this attribute, then the built-in English default. Generic provider failure copy when the host supplies no specific message.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "providerError",
+      "legacyName": null
+    },
+    {
+      "name": "provenance-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the provenance string. Precedence: strings property, then this attribute, then the built-in English default. Trending provenance line: host source verbatim plus updated time.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "provenance",
+      "legacyName": null
+    },
+    {
+      "name": "voice-listening-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the voiceListening string. Precedence: strings property, then this attribute, then the built-in English default. Announcement when the host asserts voice-state listening.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voiceListening",
+      "legacyName": null
+    },
+    {
+      "name": "voice-processing-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the voiceProcessing string. Precedence: strings property, then this attribute, then the built-in English default. Announcement when the host asserts voice-state processing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "voiceProcessing",
+      "legacyName": null
+    },
+    {
+      "name": "camera-processing-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Attribute override for the cameraProcessing string. Precedence: strings property, then this attribute, then the built-in English default. Announcement when the host asserts camera-state processing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": "cameraProcessing",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "value",
+      "type": "string",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "class-d",
+      "description": {
+        "en": "Live query text, property-only (Class D: no value attribute). Set updates the input, clear visibility and group selection without emitting bz-search-change; a focused input keeps its caret clamped to the new length.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "groups",
+      "type": "array",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable unlocalised group identity, echoed in events.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "kind",
+            "type": "enum",
+            "required": true,
+            "enumValues": [
+              "recent",
+              "trending",
+              "suggested",
+              "live",
+              "category",
+              "shop",
+              "sponsored"
+            ],
+            "sensitivity": "public",
+            "description": {
+              "en": "Group kind; render order is fixed by kind with sponsored last regardless of host array order.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Visible heading; defaults from strings by kind.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "sourceLabel",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required with updatedAt for a trending heading claim; rendered verbatim in the provenance line.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "type": "datetime",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Offset-bearing datetime required with sourceLabel; without provenance the heading degrades to the neutral suggested heading.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "totalCount",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "True total when items are truncated; drives aria-setsize/aria-posinset and the shown-count announcement.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "items",
+            "type": "array",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Items {id, label, meta?, secondary?, iconKey? (cat-* only, renders generic), matchRanges? [[start,end] grapheme ranges], matchLabel?, sponsored?}. Duplicate item ids: first wins. Empty labels dropped. All strings render as escaped text.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled panel data. Absent (null) renders no panel content and invents nothing; an empty array is honoured as an answered empty state while typing. Setting patches option nodes by item id, preserving input focus and caret.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "suggestionProvider",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "query",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "class-d",
+            "description": {
+              "en": "Trimmed query argument; user data, hosts must not log it wholesale.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "signal",
+            "type": "object",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "AbortSignal aborted when a newer call supersedes this one; a sequence token also guards hosts that ignore it.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "(query, {signal}) => Promise<groups>. Debounced 180ms after the last keystroke; a new call aborts the previous and a sequence token discards stale responses. Setting null returns to controlled mode and aborts any in-flight call. The component performs no network request itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Panel starts closed; internal unless the host sets it."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Panel state. Setting it makes open controlled: focus, typing, Escape, selection and outside requests then emit bz-search-open-change for the host to honour or refuse by re-setting. bz-market-header sets open=false when its own panel opens.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "String catalog overrides keyed by the strings list; partial objects merge over built-in English defaults. Precedence: strings property, then label attributes, then defaults.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "header",
+        "hero",
+        "inline"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "header",
+        "rationale": "Pill header geometry is the marketplace default; hero and inline are host surface choices."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of kind with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "catalog",
+        "value": "Search products, brands and shops",
+        "rationale": "Strings catalog default; placeholder is never the label."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of label with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "placeholder",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "catalog",
+        "value": "Search products, brands and shops",
+        "rationale": "Strings catalog default; a hint, never a data claim."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of placeholder with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "hint",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of hint with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of name with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Off unless the host asserts it."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of disabled with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Off unless the host asserts it."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of loading with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "submitPending",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "submit-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Off unless the host asserts it."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of submit-pending with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of error with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "suggestionsError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "suggestions-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of suggestions-error with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "voice",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "voice",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Opt-in only; absent renders no mic button and no disabled teaser."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of voice with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "camera",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "camera",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": false,
+        "rationale": "Opt-in only; absent renders no camera button and no disabled teaser."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of camera with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "voiceState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "voice-state",
+      "enumValues": [
+        "idle",
+        "listening",
+        "processing",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": "Idle unless the host asserts a capture state."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of voice-state with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cameraState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "camera-state",
+      "enumValues": [
+        "idle",
+        "processing",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": "Idle unless the host asserts a capture state."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of camera-state with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "voiceError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "voice-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of voice-error with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "cameraError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "camera-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of camera-error with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "minQueryLength",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "min-query-length",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": 1,
+        "rationale": "One grapheme is the mechanical floor for live suggestions."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of min-query-length with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "maxLength",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "max-length",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of max-length with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "autocomplete",
+      "enumValues": [
+        "off",
+        "on"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "off",
+        "rationale": "The panel is the completion UI; browser history would compete and leak across sites."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of autocomplete with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of locale with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of numerals with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": "Follows the OS preference unless the host asserts reduce."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of motion with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CamelCase mirror of theme with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "label",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "No fallback content; the label attribute or strings catalog names the input when no visible label is slotted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "text",
+      "description": {
+        "en": "Host-provided visible label element, associated by the host. The only slot: panel content, footer actions and adornments are component-owned so the combobox contract cannot be broken by slotted interactive content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Never focus-trapped or reordered; interactive descendants are the host's responsibility.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-search-change",
+      "description": {
+        "en": "On every user edit of the input (typing, paste, clear via button or second-stage Escape with value empty). Suppressed when unchanged; never fires for host-set value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "value",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "New query text verbatim; digits and script are never converted.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Query text before the edit.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-search-submit",
+      "description": {
+        "en": "Submit intent: Enter or submit segment with no active option, a selected suggestion, or the empty-state footer action. The component never navigates; the host routes. Empty submit emits nothing and announces the hint instead.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default vetoes routing so the host can handle the query itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-search-suggestion-select"
+        ],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "itemId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Selected item identity first, present only when source is suggestion.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "groupId",
+          "type": "id",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Selected group identity, present only when source is suggestion.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "query",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Submitted query trimmed of surrounding whitespace; interior spacing and script verbatim.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "typed",
+            "suggestion",
+            "voice",
+            "camera",
+            "empty-state"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Where the submit came from.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-search-suggestion-select",
+      "description": {
+        "en": "An option was chosen by pointer or Enter. The input value already equals the label inside the handler. Fires before the paired bz-search-submit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default suppresses the paired submit so the host can route category or shop items itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-search-submit"
+        ]
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "itemId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Unlocalised item identity, first in the payload.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "groupId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Unlocalised group identity.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "groupKind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "recent",
+            "trending",
+            "suggested",
+            "live",
+            "category",
+            "shop",
+            "sponsored"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Group kind of the chosen item.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "label",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Chosen label verbatim in its original script.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "query",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Query the selection submits; equals label.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-search-clear",
+      "description": {
+        "en": "Clear button or second-stage Escape emptied the value; focus stays in the input with caret at 0 and mic/camera return. Fires before the paired bz-search-change. Never deletes recent history.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-search-change"
+        ]
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "previousValue",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Query text that was cleared.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-search-recent-clear",
+      "description": {
+        "en": "Clear-history footer action. The component stores no history; the host deletes it and updates groups.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default keeps the recent group as rendered.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": []
+    },
+    {
+      "name": "bz-search-voice-request",
+      "description": {
+        "en": "Mic button activation. Request only: no permission prompt, stream, recording or transcript occurs in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default tells the host flow not to start; the component does nothing either way.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": []
+    },
+    {
+      "name": "bz-search-camera-request",
+      "description": {
+        "en": "Camera button activation. Request only: no capture, upload or analysis occurs in the component; scanning mode is a host choice inside its camera flow.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing default tells the host flow not to start; the component does nothing either way.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": []
+    },
+    {
+      "name": "bz-search-open-change",
+      "description": {
+        "en": "Panel opened or closed, or in controlled-open mode was requested. open true is the signal bz-market-header listens for to close its own panel (its panel-change reason search).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "open",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested or applied open state; first key so header listeners can read it directly.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Same open state under the shared-event grammar key.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Open state before the change or request.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "focus",
+            "typing",
+            "escape",
+            "select",
+            "submit",
+            "outside",
+            "tab",
+            "host"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "What caused the change or request.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "focus",
+            "typing",
+            "escape",
+            "select",
+            "submit",
+            "outside",
+            "tab",
+            "host"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Same cause under the component-spec key.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-search-retry",
+      "description": {
+        "en": "Retry button in the provider-error row; in provider mode the component also re-calls the provider.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "query",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Current trimmed query being retried.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label",
+      "placeholders": [],
+      "description": {
+        "en": "Combobox accessible name; must differ from other search landmarks on the page. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "placeholder",
+      "placeholders": [],
+      "description": {
+        "en": "Placeholder hint text; never the accessible name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "submit",
+      "placeholders": [],
+      "description": {
+        "en": "Submit segment visible label and accessible name in both labelled and icon-only forms. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "clear",
+      "placeholders": [],
+      "description": {
+        "en": "Clear button accessible name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voice",
+      "placeholders": [],
+      "description": {
+        "en": "Mic button accessible name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "camera",
+      "placeholders": [],
+      "description": {
+        "en": "Camera button accessible name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "listboxLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Listbox accessible name. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "recentHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Recent group heading; renders only for host-asserted user history. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "trendingHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Trending heading; renders only with host sourceLabel and updatedAt provenance. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "suggestedHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Neutral heading used when a trending claim lacks provenance. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "liveHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Live suggestions group heading. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "categoryHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Category group heading. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "shopHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Shop group heading. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sponsoredHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Sponsored group heading. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sponsoredWord",
+      "placeholders": [],
+      "description": {
+        "en": "Visible Sponsored word on every sponsored row. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "clearHistory",
+      "placeholders": [],
+      "description": {
+        "en": "Clear-history footer button; emits bz-search-recent-clear, host deletes. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "emptySubmitHint",
+      "placeholders": [],
+      "description": {
+        "en": "Announced on empty submit instead of emitting an event. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cleared",
+      "placeholders": [],
+      "description": {
+        "en": "Polite announcement after clearing. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Loading row text before the specific-text threshold. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stillSearching",
+      "placeholders": [
+        "query"
+      ],
+      "description": {
+        "en": "Loading row text by 1s naming the query. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "searchAnyway",
+      "placeholders": [],
+      "description": {
+        "en": "Escape text added to the loading row by 3s. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "noSuggestions",
+      "placeholders": [
+        "query"
+      ],
+      "description": {
+        "en": "Empty-state row and announcement; never invents alternatives. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "searchFor",
+      "placeholders": [
+        "query"
+      ],
+      "description": {
+        "en": "Empty-state footer action submitting the typed text verbatim. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "suggestionsAvailableOne",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Singular results announcement with the exact rendered count. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "suggestionsAvailable",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Plural results announcement with the exact rendered count. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "suggestionsShown",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Results announcement when the host truncates and supplies totalCount. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "retry",
+      "placeholders": [],
+      "description": {
+        "en": "Retry button in the provider-error row. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "providerError",
+      "placeholders": [],
+      "description": {
+        "en": "Generic provider failure copy when the host supplies no specific message. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "provenance",
+      "placeholders": [
+        "source",
+        "time"
+      ],
+      "description": {
+        "en": "Trending provenance line: host source verbatim plus updated time. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voiceListening",
+      "placeholders": [],
+      "description": {
+        "en": "Announcement when the host asserts voice-state listening. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "voiceProcessing",
+      "placeholders": [],
+      "description": {
+        "en": "Announcement when the host asserts voice-state processing. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cameraProcessing",
+      "placeholders": [],
+      "description": {
+        "en": "Announcement when the host asserts camera-state processing. Bangla draft is speaker-review-required and never renders; bn locale uses labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Panel and divider hairlines",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Shell boundary at rest",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Control height token (44px floor clamp)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-primary",
+      "role": {
+        "en": "Control height token (44px floor clamp)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Field-error shell border",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error icon and message text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Provider-error row background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Motion duration token",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Motion easing token",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus double-ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus double-ring outer band and shell border on focus",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Component font stack",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Submit glyph and label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Submit background, active bar, match underline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": {
+        "en": "Submit hover and active",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Active option, ghost pressed, listening, match emphasis",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Leading glyph on focus, footer actions, provenance glyph",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Panel radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Inline-kind shell radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Header and hero shell radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": {
+        "en": "Ghost button disc radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Option and status row radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-3",
+      "role": {
+        "en": "Panel elevation 3",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Spacing scale step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing scale step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Spacing scale step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Spacing scale step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Spacing scale step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Spacing scale step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Shell background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Ghost hover, disabled shell, option hover",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-overlay",
+      "role": {
+        "en": "Suggestions panel background",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Input and option text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Placeholder, glyphs, meta, headings",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-popover",
+      "role": {
+        "en": "Panel popover-band z-order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-10",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "search",
+      "usage": {
+        "en": "Leading adornment, live/trending rows, submit segment; 20px, keep in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "close",
+      "usage": {
+        "en": "Clear button; 20px, keep in RTL. Canonical close, no x key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "mic",
+      "usage": {
+        "en": "Voice ghost button; 20px, keep in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "camera",
+      "usage": {
+        "en": "Camera ghost button; 20px, keep in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Recent option rows; 20px, hands never mirror.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Category and shop row trailing hint; 16px, flips in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Provider-error row and field-error message; 16px, outline only, keep in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Empty-suggestions row and trending provenance line; 16px, keep in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Loading row, pending submit, voice/camera processing; 18-20px, static under reduced motion.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Unknown or cat-* category key fallback only; 20px, keep in RTL.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Header search with recent and trending groups",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "search-bar-typical",
+      "presetId": "search-bar-typical"
+    },
+    {
+      "id": "hero",
+      "label": {
+        "en": "Hero search with voice and camera",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "search-bar-hero",
+      "presetId": "search-bar-hero"
+    },
+    {
+      "id": "inline",
+      "label": {
+        "en": "Inline form search",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "search-bar-inline",
+      "presetId": "search-bar-inline"
+    },
+    {
+      "id": "empty-no-data",
+      "label": {
+        "en": "No groups, no provider: focus opens nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "search-bar-empty-no-data",
+      "presetId": "search-bar-empty-no-data"
+    },
+    {
+      "id": "live-suggestions",
+      "label": {
+        "en": "Typing with live, category and sponsored groups",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "search-bar-live-suggestions",
+      "presetId": "search-bar-live-suggestions"
+    },
+    {
+      "id": "bangla-folded",
+      "label": {
+        "en": "Banglish query matching a Bangla label, no guessed highlight",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "search-bar-bangla-folded",
+      "presetId": "search-bar-bangla-folded"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Provider loading past the spinner threshold",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "search-bar-loading",
+      "presetId": "search-bar-loading"
+    },
+    {
+      "id": "provider-error",
+      "label": {
+        "en": "Provider error row with retry, query preserved",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "search-bar-provider-error",
+      "presetId": "search-bar-provider-error"
+    },
+    {
+      "id": "no-suggestions",
+      "label": {
+        "en": "Answered empty state with search-for action",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "search-bar-no-suggestions",
+      "presetId": "search-bar-no-suggestions"
+    },
+    {
+      "id": "trending-unprovenanced",
+      "label": {
+        "en": "Trending claim without provenance degrades to suggested",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "search-bar-trending-unprovenanced",
+      "presetId": "search-bar-trending-unprovenanced"
+    },
+    {
+      "id": "disabled-with-reason",
+      "label": {
+        "en": "Disabled field with hint reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "search-bar-disabled-with-reason",
+      "presetId": "search-bar-disabled-with-reason"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirrored shell, chevron flips only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "search-bar-rtl",
+      "presetId": "search-bar-rtl"
+    },
+    {
+      "id": "long-label",
+      "label": {
+        "en": "Long unbroken label truncates grapheme-safely",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "long-text",
+      "scenarioId": "search-bar-long-label",
+      "presetId": "search-bar-long-label"
+    }
+  ],
+  "presets": [
+    {
+      "id": "search-bar-typical",
+      "label": {
+        "en": "Header search with recent and trending groups",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-hero",
+      "label": {
+        "en": "Hero search with voice and camera",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-hero",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-inline",
+      "label": {
+        "en": "Inline form search",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-inline",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-empty-no-data",
+      "label": {
+        "en": "No groups, no provider: focus opens nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-empty-no-data",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-live-suggestions",
+      "label": {
+        "en": "Typing with live, category and sponsored groups",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-live-suggestions",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-bangla-folded",
+      "label": {
+        "en": "Banglish query matching a Bangla label, no guessed highlight",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-bangla-folded",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-loading",
+      "label": {
+        "en": "Provider loading past the spinner threshold",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-provider-error",
+      "label": {
+        "en": "Provider error row with retry, query preserved",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-provider-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-no-suggestions",
+      "label": {
+        "en": "Answered empty state with search-for action",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-no-suggestions",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-trending-unprovenanced",
+      "label": {
+        "en": "Trending claim without provenance degrades to suggested",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-trending-unprovenanced",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-disabled-with-reason",
+      "label": {
+        "en": "Disabled field with hint reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-disabled-with-reason",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-rtl",
+      "label": {
+        "en": "RTL mirrored shell, chevron flips only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-rtl",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "search-bar-long-label",
+      "label": {
+        "en": "Long unbroken label truncates grapheme-safely",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "search-bar-long-label",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "search-bar-typical",
+    "attributes": [
+      {
+        "name": "kind",
+        "value": "header"
+      },
+      {
+        "name": "voice",
+        "value": ""
+      },
+      {
+        "name": "camera",
+        "value": ""
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "groups",
+        "value": [
+          {
+            "id": "recent",
+            "kind": "recent",
+            "items": [
+              {
+                "id": "r1",
+                "label": "wireless headphones"
+              },
+              {
+                "id": "r2",
+                "label": "চালের বস্তা"
+              }
+            ]
+          },
+          {
+            "id": "trending",
+            "kind": "trending",
+            "sourceLabel": "Example marketplace searches",
+            "updatedAt": "2026-12-24T10:00:00+06:00",
+            "items": [
+              {
+                "id": "t1",
+                "label": "winter jacket"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-search-open-change",
+      "target": "open",
+      "detailKey": "open"
+    },
+    {
+      "event": "bz-search-change",
+      "target": "value",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "arrow-select",
+      "presetId": "search-bar-live-suggestions",
+      "action": "keyboard",
+      "target": "ArrowDown then Enter",
+      "expectEvent": "bz-search-suggestion-select",
+      "expectDetailKeys": [
+        "itemId",
+        "groupId",
+        "groupKind",
+        "label",
+        "query"
+      ]
+    },
+    {
+      "id": "typed-submit",
+      "presetId": "search-bar-typical",
+      "action": "keyboard",
+      "target": "Enter with no active option",
+      "expectEvent": "bz-search-submit",
+      "expectDetailKeys": [
+        "query",
+        "source"
+      ]
+    },
+    {
+      "id": "empty-submit",
+      "presetId": "search-bar-typical",
+      "action": "activate",
+      "target": "Search submit with empty query",
+      "expectEvent": null,
+      "expectDetailKeys": []
+    },
+    {
+      "id": "clear-value",
+      "presetId": "search-bar-live-suggestions",
+      "action": "activate",
+      "target": "Clear search button",
+      "expectEvent": "bz-search-clear",
+      "expectDetailKeys": [
+        "previousValue"
+      ]
+    },
+    {
+      "id": "escape-layers",
+      "presetId": "search-bar-live-suggestions",
+      "action": "keyboard",
+      "target": "Escape closes panel, second Escape clears",
+      "expectEvent": "bz-search-open-change",
+      "expectDetailKeys": [
+        "open",
+        "value",
+        "previousValue",
+        "source",
+        "reason"
+      ]
+    },
+    {
+      "id": "voice-request",
+      "presetId": "search-bar-hero",
+      "action": "activate",
+      "target": "Search by voice button",
+      "expectEvent": "bz-search-voice-request",
+      "expectDetailKeys": []
+    },
+    {
+      "id": "clear-history",
+      "presetId": "search-bar-typical",
+      "action": "activate",
+      "target": "Clear recent searches footer button",
+      "expectEvent": "bz-search-recent-clear",
+      "expectDetailKeys": []
+    },
+    {
+      "id": "retry-provider",
+      "presetId": "search-bar-provider-error",
+      "action": "activate",
+      "target": "Retry button",
+      "expectEvent": "bz-search-retry",
+      "expectDetailKeys": [
+        "query"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "host-owns-matching",
+      "rule": {
+        "en": "Fold Bangla, Banglish and English in the host or provider and return verbatim labels with matchRanges or matchLabel; the component never transliterates or guesses a highlight.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "search-bar-bangla-folded",
+      "dontScenarioId": "search-bar-live-suggestions",
+      "consequence": {
+        "en": "A generated form presented as the catalogue's words is an invented claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "provenance-or-neutral",
+      "rule": {
+        "en": "Send sourceLabel and an offset-bearing updatedAt with every trending group, or accept the neutral Suggested searches heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "search-bar-typical",
+      "dontScenarioId": "search-bar-trending-unprovenanced",
+      "consequence": {
+        "en": "Popularity is a claim; an unprovenanced claim does not render as Trending.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "sponsored-last-labelled",
+      "rule": {
+        "en": "Put sponsored suggestions in their own sponsored group; order is fixed by kind so they can never render first or interleave with organic rows.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "search-bar-live-suggestions",
+      "dontScenarioId": "search-bar-typical",
+      "consequence": {
+        "en": "Every sponsored row carries the visible Sponsored word; there is no unlabelled paid placement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "recent-is-host-history",
+      "rule": {
+        "en": "Feed recent items only from the signed-in user's own history and delete them on bz-search-recent-clear; the component stores nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "search-bar-typical",
+      "dontScenarioId": "search-bar-empty-no-data",
+      "consequence": {
+        "en": "Absent groups render no panel at all rather than demo history.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No suggestion, recent item, trending item, count or popularity claim is invented: absent groups and absent provider render no panel content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "groups",
+        "suggestionProvider"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Trending renders only with host source and updated time; without provenance the heading degrades and no provenance line shows.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "groups"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Sponsored suggestions are a separate last group and every sponsored row shows the visible Sponsored word.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "groups"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Voice and camera buttons emit request events only; no permission, stream, recording, upload or transcript occurs in the component.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "voice",
+        "camera"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Counts are exact or absent: announcements count rendered options, or say shown when the host truncates with totalCount.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "groups"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Single APG combobox: role search form, combobox input with aria-expanded, aria-controls and aria-autocomplete list, one listbox with group and option roles inside the shadow root so aria references resolve intra-root.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "ArrowDown/Up wrap, Home/End with an active descendant, PageUp/PageDown move by five clamped, Alt+ArrowDown opens without moving, Tab closes and moves naturally; focus never enters the panel and navigation never mutates the typed query.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Escape is one layer: open panel closes keeping the query, second Escape clears, closed-and-empty Escape propagates to the layer above.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Placeholder is never the label; clear, voice, camera and submit keep full accessible names in icon-only forms; every string including aria text is attribute-overridable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite live region patched in place: exact result counts once per response, no-suggestions, still-searching, provider error, cleared and empty-submit hint. Active-descendant changes are not double-announced.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Form text is 16px minimum at every container size; clear, mic and camera targets are 44 by 44px; submit is at least 48px inline; option rows are at least 48px block size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Exactly one ring at a time: shell double ring on input focus, inset ring on ghost and submit focus-visible, danger border retained with focus on field error.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Field, Canvas panel with 2px CanvasText border, Highlight active option, bold-underlined match emphasis, bordered ghost buttons, evidence text never GrayText.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion removes panel and press transforms and makes the spinner static with status text; dismissal and navigation are never gated on animation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; dir auto input; bidi-isolated labels; only chevron-right flips, search, clock, mic, camera and close keep.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l is breached at this revision: 1343 lines, 58494 bytes raw, 16994 bytes gzip against the 4500-byte design tier. Per apply ruling R-01 completeness and correctness come first and the measured size is reported honestly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement; do not minify or golf to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Runtime behaviour is unverified at this revision: static checks only, no local build, test or server was run. CI browser checks own the combobox, geometry and announcement assertions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Treat every acceptance check in component-search-bar section 11 as pending until CI proves it on the exact commit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "cat-* item icon keys render the generic glyph: section 3 fixes the embedded icon set to the nine named keys plus generic, so no category bodies ship in this file.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Host category identity still renders as the label and meta text; embed category bodies only if the icon registry ruling expands this component's set.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The legacy flat suggestions attribute and property are deleted (audit V-04) and value is property-only (audit P-03); groups is the only suggestion input.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Migrate flat lists to one live group and set the initial query through the value property.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "bz-search-input is not emitted in any form; per-keystroke edits emit bz-search-change and the provider sequence token stays internal.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Hosts listening for the legacy bz-search-input must move to bz-search-change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (R-02 alias pattern).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set theme tokens on the host element or an ancestor instead of relying on the theme attribute alone.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Bangla built-in strings are draft and never render (BN_REVIEWED=false); bn locale shows labelled English fallback unless the host supplies strings or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed Bangla through the strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The component is its own bz-shell container, so a wide standalone fixture shows the labelled submit and both ghost buttons rather than the narrow standalone form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Constrain the host column width in fixtures that need the narrow form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "related": [
+    "bz-market-header",
+    "bz-filter-panel",
+    "bz-category-rail",
+    "bz-mobile-bottom-nav"
+  ],
+  "preview": {
+    "schematic": "search-bar",
+    "schematicVariant": null,
+    "liveEligible": false,
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "suggestions": "groups (property)",
+      "value": "value (property only)",
+      "placeholder": "placeholder"
+    },
+    "events": {
+      "bz-search": "bz-search-submit",
+      "bz-suggestion-select": "bz-search-suggestion-select",
+      "bz-search-input (per keystroke)": "bz-search-change"
+    },
+    "category": "Discovery"
+  }
+}

@@ -1,0 +1,2083 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-pagination-bar",
+  "slug": "pagination-bar",
+  "name": {
+    "en": "Pagination Bar",
+    "bn": "পৃষ্ঠা বার"
+  },
+  "group": "discovery",
+  "order": 40,
+  "specFamily": "pagination-load-more",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "pagination-bar.js",
+  "spec": "docs/redesign/design/component-pagination-load-more.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Moves through a paginated result set by numbered page, with the page reproducible from the URL.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Use it on public, linkable, goal-directed surfaces (search, category, seller listing, reviews index) with an href-template so every page is a real anchor. It is one presentation of the shared paginated state model; infinite scroll is banned and bz-load-more is the sequential presentation of the same model. Absent or invalid data renders nothing and an out-of-range page is never clamped.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "pagination",
+      "pages",
+      "page navigation",
+      "results"
+    ],
+    "bn": [
+      "পৃষ্ঠা",
+      "পেজিনেশন"
+    ],
+    "banglish": [
+      "pagination",
+      "page",
+      "prishtha"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "page",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Current page, 1-based, controlled: activation never writes it. Absent, non-integer, zero or negative renders nothing; Bengali digits fold on parse. A page beyond total-pages renders the out-of-range recovery panel and is never clamped.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "page"
+    },
+    {
+      "name": "total-pages",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact page count, at least 1. Absent with has-next present selects the prev/next-only form; absent without it renders nothing. Invalid renders nothing. Never derived from total-items or page-size.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "24",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "total-pages"
+    },
+    {
+      "name": "total-items",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact item count for range text. Zero renders nothing (host empty state owns it) unless error is present. Invalid or inconsistent values suppress range text only; the strip still renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "571",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "page-size",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Items per page, at least 1; with total-items derives exact range endpoints. Present and invalid renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "24",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loaded-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Hybrid load-more surfaces only: items appended so far. When valid and within total-items, range text reads from 1 to loaded-count. Invalid or beyond the total suppresses range text only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "48",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "has-next",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Cursor or approximate surfaces only. Presence means a next page exists; has-next=\"false\" is the explicit end form rendering Next boundary-disabled. Absent with no total-pages renders nothing. Ignored when an exact total-pages window renders.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "count-kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "exact",
+        "rationale": null
+      },
+      "enumValues": [
+        "exact",
+        "approximate"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "exact or approximate. Approximate suppresses exact range text and any last-page slot derived from totals, rendering the prev/next-only form. Any other value renders nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "approximate",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "href-template",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "URL template with exactly one {page} placeholder; valid templates make cells real anchors with rel prev/next and canonical page-1 query omission. Relative and absolute https forms only; javascript:, data:, protocol-relative, credential-bearing, zero or multiple placeholders fall back to button form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "/c/electronics?page={page}",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Pagination",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Accessible name of the nav landmark. Give distinct labels when a page hosts two bars. Empty falls back to the catalog default.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Pagination, top of results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "pagination.nav.name",
+      "legacyName": null
+    },
+    {
+      "name": "previous-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Previous",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible Previous text at container 560 and up, and its accessible name; the boundary reason is appended on page 1.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Previous",
+      "invalidBehaviour": "ignore",
+      "stringKey": "pagination.previous",
+      "legacyName": null
+    },
+    {
+      "name": "next-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Next",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible Next text at container 560 and up, and its accessible name; the boundary reason is appended on the last page.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Next",
+      "invalidBehaviour": "ignore",
+      "stringKey": "pagination.next",
+      "legacyName": null
+    },
+    {
+      "name": "page-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Page {page}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Page cell name template with one {page} placeholder; placeholder mismatch falls back to the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Page {page}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "pagination.page",
+      "legacyName": null
+    },
+    {
+      "name": "range-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing {from}-{to} of {total}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Range text template with {from}, {to} and {total} placeholders; placeholder mismatch falls back to the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Showing {from}-{to} of {total}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "pagination.range",
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence only. The previous page stays marked current, cells are aria-disabled and ignore activation but remain focusable, nav carries aria-busy, and a spinner marker shows in the reserved range-row slot. Nothing is dimmed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence only, host-disabled: every cell is inert with aria-disabled, activation emits nothing, and focus moves deliberately to the component root. The host states the reason in adjacent text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host error message. Presence keeps the strip visible with the last confirmed page current and cells inert, plus an error line and the error-action slot. Empty uses the built-in message. In the out-of-range panel the recovery link stays usable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Results could not be loaded",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence only. Shows the stale-results marker chip above the bar; the bar remains fully operable against the stale set.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "en",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome language, en or bn. Resolution: this attribute, nearest ancestor lang, document lang, then English. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome language as supplied, en or bn. Resolution: locale attribute, this attribute, nearest ancestor lang, document lang, then English. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit system for page numerals and prose counts, decoupled from language. Absent follows language: Bengali digits in Bangla, Latin in English. Counts use lakh grouping; page numbers are never grouped; URLs and event details always carry Latin digits. Invalid values are treated as absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Global host theme read by CSS only: light or dark. Not observed component API behaviour beyond the alias block colour scheme.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Global host motion read by CSS only: reduce collapses transitions and stops the spinner. Not observed component API behaviour beyond paint.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "page",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "page",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Current page or null when absent or invalid. Setting it is the host echo after navigation or loading; the component never writes it on activation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "totalPages",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "total-pages",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact page count or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "totalItems",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "total-items",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact item count or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pageSize",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "page-size",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Items per page or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loadedCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "loaded-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Appended item count on hybrid surfaces, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hasNext",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "has-next",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whether a next page exists on cursor or approximate surfaces. Setting false writes has-next=\"false\" (the explicit end form); setting null removes the attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "countKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "count-kind",
+      "enumValues": [
+        "exact",
+        "approximate"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "exact, approximate, or null when absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hrefTemplate",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "href-template",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "URL template as supplied, or null. Invalid templates render button form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Pagination",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Nav accessible name; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "previous-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Previous",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Previous label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "next-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Next",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Next label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "pageLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "page-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Page {page}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Page name template; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "rangeLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "range-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Showing {from}-{to} of {total}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Range template; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Loading state; see the loading attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-disabled state; see the disabled attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host error message or null; see the error attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "stale",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "stale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stale-results marker state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Chrome language attribute as supplied, or null; resolution falls through ancestor and document lang to English.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system or null when absent and language-derived.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host theme attribute as supplied, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion attribute as supplied, or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Flat partial template catalog for the resolved locale, merged per key over built-in defaults. Label attributes win over the catalog. Unknown keys are ignored and placeholder-mismatched templates are rejected per key. Host strings render as given; the host asserts their review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "error-action",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "The error line or out-of-range recovery link renders without host content.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host retry or escape action beside the pagination error line, and beside the recovery link in the out-of-range panel. Named slot only; there is no default slot, so light-DOM fallback anchors for no-JS are suppressed after upgrade.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted content joins tab order after the strip or recovery link.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-page-change",
+      "description": {
+        "en": "A page cell, Previous, Next, or the out-of-range recovery link is activated, before any navigation. Cancelable: preventDefault stops anchor navigation for in-place hosts. Never fires for the current page, a boundary cell, or while loading, disabled, or in error (recovery excepted). The component never writes page itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "The host handles the page change in place and prevents anchor navigation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "page",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Target page, 1-based, Latin digits in data always.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousPage",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Page that was current when activated.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "totalPages",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Exact page count, or null in the prev/next-only form.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "href",
+          "type": "url",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Generated anchor URL for the target page, or null in button form.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "pagination.nav.name",
+      "placeholders": [],
+      "description": {
+        "en": "Nav landmark accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.previous",
+      "placeholders": [],
+      "description": {
+        "en": "Visible Previous label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.previous.name",
+      "placeholders": [],
+      "description": {
+        "en": "Previous accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.previous.boundary",
+      "placeholders": [],
+      "description": {
+        "en": "Previous boundary name with reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.previous.reason",
+      "placeholders": [],
+      "description": {
+        "en": "Boundary reason appended to a host Previous label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.next",
+      "placeholders": [],
+      "description": {
+        "en": "Visible Next label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.next.name",
+      "placeholders": [],
+      "description": {
+        "en": "Next accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.next.boundary",
+      "placeholders": [],
+      "description": {
+        "en": "Next boundary name with reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.next.reason",
+      "placeholders": [],
+      "description": {
+        "en": "Boundary reason appended to a host Next label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.page",
+      "placeholders": [
+        "page"
+      ],
+      "description": {
+        "en": "Page cell name and prev/next-only current label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.current",
+      "placeholders": [
+        "page"
+      ],
+      "description": {
+        "en": "Current page accessible name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.range",
+      "placeholders": [
+        "from",
+        "to",
+        "total"
+      ],
+      "description": {
+        "en": "Exact range text; never rendered for approximate counts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.stale",
+      "placeholders": [],
+      "description": {
+        "en": "Stale-results marker label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.error",
+      "placeholders": [],
+      "description": {
+        "en": "Default error line when the host supplies no message.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.out.heading",
+      "placeholders": [],
+      "description": {
+        "en": "Out-of-range panel heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.out.body",
+      "placeholders": [
+        "page",
+        "totalPages"
+      ],
+      "description": {
+        "en": "Out-of-range fact with exact numbers.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "pagination.out.last",
+      "placeholders": [
+        "totalPages"
+      ],
+      "description": {
+        "en": "Recovery link to the last page.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Resting cell and panel fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Boundary and host-disabled cell fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Pressed cell well",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Cell numerals and labels",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Range text, ellipsis, disabled label",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Every cell boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Current page fill and hover border step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": {
+        "en": "Current page hover fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Current page numeral and underline",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Hover fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Hover numeral and recovery link",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error line and out-of-range heading",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Stale marker icon and text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Stale marker surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font list, Bangla faces appended outside it",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Cell block padding and stale chip padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Cell inline padding, icon gap, row gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Previous/Next and current-label inline padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Range-to-strip gap at wide container and panel padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Outer strip corners and recovery link",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Out-of-range panel radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Stale marker chip radius",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px minimum cell height",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Hover paint transition",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Hover paint easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Spinner rotation easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner rotation period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-base",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "chevron-left",
+      "usage": {
+        "en": "Previous cell, 16px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Next cell, 16px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Loading marker in the reserved range-row slot, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Stale marker, error line, and out-of-range heading",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Page 3 of 24 with range text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "pagination-bar-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "middle",
+      "label": {
+        "en": "Middle window with two ellipses",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "pagination-bar-middle",
+      "presetId": "middle"
+    },
+    {
+      "id": "compact",
+      "label": {
+        "en": "Five-slot window below the 560 container",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "pagination-bar-compact",
+      "presetId": "compact"
+    },
+    {
+      "id": "prev-next",
+      "label": {
+        "en": "Prev/next-only cursor form",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "pagination-bar-prev-next",
+      "presetId": "prev-next"
+    },
+    {
+      "id": "single",
+      "label": {
+        "en": "Single page, range text alone",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "pagination-bar-single",
+      "presetId": "single"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No data renders nothing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "pagination-bar-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "out-of-range",
+      "label": {
+        "en": "Page beyond the last page",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "pagination-bar-out-of-range",
+      "presetId": "out-of-range"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading holds the previous current page",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "pagination-bar-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error line with inert strip",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "pagination-bar-error",
+      "presetId": "error"
+    },
+    {
+      "id": "stale",
+      "label": {
+        "en": "Stale results marker",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "pagination-bar-stale",
+      "presetId": "stale"
+    },
+    {
+      "id": "approximate",
+      "label": {
+        "en": "Approximate counts, no exact range",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "pagination-bar-approximate",
+      "presetId": "approximate"
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long Bangla labels, Bengali numerals",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "long-text",
+      "scenarioId": "pagination-bar-long-text",
+      "presetId": "long-text"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left layout",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "pagination-bar-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Page 3 of 24",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "middle",
+      "label": {
+        "en": "Middle window",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-middle",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact five slots",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-compact",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "prev-next",
+      "label": {
+        "en": "Prev/next only",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-prev-next",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "single",
+      "label": {
+        "en": "Single page",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-single",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No data",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "out-of-range",
+      "label": {
+        "en": "Out of range",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-out-of-range",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Simulated loading",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated: the previous page stays current until the host echoes the new page or an error after 1200 ms.",
+          "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+        }
+      }
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "stale",
+      "label": {
+        "en": "Stale",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-stale",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "approximate",
+      "label": {
+        "en": "Approximate counts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-approximate",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Bangla numerals",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "pagination-bar-long-text",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "page",
+        "value": "3"
+      },
+      {
+        "name": "total-pages",
+        "value": "24"
+      },
+      {
+        "name": "total-items",
+        "value": "571"
+      },
+      {
+        "name": "page-size",
+        "value": "24"
+      },
+      {
+        "name": "href-template",
+        "value": "/c/electronics?page={page}"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-page-change",
+      "target": "page",
+      "detailKey": "page"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "go-next",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "pagination.next.name",
+      "expectEvent": "bz-page-change",
+      "expectDetailKeys": [
+        "page",
+        "previousPage",
+        "totalPages",
+        "href"
+      ]
+    },
+    {
+      "id": "go-page",
+      "presetId": "middle",
+      "action": "activate",
+      "target": "pagination.page",
+      "expectEvent": "bz-page-change",
+      "expectDetailKeys": [
+        "page",
+        "previousPage",
+        "totalPages",
+        "href"
+      ]
+    },
+    {
+      "id": "recover-last",
+      "presetId": "out-of-range",
+      "action": "activate",
+      "target": "pagination.out.last",
+      "expectEvent": "bz-page-change",
+      "expectDetailKeys": [
+        "page",
+        "previousPage",
+        "totalPages",
+        "href"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "anchor-form-on-public-surfaces",
+      "rule": {
+        "en": "Supply href-template on every public listing surface so pages are crawlable, shareable, and middle-clickable; reserve button form for embedded lists.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "pagination-bar-typical",
+      "dontScenarioId": "pagination-bar-button-form-public",
+      "consequence": {
+        "en": "Button-form pagination on a crawlable surface breaks shareability, middle-click, and indexing in one move.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "distinct-nav-labels",
+      "rule": {
+        "en": "Give top and bottom bars distinct label values when a page hosts two pagination bars.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "pagination-bar-typical",
+      "dontScenarioId": "pagination-bar-duplicate-label",
+      "consequence": {
+        "en": "Two landmarks with one name cannot be told apart by assistive technology.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "no-js-fallback-anchors",
+      "rule": {
+        "en": "On no-JS surfaces, place real fallback anchors as light-DOM children; they show before upgrade and are suppressed after.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "pagination-bar-typical",
+      "dontScenarioId": "pagination-bar-no-fallback",
+      "consequence": {
+        "en": "Without fallback anchors a no-JS reader gets no page navigation from this element.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "exact-or-labelled-approximate",
+      "rule": {
+        "en": "Feed exact totals only when the backend is exact; otherwise use count-kind approximate or has-next so no exact range or last page is invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "pagination-bar-approximate",
+      "dontScenarioId": "pagination-bar-fake-exact",
+      "consequence": {
+        "en": "An approximate total presented as exact promises pages and endpoints that may not exist.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No bar is fabricated: absent or invalid page or totals render nothing, and zero results belong to the host empty state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "page",
+        "total-pages",
+        "total-items"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Out-of-range pages are never clamped; the panel states the requested and actual page counts and offers the last page.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "page",
+        "total-pages"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Range text is exact or absent: approximate counts, inconsistent totals, and unknown endpoints suppress it rather than rounding a claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "count-kind",
+        "total-items",
+        "page-size",
+        "loaded-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The current marker moves only when the host echoes the new page; loading holds the previous page and activation never writes page.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "page",
+        "loading"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "One named nav landmark; Previous, a ul of page cells with non-interactive ellipsis items, then Next, in DOM, reading, and tab order. Range text sits outside the landmark.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Every page is its own tab stop; no roving tabindex and no arrow-key model. Current and ellipsis cells are not focusable. Focus is restored to the same cell, else Next, else Previous, else the component root, never dropped to body.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Whole-template names: Previous/Next page with boundary reasons, Page {page}, and Page {page}, current page with aria-current. Visible labels are part of the name at wide containers.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Joined segmented strip: every interactive cell is at least 44 by 44px with shared 1px borders, so the five-slot compact form fits a 280px container with a 16px ellipsis below 360.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "DOM order never changes; logical properties mirror the strip, chevrons flip by registry with unchanged keys, and numerals are bidi-isolated.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Cells map to ButtonFace/ButtonText/ButtonBorder, current page to Highlight/HighlightText with weight and underline retained, disabled to GrayText, focus to a Highlight outline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Hover paint transitions only; window and current-marker changes are instant swaps. Reduced motion stops the spinner and collapses durations with identical end states.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "The component creates no live region; the host announces settled page changes once from bz-page-change and its own fetch result. Loading is carried by aria-busy.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so Bangla locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied strings and labels render as given; numerals stay decoupled and may still be Bengali.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size is 36,430 bytes, 11,508 bytes gzip, above the m size-tier target (3,500 gzip) for the specified surface in readable single-file source with alias block, strings, and icons. Per apply ruling R-01 completeness and correctness come first, tiers are targets not gate failures, and caps are re-ratified from the measured corpus before validator enforcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "The 5/7 slot count follows the named bz-shell container measured with a ResizeObserver; without a bz-shell ancestor the narrow five-slot, icon-only form renders at every width. A shell added after connection is not picked up.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Wrap listing surfaces in the bz-shell container recipe.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "has-next=\"false\" is the explicit end form for prev/next-only surfaces, because boolean presence alone cannot distinguish end-of-list from no data. Other boolean attributes keep plain presence semantics.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (apply ruling R-02 alias form).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Theme through the --bz-* tokens, or set theme where no ancestor tokens are set.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Without JavaScript the element does not upgrade; navigation then depends on host fallback anchors placed as light-DOM children.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Server-render fallback page anchors inside the element.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Focus after an in-place page change lands on Next (else Previous, else the root) when the activated cell becomes the non-focusable current cell; moving focus to the results heading is host composition.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-filter-panel",
+    "bz-sort-select",
+    "bz-category-rail"
+  ],
+  "preview": {
+    "schematic": "pagination-strip",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "page": "page",
+      "total-pages": "total-pages"
+    },
+    "events": {},
+    "category": "Discovery"
+  }
+}

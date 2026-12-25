@@ -1,0 +1,2757 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-category-menu",
+  "slug": "category-menu",
+  "name": {
+    "en": "Category Menu",
+    "bn": "ক্যাটাগরি মেনু"
+  },
+  "group": "navigation",
+  "order": 15,
+  "specFamily": "category-rail-menu",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "category-menu.js",
+  "spec": "docs/redesign/design/component-category-rail-menu.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Header category mega-menu: disclosure navigation with a category column and child links, or a modal accordion sheet on narrow containers.",
+      "bn": "হেডারের ক্যাটাগরি মেগা-মেনু: ক্যাটাগরি কলাম ও উপ-ক্যাটাগরি লিংক।"
+    },
+    "body": {
+      "en": "Slot it into the market header category-panel slot in inline presentation, where the header owns the trigger and panel visibility, or use it standalone with its own trigger in panel or sheet presentation. It is disclosure navigation, never a menu role: rows with children expand, destinations are real links. It never filters in place; that is bz-category-rail filter mode.",
+      "bn": "হেডারের category-panel স্লটে ইনলাইন আকারে বসান, অথবা নিজের ট্রিগারসহ ব্যবহার করুন।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "category",
+      "mega menu",
+      "department",
+      "browse",
+      "navigation"
+    ],
+    "bn": [
+      "ক্যাটাগরি",
+      "বিভাগ"
+    ],
+    "banglish": [
+      "category",
+      "bibhag",
+      "menu"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Trigger label, sheet heading and nav landmark label. Must be unique per page where landmarks repeat; defaults to the label-categories string. The trigger label never changes to the current category name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Categories",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-categories",
+      "legacyName": null
+    },
+    {
+      "name": "value",
+      "type": "id",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Controlled current category or child id. Absent or unmatched marks nothing; never defaults to the first item or All. A current child marks its parent row weight 700 without ring or check.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "electronics",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence makes open host-controlled: toggle events are intents and the panel changes only when the host updates open. Absent means uncontrolled; requests apply unless cancelled. Ignored in inline presentation, where the header wrapper owns visibility.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "presentation",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "panel",
+        "sheet",
+        "inline"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Auto is a non-modal panel at container 768 and up and a modal sheet below; panel and sheet force those forms. Inline renders panel content with no trigger for slotting into the market header category-panel slot, and is auto-selected there when no presentation attribute is set. Invalid values fall back to auto.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "inline",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Sheet heading element level, independent of visual size; none renders a paragraph.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "density",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": null
+      },
+      "enumValues": [
+        "default",
+        "compact"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Compact reduces the trigger to 48px and panel category rows to 44px; sheet rows stay 52px for touch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "compact",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "skeleton-count",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "8",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1,
+        "max": 24
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Skeleton row count in the loading panel, clamped 1 to 24.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "8",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole-component disabled: the trigger is natively disabled and the panel cannot open; inline content is aria-disabled and leaves the tab order. Setting it while open requests a programmatic close.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Trigger accessible description when supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Categories are paused",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "With no items the open panel renders geometry-matched skeleton rows; with items it keeps them interactive and sets aria-busy. The trigger stays operable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence renders the error state inside the panel; the value is the heading text, empty uses the catalog heading. With items present it renders a notice above the grid. The trigger is unaffected.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Categories could not be loaded",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale for built-in strings; resolution is this attribute, then ancestor lang, then document lang, then English. Bangla built-ins are drafts awaiting speaker review and render as labelled English fallback until reviewed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "latn",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Count digit system, decoupled from language: Latin digits by default in commerce chrome, Bengali digits only where the host selects them.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce forces reduced motion. There is no value that countermands an OS reduce setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit theme wins over OS preference; host-set --bz-* tokens on ancestors are not overridden by the theme attribute (apply ruling R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "panel-landmark",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Gives the child region role region with the expanded category label as its name. Off by default so a transient panel does not pollute the landmark list.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "items",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 64
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Category items as JSON, same schema as the items property including menu-only children. Invalid JSON renders the empty state, never demo data. At most 64 categories and 24 children each; duplicate ids keep the first.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "[{\"id\":\"electronics\",\"label\":\"Electronics\",\"iconKey\":\"cat-electronics\",\"href\":\"/categories/electronics\",\"children\":[]}]",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-categories",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Categories\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Categories",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-categories",
+      "legacyName": null
+    },
+    {
+      "name": "label-all-in-category",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"All {label}\" with placeholders {label}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "All {label}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-all-in-category",
+      "legacyName": null
+    },
+    {
+      "name": "label-current",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"{label}, current category\" with placeholders {label}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, current category",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-current",
+      "legacyName": null
+    },
+    {
+      "name": "label-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"{label}, unavailable: {reason}\" with placeholders {label}, {reason}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, unavailable: {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-unavailable-reason",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Unavailable\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-unavailable-reason",
+      "legacyName": null
+    },
+    {
+      "name": "label-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"{label}, {count}\" with placeholders {label}, {count}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, {count}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-count",
+      "legacyName": null
+    },
+    {
+      "name": "label-close",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Close categories\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Close categories",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-close",
+      "legacyName": null
+    },
+    {
+      "name": "label-loading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Loading categories\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Loading categories",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-loading",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Categories could not be loaded\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Categories could not be loaded",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-error-heading",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-body",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Check your connection and try again.\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Check your connection and try again.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-error-body",
+      "legacyName": null
+    },
+    {
+      "name": "label-retry",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"Try again\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Try again",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-retry",
+      "legacyName": null
+    },
+    {
+      "name": "label-empty",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template string override; default \"No categories are available here.\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "No categories are available here.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-empty",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Trigger label, sheet heading and nav landmark label. Must be unique per page where landmarks repeat; defaults to the label-categories string. The trigger label never changes to the current category name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled current category or child id. Absent or unmatched marks nothing; never defaults to the first item or All. A current child marks its parent row weight 700 without ring or check.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "open",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence makes open host-controlled: toggle events are intents and the panel changes only when the host updates open. Absent means uncontrolled; requests apply unless cancelled. Ignored in inline presentation, where the header wrapper owns visibility.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "presentation",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "presentation",
+      "enumValues": [
+        "auto",
+        "panel",
+        "sheet",
+        "inline"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Auto is a non-modal panel at container 768 and up and a modal sheet below; panel and sheet force those forms. Inline renders panel content with no trigger for slotting into the market header category-panel slot, and is auto-selected there when no presentation attribute is set. Invalid values fall back to auto.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sheet heading element level, independent of visual size; none renders a paragraph.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "density",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "density",
+      "enumValues": [
+        "default",
+        "compact"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "default",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Compact reduces the trigger to 48px and panel category rows to 44px; sheet rows stay 52px for touch.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "skeletonCount",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "skeleton-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "8",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Skeleton row count in the loading panel, clamped 1 to 24.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-component disabled: the trigger is natively disabled and the panel cannot open; inline content is aria-disabled and leaves the tab order. Setting it while open requests a programmatic close.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Trigger accessible description when supplied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "With no items the open panel renders geometry-matched skeleton rows; with items it keeps them interactive and sets aria-busy. The trigger stays operable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence renders the error state inside the panel; the value is the heading text, empty uses the catalog heading. With items present it renders a notice above the grid. The trigger is unaffected.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale for built-in strings; resolution is this attribute, then ancestor lang, then document lang, then English. Bangla built-ins are drafts awaiting speaker review and render as labelled English fallback until reviewed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "latn",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Count digit system, decoupled from language: Latin digits by default in commerce chrome, Bengali digits only where the host selects them.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce forces reduced motion. There is no value that countermands an OS reduce setting.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme wins over OS preference; host-set --bz-* tokens on ancestors are not overridden by the theme attribute (apply ruling R-02).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "panelLandmark",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "panel-landmark",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Gives the child region role region with the expanded category label as its name. Off by default so a transient panel does not pollute the landmark list.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCategories",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-categories",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Categories\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelAllInCategory",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-all-in-category",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"All {label}\" with placeholders {label}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCurrent",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-current",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"{label}, current category\" with placeholders {label}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"{label}, unavailable: {reason}\" with placeholders {label}, {reason}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUnavailableReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-unavailable-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Unavailable\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"{label}, {count}\" with placeholders {label}, {count}. Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelClose",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-close",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Close categories\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelLoading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Loading categories\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Categories could not be loaded\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorBody",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-body",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Check your connection and try again.\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRetry",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-retry",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"Try again\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelEmpty",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-empty",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template string override; default \"No categories are available here.\". Overrides the strings property and the built-in catalog, aria templates included.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "items",
+      "enumValues": null,
+      "schema": {
+        "kind": "array",
+        "maxItems": 64,
+        "fields": [
+          {
+            "name": "id",
+            "type": "id",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Stable unlocalised identity, matched against value. Never the label.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Visible host-localised text, rendered bidi-isolated. Empty labels are dropped.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "iconKey",
+            "type": "icon-key",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Registry key only: one of the 21 cat- keys or categories for All. Raw SVG, glyphs, and emoji are invalid. All 21 cat- bodies are embedded; an unknown key renders the categories glyph with no tint beside the intact label, a missing key renders generic.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Category destination: the row link when childless, the All-in-category link when it has children. Same-site relative or https only; anything else renders disabled with a reason. No target is ever set.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Exact host count, zero or greater, rendered tabular and never compacted. Absent omits the number; negative or non-integer counts are omitted. Zero does not disable.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-asserted unavailability. Requires disabledReason. A disabled category with children does not expand.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "disabledReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Required when disabled; shown in the accessible name and as visible text. Missing reason falls back to the catalog unavailable string.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "tint",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Decorative tint recipe slot override, 1 to 6, same mapping as bz-category-rail. Default is the per-key family recipe. Tint never encodes state, rank, or selection.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            }
+          },
+          {
+            "name": "children",
+            "type": "array",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Subcategory items, one level only; nested children are ignored. At most 24. Ignored by bz-category-rail.",
+              "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+            },
+            "schema": {
+              "kind": "array",
+              "maxItems": 24,
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "id",
+                  "required": true,
+                  "enumValues": null,
+                  "sensitivity": "public",
+                  "description": {
+                    "en": "Stable unlocalised identity, matched against value. Never the label.",
+                    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "enumValues": null,
+                  "sensitivity": "public",
+                  "description": {
+                    "en": "Visible host-localised text, rendered bidi-isolated. Empty labels are dropped.",
+                    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+                  }
+                },
+                {
+                  "name": "href",
+                  "type": "url",
+                  "required": false,
+                  "enumValues": null,
+                  "sensitivity": "public",
+                  "description": {
+                    "en": "Same-site relative or https only; anything else renders the child disabled with a reason. No target is ever set.",
+                    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+                  }
+                },
+                {
+                  "name": "count",
+                  "type": "integer",
+                  "required": false,
+                  "enumValues": null,
+                  "sensitivity": "public",
+                  "description": {
+                    "en": "Exact host count, zero or greater, rendered tabular and never compacted. Absent omits the number; negative or non-integer counts are omitted. Zero does not disable.",
+                    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+                  }
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "enumValues": null,
+                  "sensitivity": "public",
+                  "description": {
+                    "en": "Host-asserted unavailability. Requires disabledReason.",
+                    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+                  }
+                },
+                {
+                  "name": "disabledReason",
+                  "type": "string",
+                  "required": false,
+                  "enumValues": null,
+                  "sensitivity": "public",
+                  "description": {
+                    "en": "Required when disabled; shown in the accessible name and as visible text. Missing reason falls back to the catalog unavailable string.",
+                    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Category items, same schema as the items attribute. The property takes precedence over the attribute once set.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host string catalog overriding built-in templates by label-* key, placeholder-checked. Label attributes override the catalog. Whole templates with named placeholders only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "signature": "show()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Request open with origin programmatic; a controlled host confirms by setting open. No-op in inline presentation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hide",
+      "signature": "hide()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Request close with origin programmatic; a controlled host confirms by removing open. No-op in inline presentation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "toggle",
+      "signature": "toggle()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Request the opposite open state with origin programmatic. No-op in inline presentation.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "panel-aside",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; the aside column collapses and the panel shrinks.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Optional host aside in a 240px column at container 1024 and up in panel and inline presentations only; never rendered in the sheet. The component supplies no default aside content, promo, claim or image.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Aside links join the tab order after the child links.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "action",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; the empty message stands alone.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "actions",
+      "description": {
+        "en": "Optional host action in the empty state only, a real link or button with a 44px target.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted action joins the tab order after the empty message.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-category-menu-toggle",
+      "description": {
+        "en": "Open or close request in standalone presentations. In uncontrolled mode the component applies the change unless the host cancels; in controlled mode it is an intent and the panel changes only when the host updates open. Hover-origin toggles fire only on actual open or close, never per timer tick. Never fires in inline presentation, where the header emits bz-header-panel-change.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Cancelling keeps the current open state; link navigation still proceeds.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "open",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested open state.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousOpen",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Applied open state at request time.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "trigger",
+            "escape",
+            "outside",
+            "focus-leave",
+            "link",
+            "hover",
+            "superseded",
+            "programmatic"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "What asked for the change.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-category-retry",
+      "description": {
+        "en": "Fires from the error-state or notice retry button. The component does not clear error or set loading; the host drives both.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "menu"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Emitting component in the category family.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label-categories",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Categories\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-all-in-category",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Default \"All {label}\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-current",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Default \"{label}, current category\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-unavailable",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Default \"{label}, unavailable: {reason}\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-unavailable-reason",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Unavailable\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-count",
+      "placeholders": [
+        "label",
+        "count"
+      ],
+      "description": {
+        "en": "Default \"{label}, {count}\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-close",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Close categories\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-loading",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Loading categories\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Categories could not be loaded\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-body",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Check your connection and try again.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-retry",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Try again\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"No categories are available here.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Panel edge, divider, sheet row separators",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Retry boundary, disabled-current ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error edge, glyph, and notice icon",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error disc and notice fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Font stack with Bangla faces appended",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-header-h",
+      "role": {
+        "en": "Sticky header height in the panel max block size",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Current ring",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Expanded row fill, open trigger fill, All disc",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Glyph on tint in light theme, All link, check slot",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-scrim",
+      "role": {
+        "en": "Sheet backdrop",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-3",
+      "role": {
+        "en": "Panel elevation",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-4",
+      "role": {
+        "en": "Sheet elevation",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "State panel and retry fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Skeleton base",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Hover fill, skeleton band, disabled disc",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-overlay",
+      "role": {
+        "en": "Panel and sheet fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Label text; glyph on tint in dark theme",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Count, reason, and chevron text",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-overlay",
+      "role": {
+        "en": "Sheet stacking band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-popover",
+      "role": {
+        "en": "Panel stacking band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-scrim",
+      "role": {
+        "en": "Sheet scrim stacking band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "120ms micro transition duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "180ms transition duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "en": "240ms transition duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-4",
+      "role": {
+        "en": "300ms transition duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Enter easing curve",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-exit",
+      "role": {
+        "en": "Exit easing curve",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Linear easing for spinner and skeleton sheen",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Standard easing curve",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Skeleton sheen period",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-10",
+      "role": {
+        "en": "Spacing step 10 (40px) for sheet accordion indent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-11",
+      "role": {
+        "en": "Spacing step 11 (48px) for sheet child indent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Spacing step 2 (4px) for compact padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Spacing step 3 (6px) for compact padding and badge offsets",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Spacing step 4 (8px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Spacing step 5 (12px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Spacing step 6 (16px) for padding and gaps",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Spacing step 8 (24px) for gaps and scroll padding",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-z-base",
+      "role": {
+        "en": "Local stacking base for badge and focus layers",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "cat-phone",
+      "usage": {
+        "en": "Phone category glyph",
+        "bn": "ফোনের আইকন"
+      }
+    },
+    {
+      "key": "cat-fashion",
+      "usage": {
+        "en": "Fashion category glyph",
+        "bn": "ফ্যাশনের আইকন"
+      }
+    },
+    {
+      "key": "cat-home-living",
+      "usage": {
+        "en": "Home living category glyph",
+        "bn": "হোম ও লিভিংয়ের আইকন"
+      }
+    },
+    {
+      "key": "cat-beauty",
+      "usage": {
+        "en": "Beauty category glyph",
+        "bn": "রূপচর্চার আইকন"
+      }
+    },
+    {
+      "key": "cat-grocery",
+      "usage": {
+        "en": "Grocery category glyph",
+        "bn": "মুদি বাজারের আইকন"
+      }
+    },
+    {
+      "key": "cat-electronics",
+      "usage": {
+        "en": "Electronics category glyph",
+        "bn": "ইলেকট্রনিক্সের আইকন"
+      }
+    },
+    {
+      "key": "cat-computer",
+      "usage": {
+        "en": "Computer category glyph",
+        "bn": "কম্পিউটারের আইকন"
+      }
+    },
+    {
+      "key": "cat-appliance",
+      "usage": {
+        "en": "Appliance category glyph",
+        "bn": "গৃহস্থালি যন্ত্রের আইকন"
+      }
+    },
+    {
+      "key": "cat-furniture",
+      "usage": {
+        "en": "Furniture category glyph",
+        "bn": "আসবাবপত্রের আইকন"
+      }
+    },
+    {
+      "key": "cat-sports",
+      "usage": {
+        "en": "Sports category glyph",
+        "bn": "খেলাধুলার আইকন"
+      }
+    },
+    {
+      "key": "cat-toys",
+      "usage": {
+        "en": "Toys category glyph",
+        "bn": "খেলনার আইকন"
+      }
+    },
+    {
+      "key": "cat-books",
+      "usage": {
+        "en": "Books category glyph",
+        "bn": "বইয়ের আইকন"
+      }
+    },
+    {
+      "key": "cat-automotive",
+      "usage": {
+        "en": "Automotive category glyph",
+        "bn": "যানবাহনের আইকন"
+      }
+    },
+    {
+      "key": "cat-health",
+      "usage": {
+        "en": "Health category glyph",
+        "bn": "স্বাস্থ্যের আইকন"
+      }
+    },
+    {
+      "key": "cat-baby",
+      "usage": {
+        "en": "Baby category glyph",
+        "bn": "শিশু পণ্যের আইকন"
+      }
+    },
+    {
+      "key": "cat-pet",
+      "usage": {
+        "en": "Pet category glyph",
+        "bn": "পোষা প্রাণীর আইকন"
+      }
+    },
+    {
+      "key": "cat-tools",
+      "usage": {
+        "en": "Tools category glyph",
+        "bn": "যন্ত্রপাতির আইকন"
+      }
+    },
+    {
+      "key": "cat-jewellery",
+      "usage": {
+        "en": "Jewellery category glyph",
+        "bn": "গহনার আইকন"
+      }
+    },
+    {
+      "key": "cat-shoes",
+      "usage": {
+        "en": "Shoes category glyph",
+        "bn": "জুতার আইকন"
+      }
+    },
+    {
+      "key": "cat-bags",
+      "usage": {
+        "en": "Bags category glyph",
+        "bn": "ব্যাগের আইকন"
+      }
+    },
+    {
+      "key": "cat-watches",
+      "usage": {
+        "en": "Watches category glyph",
+        "bn": "ঘড়ির আইকন"
+      }
+    },
+    {
+      "key": "categories",
+      "usage": {
+        "en": "Trigger glyph, All item disc and empty-state glyph",
+        "bn": "সব আইটেমের আইকন"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Current category and child check slot",
+        "bn": "নির্বাচনের চিহ্ন"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Trigger and sheet accordion chevron; never flips",
+        "bn": "নিচের তীর"
+      }
+    },
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Inline-next row chevron; flips in RTL",
+        "bn": "পরের তীর"
+      }
+    },
+    {
+      "key": "close",
+      "usage": {
+        "en": "Sheet close button glyph",
+        "bn": "বন্ধের আইকন"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error state and notice glyph",
+        "bn": "ত্রুটির আইকন"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Missing icon-key fallback",
+        "bn": "ফলব্যাক আইকন"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "panel-navigation",
+      "label": {
+        "en": "Panel navigation",
+        "bn": "প্যানেল নেভিগেশন"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-panel-navigation",
+      "presetId": "panel-navigation"
+    },
+    {
+      "id": "inline-header",
+      "label": {
+        "en": "Inline in header panel",
+        "bn": "হেডার প্যানেলে ইনলাইন"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-inline-header",
+      "presetId": "inline-header"
+    },
+    {
+      "id": "sheet-accordion",
+      "label": {
+        "en": "Sheet accordion",
+        "bn": "শিট অ্যাকর্ডিয়ন"
+      },
+      "kind": "edge",
+      "scenarioId": "category-menu-sheet-accordion",
+      "presetId": "sheet-accordion"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty",
+        "bn": "খালি"
+      },
+      "kind": "empty",
+      "scenarioId": "category-menu-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error",
+        "bn": "ত্রুটি"
+      },
+      "kind": "error",
+      "scenarioId": "category-menu-error",
+      "presetId": "error"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading (simulated)",
+        "bn": "লোড হচ্ছে (সিমুলেটেড)"
+      },
+      "kind": "loading",
+      "scenarioId": "category-menu-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "bangla-long-labels",
+      "label": {
+        "en": "Bangla long labels",
+        "bn": "বাংলা লম্বা লেবেল"
+      },
+      "kind": "long-text",
+      "scenarioId": "category-menu-bangla-long-labels",
+      "presetId": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left",
+        "bn": "ডান থেকে বাম"
+      },
+      "kind": "rtl",
+      "scenarioId": "category-menu-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "panel-navigation",
+      "label": {
+        "en": "Panel navigation",
+        "bn": "প্যানেল নেভিগেশন"
+      },
+      "scenarioId": "category-menu-panel-navigation",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "inline-header",
+      "label": {
+        "en": "Inline in header panel",
+        "bn": "হেডার প্যানেলে ইনলাইন"
+      },
+      "scenarioId": "category-menu-inline-header",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "sheet-accordion",
+      "label": {
+        "en": "Sheet accordion",
+        "bn": "শিট অ্যাকর্ডিয়ন"
+      },
+      "scenarioId": "category-menu-sheet-accordion",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty",
+        "bn": "খালি"
+      },
+      "scenarioId": "category-menu-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error",
+        "bn": "ত্রুটি"
+      },
+      "scenarioId": "category-menu-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading (simulated)",
+        "bn": "লোড হচ্ছে (সিমুলেটেড)"
+      },
+      "scenarioId": "category-menu-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": false,
+        "caption": {
+          "en": "Simulated host response resolves to categories after 1200ms.",
+          "bn": "সিমুলেটেড উত্তর ১২০০ মিলিসেকেন্ডে আসে।"
+        }
+      }
+    }
+  ],
+  "example": {
+    "presetId": "inline-header",
+    "attributes": [
+      {
+        "name": "presentation",
+        "value": "inline"
+      },
+      {
+        "name": "label",
+        "value": "All categories"
+      },
+      {
+        "name": "value",
+        "value": "electronics"
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "items",
+        "value": [
+          {
+            "id": "electronics",
+            "label": "Electronics",
+            "iconKey": "cat-electronics",
+            "href": "/categories/electronics",
+            "children": [
+              {
+                "id": "phones",
+                "label": "Phones",
+                "href": "/categories/electronics/phones"
+              },
+              {
+                "id": "laptops",
+                "label": "Laptops",
+                "href": "/categories/electronics/laptops"
+              }
+            ]
+          },
+          {
+            "id": "fashion",
+            "label": "Fashion",
+            "iconKey": "cat-fashion",
+            "href": "/categories/fashion",
+            "children": []
+          },
+          {
+            "id": "grocery",
+            "label": "Grocery",
+            "iconKey": "cat-grocery",
+            "href": "/categories/grocery",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-category-menu-toggle",
+      "target": "open",
+      "detailKey": "open"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "trigger-toggle",
+      "presetId": "panel-navigation",
+      "action": "activate",
+      "target": "trigger",
+      "expectEvent": "bz-category-menu-toggle",
+      "expectDetailKeys": [
+        "open",
+        "previousOpen",
+        "origin"
+      ]
+    },
+    {
+      "id": "escape-close",
+      "presetId": "panel-navigation",
+      "action": "activate",
+      "target": "escape",
+      "expectEvent": "bz-category-menu-toggle",
+      "expectDetailKeys": [
+        "open",
+        "previousOpen",
+        "origin"
+      ]
+    },
+    {
+      "id": "error-retry",
+      "presetId": "error",
+      "action": "activate",
+      "target": "retry",
+      "expectEvent": "bz-category-retry",
+      "expectDetailKeys": [
+        "origin"
+      ]
+    },
+    {
+      "id": "navigate-current",
+      "presetId": "panel-navigation",
+      "action": "navigate",
+      "target": "current",
+      "expectEvent": null,
+      "expectDetailKeys": []
+    }
+  ],
+  "guidance": [
+    {
+      "id": "inline-in-header",
+      "rule": {
+        "en": "In the market header, slot the menu into category-panel in inline presentation and let the header own the trigger, hover intent, Escape and focus return; standalone, let the menu own its trigger.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "category-menu-inline-header",
+      "dontScenarioId": "category-menu-panel-navigation",
+      "consequence": {
+        "en": "Nesting a second trigger and panel inside the header panel doubles disclosure state and breaks the header tab-stop budget.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "disclosure-not-menu",
+      "rule": {
+        "en": "Treat rows with children as disclosures and destinations as links; never add menu roles, type-ahead or a select event.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "category-menu-panel-navigation",
+      "dontScenarioId": "category-menu-sheet-accordion",
+      "consequence": {
+        "en": "Claiming menu semantics promises keyboard behaviour the component deliberately does not implement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "host-owns-state",
+      "rule": {
+        "en": "Confirm controlled open by updating the open attribute in the toggle listener, and mark the current category through value; the menu invents neither.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "category-menu-panel-navigation",
+      "dontScenarioId": "category-menu-empty",
+      "consequence": {
+        "en": "Without the host update the panel correctly does not move, which reads as a dead trigger if the listener is missing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Counts are exact host integers, never compacted or estimated; absent count shows no number and zero does not disable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "items"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The menu invents no categories, children, All item, counts, prices, deadlines or stock claims; absent items render the empty state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "items"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Tint is decorative only and never encodes state, rank, or selection; the aside slot carries no default promo or claim.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "items"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Trigger button with aria-expanded and aria-controls; panel is a labelled nav landmark of disclosure buttons and anchors. No menu, menubar or menuitem roles anywhere. The sheet is a modal dialog labelled by its heading.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Panel and inline: one roving tab stop in the category column, Up and Down move and expand, Home and End jump, inline-next or Enter enters the child region at the All link, inline-previous returns to the row, Escape closes one layer and returns focus to the trigger. Sheet: modal trap in DOM order, Enter or Space toggles the accordion. The sheet title carries tabindex=\"-1\" as the programmatic focus target on open and is never a tab stop; the category column uses one roving tabindex stop, and disabled links leave the tab order with tabindex=\"-1\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Names come from visible label text plus whole-template count, current, and unavailable suffixes; glyphs are decorative and hidden from assistive technology. Every template is attribute-overridable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite live region announces loading and error appearance after interaction; open and close are announced by aria-expanded only.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Trigger 52px, 48px compact; category rows 48px, 44px compact; sheet rows 52px; child links at least 44px, 48px in the sheet; close button 44px.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Current is a 2px Highlight inset outline plus bold plus check; expanded is Highlight fill; when both, the outline becomes HighlightText. Tints and shadows are removed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; the inline-next chevron flips, category glyphs, chevron-down and the check never flip; horizontal arrow keys follow logical direction.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Reduced motion by OS or motion=reduce makes panel and sheet appear at final geometry in one frame and removes skeleton shimmer; focus and expanded state are unchanged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Size tier l is breached at this revision: 1410 lines, 68810 bytes raw, 19802 bytes gzip against the 4500-byte design tier. Per apply ruling R-01 completeness and correctness come first and the measured size is reported honestly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Re-ratify the per-component cap from the measured corpus before validator enforcement; do not minify or golf to fake compliance.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "presentation inline is a coined value beyond the spec enum auto, panel, sheet, added so the menu can slot into the header category-panel without a nested trigger; it follows the filter-panel inline precedent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Hosts that want the spec enum only can use panel standalone and not slot the menu into the header.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so bn locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied labels and templates render as given.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through label attributes or the strings property.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (apply ruling R-02 alias pattern).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or omit ancestor tokens and let the alias fallbacks carry the canonical values.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The non-modal panel registers on the overlay stack only through subscription: a modal overlay opening supersedes it and another category menu opening closes it, but a non-modal header panel opening beside a standalone menu is not detected.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Use inline presentation inside the header so one component owns panel visibility.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Inline presentation below container 768 stacks the child region under the category list instead of accordion rows; the sheet presentation is the narrow-container form.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Use presentation auto or sheet on narrow containers.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "related": [
+    "bz-market-header",
+    "bz-category-rail",
+    "bz-mobile-bottom-nav",
+    "bz-breadcrumb-trail"
+  ],
+  "preview": {
+    "schematic": "category-menu",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 1024,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {},
+    "events": {},
+    "category": "Navigation & Layout"
+  }
+}

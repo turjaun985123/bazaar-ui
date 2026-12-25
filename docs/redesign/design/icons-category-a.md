@@ -81,8 +81,8 @@ in section 3.
   hex, and until then those four tiles use the nearest listed family
   recipe named in their pairing note.
 - Assignment below is by stable key, chosen so adjacent tiles in the
-  rail order phone → fashion → home-living → beauty → grocery →
-  electronics → computer → appliance → furniture never share a tint
+  rail order phone -> fashion -> home-living -> beauty -> grocery ->
+  electronics -> computer -> appliance -> furniture never share a tint
   (sequence 1, 4, 6, 3, 2, 5, 6, 1, 4). Repeats are separated by at
   least three tiles. A host may reassign tints wholesale; it may not
   use tint to encode state, price, stock or selection.

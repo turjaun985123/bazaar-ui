@@ -1,0 +1,4295 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-checkout-section",
+  "slug": "checkout-section",
+  "name": {
+    "en": "Checkout Section",
+    "bn": "চেকআউট অংশ"
+  },
+  "group": "checkout",
+  "order": 5,
+  "specFamily": "checkout-section-sticky-bars",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "checkout-section.js",
+  "spec": "docs/redesign/design/component-checkout-section-sticky-bars.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "One progressive checkout section that states truthfully whether it is done.",
+      "bn": "একটি চেকআউট অংশ যা সত্যভাবে বলে এটি সম্পন্ন কিনা।"
+    },
+    "body": {
+      "en": "Use four instances in fixed dependency order (contact and address, delivery, payment, review items) on a one-page guest phone-first checkout. The shell renders status, substantiated summary, Edit, reason lines and named slots for host controls; it holds no order state, invents no selection, fee or amount, and emits only toggle and continue intents. Amount-basis labels, blocked place-order attempts and error-summary focus are host composition with the sticky place-order bar and error summary.",
+      "bn": "এক পৃষ্ঠার অতিথি চেকআউটে নির্দিষ্ট ক্রমে চারটি অংশ ব্যবহার করুন।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "checkout section",
+      "progressive disclosure",
+      "guest checkout",
+      "order steps"
+    ],
+    "bn": [
+      "চেকআউট",
+      "অর্ডার"
+    ],
+    "banglish": [
+      "checkout",
+      "order"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "section-id",
+      "type": "string",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "identity",
+      "description": {
+        "en": "Stable unlocalised identity echoed first in every event. Absent or whitespace: events carry null.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "contact",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "kind",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "contact-address",
+        "delivery",
+        "payment",
+        "review",
+        "custom"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog heading copy for the four fixed checkout sections in dependency order. custom requires heading-label; absent or invalid renders the generic catalog heading, never an invented section name.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "contact-address",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "step",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Disc numeral and heading template, 1-9. Absent or out of range renders no numeral, status icon only.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "1",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "total-steps",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Heading template Step {step} of {total}, 1-9 and not below step. Absent or invalid omits the step phrase. No percent-complete is ever derived.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "4",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "upcoming",
+        "rationale": null
+      },
+      "enumValues": [
+        "upcoming",
+        "current",
+        "complete",
+        "needs-attention",
+        "stale",
+        "skipped",
+        "blocked",
+        "loading",
+        "error"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled status. Substantiation degradations apply presentationally: complete without summary and stale without stale-reason become needs-attention; skipped without optional and blocked without blocked-reason become upcoming. Asserted status is never reflected back.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "current",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Controlled expansion, presence-only. current forces expanded presentation; blocked, error and loading force collapsed body. The shell never changes it; toggle and Edit emit intent for the host to echo.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Renders Optional after the heading; skipped is valid only with it. Optional sections never block place-order and never stale another section (host duty).",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host heading copy overriding the catalog kind heading. Required for kind custom.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Contact and address",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Presentational heading element level. Invalid renders h2.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-composed one-line decision summary substantiating complete; masked phone and area/district only, never the full number or house line. Absent, empty or whitespace degrades complete to needs-attention. Never echoed in events, never ellipsised.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "01712 ... 678 - Mirpur, Dhaka",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-count",
+      "type": "count",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Exact error count for the chip and attention line in needs-attention; never capped or compacted. Absent or zero renders no chip.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "attention-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host reason line for needs-attention. Absent, the shell composes the exact count line or the generic review line; it never invents a specific reason.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Total changed - review the new amount",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stale-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "address-changed",
+        "delivery-changed",
+        "items-changed",
+        "payment-changed",
+        "price-changed",
+        "stock-changed"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Required for stale presentation; renders the catalog sentence naming what changed, prior summary still visible. Absent or invalid degrades stale to needs-attention.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "address-changed",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "blocked-reason",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "service-unavailable",
+        "method-unavailable",
+        "region-unsupported",
+        "host-disabled"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Required for blocked presentation. Toggle stays focusable with aria-disabled and activation emits the toggle intent carrying the reason; absent or invalid degrades blocked to upcoming.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "service-unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "blocked-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host detail line replacing the catalog blocked sentence. The lock disc is a state glyph with its reason, never a trust claim.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery is paused for this area today.",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "current-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host current-line replacing In progress, for example when OTP step-up is outstanding in section 1. Absent renders the catalog word.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Confirm your number",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "show-continue",
+      "type": "boolean",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Renders the shell Continue action in the footer of the expanded current section at spec geometry (secondary, 52px). Absent, Continue is host composition in the footer slot. Never natively disabled; activation emits bz-checkout-section-continue for host validation.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "next-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Destination name for the Continue label template Continue to {next}; never bare Next.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "continue-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Full host Continue label overriding the template.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Continue to Delivery",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Loading presentation: skeleton only when nothing is slotted, otherwise content stays visible with an Updating line and aria-busy. Timeout-to-error is the host duty.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Error code; presence renders error presentation with collapsed body and the alert slot. Typed input elsewhere is untouched.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "load-failed",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-label",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host cause copy stating effect on the order. Absent renders the catalog generic; no specific cause is invented.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "Delivery options could not be loaded. Your address is saved.",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "BCP-47 locale; primary subtag selects English or Bangla, otherwise nearest lang ancestor, then document language, then English.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "bn-BD",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit script. Disc and step default Latin; prose counts follow language when unset; beng selectable everywhere. Grouping is unchanged.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Colour scheme. System follows the operating system; light and dark pin canonical values (apply-rulings R-02 known limit: host tokens on ancestors are not overridden).",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Motion preference; no full value. Expand, collapse and status swaps are instant in every mode.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-contact",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string kindContact; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindContact",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-delivery",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string kindDelivery; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindDelivery",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-payment",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string kindPayment; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindPayment",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-review",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string kindReview; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindReview",
+      "legacyName": null
+    },
+    {
+      "name": "label-kind-custom",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string kindCustom; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "kindCustom",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-upcoming",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusUpcoming; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusUpcoming",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-current",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusCurrent; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusCurrent",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-complete",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusComplete; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusComplete",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-attention",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusAttention; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusAttention",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-stale",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusStale; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusStale",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-skipped",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusSkipped; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusSkipped",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-blocked",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusBlocked; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusBlocked",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-error",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusError; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusError",
+      "legacyName": null
+    },
+    {
+      "name": "label-status-loading",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string statusLoading; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "statusLoading",
+      "legacyName": null
+    },
+    {
+      "name": "label-optional",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string optional; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "optional",
+      "legacyName": null
+    },
+    {
+      "name": "label-edit",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string edit; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "edit",
+      "legacyName": null
+    },
+    {
+      "name": "label-edit-aria",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string editAria; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "editAria",
+      "legacyName": null
+    },
+    {
+      "name": "label-step-of",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string stepOf; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "stepOf",
+      "legacyName": null
+    },
+    {
+      "name": "label-to-fix",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string toFix; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "toFix",
+      "legacyName": null
+    },
+    {
+      "name": "label-fix-line1",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string fixLine1; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "fixLine1",
+      "legacyName": null
+    },
+    {
+      "name": "label-fix-line-n",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string fixLineN; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "fixLineN",
+      "legacyName": null
+    },
+    {
+      "name": "label-review-section",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string reviewSection; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "reviewSection",
+      "legacyName": null
+    },
+    {
+      "name": "label-stale-address",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string staleAddress; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "staleAddress",
+      "legacyName": null
+    },
+    {
+      "name": "label-stale-delivery",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string staleDelivery; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "staleDelivery",
+      "legacyName": null
+    },
+    {
+      "name": "label-stale-items",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string staleItems; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "staleItems",
+      "legacyName": null
+    },
+    {
+      "name": "label-stale-payment",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string stalePayment; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "stalePayment",
+      "legacyName": null
+    },
+    {
+      "name": "label-stale-price",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string stalePrice; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "stalePrice",
+      "legacyName": null
+    },
+    {
+      "name": "label-stale-stock",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string staleStock; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "staleStock",
+      "legacyName": null
+    },
+    {
+      "name": "label-blocked-service",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string blockedService; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "blockedService",
+      "legacyName": null
+    },
+    {
+      "name": "label-blocked-method",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string blockedMethod; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "blockedMethod",
+      "legacyName": null
+    },
+    {
+      "name": "label-blocked-region",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string blockedRegion; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "blockedRegion",
+      "legacyName": null
+    },
+    {
+      "name": "label-blocked-host",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string blockedHost; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "blockedHost",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-heading",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string errorHeading; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "errorHeading",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-generic",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string errorGeneric; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "errorGeneric",
+      "legacyName": null
+    },
+    {
+      "name": "label-loading-line",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string loadingLine; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "loadingLine",
+      "legacyName": null
+    },
+    {
+      "name": "label-updating",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string updating; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "updating",
+      "legacyName": null
+    },
+    {
+      "name": "label-continue-to",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string continueTo; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "continueTo",
+      "legacyName": null
+    },
+    {
+      "name": "label-continue-plain",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string continuePlain; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "continuePlain",
+      "legacyName": null
+    },
+    {
+      "name": "label-skipped-default",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string skippedDefault; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "skippedDefault",
+      "legacyName": null
+    },
+    {
+      "name": "label-fallback-note",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "strings",
+      "description": {
+        "en": "Attribute override for catalog string fallbackNote; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": "fallbackNote",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "sectionId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "section-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Stable unlocalised identity echoed first in every event. Absent or whitespace: events carry null.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "kind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "kind",
+      "enumValues": [
+        "contact-address",
+        "delivery",
+        "payment",
+        "review",
+        "custom"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog heading copy for the four fixed checkout sections in dependency order. custom requires heading-label; absent or invalid renders the generic catalog heading, never an invented section name.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "step",
+      "type": "int",
+      "access": "read-write",
+      "attribute": "step",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disc numeral and heading template, 1-9. Absent or out of range renders no numeral, status icon only.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "totalSteps",
+      "type": "int",
+      "access": "read-write",
+      "attribute": "total-steps",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading template Step {step} of {total}, 1-9 and not below step. Absent or invalid omits the step phrase. No percent-complete is ever derived.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "status",
+      "enumValues": [
+        "upcoming",
+        "current",
+        "complete",
+        "needs-attention",
+        "stale",
+        "skipped",
+        "blocked",
+        "loading",
+        "error"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "upcoming",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled status. Substantiation degradations apply presentationally: complete without summary and stale without stale-reason become needs-attention; skipped without optional and blocked without blocked-reason become upcoming. Asserted status is never reflected back.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "open",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled expansion, presence-only. current forces expanded presentation; blocked, error and loading force collapsed body. The shell never changes it; toggle and Edit emit intent for the host to echo.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "optional",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Renders Optional after the heading; skipped is valid only with it. Optional sections never block place-order and never stale another section (host duty).",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host heading copy overriding the catalog kind heading. Required for kind custom.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presentational heading element level. Invalid renders h2.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "summary",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-composed one-line decision summary substantiating complete; masked phone and area/district only, never the full number or house line. Absent, empty or whitespace degrades complete to needs-attention. Never echoed in events, never ellipsised.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "error-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact error count for the chip and attention line in needs-attention; never capped or compacted. Absent or zero renders no chip.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "attentionReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "attention-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host reason line for needs-attention. Absent, the shell composes the exact count line or the generic review line; it never invents a specific reason.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "staleReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "stale-reason",
+      "enumValues": [
+        "address-changed",
+        "delivery-changed",
+        "items-changed",
+        "payment-changed",
+        "price-changed",
+        "stock-changed"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required for stale presentation; renders the catalog sentence naming what changed, prior summary still visible. Absent or invalid degrades stale to needs-attention.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "blockedReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "blocked-reason",
+      "enumValues": [
+        "service-unavailable",
+        "method-unavailable",
+        "region-unsupported",
+        "host-disabled"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required for blocked presentation. Toggle stays focusable with aria-disabled and activation emits the toggle intent carrying the reason; absent or invalid degrades blocked to upcoming.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "blockedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "blocked-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host detail line replacing the catalog blocked sentence. The lock disc is a state glyph with its reason, never a trust claim.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "currentLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "current-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host current-line replacing In progress, for example when OTP step-up is outstanding in section 1. Absent renders the catalog word.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "showContinue",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "show-continue",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Renders the shell Continue action in the footer of the expanded current section at spec geometry (secondary, 52px). Absent, Continue is host composition in the footer slot. Never natively disabled; activation emits bz-checkout-section-continue for host validation.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "next-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Destination name for the Continue label template Continue to {next}; never bare Next.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "continueLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "continue-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Full host Continue label overriding the template.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Loading presentation: skeleton only when nothing is slotted, otherwise content stays visible with an Updating line and aria-busy. Timeout-to-error is the host duty.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Error code; presence renders error presentation with collapsed body and the alert slot. Typed input elsewhere is untouched.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host cause copy stating effect on the order. Absent renders the catalog generic; no specific cause is invented.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "BCP-47 locale; primary subtag selects English or Bangla, otherwise nearest lang ancestor, then document language, then English.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit script. Disc and step default Latin; prose counts follow language when unset; beng selectable everywhere. Grouping is unchanged.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Colour scheme. System follows the operating system; light and dark pin canonical values (apply-rulings R-02 known limit: host tokens on ancestors are not overridden).",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Motion preference; no full value. Expand, collapse and status swaps are instant in every mode.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindContact",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-contact",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string kindContact; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindDelivery",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-delivery",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string kindDelivery; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindPayment",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-payment",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string kindPayment; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindReview",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-review",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string kindReview; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelKindCustom",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-kind-custom",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string kindCustom; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusUpcoming",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-upcoming",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusUpcoming; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusCurrent",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-current",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusCurrent; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusComplete",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-complete",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusComplete; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusAttention",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-attention",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusAttention; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusStale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-stale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusStale; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusSkipped",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-skipped",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusSkipped; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusBlocked",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-blocked",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusBlocked; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusError",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusError; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStatusLoading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-status-loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string statusLoading; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOptional",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-optional",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string optional; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelEdit",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-edit",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string edit; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelEditAria",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-edit-aria",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string editAria; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStepOf",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-step-of",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string stepOf; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelToFix",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-to-fix",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string toFix; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelFixLine1",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-fix-line1",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string fixLine1; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelFixLineN",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-fix-line-n",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string fixLineN; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelReviewSection",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-review-section",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string reviewSection; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStaleAddress",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-stale-address",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string staleAddress; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStaleDelivery",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-stale-delivery",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string staleDelivery; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStaleItems",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-stale-items",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string staleItems; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStalePayment",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-stale-payment",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string stalePayment; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStalePrice",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-stale-price",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string stalePrice; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelStaleStock",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-stale-stock",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string staleStock; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBlockedService",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-blocked-service",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string blockedService; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBlockedMethod",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-blocked-method",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string blockedMethod; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBlockedRegion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-blocked-region",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string blockedRegion; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBlockedHost",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-blocked-host",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string blockedHost; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string errorHeading; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorGeneric",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-generic",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string errorGeneric; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelLoadingLine",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-loading-line",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string loadingLine; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelUpdating",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-updating",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string updating; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelContinueTo",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-continue-to",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string continueTo; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelContinuePlain",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-continue-plain",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string continuePlain; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSkippedDefault",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-skipped-default",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string skippedDefault; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelFallbackNote",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-fallback-note",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Attribute override for catalog string fallbackNote; placeholder set must match the catalog template or the catalog text renders.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": "Record<string,string> keyed by catalog string key; placeholder set must match",
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host string overrides for every catalog template including accessible names. Supplying reviewed Bangla here also lifts the labelled English fallback.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focusHeading",
+      "signature": "focusHeading()",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Moves focus to the heading element (tabindex -1, never a tab stop) for error-summary section lines and blocked-attempt landings. The host expands the section first; field focus belongs to field components.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Heading, status and summary only; the shell renders no demo fields or sample data.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host section controls: section 1 fields phone-first with no password, email or account wall; delivery options per parcel; payment picker; review line items. Money ledgers are never slotted here.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted controls follow the heading in tab order; collapsed sections remove slotted content from tab order and the accessibility tree.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "alert",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders and no gap is reserved.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Section-level error or notice between summary and body, for example unserviceable address or payment outcome. Section errors link from the error summary to the heading with this alert next in reading order.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted controls follow the heading in tab order; collapsed sections remove slotted content from tab order and the accessibility tree.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "footer",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders; shell Continue appears only with show-continue.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Host Continue and secondary actions in the expanded current section. Continue is secondary geometry; the page has one filled commit in the place-order bar or summary column.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted controls follow the heading in tab order; collapsed sections remove slotted content from tab order and the accessibility tree.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-checkout-section-toggle",
+      "description": {
+        "en": "Heading toggle or Edit activated; host sets open. Blocked activation carries blockedReason and requests no opening so the host can announce or scroll to the recovery. Requesting the already-current open state emits nothing.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing keeps the current presentation; until the host updates attributes nothing on screen moves.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "sectionId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Section identity or null.",
+            "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "open",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Requested open state; false for a blocked attempt.",
+            "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "upcoming",
+            "current",
+            "complete",
+            "needs-attention",
+            "stale",
+            "skipped",
+            "blocked",
+            "loading",
+            "error"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Effective status at activation.",
+            "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "blockedReason",
+          "type": "enum",
+          "required": false,
+          "enumValues": [
+            "service-unavailable",
+            "method-unavailable",
+            "region-unsupported",
+            "host-disabled"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Present only on a blocked attempt.",
+            "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-checkout-section-continue",
+      "description": {
+        "en": "Shell Continue activated; host validates the section and either advances (mark complete, collapse to summary, expand next, focus its heading) or surfaces errors per the error-summary contract. Never natively disabled for incomplete fields.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Preventing keeps the current presentation; until the host updates attributes nothing on screen moves.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "sectionId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Section identity or null.",
+            "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "upcoming",
+            "current",
+            "complete",
+            "needs-attention",
+            "stale",
+            "skipped",
+            "blocked",
+            "loading",
+            "error"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Effective status at activation.",
+            "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "kindContact",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Contact and address Overridable via label-kind-contact attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kindDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Delivery Overridable via label-kind-delivery attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kindPayment",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Payment Overridable via label-kind-payment attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kindReview",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Review items Overridable via label-kind-review attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "kindCustom",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Checkout section Overridable via label-kind-custom attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusUpcoming",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Not started Overridable via label-status-upcoming attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusCurrent",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: In progress Overridable via label-status-current attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusComplete",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Complete Overridable via label-status-complete attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusAttention",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Needs attention Overridable via label-status-attention attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusStale",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Review again Overridable via label-status-stale attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusSkipped",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Skipped Overridable via label-status-skipped attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusBlocked",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Unavailable Overridable via label-status-blocked attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusError",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Could not load Overridable via label-status-error attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "statusLoading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Loading Overridable via label-status-loading attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "optional",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Optional Overridable via label-optional attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "edit",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Edit Overridable via label-edit attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "editAria",
+      "placeholders": [
+        "heading"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Edit {heading} Overridable via label-edit-aria attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stepOf",
+      "placeholders": [
+        "step",
+        "total"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Step {step} of {total} Overridable via label-step-of attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "toFix",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} to fix Overridable via label-to-fix attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fixLine1",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: 1 field needs fixing Overridable via label-fix-line1 attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fixLineN",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Catalog template rendering: {count} fields need fixing Overridable via label-fix-line-n attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "reviewSection",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Review this section. Overridable via label-review-section attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "staleAddress",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your address changed. Check the delivery options and charge. Overridable via label-stale-address attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "staleDelivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your delivery choice changed. Check the payment and total. Overridable via label-stale-delivery attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "staleItems",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your items changed. Check this section and the total. Overridable via label-stale-items attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stalePayment",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Your payment choice changed. Check this section. Overridable via label-stale-payment attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "stalePrice",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: A price changed. Check the new amount. Overridable via label-stale-price attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "staleStock",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Stock changed. Check your items. Overridable via label-stale-stock attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "blockedService",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This section is not available right now. Overridable via label-blocked-service attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "blockedMethod",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: No option here is available right now. Overridable via label-blocked-method attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "blockedRegion",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This section is not available for your area. Overridable via label-blocked-region attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "blockedHost",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This section is turned off right now. Overridable via label-blocked-host attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: This section could not be loaded Overridable via label-error-heading attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "errorGeneric",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Check your connection and try again. Your other sections are unchanged. Overridable via label-error-generic attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "loadingLine",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Loading this section Overridable via label-loading-line attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "updating",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Updating Overridable via label-updating attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "continueTo",
+      "placeholders": [
+        "next"
+      ],
+      "description": {
+        "en": "Catalog template rendering: Continue to {next} Overridable via label-continue-to attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "continuePlain",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Continue Overridable via label-continue-plain attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "skippedDefault",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Nothing added Overridable via label-skipped-default attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template rendering: Bangla translation is in review; showing English. Overridable via label-fallback-note attribute or strings property; placeholder set must match.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface-raised",
+      "role": {
+        "en": "Panel surface",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Upcoming, skipped and blocked disc fill",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Skeleton blocks",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Heading, summary and reason text",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Status word and optional label",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Panel hairline and footer rule",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Disc edge and Continue border",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Complete disc fill and current disc edge",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Check icon on complete disc",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Current disc fill and Edit hover",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Current and complete status words",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Needs-attention and stale icon and word",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Needs-attention and stale disc fill",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Error box border",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error heading, icon and count chip text",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Error box and count chip fill (canonical name; spec danger-soft retired)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Panel radius",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Continue, Edit and error box radius",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Skeleton radius",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Error count chip radius",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-1",
+      "role": {
+        "en": "Panel elevation",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font stack",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Token --bz-space-1 used by this component.",
+        "bn": "টোকেন --bz-space-1 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Token --bz-space-3 used by this component.",
+        "bn": "টোকেন --bz-space-3 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Token --bz-space-4 used by this component.",
+        "bn": "টোকেন --bz-space-4 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Token --bz-space-5 used by this component.",
+        "bn": "টোকেন --bz-space-5 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Token --bz-space-6 used by this component.",
+        "bn": "টোকেন --bz-space-6 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Token --bz-space-7 used by this component.",
+        "bn": "টোকেন --bz-space-7 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Token --bz-space-8 used by this component.",
+        "bn": "টোকেন --bz-space-8 এই কাজে ব্যবহৃত হয়।"
+      }
+    },
+    {
+      "name": "--bz-space-13",
+      "role": {
+        "en": "Token --bz-space-13 used by this component.",
+        "bn": "টোকেন --bz-space-13 এই কাজে ব্যবহৃত হয়।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "check",
+      "usage": {
+        "en": "Complete disc, paired with the Complete word",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Needs-attention disc, paired with status word and reason",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "clock",
+      "usage": {
+        "en": "Stale disc, paired with Review again and stale reason",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "lock",
+      "usage": {
+        "en": "Blocked disc state glyph, paired with reason; never a trust claim",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error disc and error box, paired with error copy",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Collapsed section toggle",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-up",
+      "usage": {
+        "en": "Expanded section toggle",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "edit",
+      "usage": {
+        "en": "Beside the Edit label, never instead of it",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "current-guest",
+      "label": {
+        "en": "Guest section 1 current, phone first (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "checkout-section-current-guest",
+      "presetId": "current-guest"
+    },
+    {
+      "id": "complete-masked",
+      "label": {
+        "en": "Complete collapsed to masked summary with Edit (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "checkout-section-complete-masked",
+      "presetId": "complete-masked"
+    },
+    {
+      "id": "upcoming",
+      "label": {
+        "en": "Upcoming delivery section, opens on toggle (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "checkout-section-upcoming",
+      "presetId": "upcoming"
+    },
+    {
+      "id": "needs-attention",
+      "label": {
+        "en": "Needs attention with exact error-count chip (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "checkout-section-needs-attention",
+      "presetId": "needs-attention"
+    },
+    {
+      "id": "stale-address",
+      "label": {
+        "en": "Stale after address change, prior summary visible (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "checkout-section-stale-address",
+      "presetId": "stale-address"
+    },
+    {
+      "id": "skipped-optional",
+      "label": {
+        "en": "Skipped optional note section, no check (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "checkout-section-skipped-optional",
+      "presetId": "skipped-optional"
+    },
+    {
+      "id": "blocked",
+      "label": {
+        "en": "Blocked with reason, toggle attemptable (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "checkout-section-blocked",
+      "presetId": "blocked"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton, no invented fields (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "checkout-section-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Section load error with host cause copy (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "checkout-section-error",
+      "presetId": "error"
+    },
+    {
+      "id": "complete-unsubstantiated",
+      "label": {
+        "en": "Complete without summary degrades, no check (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "checkout-section-complete-unsubstantiated",
+      "presetId": "complete-unsubstantiated"
+    }
+  ],
+  "presets": [
+    {
+      "id": "current-guest",
+      "label": {
+        "en": "Guest section 1 current, phone first (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-current-guest",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "complete-masked",
+      "label": {
+        "en": "Complete collapsed to masked summary with Edit (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-complete-masked",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "upcoming",
+      "label": {
+        "en": "Upcoming delivery section, opens on toggle (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-upcoming",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "needs-attention",
+      "label": {
+        "en": "Needs attention with exact error-count chip (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-needs-attention",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "stale-address",
+      "label": {
+        "en": "Stale after address change, prior summary visible (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-stale-address",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "skipped-optional",
+      "label": {
+        "en": "Skipped optional note section, no check (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-skipped-optional",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "blocked",
+      "label": {
+        "en": "Blocked with reason, toggle attemptable (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-blocked",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton, no invented fields (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-loading",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Section load error with host cause copy (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "complete-unsubstantiated",
+      "label": {
+        "en": "Complete without summary degrades, no check (coined fixture)",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "checkout-section-complete-unsubstantiated",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "current-guest",
+    "attributes": [
+      {
+        "name": "section-id",
+        "value": "contact"
+      },
+      {
+        "name": "kind",
+        "value": "contact-address"
+      },
+      {
+        "name": "step",
+        "value": "1"
+      },
+      {
+        "name": "total-steps",
+        "value": "4"
+      },
+      {
+        "name": "status",
+        "value": "current"
+      },
+      {
+        "name": "show-continue",
+        "value": ""
+      },
+      {
+        "name": "next-label",
+        "value": "Delivery"
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "fixtureId": "checkout-section-guest-fields"
+      }
+    ],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-checkout-section-toggle",
+      "target": "open",
+      "detailKey": "open"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "toggle-section",
+      "presetId": "upcoming",
+      "action": "toggle",
+      "target": "heading",
+      "expectEvent": "bz-checkout-section-toggle",
+      "expectDetailKeys": [
+        "sectionId",
+        "open",
+        "status"
+      ]
+    },
+    {
+      "id": "edit-complete",
+      "presetId": "complete-masked",
+      "action": "activate",
+      "target": "edit",
+      "expectEvent": "bz-checkout-section-toggle",
+      "expectDetailKeys": [
+        "sectionId",
+        "open",
+        "status"
+      ]
+    },
+    {
+      "id": "continue-current",
+      "presetId": "current-guest",
+      "action": "activate",
+      "target": "continue",
+      "expectEvent": "bz-checkout-section-continue",
+      "expectDetailKeys": [
+        "sectionId",
+        "status"
+      ]
+    },
+    {
+      "id": "blocked-attempt",
+      "presetId": "blocked",
+      "action": "activate",
+      "target": "heading",
+      "expectEvent": "bz-checkout-section-toggle",
+      "expectDetailKeys": [
+        "sectionId",
+        "open",
+        "status",
+        "blockedReason"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "four-fixed-sections",
+      "rule": {
+        "en": "Compose exactly four sections in dependency order: contact and address (mobile number first, guest path, no password/email/account wall, OTP only when host risk requires it with the threshold reason stated before sending), delivery per parcel, payment, review items. All four are in the DOM from first paint; any section may be opened out of order.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "checkout-section-current-guest",
+      "dontScenarioId": "checkout-section-signin-wall",
+      "consequence": {
+        "en": "Reordering or gating breaks stale propagation and hides fees the buyer may see early.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "substantiate-complete",
+      "rule": {
+        "en": "Assert complete only with a masked one-line summary of the decision; editing a complete section reopens it and marks dependents stale with reasons until re-confirmed.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "checkout-section-complete-masked",
+      "dontScenarioId": "checkout-section-complete-unsubstantiated",
+      "consequence": {
+        "en": "A check over an empty summary is unrepresentable and degrades to needs-attention.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "error-summary-focus",
+      "rule": {
+        "en": "On a failed place-order attempt the host shows the error summary even for one field error, moves focus to it, prefixes the title, and summary links expand the owning section then focus the field; section-error lines focus the heading via focusHeading(). Continue attempts follow the two-or-more rule. Live repair removes entries and chip counts in the same patch.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "checkout-section-needs-attention",
+      "dontScenarioId": "checkout-section-toast-error",
+      "consequence": {
+        "en": "Toast never carries an actionable error; the buyer at the bottom of the page needs one focus destination.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "amount-basis-host",
+      "rule": {
+        "en": "The commit amount and its basis (total including delivery, due on delivery, payable now, or known plus named pending kinds) belong to the sticky place-order bar fed by the same host figures as the price summary; blocked commits stay attemptable and surface the reason. This shell carries no money and no default selection.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "checkout-section-current-guest",
+      "dontScenarioId": "checkout-section-bare-total",
+      "consequence": {
+        "en": "A bare figure over pending rows or a pre-chosen method wearing a selected ring is a contract violation.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Complete check and word render only with a non-empty host summary.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "status",
+        "summary"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Skipped renders only for optional sections and never shows a check.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "status",
+        "optional"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Blocked lock renders only with a named reason; the toggle stays attemptable.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "status",
+        "blocked-reason"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Stale renders only with a named stale reason and the prior summary visible.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "status",
+        "stale-reason",
+        "summary"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No payment, delivery, address, fee or amount default is supplied by the shell.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "kind",
+        "summary"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Error cause copy is host-supplied or the catalog generic; no specific cause is invented.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "error",
+        "error-label"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Section labelled by its heading; heading is the toggle button with aria-expanded and aria-controls when collapsible, Edit is a sibling never nested, current expanded sections have no chevron.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Toggle accessible name is one template: step phrase, heading, optional, status word, collapsed summary, exact count to fix. Edit name is Edit {heading}. Disc, icons and chip are aria-hidden; status word is always text.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Real buttons only, no roving tabindex; blocked toggle focusable with aria-disabled; focusHeading lands on the heading without making it a tab stop; patches update nodes in place so a focused toggle, Edit or Continue survives status and summary changes.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "The shell owns no live region; the host polite region announces completion and all-problems-fixed, and the error-summary focus landing is the single blocking announcement.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Panel, discs, chip and error box become Canvas with CanvasText borders; status words carry state with colour removed; focus outline Highlight; forced-color-adjust none is banned.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion-rtl",
+      "note": {
+        "en": "Expand, collapse and status swaps are instant in all motion modes. Logical properties throughout; chevrons are vertical and do not flip; summaries and masked phones wrap without ellipsis.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog is unreviewed and absent; bn locale renders labelled English fallback with lang en until native-speaker review is recorded (BN_REVIEWED=false).",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed strings through the strings property or label-* attributes.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size 26301 bytes raw, 8945 bytes gzip exceeds design tier m (3500 gzip); per apply-rulings R-01 tiers are targets, completeness first, no minification. S-02 size fields declare the tier honestly; caps re-ratified from the measured corpus before validator enforcement.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "None in this file; report measured size honestly.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme pins canonical values and does not override host --bz-* tokens set on ancestors (apply-rulings R-02).",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme on ancestors, or omit theme to follow the operating system.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Sticky buy and place-order bars, progress strip, error summary and amount-basis taxonomy are sibling components and host composition, not this shell; show-continue is an additive shell-rendered Continue at spec geometry where the spec defaults to host footer composition.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Compose the sibling bars and error summary; omit show-continue for host-rendered Continue in the footer slot.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Panel padding switches at container 768 via container query on the host element; hosts that size the element by content should give it a definite inline size.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Place sections in the checkout form column at full column width.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Static runtime unverified in this seat: no local builds, tests or servers were run; CI and live browser exercise are the judge.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Verify on the exact commit in CI before claiming behaviour.",
+        "bn": "বাংলা খসড়া, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "related": [
+    "bz-delivery-options",
+    "bz-payment-picker",
+    "bz-price-summary",
+    "bz-address-form",
+    "bz-otp-input"
+  ],
+  "preview": {
+    "schematic": "form-fields",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 560,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {},
+    "events": {},
+    "category": null
+  }
+}

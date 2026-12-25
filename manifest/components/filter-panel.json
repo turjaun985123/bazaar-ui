@@ -1,0 +1,4090 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-filter-panel",
+  "slug": "filter-panel",
+  "name": {
+    "en": "Filter Panel",
+    "bn": "ফিল্টার প্যানেল"
+  },
+  "group": "discovery",
+  "order": 20,
+  "specFamily": "filter-panel-chips",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "filter-panel.js",
+  "spec": "docs/redesign/design/component-filter-panel-chips.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Facet filters as an inline sidebar or a draft-and-apply sheet, one engine.",
+      "bn": "একই ইঞ্জিনে সাইডবার বা শিট ফিল্টার।"
+    },
+    "body": {
+      "en": "Host owns the facet schema, applied value and result count. Inline edits apply immediately under controlled echo; sheet edits stay in a draft until apply, and every non-apply close discards with an event. Counts are exact or omitted, prices are integer poisha, and zero results still apply into the host empty state.",
+      "bn": "হোস্ট স্কিমা, প্রয়োগকৃত মান ও ফলাফলের সংখ্যার মালিক।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "filter",
+      "facets",
+      "sidebar",
+      "bottom sheet",
+      "price range"
+    ],
+    "bn": [
+      "ফিল্টার",
+      "দামের সীমা"
+    ],
+    "banglish": [
+      "filter",
+      "dam filter"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "presentation",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "inline",
+        "rationale": "Desktop sidebar is the steady presentation; host flips to sheet by container size, component never sniffs viewport."
+      },
+      "enumValues": [
+        "inline",
+        "sheet"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "inline sidebar with immediate apply, or sheet dialog with draft-and-apply. Host-set explicitly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "sheet",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sheet-variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "bottom",
+        "rationale": "Mobile bottom sheet geometry; overlay is the tablet panel."
+      },
+      "enumValues": [
+        "bottom",
+        "overlay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Sheet geometry only; draft semantics identical.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "overlay",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Sheet open state. Setting opens; removing requests a vetoable programmatic close. Internal apply/discard removes it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "facets",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Facet schema array: groups {id,label,kind multi|single|toggle|rating|price,display,hint,collapsed,values[{id,label,count,icon,disabled,reason}]} or price {presets,bounds}. Absent or invalid renders the empty state; no invented categories.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "[{\"id\":\"brand\",\"label\":\"Brand\",\"kind\":\"multi\",\"values\":[{\"id\":\"aarong\",\"label\":\"Aarong\",\"count\":128}]}]",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "categories"
+    },
+    {
+      "name": "value",
+      "type": "json",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Applied filter state object keyed by group id; empty groups omitted, absent means no filters. Controlled: host echoes change events back here or the control reverts. Price entry is {presetId} xor {minPricePoisha,maxPricePoisha} with null open bounds.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{\"brand\":[\"aarong\"]}",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "currency",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "BDT",
+        "rationale": "Taka default; ISO 4217 code, symbol strings deleted."
+      },
+      "enumValues": null,
+      "constraints": {
+        "pattern": "^[A-Z]{3}$"
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "ISO currency code for the price group; BDT renders the taka sign, other codes render as text. Invalid falls back to BDT.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "BDT",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "currency"
+    },
+    {
+      "name": "scope-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Results-scope identity echoed first as scopeId in every event; null when the page has one results scope.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "search-results",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "result-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-fed exact result count for the apply label; never computed, estimated or compacted. Zero stays enabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "1240",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "result-count-state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "unavailable",
+        "rationale": "Absent count is unavailable, never an invented number."
+      },
+      "enumValues": [
+        "pending",
+        "ready",
+        "unavailable"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Apply-label count state: pending shows no number, ready shows the exact lakh-grouped count, unavailable shows the plain label plus notice.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "ready",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "result-count-seq",
+      "type": "int",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Monotonic sequence token echoed from bz-filter-draft-change seq; updates with an older seq are ignored as stale.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Whole-panel inert state via fieldset semantics; sheet can still open to read state, apply and clear absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible reason words shown under the header while disabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters are unavailable during maintenance.",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Skeleton state at content geometry; region aria-busy, no controls focusable inside the tree.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 64
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Error code selecting the error state; retry emits bz-filter-retry echoing the code. Component never retries itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "facets-load-failed",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "int",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": 2,
+        "rationale": "Panel heading level; sheet title stays h2."
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 2,
+        "max": 4
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Inline heading element level 2 to 4.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override; otherwise nearest lang ancestor, then document lang, then en. Unreviewed Bangla renders labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system override. Default: prose counts follow Bangla locale, money stays Latin tabular; explicit beng flips money and prose.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": "OS preference unless host overrides."
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override; reduce collapses durations with exact end-state parity.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": "OS colour scheme unless host overrides."
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence over the OS scheme; host-set --bz-* tokens still win (R-02 limit).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "label-heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-heading",
+      "legacyName": null
+    },
+    {
+      "name": "label-sheet-title",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Filters ({count})\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters ({count})",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-sheet-title",
+      "legacyName": null
+    },
+    {
+      "name": "label-active-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"{count} active\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{count} active",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-active-count",
+      "legacyName": null
+    },
+    {
+      "name": "label-close",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Close filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Close filters",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-close",
+      "legacyName": null
+    },
+    {
+      "name": "label-clear-all",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Clear all ({count})\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Clear all ({count})",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-clear-all",
+      "legacyName": null
+    },
+    {
+      "name": "label-apply",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Show results\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Show results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-apply",
+      "legacyName": null
+    },
+    {
+      "name": "label-apply-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Show {count} results\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Show {count} results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-apply-count",
+      "legacyName": null
+    },
+    {
+      "name": "label-apply-zero",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Show results (none match)\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Show results (none match)",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-apply-zero",
+      "legacyName": null
+    },
+    {
+      "name": "label-apply-pending",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Counting results\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Counting results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-apply-pending",
+      "legacyName": null
+    },
+    {
+      "name": "label-count-unavailable",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Result count is unavailable right now. You can still apply these filters.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Result count is unavailable right now. You can still apply these filters.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-count-unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "label-show-more",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Show {count} more\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Show {count} more",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-show-more",
+      "legacyName": null
+    },
+    {
+      "name": "label-show-less",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Show less\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Show less",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-show-less",
+      "legacyName": null
+    },
+    {
+      "name": "label-search-facet",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Search {group}\" with placeholders {group}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Search {group}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-search-facet",
+      "legacyName": null
+    },
+    {
+      "name": "label-clear-search",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Clear {group} search\" with placeholders {group}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Clear {group} search",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-clear-search",
+      "legacyName": null
+    },
+    {
+      "name": "label-search-no-match",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"No options match {query}.\" with placeholders {query}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "No options match {query}.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-search-no-match",
+      "legacyName": null
+    },
+    {
+      "name": "label-option-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"{label}, {count} results\" with placeholders {label}, {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, {count} results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-option-count",
+      "legacyName": null
+    },
+    {
+      "name": "label-group-selected",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"{group}, {count} selected\" with placeholders {group}, {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{group}, {count} selected",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-group-selected",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-min",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Minimum\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-price-min",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-max",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Maximum\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Maximum",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-price-max",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-bounds",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Prices from {min} to {max}. Leave a field empty for no limit.\" with placeholders {min}, {max}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Prices from {min} to {max}. Leave a field empty for no limit.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-price-bounds",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-error-range",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Minimum {min} is more than maximum {max}. Fix the amounts to continue.\" with placeholders {min}, {max}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Minimum {min} is more than maximum {max}. Fix the amounts to continue.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-price-error-range",
+      "legacyName": null
+    },
+    {
+      "name": "label-price-error-invalid",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Enter amounts using digits only, or leave a field empty for no limit.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Enter amounts using digits only, or leave a field empty for no limit.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-price-error-invalid",
+      "legacyName": null
+    },
+    {
+      "name": "label-loading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Loading filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Loading filters",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-loading",
+      "legacyName": null
+    },
+    {
+      "name": "label-empty",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"No filters are available here.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "No filters are available here.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-empty",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Filters could not be loaded\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filters could not be loaded",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-error-heading",
+      "legacyName": null
+    },
+    {
+      "name": "label-error-body",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Check your connection and try again. Applied filters stay as they are.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Check your connection and try again. Applied filters stay as they are.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-error-body",
+      "legacyName": null
+    },
+    {
+      "name": "label-retry",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Try again\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Try again",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-retry",
+      "legacyName": null
+    },
+    {
+      "name": "label-discarded",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Filter changes discarded. {count} filters stay applied.\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Filter changes discarded. {count} filters stay applied.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-discarded",
+      "legacyName": null
+    },
+    {
+      "name": "label-draft-cleared",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"All filter choices cleared.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "All filter choices cleared.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-draft-cleared",
+      "legacyName": null
+    },
+    {
+      "name": "label-pending-apply",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Apply filter changes\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Apply filter changes",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-pending-apply",
+      "legacyName": null
+    },
+    {
+      "name": "label-pending-discard",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"Discard changes\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Discard changes",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-pending-discard",
+      "legacyName": null
+    },
+    {
+      "name": "label-zero-reason",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template label override; default \"No results with the other filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "No results with the other filters",
+      "invalidBehaviour": "ignore",
+      "stringKey": "label-zero-reason",
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "presentation",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "presentation",
+      "enumValues": [
+        "inline",
+        "sheet"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "inline",
+        "rationale": "Desktop sidebar is the steady presentation; host flips to sheet by container size, component never sniffs viewport."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "inline sidebar with immediate apply, or sheet dialog with draft-and-apply. Host-set explicitly.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sheetVariant",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "sheet-variant",
+      "enumValues": [
+        "bottom",
+        "overlay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "bottom",
+        "rationale": "Mobile bottom sheet geometry; overlay is the tablet panel."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sheet geometry only; draft semantics identical.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "open",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sheet open state. Setting opens; removing requests a vetoable programmatic close. Internal apply/discard removes it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "facets",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "facets",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Facet schema array: groups {id,label,kind multi|single|toggle|rating|price,display,hint,collapsed,values[{id,label,count,icon,disabled,reason}]} or price {presets,bounds}. Absent or invalid renders the empty state; no invented categories.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "value",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Applied filter state object keyed by group id; empty groups omitted, absent means no filters. Controlled: host echoes change events back here or the control reverts. Price entry is {presetId} xor {minPricePoisha,maxPricePoisha} with null open bounds.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "currency",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "BDT",
+        "rationale": "Taka default; ISO 4217 code, symbol strings deleted."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "ISO currency code for the price group; BDT renders the taka sign, other codes render as text. Invalid falls back to BDT.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "scopeId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "scope-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Results-scope identity echoed first as scopeId in every event; null when the page has one results scope.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "resultCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "result-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-fed exact result count for the apply label; never computed, estimated or compacted. Zero stays enabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "resultCountState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "result-count-state",
+      "enumValues": [
+        "pending",
+        "ready",
+        "unavailable"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "unavailable",
+        "rationale": "Absent count is unavailable, never an invented number."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Apply-label count state: pending shows no number, ready shows the exact lakh-grouped count, unavailable shows the plain label plus notice.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "resultCountSeq",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "result-count-seq",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Monotonic sequence token echoed from bz-filter-draft-change seq; updates with an older seq are ignored as stale.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-panel inert state via fieldset semantics; sheet can still open to read state, apply and clear absent.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible reason words shown under the header while disabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Skeleton state at content geometry; region aria-busy, no controls focusable inside the tree.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Error code selecting the error state; retry emits bz-filter-retry echoing the code. Component never retries itself.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "integer",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": 2,
+        "rationale": "Panel heading level; sheet title stays h2."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Inline heading element level 2 to 4.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override; otherwise nearest lang ancestor, then document lang, then en. Unreviewed Bangla renders labelled English fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system override. Default: prose counts follow Bangla locale, money stays Latin tabular; explicit beng flips money and prose.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": "OS preference unless host overrides."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host motion override; reduce collapses durations with exact end-state parity.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": "OS colour scheme unless host overrides."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme precedence over the OS scheme; host-set --bz-* tokens still win (R-02 limit).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSheetTitle",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-sheet-title",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Filters ({count})\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelActiveCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-active-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"{count} active\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelClose",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-close",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Close filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelClearAll",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-clear-all",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Clear all ({count})\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelApply",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-apply",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Show results\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelApplyCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-apply-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Show {count} results\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelApplyZero",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-apply-zero",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Show results (none match)\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelApplyPending",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-apply-pending",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Counting results\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelCountUnavailable",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-count-unavailable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Result count is unavailable right now. You can still apply these filters.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelShowMore",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-show-more",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Show {count} more\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelShowLess",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-show-less",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Show less\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSearchFacet",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-search-facet",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Search {group}\" with placeholders {group}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelClearSearch",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-clear-search",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Clear {group} search\" with placeholders {group}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSearchNoMatch",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-search-no-match",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"No options match {query}.\" with placeholders {query}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelOptionCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-option-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"{label}, {count} results\" with placeholders {label}, {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelGroupSelected",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-group-selected",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"{group}, {count} selected\" with placeholders {group}, {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceMin",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-min",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Minimum\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceMax",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-max",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Maximum\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceBounds",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-bounds",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Prices from {min} to {max}. Leave a field empty for no limit.\" with placeholders {min}, {max}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceErrorRange",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-error-range",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Minimum {min} is more than maximum {max}. Fix the amounts to continue.\" with placeholders {min}, {max}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPriceErrorInvalid",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-price-error-invalid",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Enter amounts using digits only, or leave a field empty for no limit.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelLoading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Loading filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelEmpty",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-empty",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"No filters are available here.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Filters could not be loaded\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelErrorBody",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-error-body",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Check your connection and try again. Applied filters stay as they are.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelRetry",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-retry",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Try again\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDiscarded",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-discarded",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Filter changes discarded. {count} filters stay applied.\" with placeholders {count}.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDraftCleared",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-draft-cleared",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"All filter choices cleared.\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPendingApply",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-pending-apply",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Apply filter changes\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelPendingDiscard",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-pending-discard",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"Discard changes\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelZeroReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-zero-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template label override; default \"No results with the other filters\".",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-reviewed label catalog keyed by label-* keys; placeholder sets must match the built-in template. Precedence: label attribute, then strings, then built-in English (draft Bangla never renders).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "activeCount",
+      "type": "integer",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived count of applied selections; price and toggle count once each. Never an attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "draftValue",
+      "type": "object",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sheet or pending draft value, else null. Draft never leaks into chips, URL or results.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "dirty",
+      "type": "boolean",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "True when a draft exists and differs from the applied value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "openSheet",
+      "signature": "openSheet(triggerElement?)",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Record the invoker for focus return and open the sheet, deep-copying applied into draft. Emits no bz-filter-open; that intent belongs to the toolbar.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "closeSheet",
+      "signature": "closeSheet(reason?)",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Discard and close. Default reason close is a vetoable programmatic close; back/escape/backdrop/drag are user facts and cannot be vetoed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "serializeFilters",
+      "signature": "serializeFilters(value, facets)",
+      "returns": "string",
+      "sensitivity": "public",
+      "description": {
+        "en": "Module export: pure URL grammar f.<groupId>=... for all five kinds including open price bounds. Host owns history; draft never serialises.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "parseFilters",
+      "signature": "parseFilters(search, facets)",
+      "returns": "{value, unknown}",
+      "sensitivity": "public",
+      "description": {
+        "en": "Module export: parse the URL grammar; unknown group/value ids return in unknown, never dropped silently and never applied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "empty",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "Info icon plus label-empty words; no invented groups.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Optional host empty-state composition (scene key empty-filter) for absent, invalid or empty facets.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted content joins tab order inside the panel or sheet focus trap.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "required": false,
+      "fallback": "component-state",
+      "fallbackDescription": {
+        "en": "Error icon, heading, body and retry button render by default.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Optional host error composition beside the default retry.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "keyboardNote": {
+        "en": "Slotted content joins tab order after the retry button.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-filter-change",
+      "description": {
+        "en": "Applied value commit request: inline edit, sheet apply, pending-bar apply or clear-all. Host echoes value synchronously; no echo reverts the control. No-op changes emit nothing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-filter-close"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Full next applied value, canonical form.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Last host-echoed applied value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "inline",
+            "apply",
+            "clear-all"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Commit surface.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "ISO currency code for price entries.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-filter-draft-change",
+      "description": {
+        "en": "Sheet draft edit including sheet clear-all; host fetches disjunctive facet counts and the result count keyed by seq. Chips and URL never see the draft.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "draftValue",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Full unapplied draft value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Retained applied value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "draft",
+            "clear-all"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Draft edit kind.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "seq",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Per-instance monotonic sequence token starting at 1; host echoes it as result-count-seq.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-filter-discard",
+      "description": {
+        "en": "Non-apply sheet close or pending-bar discard. Carries the discarded draft so the host may offer undo; silent draft retention across opens is banned. Emitted only when the draft differed from applied.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": [
+          "bz-filter-close"
+        ]
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "draftValue",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Discarded draft value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "object",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Retained applied value.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "close",
+            "escape",
+            "backdrop",
+            "drag",
+            "back",
+            "presentation-switch",
+            "pending-discard"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Discard path.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-filter-close",
+      "description": {
+        "en": "Sheet closed, after any change or discard event. Cancelable only for a programmatic close (closeSheet or open removal), where it is dispatched before the discard so the host may veto; Escape, back, backdrop, drag and apply closes are user facts and cannot be vetoed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "preventDefault on a programmatic close keeps the sheet open with its draft intact; the open attribute is restored.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [
+          "bz-filter-change",
+          "bz-filter-discard"
+        ],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "apply",
+            "discard",
+            "presentation-switch"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Close outcome.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "apply",
+            "discard",
+            "presentation-switch",
+            "programmatic"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Close origin; programmatic marks the vetoable dispatch.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-filter-retry",
+      "description": {
+        "en": "Error-state retry activation; the component never retries by itself and applied chips outside the panel are unaffected.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity or null.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Error code echoed from the error attribute.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "label-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Filters\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-sheet-title",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Default \"Filters ({count})\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-active-count",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Default \"{count} active\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-close",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Close filters\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-clear-all",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Default \"Clear all ({count})\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-apply",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Show results\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-apply-count",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Default \"Show {count} results\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-apply-zero",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Show results (none match)\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-apply-pending",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Counting results\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-count-unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Result count is unavailable right now. You can still apply these filters.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-show-more",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Default \"Show {count} more\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-show-less",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Show less\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-search-facet",
+      "placeholders": [
+        "group"
+      ],
+      "description": {
+        "en": "Default \"Search {group}\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-clear-search",
+      "placeholders": [
+        "group"
+      ],
+      "description": {
+        "en": "Default \"Clear {group} search\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-search-no-match",
+      "placeholders": [
+        "query"
+      ],
+      "description": {
+        "en": "Default \"No options match {query}.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-option-count",
+      "placeholders": [
+        "label",
+        "count"
+      ],
+      "description": {
+        "en": "Default \"{label}, {count} results\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-group-selected",
+      "placeholders": [
+        "group",
+        "count"
+      ],
+      "description": {
+        "en": "Default \"{group}, {count} selected\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-price-min",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Minimum\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-price-max",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Maximum\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-price-bounds",
+      "placeholders": [
+        "min",
+        "max"
+      ],
+      "description": {
+        "en": "Default \"Prices from {min} to {max}. Leave a field empty for no limit.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-price-error-range",
+      "placeholders": [
+        "min",
+        "max"
+      ],
+      "description": {
+        "en": "Default \"Minimum {min} is more than maximum {max}. Fix the amounts to continue.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-price-error-invalid",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Enter amounts using digits only, or leave a field empty for no limit.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-loading",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Loading filters\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-empty",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"No filters are available here.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-heading",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Filters could not be loaded\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-error-body",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Check your connection and try again. Applied filters stay as they are.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-retry",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Try again\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-discarded",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Default \"Filter changes discarded. {count} filters stay applied.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-draft-cleared",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"All filter choices cleared.\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-pending-apply",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Apply filter changes\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-pending-discard",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"Discard changes\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "label-zero-reason",
+      "placeholders": [],
+      "description": {
+        "en": "Default \"No results with the other filters\". Draft Bangla exists in source but never renders until speaker review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-overlay",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-star-stroke",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-scrim",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-xs",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-sheet",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h-primary",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-3",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-4",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-exit",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-shadow-4",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value as light-dark fallback.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "close",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "search",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "star",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "star-fill",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-phone",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-fashion",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-home-living",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-beauty",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-grocery",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-electronics",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-computer",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-appliance",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "cat-furniture",
+      "usage": {
+        "en": "Embedded exact body, aria-hidden, paired with text; unknown host keys fall back to generic.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "inline-all-kinds",
+      "label": {
+        "en": "Inline sidebar, all five kinds",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-inline-all-kinds",
+      "presetId": "inline-all-kinds"
+    },
+    {
+      "id": "sheet-draft",
+      "label": {
+        "en": "Sheet draft flow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-sheet-draft",
+      "presetId": "sheet-draft"
+    },
+    {
+      "id": "count-pending",
+      "label": {
+        "en": "Result count pending",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "filter-panel-count-pending",
+      "presetId": "count-pending"
+    },
+    {
+      "id": "count-zero",
+      "label": {
+        "en": "Zero results, apply enabled",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "filter-panel-count-zero",
+      "presetId": "count-zero"
+    },
+    {
+      "id": "count-unavailable",
+      "label": {
+        "en": "Result count unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "filter-panel-count-unavailable",
+      "presetId": "count-unavailable"
+    },
+    {
+      "id": "selected-zero",
+      "label": {
+        "en": "Selected zero stays deselectable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "filter-panel-selected-zero",
+      "presetId": "selected-zero"
+    },
+    {
+      "id": "invalid-price",
+      "label": {
+        "en": "Invalid price range",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "filter-panel-invalid-price",
+      "presetId": "invalid-price"
+    },
+    {
+      "id": "search-within",
+      "label": {
+        "en": "Search within facet",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "filter-panel-search-within",
+      "presetId": "search-within"
+    },
+    {
+      "id": "empty-schema",
+      "label": {
+        "en": "Empty schema",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "filter-panel-empty-schema",
+      "presetId": "empty-schema"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "filter-panel-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "error-retry",
+      "label": {
+        "en": "Error with retry",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "filter-panel-error-retry",
+      "presetId": "error-retry"
+    },
+    {
+      "id": "disabled-reason",
+      "label": {
+        "en": "Disabled with reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "filter-panel-disabled-reason",
+      "presetId": "disabled-reason"
+    },
+    {
+      "id": "pending-apply",
+      "label": {
+        "en": "Presentation switch pending bar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "filter-panel-pending-apply",
+      "presetId": "pending-apply"
+    }
+  ],
+  "presets": [
+    {
+      "id": "inline-all-kinds",
+      "label": {
+        "en": "Inline sidebar, all five kinds",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-inline-all-kinds",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "sheet-draft",
+      "label": {
+        "en": "Sheet draft flow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-sheet-draft",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-pending",
+      "label": {
+        "en": "Result count pending",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-count-pending",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-zero",
+      "label": {
+        "en": "Zero results, apply enabled",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-count-zero",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "count-unavailable",
+      "label": {
+        "en": "Result count unavailable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-count-unavailable",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "selected-zero",
+      "label": {
+        "en": "Selected zero stays deselectable",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-selected-zero",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "inline-all-kinds",
+    "attributes": [
+      {
+        "name": "presentation",
+        "value": "inline"
+      }
+    ],
+    "slots": [],
+    "properties": [
+      {
+        "name": "facets",
+        "value": [
+          {
+            "id": "delivery",
+            "label": "Delivery and payment",
+            "kind": "multi",
+            "values": [
+              {
+                "id": "cod",
+                "label": "Cash on delivery",
+                "count": 1240
+              },
+              {
+                "id": "home",
+                "label": "Home delivery",
+                "count": 980
+              }
+            ]
+          },
+          {
+            "id": "price",
+            "label": "Price",
+            "kind": "price",
+            "presets": [
+              {
+                "id": "under-500",
+                "label": "Under 500",
+                "minPoisha": null,
+                "maxPoisha": 50000,
+                "count": 412
+              }
+            ],
+            "bounds": {
+              "minPoisha": 0,
+              "maxPoisha": 25000000
+            }
+          },
+          {
+            "id": "rating",
+            "label": "Rating",
+            "kind": "rating",
+            "values": [
+              {
+                "id": "4up",
+                "label": "4 and above",
+                "count": 312
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "value",
+        "value": {
+          "delivery": [
+            "cod"
+          ]
+        }
+      }
+    ]
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-filter-change",
+      "target": "value",
+      "detailKey": "value"
+    },
+    {
+      "event": "bz-filter-draft-change",
+      "target": "result-count",
+      "detailKey": "seq"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "inline-toggle",
+      "presetId": "inline-all-kinds",
+      "action": "toggle",
+      "target": "facet checkbox",
+      "expectEvent": "bz-filter-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "value",
+        "previousValue",
+        "source",
+        "currency"
+      ]
+    },
+    {
+      "id": "sheet-draft-edit",
+      "presetId": "sheet-draft",
+      "action": "toggle",
+      "target": "facet checkbox in sheet",
+      "expectEvent": "bz-filter-draft-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "draftValue",
+        "value",
+        "source",
+        "seq"
+      ]
+    },
+    {
+      "id": "sheet-apply",
+      "presetId": "sheet-draft",
+      "action": "activate",
+      "target": "apply button",
+      "expectEvent": "bz-filter-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "value",
+        "previousValue",
+        "source",
+        "currency"
+      ]
+    },
+    {
+      "id": "sheet-discard-escape",
+      "presetId": "sheet-draft",
+      "action": "keyboard",
+      "target": "Escape in sheet",
+      "expectEvent": "bz-filter-discard",
+      "expectDetailKeys": [
+        "scopeId",
+        "draftValue",
+        "value",
+        "reason"
+      ]
+    },
+    {
+      "id": "sheet-clear-all",
+      "presetId": "sheet-draft",
+      "action": "activate",
+      "target": "sheet clear all",
+      "expectEvent": "bz-filter-draft-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "draftValue",
+        "value",
+        "source",
+        "seq"
+      ]
+    },
+    {
+      "id": "error-retry",
+      "presetId": "error-retry",
+      "action": "activate",
+      "target": "retry button",
+      "expectEvent": "bz-filter-retry",
+      "expectDetailKeys": [
+        "scopeId",
+        "error"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "host-echoes-value",
+      "rule": {
+        "en": "Echo bz-filter-change value back into the value property synchronously; without the echo the control reverts to applied state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "filter-panel-inline-all-kinds",
+      "dontScenarioId": "filter-panel-sheet-draft",
+      "consequence": {
+        "en": "Chips, toolbar count and results update from the same echo; draft edits never appear as chips.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "disjunctive-counts",
+      "rule": {
+        "en": "Fetch facet counts disjunctively (group counts ignore that group's own selection) and answer draft-change with result-count plus the same result-count-seq.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "filter-panel-sheet-draft",
+      "dontScenarioId": "filter-panel-count-pending",
+      "consequence": {
+        "en": "Checking a second brand never zeroes the first brand's count; stale count responses are ignored by seq.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "presentation-by-container",
+      "rule": {
+        "en": "Flip presentation by container size in the host recipe; the component never sniffs viewport width and preserves draft, expansion, search and scroll across the flip.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "filter-panel-pending-apply",
+      "dontScenarioId": "filter-panel-inline-all-kinds",
+      "consequence": {
+        "en": "A dirty draft crossing to inline shows the pending-apply bar; it is neither silently dropped nor committed.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Facet and result counts are exact host numbers or omitted; pending shows no number and zero applies enabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "facets",
+        "result-count",
+        "result-count-state",
+        "result-count-seq"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No invented categories, presets, prices or reasons: absent or invalid facets render the empty state, disabled without a reason renders enabled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "facets"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Money is integer poisha; an empty price bound is open (null), never zero, and invalid ranges never emit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "value",
+        "currency"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Inline region labelled by its heading; sheet is a native modal dialog labelled by its title; groups are role=group with disclosure buttons; native checkbox/radio/switch inputs, chip multi groups are aria-pressed toggle buttons.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab order equals visual order, no positive tabindex; radio arrows native; Escape discards the sheet once; focus starts on the sheet heading and returns to the invoker, never body; manual Tab trap plus inert siblings.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Option names carry exact counts via whole templates; disabled reasons are aria-describedby; group badge count is in the disclosure name; apply name is its visible label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "One polite live region announces draft cleared, discard with retained count and price-error focus moves; count patches never announce or move focus.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Facet rows and chips are painted 44px targets, disclosure 48px, close 44x44, apply 56px in the sheet; disabled options stay focusable with a reason (audit B-05).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Sheet slides at duration-4, exit faster; disclosure fades without height animation; spinner after 400ms pending; reduced motion keeps exact end-state parity.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas panel, Highlight selected chips and checked glyphs, ButtonBorder control boundaries, double focus ring becomes Highlight outline; no forced-color-adjust none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties throughout; all embedded icons are keep-class and never mirror; price fields stay dir=ltr with bidi-isolated currency adornment.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "File exceeds the tier l size budget (R-01: completeness first, tiers are targets); measured size is reported in the applier report.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Bangla strings are unreviewed drafts and never render; bn locale shows labelled English fallback with lang=en until speaker review or host-supplied strings.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed strings or label-* attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Only nine cat- icon bodies are embedded; other category keys render the generic glyph beside the label text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (R-02 alias form).",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per theme, or leave theme=system.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Programmatic close dispatches the cancelable bz-filter-close before the discard event so a veto can keep the draft; user-fact closes keep discard-before-close order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "No-op apply or discard (draft equals applied) emits no change or discard event, per library no-op suppression; the sheet still closes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Drag-to-dismiss uses a fixed 140px threshold from the handle zone and header only; velocity is not decisive.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-filter-chips",
+    "bz-results-toolbar",
+    "bz-sort-select",
+    "bz-empty-state",
+    "bz-search-bar"
+  ],
+  "preview": {
+    "schematic": "filter-panel",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 320,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": [],
+  "legacyNames": {
+    "attributes": {
+      "categories": "facets",
+      "min-price": "",
+      "max-price": ""
+    },
+    "events": {},
+    "category": "Discovery"
+  }
+}

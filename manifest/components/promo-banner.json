@@ -1,0 +1,5019 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-promo-banner",
+  "slug": "promo-banner",
+  "name": {
+    "en": "Promo Banner",
+    "bn": "প্রমো ব্যানার"
+  },
+  "group": "discovery",
+  "order": 60,
+  "specFamily": "promo-banner",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "promo-banner.js",
+  "spec": "docs/redesign/design/component-promo-banner.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Shows one campaign claim only from complete structured fields, with inseparable disclosure and the absolute end.",
+      "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+    },
+    "body": {
+      "en": "A factual claim surface, not a pressure device: the heading names the campaign, the component generates claim and disclosure from gated fields, sponsored and personalised offers are labelled before the heading, dismissal is a cancelable identity event with host-owned persistence, and banner, countdown, and art expire together at the real deadline. No default heading, CTA, number, code, or deadline exists.",
+      "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "promo banner",
+      "campaign",
+      "offer disclosure",
+      "sponsored label"
+    ],
+    "bn": [
+      "প্রমো ব্যানার",
+      "অফার"
+    ],
+    "banglish": [
+      "promo banner",
+      "campaign offer"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "campaign-id",
+      "type": "id",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Campaign identity, required for any render and echoed in every event. Absent or blank renders empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "demo-campaign",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "campaign-version",
+      "type": "string",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Campaign version; dismissal, extension, and claim-moved key. A material change is a new version with a changed note.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "v1",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "tier",
+      "type": "enum",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "service",
+        "owned",
+        "marketplace",
+        "category",
+        "seller",
+        "sponsored"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Arbitration tier declared for the campaign slot. Unknown or absent tier renders nothing; marketplace and sponsored are always dismissible.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "marketplace",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "inline",
+        "rationale": null
+      },
+      "enumValues": [
+        "hero",
+        "split",
+        "slim",
+        "inline",
+        "coupon",
+        "neutral"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Presentation variant. Unknown renders inline geometry; sponsored hero or split coerces to slim. Variant never changes claim gating.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "hero",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "priority",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Within-tier host arbitration order, read by the campaign slot. Absent means tier then campaign id order.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "1",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "role": "label",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host campaign name, escaped data, never invented. Headings carrying a percent or money pattern, banned urgency vocabulary, or exclamation are rejected and degrade to fallback-heading or empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Demo campaign",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "heading"
+    },
+    {
+      "name": "fallback-heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Neutral heading rendered only when the claim gate fails: no claim line, no number, no benefit scene.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Demo announcement",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Heading element level; default 2 for hero or split, 3 otherwise. Visual role is independent.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-size",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "display",
+        "display-sm"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Hero display type opt-in when the banner is the page display surface.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "display-sm",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-kind",
+      "type": "enum",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "percent-off",
+        "amount-off",
+        "free-delivery",
+        "cashback",
+        "voucher-collect",
+        "new-arrival",
+        "seller-shop",
+        "service",
+        "neutral"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Structured benefit kind driving the gate matrix, generated claim line, and scene selection. Unknown kind renders nothing.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "percent-off",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-percent",
+      "type": "int",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Integer percent 1-99, floored by the host against the lowest price in the prior 30 days. Required for percent claims.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "20",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-amount-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Positive integer poisha amount off or cashback amount. Rendered lakh-grouped with taka prefix, never rounded.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "50000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-cap-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Positive integer poisha maximum saving, only with claim-cap-state capped.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "100000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-cap-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "capped",
+        "uncapped"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Explicit cap state. Absence is unknown and fails the gate; it never means no cap.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "capped",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-min-spend-poisha",
+      "type": "money-poisha",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Non-negative integer poisha minimum eligible spend, only with claim-min-state minimum. Free delivery threshold must be positive.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "100000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-min-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "minimum",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Explicit minimum state. Absence is unknown and fails the gate; it never means no minimum.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "minimum",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-eligibility",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "all-customers",
+        "account",
+        "collected",
+        "category",
+        "seller",
+        "zone",
+        "payment-method",
+        "first-order"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed eligibility vocabulary stated in disclosure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "all-customers",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-eligibility-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host specifics beside the eligibility enum, required unless all-customers. Banned or numeric claim text fails the gate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Dhaka zone",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-scope",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "order",
+        "seller",
+        "category",
+        "product",
+        "delivery"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "What the benefit applies to, stated in disclosure. Free delivery requires delivery scope.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "order",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-code-state",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "code-required",
+        "auto-applied",
+        "collect-required",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "How the benefit is obtained, stated in disclosure. Voucher collect requires collect-required or code-required.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "auto-applied",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-code",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "The typed code, only with code-required. A code without that state, or that state without a code, fails the gate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "DEMO20",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-stacking",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "stackable",
+        "exclusive"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whether the offer combines with other offers, stated in disclosure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "exclusive",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-funder",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "marketplace",
+        "seller",
+        "bank",
+        "brand",
+        "payment-provider"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Guarantor named in disclosure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "marketplace",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-reference-basis",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "lowest-30d",
+        "mrp",
+        "previous"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Basis of any percent. Only lowest-30d may generate a percent claim; inflated reference prices are rejected.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "lowest-30d",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-up-to",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Presence-only: headline percent is a maximum. Requires substantiation counts and lowest-30d basis.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-eligible-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact eligible item count, up-to substantiation denominator.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "1000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-at-max-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact eligible items at the maximum discount; must be at least 10 percent of eligible for an up-to claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "150",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "claim-duration",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "time-boxed",
+        "ongoing"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Explicit duration state. Ongoing is allowed only for free-delivery and cashback programmes and is disclosed in words with no countdown.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "time-boxed",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "starts-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing campaign start instant. Before it the banner is scheduled with both absolute instants disclosed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2026-12-30T00:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "ends-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing fixed end instant, required for time-boxed claims and disclosed in Asia/Dhaka. Banner, countdown, and art expire together; never invented or relative.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2027-01-01T00:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "server-now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing trusted host clock sample. When supplied, scheduled/live/expired phase is judged against it plus elapsed session time, never silently against the visitor wall clock. Invalid is ignored and the wall clock is used.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2026-12-24T12:00:00+06:00",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "terms-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Full terms target, allowlisted schemes only. Supplements disclosure, never substitutes for it.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "/terms/demo-campaign",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "terms-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible terms link text, required with terms-href for benefit claims.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Offer terms",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "cta-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Verb-plus-object CTA text. Absent renders no CTA; banned urgency or numeric claim text renders no CTA. No default label exists.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "View demo campaign",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "cta-label"
+    },
+    {
+      "name": "href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "CTA target with allowlisted schemes; native navigation plus bz-promo-activate. Absent is a button intent.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "/campaign/demo",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "href"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only dismiss control where the tier permits choice. Marketplace and sponsored tiers are always dismissible.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "dismissible"
+    },
+    {
+      "name": "dismissed",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled dismissed state; renders nothing from first paint. Persistence is host-owned.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sold-out",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-declared sell-out, presence-only. Removes claim, chip, scene, CTA, and countdown immediately and latches for the version.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "retain-ended",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Keep the neutral ended or sold-out render standalone instead of removing the block.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sponsored",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only paid placement. Requires sponsor-name; label renders before the heading, slim or inline only, always dismissible.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sponsor-name",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Sponsor named in the sponsored label. Sponsored without it renders nothing.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Demo sponsor",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "personalised",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only targeted placement. Requires a closed-vocabulary reason sentence adjacent to the claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "personalisation-reason",
+      "type": "enum",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "viewed-category",
+        "purchased-category",
+        "saved-item",
+        "followed-seller",
+        "location",
+        "account-offer",
+        "collected-voucher"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Closed reason vocabulary. Personalised without a valid reason degrades the benefit claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "viewed-category",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "personalisation-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host specifics inserted into the reason template, such as the viewed category name.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Fashion",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "changed-note",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Plain description of what changed in this campaign version, rendered in the label row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "End date extended",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "illustration",
+      "type": "art-key",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "promo-flash-sale",
+        "promo-voucher-collect",
+        "promo-new-arrival",
+        "promo-seller-shop",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Scene key override within the allowance for the claim kind and variant. Disallowed or unknown keys render no art and reserve no space.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "promo-flash-sale",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "illustration-label",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only visible Illustration chip beside the art panel, for scenes placed beside a specific product or seller claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "art-calm",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only calm motif: flash tag edge and hole render without sale colour when a flash hero shares the page.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "frequency-max-impressions",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host frequency cap declared for campaign-slot arbitration. The banner performs no tracking and invents no cap.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "3",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "frequency-cooldown-hours",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host frequency cooldown declared for campaign-slot arbitration.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "24",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "frequency-seen-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-supplied impression count for frequency arbitration.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "1",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "frequency-last-seen-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host-supplied offset-bearing last impression instant for frequency arbitration.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "2026-12-25T00:00:00+06:00",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog selection. Resolution: attribute, ancestor lang, document lang, English. Unreviewed Bangla renders labelled English fallback.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system. Figures default Latin, prose counts and dates follow locale; explicit value governs all. Money grouping is lakh in both.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Presence-only: CTA and copy disabled with aria-disabled. Claim, disclosure, absolute end, and dismiss stay fully live.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Disabled reason rendered in the status line in full text colour.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "Collection opens later",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled loading skeleton at variant geometry. No claim, number, scene, chip, or CTA renders while loading.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-declared campaign error with identity. Invalid claim data without this degrades or renders empty, never error.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Specific unavailable-offer body text. Banned or numeric claim text falls back to the catalog body.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Can only add reduction; never countermands an OS reduce setting. Dismissal and paint feedback collapse, art is identical.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme override for the alias block. Invalid leaves colour scheme to host tokens and OS preference.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "example": "light",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "campaignId",
+      "type": "id",
+      "access": "read-write",
+      "attribute": "campaign-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Campaign identity, required for any render and echoed in every event. Absent or blank renders empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "campaignVersion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "campaign-version",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Campaign version; dismissal, extension, and claim-moved key. A material change is a new version with a changed note.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "tier",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "tier",
+      "enumValues": [
+        "service",
+        "owned",
+        "marketplace",
+        "category",
+        "seller",
+        "sponsored"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Arbitration tier declared for the campaign slot. Unknown or absent tier renders nothing; marketplace and sponsored are always dismissible.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "hero",
+        "split",
+        "slim",
+        "inline",
+        "coupon",
+        "neutral"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "inline",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presentation variant. Unknown renders inline geometry; sponsored hero or split coerces to slim. Variant never changes claim gating.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "priority",
+      "type": "int",
+      "access": "read-write",
+      "attribute": "priority",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Within-tier host arbitration order, read by the campaign slot. Absent means tier then campaign id order.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host campaign name, escaped data, never invented. Headings carrying a percent or money pattern, banned urgency vocabulary, or exclamation are rejected and degrade to fallback-heading or empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "fallbackHeading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "fallback-heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Neutral heading rendered only when the claim gate fails: no claim line, no number, no benefit scene.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading element level; default 2 for hero or split, 3 otherwise. Visual role is independent.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "headingSize",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-size",
+      "enumValues": [
+        "display",
+        "display-sm"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Hero display type opt-in when the banner is the page display surface.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimKind",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-kind",
+      "enumValues": [
+        "percent-off",
+        "amount-off",
+        "free-delivery",
+        "cashback",
+        "voucher-collect",
+        "new-arrival",
+        "seller-shop",
+        "service",
+        "neutral"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Structured benefit kind driving the gate matrix, generated claim line, and scene selection. Unknown kind renders nothing.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimPercent",
+      "type": "int",
+      "access": "read-write",
+      "attribute": "claim-percent",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Integer percent 1-99, floored by the host against the lowest price in the prior 30 days. Required for percent claims.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimAmountPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "claim-amount-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Positive integer poisha amount off or cashback amount. Rendered lakh-grouped with taka prefix, never rounded.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimCapPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "claim-cap-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Positive integer poisha maximum saving, only with claim-cap-state capped.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimCapState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-cap-state",
+      "enumValues": [
+        "capped",
+        "uncapped"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit cap state. Absence is unknown and fails the gate; it never means no cap.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimMinSpendPoisha",
+      "type": "money-poisha",
+      "access": "read-write",
+      "attribute": "claim-min-spend-poisha",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Non-negative integer poisha minimum eligible spend, only with claim-min-state minimum. Free delivery threshold must be positive.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimMinState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-min-state",
+      "enumValues": [
+        "minimum",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit minimum state. Absence is unknown and fails the gate; it never means no minimum.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimEligibility",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-eligibility",
+      "enumValues": [
+        "all-customers",
+        "account",
+        "collected",
+        "category",
+        "seller",
+        "zone",
+        "payment-method",
+        "first-order"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed eligibility vocabulary stated in disclosure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimEligibilityLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "claim-eligibility-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host specifics beside the eligibility enum, required unless all-customers. Banned or numeric claim text fails the gate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimScope",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-scope",
+      "enumValues": [
+        "order",
+        "seller",
+        "category",
+        "product",
+        "delivery"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "What the benefit applies to, stated in disclosure. Free delivery requires delivery scope.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimCodeState",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-code-state",
+      "enumValues": [
+        "code-required",
+        "auto-applied",
+        "collect-required",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "How the benefit is obtained, stated in disclosure. Voucher collect requires collect-required or code-required.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimCode",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "claim-code",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "The typed code, only with code-required. A code without that state, or that state without a code, fails the gate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimStacking",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-stacking",
+      "enumValues": [
+        "stackable",
+        "exclusive"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whether the offer combines with other offers, stated in disclosure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimFunder",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-funder",
+      "enumValues": [
+        "marketplace",
+        "seller",
+        "bank",
+        "brand",
+        "payment-provider"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Guarantor named in disclosure.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimReferenceBasis",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-reference-basis",
+      "enumValues": [
+        "lowest-30d",
+        "mrp",
+        "previous"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Basis of any percent. Only lowest-30d may generate a percent claim; inflated reference prices are rejected.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimUpTo",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "claim-up-to",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only: headline percent is a maximum. Requires substantiation counts and lowest-30d basis.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimEligibleCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "claim-eligible-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact eligible item count, up-to substantiation denominator.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimAtMaxCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "claim-at-max-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact eligible items at the maximum discount; must be at least 10 percent of eligible for an up-to claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claimDuration",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "claim-duration",
+      "enumValues": [
+        "time-boxed",
+        "ongoing"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit duration state. Ongoing is allowed only for free-delivery and cashback programmes and is disclosed in words with no countdown.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "startsAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "starts-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing campaign start instant. Before it the banner is scheduled with both absolute instants disclosed.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "endsAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "ends-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing fixed end instant, required for time-boxed claims and disclosed in Asia/Dhaka. Banner, countdown, and art expire together; never invented or relative.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "serverNow",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "server-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing trusted host clock sample. When supplied, scheduled/live/expired phase is judged against it plus elapsed session time, never silently against the visitor wall clock. Invalid is ignored and the wall clock is used.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "termsHref",
+      "type": "url",
+      "access": "read-write",
+      "attribute": "terms-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Full terms target, allowlisted schemes only. Supplements disclosure, never substitutes for it.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "termsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "terms-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible terms link text, required with terms-href for benefit claims.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "cta-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Verb-plus-object CTA text. Absent renders no CTA; banned urgency or numeric claim text renders no CTA. No default label exists.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "href",
+      "type": "url",
+      "access": "read-write",
+      "attribute": "href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "CTA target with allowlisted schemes; native navigation plus bz-promo-activate. Absent is a button intent.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "dismissible",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only dismiss control where the tier permits choice. Marketplace and sponsored tiers are always dismissible.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "dismissed",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "dismissed",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled dismissed state; renders nothing from first paint. Persistence is host-owned.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "soldOut",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "sold-out",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-declared sell-out, presence-only. Removes claim, chip, scene, CTA, and countdown immediately and latches for the version.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "retainEnded",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "retain-ended",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Keep the neutral ended or sold-out render standalone instead of removing the block.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "sponsored",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "sponsored",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only paid placement. Requires sponsor-name; label renders before the heading, slim or inline only, always dismissible.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "sponsorName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sponsor-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Sponsor named in the sponsored label. Sponsored without it renders nothing.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "personalised",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "personalised",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only targeted placement. Requires a closed-vocabulary reason sentence adjacent to the claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "personalisationReason",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "personalisation-reason",
+      "enumValues": [
+        "viewed-category",
+        "purchased-category",
+        "saved-item",
+        "followed-seller",
+        "location",
+        "account-offer",
+        "collected-voucher"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Closed reason vocabulary. Personalised without a valid reason degrades the benefit claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "personalisationLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "personalisation-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host specifics inserted into the reason template, such as the viewed category name.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "changedNote",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "changed-note",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Plain description of what changed in this campaign version, rendered in the label row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "illustration",
+      "type": "art-key",
+      "access": "read-write",
+      "attribute": "illustration",
+      "enumValues": [
+        "promo-flash-sale",
+        "promo-voucher-collect",
+        "promo-new-arrival",
+        "promo-seller-shop",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Scene key override within the allowance for the claim kind and variant. Disallowed or unknown keys render no art and reserve no space.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "illustrationLabel",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "illustration-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only visible Illustration chip beside the art panel, for scenes placed beside a specific product or seller claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "artCalm",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "art-calm",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only calm motif: flash tag edge and hole render without sale colour when a flash hero shares the page.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "frequencyMaxImpressions",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "frequency-max-impressions",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host frequency cap declared for campaign-slot arbitration. The banner performs no tracking and invents no cap.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "frequencyCooldownHours",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "frequency-cooldown-hours",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host frequency cooldown declared for campaign-slot arbitration.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "frequencySeenCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "frequency-seen-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-supplied impression count for frequency arbitration.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "frequencyLastSeenAt",
+      "type": "datetime",
+      "access": "read-write",
+      "attribute": "frequency-last-seen-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-supplied offset-bearing last impression instant for frequency arbitration.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog selection. Resolution: attribute, ancestor lang, document lang, English. Unreviewed Bangla renders labelled English fallback.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system. Figures default Latin, prose counts and dates follow locale; explicit value governs all. Money grouping is lakh in both.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Presence-only: CTA and copy disabled with aria-disabled. Claim, disclosure, absolute end, and dismiss stay fully live.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "disabledLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disabled reason rendered in the status line in full text colour.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled loading skeleton at variant geometry. No claim, number, scene, chip, or CTA renders while loading.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-declared campaign error with identity. Invalid claim data without this degrades or renders empty, never error.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Specific unavailable-offer body text. Banned or numeric claim text falls back to the catalog body.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Can only add reduction; never countermands an OS reduce setting. Dismissal and paint feedback collapse, art is identical.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone theme override for the alias block. Invalid leaves colour scheme to host tokens and OS preference.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "claim",
+      "type": "json",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Object mirroring the claim fields in camelCase; setting it updates the same state as the flat attributes, last write wins field by field.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "json",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template catalog overrides, merged per key. Overrides whose placeholder set differs, or that carry banned vocabulary, are ignored. Every rendered string including aria-labels is overridable here.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "phase",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only derived phase: scheduled, live, expired, sold-out, dismissed, degraded, loading, error, or empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "gate",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only derived gate state: passed, degraded, or empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "countdown",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders in the countdown region.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "One bz-flash-sale-countdown in banner variant sharing campaign id, version, and the identical ends-at instant. Orphan or mismatched countdowns are suppressed; it expires with the banner.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "keyboardNote": {
+        "en": "Countdown region follows disclosure in reading order and adds no tab stop of its own.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "voucher",
+      "required": false,
+      "fallback": "code-block",
+      "fallbackDescription": {
+        "en": "The built-in code block with copy button renders when a code exists.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "contentKind": "component",
+      "description": {
+        "en": "Coupon variant only: one host voucher card replacing the code block, never the disclosure row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "keyboardNote": {
+        "en": "Slotted actions follow disclosure in tab order.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-promo-activate",
+      "description": {
+        "en": "CTA activated, link or button. Native navigation still occurs for links.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignId, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignVersion, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key tier, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "variant",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variant, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "href",
+          "type": "url",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key href, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-promo-dismiss",
+      "description": {
+        "en": "Dismiss activated, before hiding. Host may veto synchronously; a vetoed dismiss keeps the banner and persists nothing.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Keep the banner rendered and persist no dismissal.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignId, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignVersion, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key tier, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "variant",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variant, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key reason, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-promo-impression",
+      "description": {
+        "en": "Real visibility reached: at least 50 percent inside the viewport for one continuous second, once per campaign version per session. Never for suppressed, dismissed, expired, or unseen banners.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignId, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignVersion, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key tier, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "variant",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variant, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "surface",
+          "type": "string",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key surface, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-promo-copy",
+      "description": {
+        "en": "Code copy resolved by clipboard confirmation. The code itself is never in the payload.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignId, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignVersion, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key tier, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "variant",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variant, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "status",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key status, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-campaign-change",
+      "description": {
+        "en": "Phase or gate transition after the DOM patch, including claim-degraded with missingFields and claim-moved. The event manifest deletes bz-promo-change as a synonym of this name.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignId, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key campaignVersion, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key tier, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "variant",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key variant, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key value, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key previousValue, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key reason, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        },
+        {
+          "key": "missingFields",
+          "type": "json",
+          "required": false,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Detail key missingFields, identity first and unlocalised.",
+            "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "sponsored",
+      "placeholders": [
+        "sponsor"
+      ],
+      "description": {
+        "en": "Catalog template sponsored; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "dismiss",
+      "placeholders": [
+        "campaign"
+      ],
+      "description": {
+        "en": "Catalog template dismiss; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "dismissed",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template dismissed; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.percent",
+      "placeholders": [
+        "cap",
+        "percent"
+      ],
+      "description": {
+        "en": "Catalog template claim.percent; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.percentUncapped",
+      "placeholders": [
+        "percent"
+      ],
+      "description": {
+        "en": "Catalog template claim.percentUncapped; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.percentUpTo",
+      "placeholders": [
+        "cap",
+        "percent"
+      ],
+      "description": {
+        "en": "Catalog template claim.percentUpTo; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.percentUpToUncapped",
+      "placeholders": [
+        "percent"
+      ],
+      "description": {
+        "en": "Catalog template claim.percentUpToUncapped; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.amount",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template claim.amount; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.freeDelivery",
+      "placeholders": [
+        "minimum"
+      ],
+      "description": {
+        "en": "Catalog template claim.freeDelivery; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.freeDeliveryNoMin",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.freeDeliveryNoMin; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.cashback",
+      "placeholders": [
+        "amount"
+      ],
+      "description": {
+        "en": "Catalog template claim.cashback; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.cashbackPercent",
+      "placeholders": [
+        "cap",
+        "percent"
+      ],
+      "description": {
+        "en": "Catalog template claim.cashbackPercent; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.cashbackPercentUncapped",
+      "placeholders": [
+        "percent"
+      ],
+      "description": {
+        "en": "Catalog template claim.cashbackPercentUncapped; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "claim.collect",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template claim.collect; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.eligibility",
+      "placeholders": [
+        "eligibility"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.eligibility; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.minimum",
+      "placeholders": [
+        "minimum"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.minimum; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.noMinimum",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.noMinimum; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.cap",
+      "placeholders": [
+        "cap"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.cap; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.noCap",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.noCap; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.code",
+      "placeholders": [
+        "code"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.code; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.autoApplied",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.autoApplied; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.collectFirst",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.collectFirst; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.noCode",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.noCode; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.stackable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.stackable; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.exclusive",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.exclusive; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.funder",
+      "placeholders": [
+        "funder"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.funder; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.upTo",
+      "placeholders": [
+        "atMax",
+        "eligible"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.upTo; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.ends",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.ends; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.starts",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template disclosure.starts; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "disclosure.ongoing",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template disclosure.ongoing; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "scope.order",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template scope.order; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "scope.seller",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template scope.seller; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "scope.category",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template scope.category; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "scope.product",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template scope.product; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "scope.delivery",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template scope.delivery; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.allCustomers",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.allCustomers; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.account",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.account; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.collected",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.collected; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.category",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.category; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.seller",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.seller; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.zone",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.zone; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.paymentMethod",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.paymentMethod; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "eligibility.firstOrder",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template eligibility.firstOrder; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "funder.marketplace",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template funder.marketplace; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "funder.seller",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template funder.seller; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "funder.bank",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template funder.bank; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "funder.brand",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template funder.brand; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "funder.paymentProvider",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template funder.paymentProvider; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "state.scheduled",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.scheduled; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "state.ended",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template state.ended; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "state.soldOut",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.soldOut; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "changed",
+      "placeholders": [
+        "description"
+      ],
+      "description": {
+        "en": "Catalog template changed; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.viewedCategory",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template reason.viewedCategory; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.purchasedCategory",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template reason.purchasedCategory; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.savedItem",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template reason.savedItem; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.followedSeller",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template reason.followedSeller; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.location",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template reason.location; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.accountOffer",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template reason.accountOffer; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "reason.collectedVoucher",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template reason.collectedVoucher; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "copy.action",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template copy.action; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "copy.done",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template copy.done; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "copy.failed",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template copy.failed; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "error.unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template error.unavailable; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "error.body",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template error.body; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "illustration",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template illustration; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template loading; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "terms.name",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template terms.name; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "announce.live",
+      "placeholders": [
+        "campaign"
+      ],
+      "description": {
+        "en": "Catalog template announce.live; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Semantic token --bz-border via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Semantic token --bz-border-strong via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Semantic token --bz-control-h via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "Semantic token --bz-control-h-min via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Semantic token --bz-danger-text via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Semantic token --bz-danger-tint via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Semantic token --bz-duration-1 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Semantic token --bz-duration-2 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-ease-exit",
+      "role": {
+        "en": "Semantic token --bz-ease-exit via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Semantic token --bz-ease-standard via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Semantic token --bz-focus-inner via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Semantic token --bz-focus-ring via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Semantic token --bz-font via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Semantic token --bz-on-primary via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-on-sale",
+      "role": {
+        "en": "Semantic token --bz-on-sale via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Semantic token --bz-period-shimmer via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Semantic token --bz-primary via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary-hover",
+      "role": {
+        "en": "Semantic token --bz-primary-hover via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Semantic token --bz-primary-soft via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Semantic token --bz-primary-text via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Semantic token --bz-radius-lg via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Semantic token --bz-radius-md via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Semantic token --bz-radius-pill via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-radius-round",
+      "role": {
+        "en": "Semantic token --bz-radius-round via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Semantic token --bz-radius-sm via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-sale",
+      "role": {
+        "en": "Semantic token --bz-sale via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-shadow-1",
+      "role": {
+        "en": "Semantic token --bz-shadow-1 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Semantic token --bz-space-2 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Semantic token --bz-space-3 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Semantic token --bz-space-4 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Semantic token --bz-space-5 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Semantic token --bz-space-6 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Semantic token --bz-space-7 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Semantic token --bz-space-8 via the private alias block; canonical seat-85 value.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Semantic token --bz-surface via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Semantic token --bz-surface-inset via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Semantic token --bz-surface-muted via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface-raised",
+      "role": {
+        "en": "Semantic token --bz-surface-raised via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Semantic token --bz-text via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Semantic token --bz-text-muted via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "close",
+      "usage": {
+        "en": "Dismiss button, 20px, paired with the catalog accessible name naming the campaign. Never mirrored.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "arrow-right",
+      "usage": {
+        "en": "Navigational CTA only, 18px, never beside a collect or apply verb. Flips in RTL.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "ticket",
+      "usage": {
+        "en": "Coupon variant code block, 20px, with code text. Never mirrored.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "copy",
+      "usage": {
+        "en": "Copy-code button, 18px, always with visible label, never icon-only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "check",
+      "usage": {
+        "en": "Copy success echo and auto-applied or code disclosure items, 16px, word always present.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Neutral service tile and personalisation reason, 20px, with kind or reason word.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "tag",
+      "usage": {
+        "en": "Inline text-only sale fallback key, 20px, only with gated claim text. Flips in RTL.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error state heading only, 18px, outline octagon.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "promo-flash-sale",
+      "usage": {
+        "en": "Hero, slim, and inline scene for a gated time-boxed percent or amount sale only. Tag edge is the single sale element; calm form has none. Degrades, expires, and dismisses with the claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "promo-voucher-collect",
+      "usage": {
+        "en": "Scene for voucher-collect, and collect-required free-delivery or cashback at slim or inline. Zero sale colour. Never in coupon variant.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "promo-new-arrival",
+      "usage": {
+        "en": "Scene for new-arrival announcements and the degraded fallback only when the fallback heading announces new stock. Zero sale colour.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "key": "promo-seller-shop",
+      "usage": {
+        "en": "Scene for seller-shop campaigns and the degraded fallback only when the fallback heading announces a seller. Zero sale colour.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "live",
+      "label": {
+        "en": "Live gated claim with disclosure",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-live",
+      "presetId": "live"
+    },
+    {
+      "id": "scheduled",
+      "label": {
+        "en": "Scheduled campaign, both absolutes",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-scheduled",
+      "presetId": "scheduled"
+    },
+    {
+      "id": "degraded",
+      "label": {
+        "en": "Gate failed, neutral fallback heading",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "promo-banner-degraded",
+      "presetId": "degraded"
+    },
+    {
+      "id": "expired",
+      "label": {
+        "en": "Expired, claim and art removed together",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "promo-banner-expired",
+      "presetId": "expired"
+    },
+    {
+      "id": "sold-out",
+      "label": {
+        "en": "Sold out before the deadline",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "promo-banner-sold-out",
+      "presetId": "sold-out"
+    },
+    {
+      "id": "dismissed",
+      "label": {
+        "en": "Dismissed version, nothing renders",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "edge",
+      "scenarioId": "promo-banner-dismissed",
+      "presetId": null
+    },
+    {
+      "id": "sponsored",
+      "label": {
+        "en": "Sponsored slim with label before heading",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-sponsored",
+      "presetId": "sponsored"
+    },
+    {
+      "id": "coupon",
+      "label": {
+        "en": "Coupon variant with code block and copy",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-coupon",
+      "presetId": "coupon"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty: absent identity, heading, tier, or kind",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "empty",
+      "scenarioId": "promo-banner-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error: offer unavailable",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "error",
+      "scenarioId": "promo-banner-error",
+      "presetId": "error"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "loading",
+      "scenarioId": "promo-banner-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla fallback and RTL frame",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "kind": "rtl",
+      "scenarioId": "promo-banner-bangla-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "live",
+      "label": {
+        "en": "Live gated claim",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-live",
+      "isDefault": true,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "scheduled",
+      "label": {
+        "en": "Scheduled campaign",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-scheduled",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "degraded",
+      "label": {
+        "en": "Degraded neutral heading",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-degraded",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "label": {
+        "en": "Expired retained",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-expired",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "sold-out",
+      "label": {
+        "en": "Sold out retained",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-sold-out",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "sponsored",
+      "label": {
+        "en": "Sponsored slim",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-sponsored",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "coupon",
+      "label": {
+        "en": "Coupon with code",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-coupon",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-empty",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-error",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "scenarioId": "promo-banner-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels the campaign fictional; any static example instant in this manifest is fixture data, not a real offer.",
+          "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+        }
+      }
+    }
+  ],
+  "example": {
+    "presetId": "live",
+    "attributes": [
+      {
+        "name": "campaign-id",
+        "value": "demo-campaign"
+      },
+      {
+        "name": "campaign-version",
+        "value": "v1"
+      },
+      {
+        "name": "tier",
+        "value": "marketplace"
+      },
+      {
+        "name": "variant",
+        "value": "hero"
+      },
+      {
+        "name": "heading",
+        "value": "Demo campaign"
+      },
+      {
+        "name": "claim-kind",
+        "value": "percent-off"
+      },
+      {
+        "name": "claim-percent",
+        "value": "20"
+      },
+      {
+        "name": "claim-cap-state",
+        "value": "capped"
+      },
+      {
+        "name": "claim-cap-poisha",
+        "value": "100000"
+      },
+      {
+        "name": "claim-min-state",
+        "value": "minimum"
+      },
+      {
+        "name": "claim-min-spend-poisha",
+        "value": "100000"
+      },
+      {
+        "name": "claim-eligibility",
+        "value": "all-customers"
+      },
+      {
+        "name": "claim-scope",
+        "value": "order"
+      },
+      {
+        "name": "claim-code-state",
+        "value": "auto-applied"
+      },
+      {
+        "name": "claim-stacking",
+        "value": "exclusive"
+      },
+      {
+        "name": "claim-funder",
+        "value": "marketplace"
+      },
+      {
+        "name": "claim-reference-basis",
+        "value": "lowest-30d"
+      },
+      {
+        "name": "claim-duration",
+        "value": "time-boxed"
+      },
+      {
+        "name": "ends-at",
+        "value": "2027-01-01T00:00:00+06:00"
+      },
+      {
+        "name": "terms-href",
+        "value": "/terms/demo-campaign"
+      },
+      {
+        "name": "terms-label",
+        "value": "Offer terms"
+      },
+      {
+        "name": "cta-label",
+        "value": "View demo campaign"
+      },
+      {
+        "name": "href",
+        "value": "/campaign/demo"
+      },
+      {
+        "name": "dismissible",
+        "value": ""
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-promo-dismiss",
+      "target": "dismissed",
+      "detailKey": "reason"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "dismiss-veto",
+      "presetId": "live",
+      "action": "click",
+      "target": "dismiss",
+      "expectEvent": "bz-promo-dismiss",
+      "expectDetailKeys": [
+        "campaignId",
+        "campaignVersion",
+        "tier",
+        "reason"
+      ]
+    },
+    {
+      "id": "cta-activate",
+      "presetId": "live",
+      "action": "click",
+      "target": "cta",
+      "expectEvent": "bz-promo-activate",
+      "expectDetailKeys": [
+        "campaignId",
+        "campaignVersion",
+        "tier",
+        "variant",
+        "href"
+      ]
+    },
+    {
+      "id": "copy-code",
+      "presetId": "coupon",
+      "action": "click",
+      "target": "copy",
+      "expectEvent": "bz-promo-copy",
+      "expectDetailKeys": [
+        "campaignId",
+        "campaignVersion",
+        "tier",
+        "variant",
+        "status"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "structured-claim-only",
+      "rule": {
+        "en": "Supply the complete structured claim fields for the kind; free-text headings never carry the number and incomplete qualifiers degrade or render empty.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "promo-banner-live",
+      "dontScenarioId": "promo-banner-degraded",
+      "consequence": {
+        "en": "A number without qualifiers is the dark pattern this component exists to prevent.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "id": "real-deadline-only",
+      "rule": {
+        "en": "Supply the actual auditable campaign end as an offset-bearing ends-at, identical in banner disclosure and countdown; extensions are new versions with a changed note.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "promo-banner-live",
+      "dontScenarioId": "promo-banner-empty",
+      "consequence": {
+        "en": "A per-visitor or moved deadline degrades the claim as claim-moved.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "id": "label-sponsored-personalised",
+      "rule": {
+        "en": "Name the sponsor and state the personalisation reason from the closed vocabulary before the claim.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "promo-banner-sponsored",
+      "dontScenarioId": "promo-banner-empty",
+      "consequence": {
+        "en": "Unlabelled paid placement renders nothing; unexplained targeting degrades the benefit.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "id": "host-owns-persistence-arbitration",
+      "rule": {
+        "en": "Persist dismissal and arbitrate candidates in the host or campaign slot; the banner stores nothing and declares tier, priority, and identity.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "doScenarioId": "promo-banner-live",
+      "dontScenarioId": "promo-banner-dismissed",
+      "consequence": {
+        "en": "Component storage is banned by audit P-02; a dismissed version must never re-render.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "A benefit number renders only from complete structured fields passing the gate matrix, including explicit cap, minimum, code, stacking, funder, eligibility, scope, terms, and duration states.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "claim-kind",
+        "claim-cap-state",
+        "claim-min-state",
+        "claim-code-state",
+        "claim-stacking",
+        "claim-funder"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Disclosure is inseparable shadow-DOM text in the same block at caption size or larger in full text colour, with the absolute end in Asia/Dhaka as a time element.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "ends-at",
+        "terms-href",
+        "terms-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Percent claims require the lowest-30d reference basis; up-to claims require at least 10 percent of eligible items at the maximum with exact substantiation counts.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "claim-reference-basis",
+        "claim-eligible-count",
+        "claim-at-max-count"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No gradient, no sale background or CTA, no marigold: one claim chip plus at most one art tag edge, calm motif beside a flash hero.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": []
+    },
+    {
+      "claim": {
+        "en": "Banned urgency, scarcity, confirmshaming, and bare for-you vocabulary in headings, CTA labels, host labels, and catalog overrides is rejected at render.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "heading",
+        "cta-label"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Cashback states not deducted today; free delivery states threshold and scope; ongoing programmes disclose no fixed end and carry no countdown.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "gate": [
+        "claim-kind",
+        "claim-duration"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Section labelled by its heading, never role banner. Sponsored label and personalisation reason precede the heading; claim precedes disclosure; disclosure precedes CTA; art is aria-hidden and last in DOM.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "live-region",
+      "note": {
+        "en": "One visually hidden polite live region rendered once and mutated in place: dismissal, copy result, scheduled-to-live, retained ended or sold-out. Never impression, suppression, degradation, or per-second text.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Natural tab order through dismiss, terms, copy, and CTA with native buttons and anchors and the double focus ring. Escape does not dismiss. Focus moves to the next logical element on dismissal.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "Dismiss, CTA, copy, and terms targets measure at least 44px in every variant; heading and disclosure wrap and never truncate.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas surface with CanvasText border, bordered chip and sponsored label with text, button-rule CTA and copy, Highlight focus and art sale edge. No forced-color-adjust none.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "No entrance animation. Dismissal fades and shifts at duration-2, instant under reduced motion with identical focus destination; art is static and identical in both modes.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Disabled terms and CTA links carry tabindex=\"-1\" with aria-disabled, leaving the tab order while staying named; no positive tabindex anywhere.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog and Bangla date names are draft and unreviewed, so bn locale renders labelled English fallback (lang=en) for component chrome until speaker review is recorded; numerals still follow locale and class.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": {
+        "en": "Supply reviewed whole templates through the strings property.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors in the applied alias pattern (apply-rulings R-02); canonical values remain binding.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Campaign-slot arbitration, page caps, surface suppression, and frequency enforcement live in the deferred bz-campaign-slot surface (scope audit DEFER); this banner declares tier, priority, frequency data, and identity, and renders nothing when dismissed, expired, or sold out.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": {
+        "en": "Host composes at most one hero, one slim, and one countdown per page until the slot ships.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Dismissal persistence is host-owned with zero component storage (audit P-02 overrides the spec persist-dismissal design); the cancelable dismiss event is the contract.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": {
+        "en": "Persist campaign id and version in the host and set dismissed on later renders.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Phase and gate transitions emit bz-campaign-change because the event manifest deletes bz-promo-change as its synonym; payload keys follow the component spec.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Neutral variant has no severity field in the API, so the warning-triangle tile and warning tint are not reachable; neutral renders the info treatment.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "File exceeds the tier l size target at this revision; measured size is reported by the applier and caps are re-ratified from the corpus per apply-rulings R-01 (completeness first).",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-flash-sale-countdown",
+    "bz-coupon-box",
+    "bz-price-tag"
+  ],
+  "preview": {
+    "schematic": "promo-banner",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "l",
+  "legacyNames": {
+    "attributes": {
+      "heading": "heading",
+      "subheading": null,
+      "cta-label": "cta-label",
+      "href": "href",
+      "dismissible": "dismissible"
+    },
+    "events": {
+      "bz-promo-cta": "bz-promo-activate",
+      "bz-promo-dismiss": "bz-promo-dismiss",
+      "bz-promo-change": "bz-campaign-change"
+    },
+    "category": "Discovery"
+  }
+}

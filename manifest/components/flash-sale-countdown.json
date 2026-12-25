@@ -1,0 +1,2238 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-flash-sale-countdown",
+  "slug": "flash-sale-countdown",
+  "name": {
+    "en": "Flash Sale Countdown",
+    "bn": "ফ্ল্যাশ সেল কাউন্টডাউন"
+  },
+  "group": "discovery",
+  "order": 50,
+  "specFamily": "flash-sale-countdown",
+  "familyRole": "standalone",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "flash-sale-countdown.js",
+  "spec": "docs/redesign/design/component-flash-sale-countdown.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Shows the exact time remaining to a real, fixed campaign deadline, always with the absolute end in text.",
+      "bn": "আসল নির্দিষ্ট সময়সীমা পর্যন্ত বাকি সময়, নির্দিষ্ট শেষ সময়সহ।"
+    },
+    "body": {
+      "en": "A factual deadline instrument: it ticks only from an offset-bearing ends-at for a named campaign, states the absolute end in Asia/Dhaka in the same block, gates the flash icon on that deadline, removes bolt and tiles at ended or sold-out, and shows sold progress only from exact fresh counts. It states time only: no price, discount, scarcity, or urgency escalation.",
+      "bn": "এটি শুধু সময় জানায়; দাম, ছাড় বা কৃত্রিম জরুরি ভাব নয়।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "countdown",
+      "flash sale",
+      "deadline",
+      "campaign timer"
+    ],
+    "bn": [
+      "কাউন্টডাউন",
+      "সময়সীমা"
+    ],
+    "banglish": [
+      "countdown",
+      "flash sale",
+      "deadline"
+    ]
+  },
+  "formAssociated": false,
+  "attributes": [
+    {
+      "name": "campaign-id",
+      "type": "id",
+      "role": "identity",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Campaign identity, required for any render and echoed in every event. Absent or blank renders empty.",
+        "bn": "ক্যাম্পেইনের পরিচয়; না থাকলে কিছুই দেখায় না।"
+      },
+      "example": "eid-sale-2026",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "campaign-version",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxLength": 128
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Campaign version; extension-detection key. A deadline change under the same id and version is rejected as deadline-moved; a new version renders fresh.",
+        "bn": "ক্যাম্পেইনের সংস্করণ; সময় বদল শনাক্তের চাবি।"
+      },
+      "example": "v1",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host heading text, escaped data. No default claim: absent renders state word and absolute line only.",
+        "bn": "হোস্টের শিরোনাম; কোনো ডিফল্ট দাবি নেই।"
+      },
+      "example": "Eid campaign",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": "heading"
+    },
+    {
+      "name": "heading-level",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Heading element level; visual role stays h3. Default 2 standalone, none in banner variant; invalid falls back to that default.",
+        "bn": "শিরোনামের স্তর; ব্যানারে ডিফল্ট none।"
+      },
+      "example": "2",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "standalone",
+        "rationale": null
+      },
+      "enumValues": [
+        "standalone",
+        "banner"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone contributes surface, border, radius, shadow and padding; banner contributes none and inherits the host banner neutral surface. Invalid renders standalone.",
+        "bn": "ব্যানার রূপে নিজস্ব পৃষ্ঠ থাকে না।"
+      },
+      "example": "standalone",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "starts-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing scheduled start instant. Tiles count to the start and both start and end absolute lines render. Offset-less, malformed, or at/after ends-at renders empty.",
+        "bn": "অফসেটসহ শুরুর নির্দিষ্ট সময়।"
+      },
+      "example": "2026-12-30T00:00:00+06:00",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "ends-at",
+      "type": "datetime",
+      "role": "data",
+      "required": true,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing fixed deadline instant, the only source of ticking. Absent, malformed, or offset-less renders empty; never invented, never relative. Displayed in Asia/Dhaka with exact seconds when non-zero.",
+        "bn": "অফসেটসহ নির্দিষ্ট শেষ সময়; এটাই একমাত্র উৎস।"
+      },
+      "example": "2027-01-01T00:00:00+06:00",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": "ends-at"
+    },
+    {
+      "name": "server-now",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing server time sample; skew offset is computed once at first render per campaign version and applied thereafter. Invalid is ignored and device clock is used.",
+        "bn": "সার্ভারের সময়ের নমুনা; ঘড়ির পার্থক্য একবার হিসাব হয়।"
+      },
+      "example": "2026-12-25T00:00:00+06:00",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sold-out",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-declared sell-out, presence-only. Removes bolt, tiles and progress immediately; clearing it under the same version does not resurrect the timer.",
+        "bn": "স্টক শেষ ঘোষণা; টাইমার সঙ্গে সঙ্গে সরে যায়।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sold-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact sold count for the progress row; renders only with allocated-count and fresh stock-updated-at.",
+        "bn": "বিক্রির সঠিক সংখ্যা।"
+      },
+      "example": "1250",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "allocated-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 1
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact allocated count; must be positive and at least sold-count or the progress row hides.",
+        "bn": "বরাদ্দের সঠিক সংখ্যা।"
+      },
+      "example": "2000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "stock-updated-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Offset-bearing freshness anchor for counts. Data older than 15 minutes, or from the future, hides the progress row.",
+        "bn": "সংখ্যার হালনাগাদের সময়; ১৫ মিনিটের পুরোনো হলে সারি লুকায়।"
+      },
+      "example": "2026-12-25T00:00:00+06:00",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "terms-href",
+      "type": "url",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Campaign terms target; renders only with terms-label and an http, https, or relative URL. Other schemes render no link.",
+        "bn": "শর্তের ঠিকানা; লেবেল ছাড়া লিংক নয়।"
+      },
+      "example": "/campaign-terms",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "terms-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible terms link text; renders only with a valid terms-href. No label is ever invented.",
+        "bn": "শর্তের লিংকের লেখা।"
+      },
+      "example": "Campaign terms",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla catalog is draft-unreviewed and renders labelled English fallback.",
+        "bn": "ভাষা নির্বাচন; বাংলা খসড়া, ইংরেজি বিকল্প দেখায়।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Digit system, decoupled from language. Tiles are class M (Latin default), absolute date and counts class P (follow language); explicit value governs both.",
+        "bn": "অঙ্কের পদ্ধতি; টাইল ও তারিখের নিয়ম আলাদা।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Disables the terms link only (aria-disabled, removed from activation). The factual timer keeps ticking in full text colour; no visual effect without a terms link.",
+        "bn": "শুধু শর্তের লিংক নিষ্ক্রিয়; টাইমার চলতে থাকে।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-controlled loading skeleton with reserved tile geometry, aria-busy, no bolt, digits, or claim. Requires campaign-id; host resolves it to data, error, or empty.",
+        "bn": "লোডিং কঙ্কাল; কোনো দাবি দেখায় না।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-declared unavailable state with error-cross and specific body; no bolt, tiles, or guessed time. Without campaign-id renders empty.",
+        "bn": "ত্রুটির অবস্থা; অনুমান করা সময় নয়।"
+      },
+      "example": null,
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Specific error body text replacing the catalog recovery line.",
+        "bn": "ত্রুটির নির্দিষ্ট বিবরণ।"
+      },
+      "example": "Sale timing unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses digit swap and skeleton shimmer to instant/static; it can only add reduction over the OS setting, never countermand it.",
+        "bn": "গতি কমানো; OS সেটিংয়ের ওপরে শুধু কমাতে পারে।"
+      },
+      "example": "auto",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS. Known limit per apply-rulings R-02 is documented in knownLimits.",
+        "bn": "থিম নির্বাচন।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "campaignId",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "campaign-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Campaign identity, required for any render and echoed in every event. Absent or blank renders empty.",
+        "bn": "ক্যাম্পেইনের পরিচয়; না থাকলে কিছুই দেখায় না।"
+      }
+    },
+    {
+      "name": "campaignVersion",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "campaign-version",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Campaign version; extension-detection key. A deadline change under the same id and version is rejected as deadline-moved; a new version renders fresh.",
+        "bn": "ক্যাম্পেইনের সংস্করণ; সময় বদল শনাক্তের চাবি।"
+      }
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host heading text, escaped data. No default claim: absent renders state word and absolute line only.",
+        "bn": "হোস্টের শিরোনাম; কোনো ডিফল্ট দাবি নেই।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "2",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Heading element level; visual role stays h3. Default 2 standalone, none in banner variant; invalid falls back to that default.",
+        "bn": "শিরোনামের স্তর; ব্যানারে ডিফল্ট none।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "standalone",
+        "banner"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "standalone",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Standalone contributes surface, border, radius, shadow and padding; banner contributes none and inherits the host banner neutral surface. Invalid renders standalone.",
+        "bn": "ব্যানার রূপে নিজস্ব পৃষ্ঠ থাকে না।"
+      }
+    },
+    {
+      "name": "startsAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "starts-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing scheduled start instant. Tiles count to the start and both start and end absolute lines render. Offset-less, malformed, or at/after ends-at renders empty.",
+        "bn": "অফসেটসহ শুরুর নির্দিষ্ট সময়।"
+      }
+    },
+    {
+      "name": "endsAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "ends-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing fixed deadline instant, the only source of ticking. Absent, malformed, or offset-less renders empty; never invented, never relative. Displayed in Asia/Dhaka with exact seconds when non-zero.",
+        "bn": "অফসেটসহ নির্দিষ্ট শেষ সময়; এটাই একমাত্র উৎস।"
+      }
+    },
+    {
+      "name": "serverNow",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "server-now",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing server time sample; skew offset is computed once at first render per campaign version and applied thereafter. Invalid is ignored and device clock is used.",
+        "bn": "সার্ভারের সময়ের নমুনা; ঘড়ির পার্থক্য একবার হিসাব হয়।"
+      }
+    },
+    {
+      "name": "soldOut",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "sold-out",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-declared sell-out, presence-only. Removes bolt, tiles and progress immediately; clearing it under the same version does not resurrect the timer.",
+        "bn": "স্টক শেষ ঘোষণা; টাইমার সঙ্গে সঙ্গে সরে যায়।"
+      }
+    },
+    {
+      "name": "soldCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "sold-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact sold count for the progress row; renders only with allocated-count and fresh stock-updated-at.",
+        "bn": "বিক্রির সঠিক সংখ্যা।"
+      }
+    },
+    {
+      "name": "allocatedCount",
+      "type": "count",
+      "access": "read-write",
+      "attribute": "allocated-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact allocated count; must be positive and at least sold-count or the progress row hides.",
+        "bn": "বরাদ্দের সঠিক সংখ্যা।"
+      }
+    },
+    {
+      "name": "stockUpdatedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "stock-updated-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Offset-bearing freshness anchor for counts. Data older than 15 minutes, or from the future, hides the progress row.",
+        "bn": "সংখ্যার হালনাগাদের সময়; ১৫ মিনিটের পুরোনো হলে সারি লুকায়।"
+      }
+    },
+    {
+      "name": "termsHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "terms-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Campaign terms target; renders only with terms-label and an http, https, or relative URL. Other schemes render no link.",
+        "bn": "শর্তের ঠিকানা; লেবেল ছাড়া লিংক নয়।"
+      }
+    },
+    {
+      "name": "termsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "terms-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible terms link text; renders only with a valid terms-href. No label is ever invented.",
+        "bn": "শর্তের লিংকের লেখা।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Catalog locale; absent resolves ancestor lang, document lang, then English. Bangla catalog is draft-unreviewed and renders labelled English fallback.",
+        "bn": "ভাষা নির্বাচন; বাংলা খসড়া, ইংরেজি বিকল্প দেখায়।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Digit system, decoupled from language. Tiles are class M (Latin default), absolute date and counts class P (follow language); explicit value governs both.",
+        "bn": "অঙ্কের পদ্ধতি; টাইল ও তারিখের নিয়ম আলাদা।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disables the terms link only (aria-disabled, removed from activation). The factual timer keeps ticking in full text colour; no visual effect without a terms link.",
+        "bn": "শুধু শর্তের লিংক নিষ্ক্রিয়; টাইমার চলতে থাকে।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-controlled loading skeleton with reserved tile geometry, aria-busy, no bolt, digits, or claim. Requires campaign-id; host resolves it to data, error, or empty.",
+        "bn": "লোডিং কঙ্কাল; কোনো দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host-declared unavailable state with error-cross and specific body; no bolt, tiles, or guessed time. Without campaign-id renders empty.",
+        "bn": "ত্রুটির অবস্থা; অনুমান করা সময় নয়।"
+      }
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Specific error body text replacing the catalog recovery line.",
+        "bn": "ত্রুটির নির্দিষ্ট বিবরণ।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses digit swap and skeleton shimmer to instant/static; it can only add reduction over the OS setting, never countermand it.",
+        "bn": "গতি কমানো; OS সেটিংয়ের ওপরে শুধু কমাতে পারে।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Explicit theme wins over host tokens and OS; system follows host tokens then OS. Known limit per apply-rulings R-02 is documented in knownLimits.",
+        "bn": "থিম নির্বাচন।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template catalog overrides merged per key; unknown keys ignored and placeholder-mismatched overrides rejected per key. Host strings render as supplied in the resolved locale.",
+        "bn": "স্ট্রিং ক্যাটালগ ওভাররাইড; হোস্টের লেখা যেমন আছে তেমনই দেখায়।"
+      }
+    },
+    {
+      "name": "phase",
+      "type": "enum",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": [
+        "scheduled",
+        "live",
+        "ending-soon",
+        "final-minute",
+        "ended",
+        "sold-out",
+        "loading",
+        "error",
+        "empty"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Derived current phase. Assigning is a no-op.",
+        "bn": "বর্তমান ধাপ; বদলানো যায় না।"
+      }
+    },
+    {
+      "name": "remainingMs",
+      "type": "int",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact milliseconds to the relevant instant (start when scheduled, else end), or null when no ticking phase. Assigning is a no-op.",
+        "bn": "বাকি মিলিসেকেন্ড, না থাকলে null।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [],
+  "events": [
+    {
+      "name": "bz-countdown-change",
+      "description": {
+        "en": "Phase transition after the DOM patch: scheduled to live, ending-soon, final-minute, sold-out, deadline-moved error, or new campaign version. At most once per transition per version; never on reconnect replay.",
+        "bn": "ধাপ বদলালে, পর্দা বদলের পরে।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Campaign identity exactly as supplied.",
+            "bn": "ক্যাম্পেইনের পরিচয়।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Campaign version exactly as supplied, or null.",
+            "bn": "ক্যাম্পেইনের সংস্করণ বা null।"
+          }
+        },
+        {
+          "key": "endsAt",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host ends-at instant verbatim.",
+            "bn": "শেষ সময় হুবহু।"
+          }
+        },
+        {
+          "key": "startsAt",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host starts-at instant verbatim, or null.",
+            "bn": "শুরুর সময় হুবহু বা null।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "scheduled",
+            "live",
+            "ending-soon",
+            "final-minute",
+            "ended",
+            "sold-out",
+            "loading",
+            "error"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "New phase, or error for a rejected moved deadline.",
+            "bn": "নতুন ধাপ।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "scheduled",
+            "live",
+            "ending-soon",
+            "final-minute",
+            "ended",
+            "sold-out",
+            "loading",
+            "error",
+            "empty"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Phase before the transition.",
+            "bn": "আগের ধাপ।"
+          }
+        },
+        {
+          "key": "previousCampaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Previous campaign version on new-version, else the current version.",
+            "bn": "আগের সংস্করণ।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "started",
+            "phase",
+            "sold-out",
+            "deadline-moved",
+            "new-version"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Closed transition reason.",
+            "bn": "বদলের কারণ।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-countdown-complete",
+      "description": {
+        "en": "Deadline reached while rendered, after the ended patch (bolt, tiles and progress removed). Exactly once per campaign version; a deadline already past at first render does not fire it. Renamed from legacy bz-countdown-end; no dual emission.",
+        "bn": "সময়সীমা পৌঁছালে একবারই।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "campaignId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Campaign identity exactly as supplied.",
+            "bn": "ক্যাম্পেইনের পরিচয়।"
+          }
+        },
+        {
+          "key": "campaignVersion",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Campaign version exactly as supplied, or null.",
+            "bn": "ক্যাম্পেইনের সংস্করণ বা null।"
+          }
+        },
+        {
+          "key": "endsAt",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host ends-at instant verbatim.",
+            "bn": "শেষ সময় হুবহু।"
+          }
+        },
+        {
+          "key": "startsAt",
+          "type": "string",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Host starts-at instant verbatim, or null.",
+            "bn": "শুরুর সময় হুবহু বা null।"
+          }
+        },
+        {
+          "key": "reason",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "deadline"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Completion reason.",
+            "bn": "সমাপ্তির কারণ।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "state.scheduled",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.scheduled; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.live",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.live; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.endingSoon",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.endingSoon; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.finalMinute",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.finalMinute; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.ended",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.ended; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "state.soldOut",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template state.soldOut; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "absolute.ends",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template absolute.ends; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "absolute.starts",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template absolute.starts; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "absolute.ended",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template absolute.ended; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "absolute.soldOut",
+      "placeholders": [
+        "date",
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template absolute.soldOut; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "unit.days",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template unit.days; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "unit.hours",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template unit.hours; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "unit.minutes",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template unit.minutes; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "unit.seconds",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template unit.seconds; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "remaining.dhm",
+      "placeholders": [
+        "d",
+        "h",
+        "m"
+      ],
+      "description": {
+        "en": "Catalog template remaining.dhm; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "remaining.hm",
+      "placeholders": [
+        "h",
+        "m"
+      ],
+      "description": {
+        "en": "Catalog template remaining.hm; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "remaining.m",
+      "placeholders": [
+        "m"
+      ],
+      "description": {
+        "en": "Catalog template remaining.m; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "remaining.finalMinute",
+      "placeholders": [
+        "s"
+      ],
+      "description": {
+        "en": "Catalog template remaining.finalMinute; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "progress.counts",
+      "placeholders": [
+        "allocated",
+        "sold"
+      ],
+      "description": {
+        "en": "Catalog template progress.counts; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "progress.updated",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Catalog template progress.updated; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "error.unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template error.unavailable; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "error.body",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template error.body; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "error.moved",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template error.moved; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "loading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog template loading; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "region.name",
+      "placeholders": [
+        "absolute",
+        "state"
+      ],
+      "description": {
+        "en": "Catalog template region.name; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    },
+    {
+      "key": "terms.name",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog template terms.name; whole template with named placeholders, never fragment concatenation. Bangla draft-unreviewed, English fallback renders until review.",
+        "bn": "ক্যাটালগ টেমপ্লেট; বাংলা খসড়া।"
+      }
+    }
+  ],
+  "errorCodes": [],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Semantic token --bz-border via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "Semantic token --bz-control-h-min via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Semantic token --bz-danger-text via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Semantic token --bz-danger-tint via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Semantic token --bz-duration-1 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Semantic token --bz-duration-2 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Semantic token --bz-ease-standard via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Semantic token --bz-focus-inner via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Semantic token --bz-focus-ring via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Semantic token --bz-font via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-period-shimmer",
+      "role": {
+        "en": "Semantic token --bz-period-shimmer via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Semantic token --bz-primary via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Semantic token --bz-primary-soft via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Semantic token --bz-primary-text via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Semantic token --bz-radius-lg via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Semantic token --bz-radius-pill via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Semantic token --bz-radius-sm via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-shadow-1",
+      "role": {
+        "en": "Semantic token --bz-shadow-1 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Semantic token --bz-space-1 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Semantic token --bz-space-2 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Semantic token --bz-space-3 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Semantic token --bz-space-4 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Semantic token --bz-space-5 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Semantic token --bz-space-6 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Semantic token --bz-space-8 via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Semantic token --bz-surface via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Semantic token --bz-surface-inset via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Semantic token --bz-surface-muted via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Semantic token --bz-text via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Semantic token --bz-text-muted via the private alias block; canonical seat-85 value.",
+        "bn": "সিম্যান্টিক টোকেন।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "flash",
+      "usage": {
+        "en": "Heading row bolt, outline only in text colour, gated on a real offset-bearing deadline plus rendered absolute line in scheduled/live/ending-soon/final-minute; removed in ended, sold-out, loading, error and empty. Never mirrored in RTL.",
+        "bn": "শিরোনামের বজ্রচিহ্ন; আসল সময়সীমা থাকলেই দেখায়।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error state heading icon only.",
+        "bn": "ত্রুটির শিরোনামের আইকন।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "scheduled",
+      "label": {
+        "en": "Scheduled campaign",
+        "bn": "নির্ধারিত ক্যাম্পেইন"
+      },
+      "kind": "typical",
+      "scenarioId": "flash-sale-countdown-scheduled",
+      "presetId": "scheduled"
+    },
+    {
+      "id": "live",
+      "label": {
+        "en": "Live campaign",
+        "bn": "চলমান ক্যাম্পেইন"
+      },
+      "kind": "typical",
+      "scenarioId": "flash-sale-countdown-live",
+      "presetId": "live"
+    },
+    {
+      "id": "ending-soon",
+      "label": {
+        "en": "Ending soon (under 60 minutes)",
+        "bn": "শীঘ্রই শেষ হচ্ছে"
+      },
+      "kind": "edge",
+      "scenarioId": "flash-sale-countdown-ending-soon",
+      "presetId": null
+    },
+    {
+      "id": "final-minute",
+      "label": {
+        "en": "Final minute (under 60 seconds)",
+        "bn": "শেষ মিনিট"
+      },
+      "kind": "edge",
+      "scenarioId": "flash-sale-countdown-final-minute",
+      "presetId": null
+    },
+    {
+      "id": "ended",
+      "label": {
+        "en": "Ended, bolt and tiles removed",
+        "bn": "শেষ হয়েছে, টাইল সরানো"
+      },
+      "kind": "edge",
+      "scenarioId": "flash-sale-countdown-ended",
+      "presetId": "ended"
+    },
+    {
+      "id": "sold-out",
+      "label": {
+        "en": "Sold out before the deadline",
+        "bn": "সময়ের আগেই স্টক শেষ"
+      },
+      "kind": "edge",
+      "scenarioId": "flash-sale-countdown-sold-out",
+      "presetId": "sold-out"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty: no valid campaign deadline",
+        "bn": "খালি: বৈধ সময় নেই"
+      },
+      "kind": "empty",
+      "scenarioId": "flash-sale-countdown-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error: sale timing unavailable",
+        "bn": "ত্রুটি: সময় জানা যাচ্ছে না"
+      },
+      "kind": "error",
+      "scenarioId": "flash-sale-countdown-error",
+      "presetId": "error"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "লোডিং কঙ্কাল"
+      },
+      "kind": "loading",
+      "scenarioId": "flash-sale-countdown-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "bangla-rtl",
+      "label": {
+        "en": "Bangla fallback and RTL frame",
+        "bn": "বাংলা বিকল্প ও ডান-বাম"
+      },
+      "kind": "rtl",
+      "scenarioId": "flash-sale-countdown-bangla-rtl",
+      "presetId": null
+    }
+  ],
+  "presets": [
+    {
+      "id": "scheduled",
+      "label": {
+        "en": "Scheduled campaign",
+        "bn": "নির্ধারিত ক্যাম্পেইন"
+      },
+      "scenarioId": "flash-sale-countdown-scheduled",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    },
+    {
+      "id": "live",
+      "label": {
+        "en": "Live campaign",
+        "bn": "চলমান ক্যাম্পেইন"
+      },
+      "scenarioId": "flash-sale-countdown-live",
+      "isDefault": true,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    },
+    {
+      "id": "ended",
+      "label": {
+        "en": "Ended, bolt and tiles removed",
+        "bn": "শেষ হয়েছে, টাইল সরানো"
+      },
+      "scenarioId": "flash-sale-countdown-ended",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    },
+    {
+      "id": "sold-out",
+      "label": {
+        "en": "Sold out before the deadline",
+        "bn": "সময়ের আগেই স্টক শেষ"
+      },
+      "scenarioId": "flash-sale-countdown-sold-out",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty: no valid campaign deadline",
+        "bn": "খালি: বৈধ সময় নেই"
+      },
+      "scenarioId": "flash-sale-countdown-empty",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error: sale timing unavailable",
+        "bn": "ত্রুটি: সময় জানা যাচ্ছে না"
+      },
+      "scenarioId": "flash-sale-countdown-error",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading skeleton",
+        "bn": "লোডিং কঙ্কাল"
+      },
+      "scenarioId": "flash-sale-countdown-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 0,
+        "canFail": false,
+        "caption": {
+          "en": "Demo data: showcase rewrites the example to the fixed simulated demo deadline and supplies server-now from the demo clock and labels it demo; any static example instant in this manifest is fixture data, not a real campaign.",
+          "bn": "ডেমো তথ্য; আসল ক্যাম্পেইন নয়।"
+        }
+      }
+    }
+  ],
+  "example": {
+    "presetId": "live",
+    "attributes": [
+      {
+        "name": "campaign-id",
+        "value": "demo-campaign"
+      },
+      {
+        "name": "campaign-version",
+        "value": "v1"
+      },
+      {
+        "name": "heading",
+        "value": "Demo campaign"
+      },
+      {
+        "name": "ends-at",
+        "value": "2027-01-01T00:00:00+06:00"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-countdown-change",
+      "target": "sold-out",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "deadline-reached",
+      "presetId": "live",
+      "action": "wait",
+      "target": "countdown",
+      "expectEvent": "bz-countdown-complete",
+      "expectDetailKeys": [
+        "campaignId",
+        "campaignVersion",
+        "endsAt",
+        "startsAt",
+        "reason"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "real-deadline-only",
+      "rule": {
+        "en": "Supply the actual auditable campaign end as an offset-bearing ends-at, identical in banner disclosure and countdown; never a per-visitor or page-load deadline.",
+        "bn": "আসল সময়সীমা অফসেটসহ দিন।"
+      },
+      "doScenarioId": "flash-sale-countdown-live",
+      "dontScenarioId": "flash-sale-countdown-empty",
+      "consequence": {
+        "en": "A relative or invented deadline is an evergreen timer and renders empty here by design.",
+        "bn": "আপেক্ষিক সময় এখানে খালি দেখায়।"
+      }
+    },
+    {
+      "id": "extension-is-new-version",
+      "rule": {
+        "en": "An extension or correction arrives as a new campaign-version with host disclosure text; never move ends-at under the same version.",
+        "bn": "বাড়তি সময় নতুন সংস্করণে দিন।"
+      },
+      "doScenarioId": "flash-sale-countdown-live",
+      "dontScenarioId": "flash-sale-countdown-error",
+      "consequence": {
+        "en": "A moved deadline under one version stops ticking and renders the unavailable error with reason deadline-moved.",
+        "bn": "একই সংস্করণে সময় বদলালে ত্রুটি দেখায়।"
+      }
+    },
+    {
+      "id": "fresh-exact-counts",
+      "rule": {
+        "en": "Supply sold progress only from exact sold and allocated counts updated within 15 minutes; otherwise omit all three fields.",
+        "bn": "সঠিক ও হালনাগাদ সংখ্যাই দিন।"
+      },
+      "doScenarioId": "flash-sale-countdown-live",
+      "dontScenarioId": "flash-sale-countdown-empty",
+      "consequence": {
+        "en": "Incomplete, inconsistent, or stale counts hide the whole progress row; a partial bar is a seeded bar.",
+        "bn": "অসম্পূর্ণ সংখ্যায় সারি লুকায়।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No ticking value without a real offset-bearing ends-at and campaign identity; absent or invalid data renders empty, never zero or a default duration.",
+        "bn": "আসল সময় ছাড়া টাইমার নয়।"
+      },
+      "gate": [
+        "campaign-id",
+        "ends-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The absolute end in Asia/Dhaka, exact to the second when the deadline is, is inseparable from the remaining time in the same block.",
+        "bn": "নির্দিষ্ট শেষ সময় সবসময় পাশে থাকে।"
+      },
+      "gate": [
+        "ends-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Zero sale-coloured area: no sale, accent, danger, or warning urgency colour, no gradient; state words carry urgency at fixed thresholds.",
+        "bn": "বিক্রির রঙ শূন্য; শব্দেই অবস্থা বোঝা যায়।"
+      },
+      "gate": []
+    },
+    {
+      "claim": {
+        "en": "Ended and sold-out remove bolt, tiles and progress and never restart; sold progress is exact counts only and hides when stale.",
+        "bn": "শেষ হলে টাইমার সরে যায়, আবার শুরু হয় না।"
+      },
+      "gate": [
+        "sold-out",
+        "sold-count",
+        "allocated-count",
+        "stock-updated-at"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Standalone section (banner variant div) labelled by the heading or a state-plus-absolute-end name; visible tiles are aria-hidden and the absolute line precedes them in reading order.",
+        "bn": "শিরোনাম বা অবস্থা দিয়ে নামকরণ; নির্দিষ্ট সময় আগে পড়া হয়।"
+      }
+    },
+    {
+      "area": "live-region",
+      "note": {
+        "en": "One visually hidden polite live region, rendered once and mutated in place; milestone announcements only (started, 60/10/1 minutes, ended, sold-out), never per second, never assertive.",
+        "bn": "শুধু গুরুত্বপূর্ণ মুহূর্তে ঘোষণা।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "No tab stop without a terms link, exactly one with it; native anchor with double focus ring, focus preserved across phase patches.",
+        "bn": "শর্তের লিংক থাকলেই একটি ট্যাব স্টপ।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Digit swap only on changed segments, skipped on jumps over one second; reduced motion patches text in place with identical values.",
+        "bn": "কম গতিতে লেখা সরাসরি বদলে।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas surface, 2px CanvasText border, CanvasText digits, Highlight progress fill, LinkText terms link; state carried by word and removal, never colour.",
+        "bn": "জোরপূর্বক রঙে শব্দই অবস্থা জানায়।"
+      }
+    },
+    {
+      "area": "scaling",
+      "note": {
+        "en": "Rem geometry, tile row wraps as a unit at 200 percent text, heading and absolute line wrap without truncation, no horizontal scroll at 320px container.",
+        "bn": "বড় লেখায় ভাঁজ হয়, কাটে না।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Disabled terms link carries tabindex=\"-1\" with aria-disabled, leaving the tab order while staying named; no positive tabindex anywhere.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Bangla catalog and Bangla date names are draft and unreviewed, so bn locale renders labelled English fallback (lang=en) for component chrome until speaker review is recorded; numerals still follow locale and class.",
+        "bn": "বাংলা খসড়া; পর্যালোচনা পর্যন্ত ইংরেজি বিকল্প।"
+      },
+      "workaround": {
+        "en": "Supply reviewed whole templates through the strings property.",
+        "bn": "strings দিয়ে পর্যালোচিত লেখা দিন।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors in the applied alias pattern (apply-rulings R-02); canonical values remain binding.",
+        "bn": "থিম বৈশিষ্ট্য হোস্ট টোকেন বদলায় না।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Ticking pauses while the document is hidden or the component is offscreen; the value, phase, and any deadline event patch in one step on return, so completion can be observed late after a hidden period.",
+        "bn": "লুকানো থাকলে টিক থামে; ফিরলে একবারে হালনাগাদ হয়।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "File exceeds the tier m size target at this revision; measured size is reported by the applier and caps are re-ratified from the corpus per apply-rulings R-01.",
+        "bn": "ফাইল আকারের লক্ষ্য ছাড়িয়েছে।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-promo-banner",
+    "bz-price-tag",
+    "bz-stock-status"
+  ],
+  "preview": {
+    "schematic": "countdown-tiles",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 560,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "m",
+  "legacyNames": {
+    "attributes": {
+      "seconds": null,
+      "heading": "heading",
+      "ends-at": "ends-at"
+    },
+    "events": {
+      "bz-countdown-end": "bz-countdown-complete"
+    },
+    "category": "Discovery"
+  }
+}

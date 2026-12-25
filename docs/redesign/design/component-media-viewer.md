@@ -491,7 +491,7 @@ at gesture start, never re-decided mid-gesture except pinch entry:
 The product can never be lost off-stage. For each axis: if the scaled
 display size is at most the stage size, pan on that axis is 0
 (centred). Otherwise pan is clamped to
-`±(scaledSize - stageSize) / 2`, so the image edge never moves inside
+`+/-(scaledSize - stageSize) / 2`, so the image edge never moves inside
 the stage edge: no gap of stage surface ever appears beside a zoomed
 image on an axis where the image overflows. No rubber-banding beyond
 the clamp, no momentum, no fling: on release the image stays exactly
@@ -1385,15 +1385,15 @@ LTR, RTL; English, Bangla) unless marked manual.
 
 ### 15.1 Honest zoom arithmetic
 
-1. Vector A (4.9): readout at fit is 30% (±1). Zoom-in steps land at
-   scales 1.5, 2, 3, 3.33 (±0.01) with readouts 45%, 60%, 90%, 100%
-   (±1). A fifth zoom-in activation changes nothing and announces
+1. Vector A (4.9): readout at fit is 30% (+/-1). Zoom-in steps land at
+   scales 1.5, 2, 3, 3.33 (+/-0.01) with readouts 45%, 60%, 90%, 100%
+   (+/-1). A fifth zoom-in activation changes nothing and announces
    the full-resolution bound.
-2. Vector C: fit display width is 200 CSS px (±1) in a 360px stage;
+2. Vector C: fit display width is 200 CSS px (+/-1) in a 360px stage;
    zoom-in is aria-disabled with the full-resolution reason at fit;
    pinch outward changes scale by 0.
-3. Vector E: maximum scale is 4.00 (±0.01); readout at maximum is
-   36% (±1); disabled reason is the viewer-maximum string, not the
+3. Vector E: maximum scale is 4.00 (+/-0.01); readout at maximum is
+   36% (+/-1); disabled reason is the viewer-maximum string, not the
    full-resolution string.
 4. Vector F: readout shows multipliers, never a percent sign, at
    every scale; maximum 3.00.

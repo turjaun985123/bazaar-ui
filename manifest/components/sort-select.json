@@ -1,0 +1,2405 @@
+{
+  "schemaVersion": 1,
+  "tag": "bz-sort-select",
+  "slug": "sort-select",
+  "name": {
+    "en": "Sort Select",
+    "bn": "সাজানোর নির্বাচন"
+  },
+  "group": "discovery",
+  "order": 30,
+  "specFamily": "sort-toolbar",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "sort-select.js",
+  "spec": "docs/redesign/design/component-sort-toolbar.md",
+  "since": "2026-12-24",
+  "purpose": {
+    "summary": {
+      "en": "Chooses the order of a result set from a closed sort vocabulary, with every label naming the actual sort key.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    },
+    "body": {
+      "en": "Use it slotted into bz-results-toolbar on results surfaces or standalone as a form field. The host supplies options and the controlled value, owns ranking, sponsored insertion, fetching and the URL, and echoes bz-sort-change; absent or invalid data renders unavailable or error, never an invented menu or a default sort. Sponsored insertions live only in relevance order or a labelled curated rail and are removed by the host in the same commit as any explicit sort. Results are grid-only in v1; there is no view toggle.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+    }
+  },
+  "keywords": {
+    "en": [
+      "sort",
+      "ordering",
+      "relevance",
+      "price sort",
+      "results toolbar"
+    ],
+    "bn": [
+      "সাজানো",
+      "ক্রম"
+    ],
+    "banglish": [
+      "sort",
+      "sajano"
+    ]
+  },
+  "formAssociated": true,
+  "attributes": [
+    {
+      "name": "value",
+      "type": "enum",
+      "role": "selection",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "relevance",
+        "best-selling",
+        "price-asc",
+        "price-desc",
+        "rating",
+        "newest"
+      ],
+      "constraints": {
+        "customPattern": "^custom-[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "note": "custom- values require a description and are explicit sorts: sponsored insertions are banned inside them."
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "data",
+      "description": {
+        "en": "Controlled selected sort: a canonical value or a custom- extension. Absent, unlisted, disabled or description-missing selection renders the invalid-value error with a placeholder, never the first option and never a relevance default. The component never writes it; the host echoes bz-sort-change or the paint reverts.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "price-asc",
+      "invalidBehaviour": "data-error",
+      "stringKey": null,
+      "legacyName": "value"
+    },
+    {
+      "name": "options",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "data",
+      "description": {
+        "en": "JSON array of option objects in host order: value (canonical or custom-), label naming the actual key, description, priceBasis item or landed on price options only, disabled with reason. Absent, empty or unparseable renders unavailable; duplicate values, missing labels, unknown values, invalid fields or mismatched price bases render the invalid-options error. Descriptions are required for best-selling, both price sorts, rating and every custom- value; missing one disables that option with the unavailable reason. A disabled option without a reason renders enabled. Legacy built-in defaults are deleted.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "[{\"value\": \"relevance\", \"label\": \"Relevance\", \"description\": \"Best match for your search. Sponsored results may appear in this order and are labelled.\"}, {\"value\": \"best-selling\", \"label\": \"Best selling, last 30 days\", \"description\": \"Units sold in the last 30 days. Paid placement is never counted as sales.\"}]",
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "options"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Sort by",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Visible and accessible label template. Below shell 768 inside the results toolbar slot it is visually hidden while the accessible name still begins with it; standalone it stays visible.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sort by",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.label",
+      "legacyName": "label"
+    },
+    {
+      "name": "hint-placement",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "inline",
+        "rationale": null
+      },
+      "enumValues": [
+        "inline",
+        "external"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "presentation",
+      "description": {
+        "en": "inline renders the current description or error below the field; external renders no line and the host notice stack carries the same words full width and non-sticky (the toolbar recipe). Invalid values fall back to inline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "external",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "data",
+      "description": {
+        "en": "Form field name for the submitted canonical value. Absent means not submitted. The internal select carries no name.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "sort",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence. Form validity requires a valid selected value; missing or invalid selection is valueMissing with the required template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence. Whole control disabled with native disabled semantics; disabled-reason or the unavailable template always renders as the hint in inline placement. A surface that cannot sort renders this disabled-with-reason form, never a missing control.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "content",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host words explaining why sorting is disabled, rendered in the hint position inline or carried by the host notice stack in external placement. Required with disabled on a results surface.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sorting is unavailable for this collection",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Boolean presence. Sort fetch in flight: aria-busy on the select, control stays operable, spinner arc replaces the chevron after 400ms in the same reserved slot. A new choice supersedes the in-flight request by host sequence token.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Error code selecting the rendered template: invalid-value, invalid-options or fetch-failed. Unknown codes render the generic error template. Derived invalid menu and invalid value errors render even without this attribute; an invalid menu takes precedence over a host code.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "fetch-failed",
+      "invalidBehaviour": "data-error",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "scope-id",
+      "type": "id",
+      "role": "identity",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Results-scope identity echoed first as scopeId in bz-sort-change; null when the page has one results scope. Invalid ids echo null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "search-results",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Sorting is unavailable",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Unavailable-state hint and disabled fallback reason template. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sorting is unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.unavailable",
+      "legacyName": null
+    },
+    {
+      "name": "disabled-option-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "{label}, {reason}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Disabled option text template; the reason is visible in the native popup. Placeholders label and reason are mandatory. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "{label}, {reason}",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.disabledOption",
+      "legacyName": null
+    },
+    {
+      "name": "unavailable-reason-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "unavailable",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Reason appended to an option disabled for a missing required description. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "unavailable",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.unavailableReason",
+      "legacyName": null
+    },
+    {
+      "name": "error-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Sort order could not be applied",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Generic error template and placeholder option text for an invalid selection. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sort order could not be applied",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.error",
+      "legacyName": null
+    },
+    {
+      "name": "invalid-value-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "The requested sort order is not available. Choose a sort order.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Invalid-value error template. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "The requested sort order is not available. Choose a sort order.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.error.invalidValue",
+      "legacyName": null
+    },
+    {
+      "name": "invalid-options-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Sort options are unavailable.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Invalid-options menu error template. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sort options are unavailable.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.error.invalidOptions",
+      "legacyName": null
+    },
+    {
+      "name": "fetch-failed-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Sorting failed. Results are still in the previous order.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Fetch-failed error template; the previous order stays and the words say so. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Sorting failed. Results are still in the previous order.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.error.fetchFailed",
+      "legacyName": null
+    },
+    {
+      "name": "loading-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Loading sorted results",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Loading status text joined to the select by aria-describedby while loading; not a live region. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Loading sorted results",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.loading",
+      "legacyName": null
+    },
+    {
+      "name": "required-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Choose a sort order",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Form validity message when required and no valid value is selected. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Choose a sort order",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.required",
+      "legacyName": null
+    },
+    {
+      "name": "fallback-note-label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Bangla translation is in review; showing English.",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Labelled English fallback note rendered inline when Bangla locale falls back to unreviewed built-in strings. Empty or placeholder-mismatched values are rejected per key.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "Bangla translation is in review; showing English.",
+      "invalidBehaviour": "ignore",
+      "stringKey": "sort.fallbackNote",
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "en",
+        "rationale": "Derived from ancestor or document lang when absent."
+      },
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Locale override: attribute, then ancestor lang, then document lang, then English. Resolved locale sets lang on the chrome and the select.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "bn",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Chrome language as supplied, en or bn. Resolution: locale attribute, this attribute, nearest ancestor lang, document lang, then English. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Numeral system for digits inside labels, descriptions and reasons: latn or beng, decoupled from language. Default is Bengali digits for prose under Bangla locale, Latin otherwise. Sort values are ids and never localise.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "beng",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": "OS preference unless host overrides."
+      },
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Standalone theme precedence: system follows the OS colour scheme; light and dark force the alias values and color-scheme so the native popup matches.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "dark",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "system",
+        "rationale": "OS preference unless host overrides."
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Host motion override: system follows the OS preference; reduce collapses durations, removes spinner rotation and keeps identical end states. There is no full value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "reduce",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    }
+  ],
+  "properties": [
+    {
+      "name": "value",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "value",
+      "enumValues": [
+        "relevance",
+        "best-selling",
+        "price-asc",
+        "price-desc",
+        "rating",
+        "newest"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Controlled selected sort or null when absent. Setting it is the host echo after bz-sort-change, a popstate patch or a surface default; it never emits.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "options",
+      "enumValues": null,
+      "schema": {
+        "item": {
+          "value": "canonical or custom- string",
+          "label": "string naming the actual key",
+          "description": "string, required for best-selling, price sorts, rating and custom- values",
+          "priceBasis": "item or landed, price options only, equal on both",
+          "disabled": "boolean",
+          "reason": "string, required for a disabled option to render disabled"
+        }
+      },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Option objects in host order, or null when absent or unparseable. Setting an array overrides the attribute until the attribute changes; setting null renders unavailable. Reads back shallow copies.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Sort by",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Visible and accessible label; reads back the resolved default when unset.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "hintPlacement",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "hint-placement",
+      "enumValues": [
+        "inline",
+        "external"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "inline",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "inline or external; invalid reads back inline.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Form field name or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "required",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Required form state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-control disabled state.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host disabled reason words or null.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Loading state; see the loading attribute.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host error code or null; derived errors render without it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "scopeId",
+      "type": "id",
+      "access": "read-write",
+      "attribute": "scope-id",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Results-scope identity or null when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unavailableLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unavailable-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Sorting is unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Unavailable-state hint and disabled fallback reason template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "disabledOptionLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-option-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "{label}, {reason}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Disabled option text template; the reason is visible in the native popup. Placeholders label and reason are mandatory.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "unavailableReasonLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "unavailable-reason-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "unavailable",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reason appended to an option disabled for a missing required description.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Sort order could not be applied",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Generic error template and placeholder option text for an invalid selection.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "invalidValueLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "invalid-value-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "The requested sort order is not available. Choose a sort order.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Invalid-value error template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "invalidOptionsLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "invalid-options-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Sort options are unavailable.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Invalid-options menu error template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fetchFailedLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "fetch-failed-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Sorting failed. Results are still in the previous order.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Fetch-failed error template; the previous order stays and the words say so.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "loading-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Loading sorted results",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Loading status text joined to the select by aria-describedby while loading; not a live region.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "requiredLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "required-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Choose a sort order",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Form validity message when required and no valid value is selected.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "fallbackNoteLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "fallback-note-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Bangla translation is in review; showing English.",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Labelled English fallback note rendered inline when Bangla locale falls back to unreviewed built-in strings.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": [
+        "en",
+        "bn"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Locale override or null when derived.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Numeral system override or null when locale-derived.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Theme override or null for system.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Motion override or null for system.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Flat partial template catalog for the resolved locale, merged per key over built-in defaults. Label attributes win over the catalog. Unknown keys are ignored and placeholder-mismatched templates are rejected per key. Host strings render as given; the host asserts their review.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "selectedOption",
+      "type": "object",
+      "access": "read-only",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Read-only derived normalised option for the controlled value, including effective disabled and descMissing flags, or null when absent, unlisted or the menu is not ok.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "name": "focus",
+      "signature": "focus(options?)",
+      "returns": "void",
+      "sensitivity": "public",
+      "description": {
+        "en": "Delegates focus to the internal native select.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "checkValidity",
+      "signature": "checkValidity()",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Form validity through ElementInternals, anchored to the internal select; falls back to the same computed validity where internals are unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "reportValidity",
+      "signature": "reportValidity()",
+      "returns": "boolean",
+      "sensitivity": "public",
+      "description": {
+        "en": "Reports form validity through ElementInternals; without internals, focuses the select when invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "slots": [],
+  "events": [
+    {
+      "name": "bz-sort-change",
+      "description": {
+        "en": "One committed shopper choice from the native select. Not cancelable: the controlled echo is the host veto, and without an echo during dispatch the paint reverts. Re-selecting the current value, programmatic value sets, patches and popstate emit nothing. The toolbar never re-emits it.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "scopeId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "public",
+          "description": {
+            "en": "Results-scope identity from scope-id, or null when the page has one results scope. Identity first, unlocalised.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "value",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "relevance",
+            "best-selling",
+            "price-asc",
+            "price-desc",
+            "rating",
+            "newest"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "New canonical or custom- sort value chosen by the shopper.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "relevance",
+            "best-selling",
+            "price-asc",
+            "price-desc",
+            "rating",
+            "newest"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Last committed host-echoed value, or null when there was no valid previous selection. Never omitted, never the draft.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "select"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Gesture origin; always select for this component.",
+            "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "sort.label",
+      "placeholders": [],
+      "description": {
+        "en": "Visible and accessible sort label.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.unavailable",
+      "placeholders": [],
+      "description": {
+        "en": "Unavailable-state hint and disabled fallback reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.disabledOption",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Disabled option text naming the sort and its reason.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.unavailableReason",
+      "placeholders": [],
+      "description": {
+        "en": "Reason for an option disabled by a missing required description.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.error",
+      "placeholders": [],
+      "description": {
+        "en": "Generic sort error and invalid-selection placeholder text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.error.invalidValue",
+      "placeholders": [],
+      "description": {
+        "en": "Requested sort is not available; choose a sort order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.error.invalidOptions",
+      "placeholders": [],
+      "description": {
+        "en": "Sort options data is invalid; menu unavailable.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.error.fetchFailed",
+      "placeholders": [],
+      "description": {
+        "en": "Sort fetch failed; previous order kept.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.loading",
+      "placeholders": [],
+      "description": {
+        "en": "Loading status description while a sort fetch is in flight.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.required",
+      "placeholders": [],
+      "description": {
+        "en": "Required validity message.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "sort.fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Labelled English fallback note for unreviewed Bangla.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "invalid-value",
+      "consequence": {
+        "en": "Value absent, unlisted, disabled or missing its required description: placeholder option, aria-invalid, error hint; shopper can choose a valid sort. Never silently selects the first option.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "invalid-options",
+      "consequence": {
+        "en": "Menu schema failure: control disabled with no options rendered and the invalid-options error; never a partial menu.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "code": "fetch-failed",
+      "consequence": {
+        "en": "Host sort request failed: previous valid value and order stay, error words state the previous order is shown; host notice line carries retry.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Select fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Value text and hover adornments",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Label, hint and resting adornments",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Disabled boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Resting control boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Hover, active and focus boundary",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Active press fill",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger",
+      "role": {
+        "en": "Error boundary emphasis",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error words",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Focus ring inner band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Focus ring outer band",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Font stack with Bangla faces appended",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Hint row gap",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Hint icon gap",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Label gap and value padding step",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Adornment inset",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Field radius, 12px; the legacy pill is deleted",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-control-h",
+      "role": {
+        "en": "Control block size, 48px, above the 44px floor",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Border and fill transition, 120ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Transition easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Spinner rotation easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Spinner period, 900ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Alias-block token; canonical seat-85 value.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "sort",
+      "usage": {
+        "en": "Leading adornment, 20px, flips in RTL",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "chevron-down",
+      "usage": {
+        "en": "Trailing adornment, 16px, keeps in RTL, never rotates on open",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Inline error hint icon, 16px",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Loading marker replacing the chevron after 400ms, 16px, static under reduced motion",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Full canonical menu, price low to high",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "sort-select-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "subset",
+      "label": {
+        "en": "Subset menu in host order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "sort-select-subset",
+      "presetId": "subset"
+    },
+    {
+      "id": "custom-sort",
+      "label": {
+        "en": "Custom sort with description",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "sort-select-custom-sort",
+      "presetId": "custom-sort"
+    },
+    {
+      "id": "price-basis-landed",
+      "label": {
+        "en": "Landed-total price basis on both price sorts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "sort-select-price-basis-landed",
+      "presetId": "price-basis-landed"
+    },
+    {
+      "id": "best-selling-window",
+      "label": {
+        "en": "Best selling with metric and window",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "sort-select-best-selling-window",
+      "presetId": "best-selling-window"
+    },
+    {
+      "id": "unavailable-option",
+      "label": {
+        "en": "Unavailable sort disabled with reason in the popup",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "sort-select-unavailable-option",
+      "presetId": "unavailable-option"
+    },
+    {
+      "id": "custom-no-description",
+      "label": {
+        "en": "Custom sort without description disabled with unavailable reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "sort-select-custom-no-description",
+      "presetId": "custom-no-description"
+    },
+    {
+      "id": "invalid-value",
+      "label": {
+        "en": "Unknown value error with placeholder, never first option",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "sort-select-invalid-value",
+      "presetId": "invalid-value"
+    },
+    {
+      "id": "invalid-options",
+      "label": {
+        "en": "Duplicate values or mismatched price bases menu error",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "sort-select-invalid-options",
+      "presetId": "invalid-options"
+    },
+    {
+      "id": "absent-options",
+      "label": {
+        "en": "Absent options unavailable, no invented menu",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "empty",
+      "scenarioId": "sort-select-absent-options",
+      "presetId": "absent-options"
+    },
+    {
+      "id": "disabled-reason",
+      "label": {
+        "en": "Whole control disabled with host reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "sort-select-disabled-reason",
+      "presetId": "disabled-reason"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading with aria-busy and spinner after 400ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "loading",
+      "scenarioId": "sort-select-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "fetch-failed",
+      "label": {
+        "en": "Fetch failed, previous order kept and stated",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "sort-select-fetch-failed",
+      "presetId": "fetch-failed"
+    },
+    {
+      "id": "external-hint",
+      "label": {
+        "en": "Toolbar recipe with external hint placement",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "sort-select-external-hint",
+      "presetId": "external-hint"
+    },
+    {
+      "id": "required-invalid",
+      "label": {
+        "en": "Required with no valid selection",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "error",
+      "scenarioId": "sort-select-required-invalid",
+      "presetId": "required-invalid"
+    },
+    {
+      "id": "long-label",
+      "label": {
+        "en": "Long sort label ellipsised with full title and name",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "long-text",
+      "scenarioId": "sort-select-long-label",
+      "presetId": "long-label"
+    },
+    {
+      "id": "bangla-fallback",
+      "label": {
+        "en": "Bangla locale labelled English fallback",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "edge",
+      "scenarioId": "sort-select-bangla-fallback",
+      "presetId": "bangla-fallback"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirror with sort icon flipped, chevron kept",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "rtl",
+      "scenarioId": "sort-select-rtl",
+      "presetId": "rtl"
+    }
+  ],
+  "presets": [
+    {
+      "id": "typical",
+      "label": {
+        "en": "Full canonical menu, price low to high",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "subset",
+      "label": {
+        "en": "Subset menu in host order",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-subset",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "custom-sort",
+      "label": {
+        "en": "Custom sort with description",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-custom-sort",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "price-basis-landed",
+      "label": {
+        "en": "Landed-total price basis on both price sorts",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-price-basis-landed",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "best-selling-window",
+      "label": {
+        "en": "Best selling with metric and window",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-best-selling-window",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "unavailable-option",
+      "label": {
+        "en": "Unavailable sort disabled with reason in the popup",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-unavailable-option",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "custom-no-description",
+      "label": {
+        "en": "Custom sort without description disabled with unavailable reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-custom-no-description",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "invalid-value",
+      "label": {
+        "en": "Unknown value error with placeholder, never first option",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-invalid-value",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "invalid-options",
+      "label": {
+        "en": "Duplicate values or mismatched price bases menu error",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-invalid-options",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "absent-options",
+      "label": {
+        "en": "Absent options unavailable, no invented menu",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-absent-options",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "disabled-reason",
+      "label": {
+        "en": "Whole control disabled with host reason",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-disabled-reason",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading with aria-busy and spinner after 400ms",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": false,
+        "caption": {
+          "en": "Simulated host sort fetch; the previous order stays until the host echoes the new value or an error after 1200 ms.",
+          "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+        }
+      }
+    },
+    {
+      "id": "fetch-failed",
+      "label": {
+        "en": "Fetch failed, previous order kept and stated",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-fetch-failed",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated host sort fetch; the previous order stays until the host echoes the new value or an error after 1200 ms.",
+          "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+        }
+      }
+    },
+    {
+      "id": "external-hint",
+      "label": {
+        "en": "Toolbar recipe with external hint placement",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-external-hint",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "required-invalid",
+      "label": {
+        "en": "Required with no valid selection",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-required-invalid",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "long-label",
+      "label": {
+        "en": "Long sort label ellipsised with full title and name",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-long-label",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-fallback",
+      "label": {
+        "en": "Bangla locale labelled English fallback",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-bangla-fallback",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "RTL mirror with sort icon flipped, chevron kept",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "sort-select-rtl",
+      "isDefault": false,
+      "simulated": null
+    }
+  ],
+  "example": {
+    "presetId": "typical",
+    "attributes": [
+      {
+        "name": "value",
+        "value": "price-asc"
+      },
+      {
+        "name": "options",
+        "value": "[{\"value\": \"relevance\", \"label\": \"Relevance\", \"description\": \"Best match for your search. Sponsored results may appear in this order and are labelled.\"}, {\"value\": \"best-selling\", \"label\": \"Best selling, last 30 days\", \"description\": \"Units sold in the last 30 days. Paid placement is never counted as sales.\"}, {\"value\": \"price-asc\", \"label\": \"Price: low to high\", \"description\": \"Item price only. Coupons and EMI are excluded.\", \"priceBasis\": \"item\"}, {\"value\": \"price-desc\", \"label\": \"Price: high to low\", \"description\": \"Item price only. Coupons and EMI are excluded.\", \"priceBasis\": \"item\"}, {\"value\": \"rating\", \"label\": \"Top rated, weighted\", \"description\": \"Weighted rating from verified delivered reviews, so one review cannot outrank a long history.\"}, {\"value\": \"newest\", \"label\": \"Newest first\", \"description\": \"First published first. Edits and restocks do not change this order.\"}]"
+      }
+    ],
+    "slots": [],
+    "properties": []
+  },
+  "controlledBindings": [
+    {
+      "event": "bz-sort-change",
+      "target": "value",
+      "detailKey": "value"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "choose-price-desc",
+      "presetId": "typical",
+      "action": "select",
+      "target": "sort.label",
+      "expectEvent": "bz-sort-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "value",
+        "previousValue",
+        "origin"
+      ]
+    },
+    {
+      "id": "recover-invalid-value",
+      "presetId": "invalid-value",
+      "action": "select",
+      "target": "sort.label",
+      "expectEvent": "bz-sort-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "value",
+        "previousValue",
+        "origin"
+      ]
+    },
+    {
+      "id": "choose-custom-sort",
+      "presetId": "custom-sort",
+      "action": "keyboard",
+      "target": "sort.label",
+      "expectEvent": "bz-sort-change",
+      "expectDetailKeys": [
+        "scopeId",
+        "value",
+        "previousValue",
+        "origin"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "sponsored-never-in-explicit-sort",
+      "rule": {
+        "en": "Remove sponsored insertions in the same commit as any explicit sort; sponsored items exist only in relevance order or a labelled curated rail, with per-card chips and the toolbar disclosure line both present.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "sort-select-typical",
+      "dontScenarioId": "sort-select-sponsored-in-price-sort",
+      "consequence": {
+        "en": "Paid position inside a price, rating or newest order is a sorted-order lie the shopper cannot see through.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "echo-or-revert",
+      "rule": {
+        "en": "Echo the new value synchronously in the bz-sort-change handler, or withhold the echo until results land; on failure revert to previousValue and keep the old grid, order and focus.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "sort-select-loading",
+      "dontScenarioId": "sort-select-unacknowledged-sort-change",
+      "consequence": {
+        "en": "Without an echo the select reverts at end of dispatch; a half-committed sort leaves URL, grid and control disagreeing.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "labels-name-the-key",
+      "rule": {
+        "en": "Name the actual key in every label and description: best-selling states metric and window and never says popular, price states its basis and the coupons-and-EMI exclusion, rating states the weighting, curated relevance says curated order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "sort-select-best-selling-window",
+      "dontScenarioId": "sort-select-popular-label",
+      "consequence": {
+        "en": "A label that hides its key makes the order unverifiable and the sort a claim instead of a fact.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "external-hint-in-toolbar",
+      "rule": {
+        "en": "In the results toolbar set hint-placement external and render the description, disabled reason, error and sponsored disclosure in the non-sticky host notice stack; standalone keeps the inline hint.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "sort-select-external-hint",
+      "dontScenarioId": "sort-select-hint-grows-sticky-bar",
+      "consequence": {
+        "en": "An inline hint inside the sticky bar grows it over the grid or unsticks it early.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "one-sort-grid-only",
+      "rule": {
+        "en": "Render exactly one sort control on the surface, never duplicated in the filter sheet, and no grid/list toggle in v1; clear-all filters never resets sort, query or category.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "sort-select-typical",
+      "dontScenarioId": "sort-select-sort-in-filter-sheet",
+      "consequence": {
+        "en": "Two sort controls or a view toggle split the state model, the URL and the sponsored-density definition.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "id": "url-carries-canonical-value",
+      "rule": {
+        "en": "Carry the canonical or custom- value in the sort URL parameter, omitted at the surface default, one history entry per committed change, page reset to 1; an unknown shared-link value renders the error state and stays in the URL until a valid choice.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "doScenarioId": "sort-select-invalid-value",
+      "dontScenarioId": "sort-select-localised-sort-url",
+      "consequence": {
+        "en": "Localised or silently replaced sort values break shared links and hide host defects.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "No menu is fabricated: absent options render unavailable and an absent or invalid value renders error, never legacy defaults or the first option.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "options",
+        "value"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Every offered sort names its key: required descriptions gate best-selling, price, rating and custom- options, and both price options share one declared basis or the menu errors.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Sponsored placement never enters an explicit sort; this component renders no sponsored content and the host removes insertions in the sort-change commit.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "value"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Unavailable sorts stay visible disabled with their reason in the option text; hiding one is banned and a reason is never invented.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "options"
+      ]
+    },
+    {
+      "claim": {
+        "en": "The applied order is host-confirmed: without an echo the paint reverts, and a failed sort keeps the previous value with words stating the previous order.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "gate": [
+        "value",
+        "loading",
+        "error"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Native select with an in-root label association; no listbox role, no aria-owns, no activedescendant, no slots. Delegates focus lands on the select.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Platform select model only: arrows, type-ahead, Space, Enter, Escape. No keys intercepted, no positive tabindex; arrow-key commits with the popup closed are real sort changes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Accessible name begins with the label template even when visually hidden in the narrow toolbar, and the native semantics announce the current value; full label survives ellipsis in name, title and popup.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "targets",
+      "note": {
+        "en": "48px control block size above the 44px floor; value text at the 16px input floor, weight 600, never below.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "focus",
+      "note": {
+        "en": "Double focus ring, 2px inner plus 3px outer, instant and never clipped; patch-in-place rendering preserves the select node, focus and open popup across option and value patches.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "No live region for results: the host announces once per settled action from its polite region. Loading status text is a description, not an announcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties mirror the field; sort icon flips by registry, chevron-down, error-cross and spinner keep; option order is host order in both directions.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Field and FieldText select, ButtonBorder boundary, GrayText disabled, 2px CanvasText error boundary with icon and words, Highlight focus outline; no forced-color-adjust none.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Border and fill transitions at 120ms collapse under either reduce trigger; spinner is a static arc under reduce; no scale, no FLIP reorder, instant scroll is host recipe.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "language",
+      "note": {
+        "en": "Whole templates with named placeholders, every string attribute-overridable; Bangla drafts never render while unreviewed, labelled English fallback instead, numerals decoupled.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "area": "colour",
+      "note": {
+        "en": "State is never colour alone: error carries icon and words, disabled carries a reason, loading carries aria-busy and status text, selected value is text.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Built-in Bangla strings are draft and unreviewed, so Bangla locale renders labelled English fallback for component chrome until speaker review is recorded. Host-supplied strings, labels and option text render as given; numerals stay decoupled and may still be Bengali.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply reviewed templates through the strings property or label attributes.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Measured size is 31,814 bytes, 10,296 bytes gzip, above the s size-tier target (2,600 gzip) for the specified surface in readable single-file source with alias block, strings and icons. Per apply ruling R-01 completeness and correctness come first, tiers are targets not gate failures, and caps are re-ratified from the measured corpus before validator enforcement.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Explicit theme does not override host-set --bz-* tokens on ancestors (apply ruling R-02 applied alias form); canonical values remain binding and raw hex lives only in alias fallbacks.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set host tokens per scheme under the host theme selector, or rely on the theme attribute without ancestor tokens.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The visually-hidden toolbar label is detected from slot assignment at render time; a host that moves the element into the sort slot without reconnecting or changing an attribute may keep the visible label until the next render.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Set hint-placement external after slotting, as the toolbar recipe does, which re-renders and re-detects the slot.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "The loading spinner does not pause offscreen or on hidden document; it is a 16px arc shown only after 400ms of loading and static under reduced motion.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Native popup rendering, option disabled paint and arrow-key commit timing are platform-owned and vary by browser and OS; the component guarantees data, names and events, not popup pixels.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Legacy showcase and README snippets supply options without descriptions or priceBasis; under this contract price and rating options render disabled with the unavailable reason until the showcase seat updates the fixtures. No shim restores the legacy defaults.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Supply descriptions for best-selling, price and rating options and a shared priceBasis on both price options.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "related": [
+    "bz-results-toolbar",
+    "bz-filter-panel",
+    "bz-pagination-bar",
+    "bz-product-card"
+  ],
+  "preview": {
+    "schematic": "sort-select-field",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 480,
+      "fullBleed": false,
+      "sticky": false
+    }
+  },
+  "sizeTier": "s",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {
+      "value": "value",
+      "options": "options",
+      "label": "label"
+    },
+    "events": {},
+    "category": "Discovery"
+  }
+}

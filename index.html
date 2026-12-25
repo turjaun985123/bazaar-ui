@@ -3,144 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BazaarUI — Single-file Web Components for ecommerce marketplaces</title>
+  <title>BazaarUI - Single-file Web Components for ecommerce marketplaces</title>
   <meta name="description" content="BazaarUI is a framework-agnostic Web Components library for ecommerce marketplaces. One self-contained file per component: copy one file, drop one tag, ship.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <meta name="bazaar-build" content="local">
+  <!-- theme-color content is set from the computed --bz-bg token by the pre-paint script below -->
+  <meta name="theme-color" content="">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23F6F0E2%27%2F%3E%3Cpath%20fill%3D%27%2309555B%27%20d%3D%27M16%204.2c3.2%203.2%208.8%205.4%208.8%2011.4v5h-3.8v-4.8c0-3.8-3-5.7-5-7.9-2%202.2-5%204.1-5%207.9v4.8H7.2v-5C7.2%209.6%2012.8%207.4%2016%204.2Z%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2715.2%27%20r%3D%272.3%27%20fill%3D%27%23F0A202%27%2F%3E%3Cpath%20d%3D%27M5.5%2024.6q3.5-2.2%207%200t7%200%207%200%27%20fill%3D%27none%27%20stroke%3D%27%2309555B%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="showcase/showcase.css">
-  <script>
-    // Apply the saved (or system) theme before first paint.
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('bazaar-ui-theme'); } catch (e) { /* private mode */ }
-      var dark = saved ? saved === 'dark'
-        : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (dark) document.documentElement.dataset.theme = 'dark';
-    })();
+  <script>/* PRE_PAINT_SCRIPT verbatim from showcase/toggles.js (seat 44) */
+(function () {
+  try {
+    var axes = [
+      ['theme', 'bazaar-ui-theme', ['system', 'light', 'dark'], 'system'],
+      ['lang', 'bazaar-ui-lang', ['en', 'bn'], 'en'],
+      ['numerals', 'bazaar-ui-numerals', ['latn', 'beng'], 'default'],
+      ['dir', 'bazaar-ui-dir', ['ltr', 'rtl'], 'ltr'],
+      ['motion', 'bazaar-ui-motion', ['system', 'reduce'], 'system']
+    ];
+    var query = {};
+    var hash = String(location.hash || '');
+    var qAt = hash.indexOf('?');
+    if (qAt !== -1 && hash.length <= 2048) {
+      var pairs = hash.slice(qAt + 1).split('&');
+      for (var i = 0; i < pairs.length; i++) {
+        var eq = pairs[i].indexOf('=');
+        if (eq === -1) continue;
+        var k = pairs[i].slice(0, eq);
+        if (!(k in query)) {
+          try { query[k] = decodeURIComponent(pairs[i].slice(eq + 1)); }
+          catch (e) { query = {}; break; }
+        }
+      }
+    }
+    var chosen = {};
+    for (var a = 0; a < axes.length; a++) {
+      var name = axes[a][0], values = axes[a][2], value = null;
+      if (values.indexOf(query[name]) !== -1) value = query[name];
+      if (value === null) {
+        var stored = null;
+        try { stored = localStorage.getItem(axes[a][1]); } catch (e) { stored = null; }
+        if (values.indexOf(stored) !== -1) value = stored;
+      }
+      chosen[name] = value === null ? axes[a][3] : value;
+    }
+    var dark = false;
+    try { dark = !!matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { dark = false; }
+    var resolvedTheme = chosen.theme === 'system' ? (dark ? 'dark' : 'light') : chosen.theme;
+    var root = document.documentElement;
+    root.setAttribute('lang', chosen.lang);
+    root.setAttribute('dir', chosen.dir);
+    root.setAttribute('data-bz-theme', chosen.theme);
+    root.setAttribute('data-bz-theme-resolved', resolvedTheme);
+    root.setAttribute('data-bz-numerals', chosen.numerals);
+    root.setAttribute('data-bz-motion', chosen.motion);
+    root.style.colorScheme = resolvedTheme;
+    root.setAttribute('data-bz-preferences-stamped', '1');
+    try {
+      var bg = getComputedStyle(root).getPropertyValue('--bz-bg').trim();
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (bg && meta) meta.setAttribute('content', bg);
+    } catch (e) { /* leave the meta as authored */ }
+  } catch (e) { /* authored defaults stand; the page still boots */ }
+})();
   </script>
+  <script>setTimeout(function(){if(!document.documentElement.dataset.bzBooted){var n=document.getElementById('boot-notice');if(n)n.hidden=false;}},5000);</script>
 </head>
 <body>
-  <a class="skip-link" href="#components">Skip to components</a>
-
-  <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="BazaarUI home">
-      <span class="wordmark-mark" aria-hidden="true">🛍️</span>
-      <span>Bazaar<strong>UI</strong></span>
-    </a>
-    <span class="topbar-count"><span data-component-count>32</span> components</span>
-    <nav class="topbar-actions" aria-label="Showcase">
-      <a class="topbar-link" href="https://github.com/turjaun985123/bazaar-ui" target="_blank" rel="noopener">GitHub</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-        <span aria-hidden="true">🌙</span><span class="theme-toggle-label">Dark</span>
-      </button>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-heading">
-      <p class="hero-eyebrow">Framework-agnostic Web Components</p>
-      <h1 id="hero-heading">BazaarUI</h1>
-      <p class="hero-tagline">Single-file Web Components for ecommerce marketplaces — copy one file, drop one tag, ship.</p>
-      <p class="hero-meta"><strong data-component-count>32</strong> components · zero dependencies · no build step · works in any framework, or none</p>
-
-      <ul class="hero-features">
-        <li><strong>Zero dependencies</strong><span>Each component is one self-contained .js file.</span></li>
-        <li><strong>No build step</strong><span>A module script tag is the whole toolchain.</span></li>
-        <li><strong>Framework-agnostic</strong><span>Plain custom elements: React, Vue, Laravel, static HTML.</span></li>
-        <li><strong>Theming tokens</strong><span>Restyle everything through --bz-* CSS variables.</span></li>
+  <div id="shell-root"></div>
+  <!-- Static no-JS / failed-boot fallback (shell-ia 14). The shell replaces
+       this only when the first route mounts. Component list generated from
+       manifest/components/*.json at authoring time. -->
+  <div id="static-fallback">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#sidebar-nav">Skip to documentation navigation</a>
+    <header class="shell-header"><div class="shell-header-inner">
+      <a class="lockup" href="./"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3c3.5 3.5 10 6 10 13v6h-3.2v-5.8c0-4.4-3.6-6.6-6.8-9.4-3.2 2.8-6.8 5-6.8 9.4V22H6v-6c0-7 6.5-9.5 10-13Z"/><circle cx="16" cy="15" r="2"/><path d="M4 25.8q4-2.4 8 0t8 0 8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span><strong>Bazaar</strong>UI</span><span class="vh"> home</span></a>
+      <span class="shell-header-spacer"></span>
+      <a class="shell-header-link" href="https://github.com/turjaun985123/bazaar-ui" target="_blank" rel="noopener">GitHub</a>
+    </div></header>
+    <main id="main" class="static-main" tabindex="-1" data-bz-focus-ring>
+      <h1>BazaarUI</h1>
+      <p>Single-file Web Components for ecommerce marketplaces. Copy one file, drop one tag, ship. Zero dependencies, no build step, framework-agnostic, themed through <code dir="ltr">--bz-*</code> CSS variables.</p>
+      <noscript><p>Interactive demos and preferences need JavaScript. Every component source file is linked below and works standalone.</p></noscript>
+      <p id="boot-notice" hidden>The documentation shell did not start. The component source files below still work standalone. <a href="./">Reload</a></p>
+      <h2>Quick start</h2>
+      <p>Demo data in the example below is fictional.</p>
+      <pre dir="ltr"><code>&lt;script type="module" src="components/product-card.js"&gt;&lt;/script&gt;
+&lt;bz-product-card name="Wireless Earbuds Pro" price-poisha="124900"&gt;&lt;/bz-product-card&gt;</code></pre>
+      <h2 id="sidebar-nav" tabindex="-1" data-bz-focus-ring>Components</h2>
+      <ul class="static-list">
+          <li><a href="components/market-header.js">Market Header</a> <code dir="ltr">bz-market-header</code></li>
+          <li><a href="components/category-menu.js">Category Menu</a> <code dir="ltr">bz-category-menu</code></li>
+          <li><a href="components/category-rail.js">Category Rail</a> <code dir="ltr">bz-category-rail</code></li>
+          <li><a href="components/breadcrumb-trail.js">Breadcrumb Trail</a> <code dir="ltr">bz-breadcrumb-trail</code></li>
+          <li><a href="components/mobile-bottom-nav.js">Mobile Bottom Nav</a> <code dir="ltr">bz-mobile-bottom-nav</code></li>
+          <li><a href="components/market-footer.js">Market Footer</a> <code dir="ltr">bz-market-footer</code></li>
+          <li><a href="components/search-bar.js">Search Bar</a> <code dir="ltr">bz-search-bar</code></li>
+          <li><a href="components/filter-panel.js">Filter Panel</a> <code dir="ltr">bz-filter-panel</code></li>
+          <li><a href="components/filter-chips.js">Filter Chips</a> <code dir="ltr">bz-filter-chips</code></li>
+          <li><a href="components/sort-select.js">Sort Select</a> <code dir="ltr">bz-sort-select</code></li>
+          <li><a href="components/results-toolbar.js">Results Toolbar</a> <code dir="ltr">bz-results-toolbar</code></li>
+          <li><a href="components/pagination-bar.js">Pagination Bar</a> <code dir="ltr">bz-pagination-bar</code></li>
+          <li><a href="components/load-more.js">Load More</a> <code dir="ltr">bz-load-more</code></li>
+          <li><a href="components/flash-sale-countdown.js">Flash Sale Countdown</a> <code dir="ltr">bz-flash-sale-countdown</code></li>
+          <li><a href="components/promo-banner.js">Promo Banner</a> <code dir="ltr">bz-promo-banner</code></li>
+          <li><a href="components/product-card.js">Product Card</a> <code dir="ltr">bz-product-card</code></li>
+          <li><a href="components/price-tag.js">Price Tag</a> <code dir="ltr">bz-price-tag</code></li>
+          <li><a href="components/rating-stars.js">Rating Stars</a> <code dir="ltr">bz-rating-stars</code></li>
+          <li><a href="components/stock-status.js">Stock Status</a> <code dir="ltr">bz-stock-status</code></li>
+          <li><a href="components/image-gallery.js">Image Gallery</a> <code dir="ltr">bz-image-gallery</code></li>
+          <li><a href="components/variant-picker.js">Variant Picker</a> <code dir="ltr">bz-variant-picker</code></li>
+          <li><a href="components/quantity-stepper.js">Quantity Stepper</a> <code dir="ltr">bz-quantity-stepper</code></li>
+          <li><a href="components/seller-card.js">Seller Card</a> <code dir="ltr">bz-seller-card</code></li>
+          <li><a href="components/review-card.js">Review Card</a> <code dir="ltr">bz-review-card</code></li>
+          <li><a href="components/qa-item.js">Q and A Item</a> <code dir="ltr">bz-qa-item</code></li>
+          <li><a href="components/cart-line-item.js">Cart Line Item</a> <code dir="ltr">bz-cart-line-item</code></li>
+          <li><a href="components/cart-drawer.js">Cart Drawer</a> <code dir="ltr">bz-cart-drawer</code></li>
+          <li><a href="components/coupon-box.js">Coupon Box</a> <code dir="ltr">bz-coupon-box</code></li>
+          <li><a href="components/price-summary.js">Price Summary</a> <code dir="ltr">bz-price-summary</code></li>
+          <li><a href="components/checkout-section.js">Checkout Section</a> <code dir="ltr">bz-checkout-section</code></li>
+          <li><a href="components/delivery-options.js">Delivery Options</a> <code dir="ltr">bz-delivery-options</code></li>
+          <li><a href="components/payment-picker.js">Payment Picker</a> <code dir="ltr">bz-payment-picker</code></li>
+          <li><a href="components/sticky-buy-bar.js">Sticky Buy Bar</a> <code dir="ltr">bz-sticky-buy-bar</code></li>
+          <li><a href="components/address-form.js">Address Form</a> <code dir="ltr">bz-address-form</code></li>
+          <li><a href="components/phone-field.js">Phone Field</a> <code dir="ltr">bz-phone-field</code></li>
+          <li><a href="components/otp-input.js">One-time code (OTP) input</a> <code dir="ltr">bz-otp-input</code></li>
+          <li><a href="components/toast-stack.js">Toast Stack</a> <code dir="ltr">bz-toast-stack</code></li>
+          <li><a href="components/skeleton-card.js">Skeleton Card</a> <code dir="ltr">bz-skeleton-card</code></li>
+          <li><a href="components/empty-state.js">Empty State</a> <code dir="ltr">bz-empty-state</code></li>
+          <li><a href="components/error-summary.js">Error Summary</a> <code dir="ltr">bz-error-summary</code></li>
+          <li><a href="components/order-lookup.js">Order Lookup</a> <code dir="ltr">bz-order-lookup</code></li>
+          <li><a href="components/order-timeline.js">Order Timeline</a> <code dir="ltr">bz-order-timeline</code></li>
       </ul>
-
-      <div class="quick-start">
-        <div class="code-head">
-          <span>Quick start</span>
-          <button class="copy-button" type="button" data-copy-target="quick-start-code">Copy</button>
-        </div>
-        <pre id="quick-start-code"><code>&lt;script type="module" src="components/product-card.js"&gt;&lt;/script&gt;
-
-&lt;bz-product-card
-  product-id="p-101"
-  name="Wireless Earbuds Pro"
-  price="1249" old-price="1999" currency="৳"
-  rating="4.6" reviews="2314" seller="TechBazaar BD"
-  badge="-38%" stock="in" image="earbuds.jpg"&gt;
-&lt;/bz-product-card&gt;
-
-&lt;script&gt;
-  document.addEventListener('bz-add-to-cart', (e) =&gt; {
-    console.log('Added', e.detail);
-  });
-&lt;/script&gt;</code></pre>
-      </div>
-
-      <div class="storefront" aria-label="Live mini storefront">
-        <p class="storefront-label">Live mini storefront — add a product below and watch the cart badge, toast, and drawer react.</p>
-        <bz-market-header id="global-header" brand="Bazaar" cart-count="0" wishlist-count="3" account-label="Sign in">
-          <bz-search-bar slot="search" placeholder="Search products, brands and shops"
-            suggestions='["wireless earbuds","smart watch","cotton panjabi","rice cooker","sneakers"]'></bz-search-bar>
-        </bz-market-header>
-      </div>
-    </section>
-
-    <section class="index-controls" aria-label="Find a component">
-      <label class="search-field">
-        <span class="search-label">Search components</span>
-        <input id="component-search" type="search" placeholder="Search by name, tag, or description…" autocomplete="off">
-      </label>
-      <div class="chip-row" id="category-chips" role="group" aria-label="Filter by category"></div>
-      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
-    </section>
-
-    <div class="layout">
-      <nav class="sidebar" id="sidebar" aria-label="Components"></nav>
-      <div class="sections" id="components"></div>
-    </div>
-
-    <p class="no-results" id="no-results" hidden>
-      No components match that search. <button type="button" id="clear-filters">Clear search and filters</button>
-    </p>
-  </main>
-
-  <footer class="page-footer">
-    <p>BazaarUI — single-file Web Components for ecommerce marketplaces. MIT licensed.</p>
-    <p><a href="https://github.com/turjaun985123/bazaar-ui" target="_blank" rel="noopener">github.com/turjaun985123/bazaar-ui</a></p>
-  </footer>
-
-  <!-- Page-level cart drawer and toast stack, wired by showcase.js. -->
-  <bz-cart-drawer id="global-drawer" heading="Your cart" subtotal="0" currency="৳" free-shipping-threshold="1000"></bz-cart-drawer>
-  <bz-toast-stack id="global-toasts"></bz-toast-stack>
-
-  <!-- Components, loaded exactly as a consumer loads them: one file each. -->
-  <script type="module" src="components/market-header.js"></script>
-  <script type="module" src="components/category-rail.js"></script>
-  <script type="module" src="components/breadcrumb-trail.js"></script>
-  <script type="module" src="components/mobile-bottom-nav.js"></script>
-  <script type="module" src="components/market-footer.js"></script>
-  <script type="module" src="components/search-bar.js"></script>
-  <script type="module" src="components/filter-panel.js"></script>
-  <script type="module" src="components/sort-select.js"></script>
-  <script type="module" src="components/pagination-bar.js"></script>
-  <script type="module" src="components/flash-sale-countdown.js"></script>
-  <script type="module" src="components/promo-banner.js"></script>
-  <script type="module" src="components/product-card.js"></script>
-  <script type="module" src="components/price-tag.js"></script>
-  <script type="module" src="components/rating-stars.js"></script>
-  <script type="module" src="components/image-gallery.js"></script>
-  <script type="module" src="components/variant-picker.js"></script>
-  <script type="module" src="components/quantity-stepper.js"></script>
-  <script type="module" src="components/seller-card.js"></script>
-  <script type="module" src="components/review-card.js"></script>
-  <script type="module" src="components/qa-item.js"></script>
-  <script type="module" src="components/cart-line-item.js"></script>
-  <script type="module" src="components/cart-drawer.js"></script>
-  <script type="module" src="components/coupon-box.js"></script>
-  <script type="module" src="components/price-summary.js"></script>
-  <script type="module" src="components/delivery-options.js"></script>
-  <script type="module" src="components/address-form.js"></script>
-  <script type="module" src="components/payment-picker.js"></script>
-  <script type="module" src="components/otp-input.js"></script>
-  <script type="module" src="components/toast-stack.js"></script>
-  <script type="module" src="components/skeleton-card.js"></script>
-  <script type="module" src="components/empty-state.js"></script>
-  <script type="module" src="components/order-timeline.js"></script>
-  <script type="module" src="showcase/showcase.js"></script>
+      <h2>Foundations</h2>
+      <p>Tokens, colour, typography, icons, motion, accessibility, localisation and honesty are documented in the interactive shell.</p>
+      <h2>Patterns</h2>
+      <p>Results page, product detail, compare, cart, checkout and order tracking recipes are documented in the interactive shell.</p>
+    </main>
+    <footer class="shell-footer"><div class="shell-footer-inner">
+      <p>BazaarUI - single-file Web Components for ecommerce marketplaces. MIT licensed.</p>
+      <p dir="ltr"><code>BazaarUI - local build</code></p>
+    </div></footer>
+  </div>
+  <script type="module" src="showcase/shell.js"></script>
 </body>
 </html>
