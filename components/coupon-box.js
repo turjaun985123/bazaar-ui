@@ -330,7 +330,7 @@ $.ranked.textContent=this._t("rankedSaving");$.nn.textContent=this._t("notNow");
 $.nn.setAttribute("aria-disabled",String(disabled));
 $.ps.hidden=loading||error||!this.has("has-picker");$.ph.textContent=this._t("pickerH");
 $.cw.hidden=loading||error;$.ch.textContent=this._t("codeH");
-$.hint.textContent=this._t("hint");$.lb.textContent=this._t("codeLabel");
+$.hint.textContent=this._t("hint");$.lb.textContent=this._t("codeLabel");$.inp.setAttribute("aria-label",this._t("codeLabel"));
 $.inp.setAttribute("autocapitalize",this.g("code-case")==="insensitive"?"characters":"off");
 $.inp.disabled=disabled;
 const msg=this._codeMsg();$.msg.hidden=!msg;

@@ -90,6 +90,7 @@ const ICONS = Object.freeze({
   generic: '<path d="M7.5 3.9h9a3.6 3.6 0 0 1 3.6 3.6v9a3.6 3.6 0 0 1-3.6 3.6h-9a3.6 3.6 0 0 1-3.6-3.6v-9a3.6 3.6 0 0 1 3.6-3.6Z" stroke-dasharray="3.4 2.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
 });
 const icon = (k, s) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${k === "chevron-right" ? ' data-flip=""' : ""}>${ICONS[k] || ICONS.generic}</svg>`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* bz-strings:begin */
 const STRINGS = {
   en: {
@@ -583,9 +584,10 @@ class BzSearchBar extends HTMLElement {
     el.textContent = "";
     requestAnimationFrame(() => { el.textContent = text; });
   }
-  get value() { return this._r.input.value; }
+  get value() { return this._r?.input.value ?? this._value ?? ""; }
   set value(v) {
-    const s = this, inp = s._r.input, next = v == null ? "" : String(v);
+    const s = this, inp = s._r?.input, next = v == null ? "" : String(v);
+    if (!inp) { s._value = next; return; }
     if (inp.value !== next) {
       const focused = s.shadowRoot.activeElement === inp;
       const caret = focused ? inp.selectionStart : null;
@@ -602,7 +604,12 @@ class BzSearchBar extends HTMLElement {
   get groups() { return this._groups; }
   set groups(v) {
     this._groups = Array.isArray(v) ? this._normGroups(v) : null;
-    this._activeId = null;
+    // A host re-applying the same suggestions (controlled-binding
+    // sync, re-render) must not drop the keyboard highlight; only a
+    // highlight whose item vanished is cleared.
+    if (this._activeId && !(this._groups || [])
+      .some((g) => g.items.some((i) => i.id === this._activeId)))
+      this._activeId = null;
     if (this.isConnected) { this._sync(); this._announceCount(); }
   }
   get suggestionProvider() { return this._provider; }
@@ -1176,7 +1183,10 @@ class BzSearchBar extends HTMLElement {
         }
         if (!s._open) {
           if (s._hasContent()) s._requestOpen(true, "focus");
-          if (s._open && flat.length) move(0);
+          // Activate the first option even when open is controlled
+          // and the host has not written it back yet; the highlight
+          // is withheld from aria-activedescendant until visible.
+          if (flat.length) move(0);
         } else if (flat.length)
           move(idx < 0 ? 0 : (idx + 1) % flat.length);
         break;
@@ -1184,7 +1194,7 @@ class BzSearchBar extends HTMLElement {
         e.preventDefault();
         if (!s._open) {
           if (s._hasContent()) s._requestOpen(true, "focus");
-          if (s._open && flat.length) move(flat.length - 1);
+          if (flat.length) move(flat.length - 1);
         } else if (flat.length)
           move(idx < 0 ? flat.length - 1 : (idx - 1 + flat.length) % flat.length);
         break;

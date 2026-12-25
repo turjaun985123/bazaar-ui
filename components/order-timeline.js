@@ -1242,8 +1242,25 @@ class BzOrderTimeline extends HTMLElement {
         this.#lastHtml = "";
         this.#render();
       };
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(m.trackingId).then(() => done(true), () => done(false));
-      else done(false);
+      const fallback = () => {
+        /* Clipboard API rejects without permission/focus and is absent
+           in insecure contexts; the legacy selection copy still works
+           under the click gesture. The ID is already rendered. */
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = m.trackingId;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          this.shadowRoot.append(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          copyBtn.focus?.();
+          done(ok);
+        } catch { done(false); }
+      };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(m.trackingId).then(() => done(true), fallback);
+      else fallback();
       return;
     }
     if (!actBtn || actBtn.getAttribute("aria-disabled") === "true") return;

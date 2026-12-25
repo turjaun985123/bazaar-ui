@@ -1064,6 +1064,10 @@ export function mount(root, ctx = {}) {
   }
 
   function render() {
+    /* The results region is busy until the index lands; without this
+       the page looks settled (h1 present, nothing busy) while results
+       are still in flight. */
+    resultsBox.setAttribute('aria-busy', loading && !loadError ? 'true' : 'false');
     syncInputChrome(root, input, query);
     const capped = capSearchQuery(query).text.trim();
     lede.hidden = !capped;

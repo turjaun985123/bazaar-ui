@@ -3352,7 +3352,38 @@
       },
       "scenarioId": "address-form-city-zone",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "allow-save-choice",
+          "value": ""
+        },
+        {
+          "name": "save-scope",
+          "value": "device"
+        },
+        {
+          "name": "allow-default-choice",
+          "value": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "value",
+          "value": {
+            "entityId": "demo-address-1",
+            "labelKind": "home",
+            "recipientName": "Demo Recipient",
+            "phone": "01700000000",
+            "divisionId": "div-dhaka",
+            "districtId": "dist-dhaka",
+            "localityKind": "city-area",
+            "houseRoad": "House 12 (Demo), Road 5",
+            "postalCode": "1205"
+          }
+        }
+      ],
+      "slots": []
     },
     {
       "id": "rural-branch",
@@ -3416,7 +3447,42 @@
       },
       "scenarioId": "address-form-readonly-summary",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "allow-save-choice",
+          "value": ""
+        },
+        {
+          "name": "save-scope",
+          "value": "device"
+        },
+        {
+          "name": "allow-default-choice",
+          "value": ""
+        },
+        {
+          "name": "mode",
+          "value": "readonly"
+        }
+      ],
+      "properties": [
+        {
+          "name": "value",
+          "value": {
+            "entityId": "demo-address-1",
+            "labelKind": "home",
+            "recipientName": "Demo Recipient",
+            "phone": "01700000000",
+            "divisionId": "div-dhaka",
+            "districtId": "dist-dhaka",
+            "localityKind": "city-area",
+            "houseRoad": "House 12 (Demo), Road 5",
+            "postalCode": "1205"
+          }
+        }
+      ],
+      "slots": []
     },
     {
       "id": "long-text",
@@ -3451,9 +3517,19 @@
   "controlledBindings": [],
   "interactions": [
     {
+      "id": "type-recipient",
+      "presetId": "create-empty",
+      "action": "type",
+      "target": "address.recipient",
+      "expectEvent": "bz-address-dirty-change",
+      "expectDetailKeys": [
+        "dirty"
+      ]
+    },
+    {
       "id": "select-district",
       "presetId": "create-empty",
-      "action": "select",
+      "action": "type",
       "target": "address.district",
       "expectEvent": "bz-address-change",
       "expectDetailKeys": [
@@ -3487,16 +3563,6 @@
       "expectEvent": "bz-address-invalid",
       "expectDetailKeys": [
         "errors"
-      ]
-    },
-    {
-      "id": "type-recipient",
-      "presetId": "create-empty",
-      "action": "type",
-      "target": "address.recipient",
-      "expectEvent": "bz-address-dirty-change",
-      "expectDetailKeys": [
-        "dirty"
       ]
     },
     {

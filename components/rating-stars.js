@@ -1289,7 +1289,7 @@ class BzRatingStars extends HTMLElement {
       html += `<button type="button" class="plusTile" aria-label="${esc(this._t("plusTileName", { count: this._cnt(photos.count, prose) }))}"><span class="pn num">${esc(this._t("plusTile", { count: this._cnt(rest, sys) }))}</span><span class="pw">${esc(this._t("photosWord"))}</span></button>`;
     $.photoStrip.innerHTML = html;
     if (focusedId) {
-      const b = $.photoStrip.querySelector(`[data-photo-id="${CSS.escape(focusedId)}"]`);
+      const b = $.photoStrip.querySelector(`[data-photo-id="${globalThis.CSS.escape(focusedId)}"]`);
       if (b && this.shadowRoot.activeElement !== b) b.focus();
     }
   }

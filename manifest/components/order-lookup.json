@@ -2226,6 +2226,22 @@
    "presetId": "idle",
    "action": "activate",
    "target": "Track order",
+   "steps": [
+    {
+     "action": "type",
+     "target": "Order number",
+     "value": "BZ-123456"
+    },
+    {
+     "action": "type",
+     "target": "Mobile number",
+     "value": "01300000000"
+    },
+    {
+     "action": "activate",
+     "target": "Track order"
+    }
+   ],
    "expectEvent": "bz-order-lookup-submit",
    "expectDetailKeys": [
     "orderId",

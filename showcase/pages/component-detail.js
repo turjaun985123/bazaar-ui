@@ -68,7 +68,7 @@ const CSS = `
 .bz-detail .bz-detail-crumb [aria-current]{font-weight:650;padding-inline:var(--bz-space-3)}
 .bz-detail .bz-detail-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--bz-space-4);margin-block-start:var(--bz-space-4)}
 .bz-detail .bz-detail-group{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bz-text-muted)}
-.bz-detail .bz-detail-chip{display:inline-flex;align-items:center;gap:var(--bz-space-2);padding:var(--bz-space-1) var(--bz-space-4);border-radius:var(--bz-radius-pill);background:var(--bz-surface-muted);color:var(--bz-text);font-size:.8125rem;font-weight:650}
+.bz-detail .bz-detail-chip{display:inline-flex;align-items:center;gap:var(--bz-space-2);padding:var(--bz-space-1) var(--bz-space-4);border:1px solid transparent;border-radius:var(--bz-radius-pill);background:var(--bz-surface-muted);color:var(--bz-text);font-size:.8125rem;font-weight:650}
 .bz-detail .bz-detail-chip-warn{background:var(--bz-warning-tint);color:var(--bz-warning-text)}
 .bz-detail .bz-detail-tagline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--bz-space-3);margin-block-start:var(--bz-space-3);color:var(--bz-text-muted)}
 .bz-detail .bz-detail-purpose{max-inline-size:72ch;margin-block-start:var(--bz-space-5)}
@@ -107,6 +107,10 @@ const CSS = `
 .bz-detail .bz-detail-stage-box{box-sizing:content-box;transform:translateZ(0);container-name:bz-shell;container-type:inline-size;min-block-size:12rem;border:1px dashed var(--bz-border-strong);border-radius:var(--bz-radius-md);padding:var(--bz-space-5)}
 .bz-detail [data-state-live]{transform:translateZ(0);min-block-size:8rem;container-name:bz-shell;container-type:inline-size}
 .bz-detail .bz-detail-stage-box>*{max-inline-size:100%}
+.bz-detail .bz-detail-host-targets{margin-block-start:var(--bz-space-6);padding-block-start:var(--bz-space-5);border-block-start:1px dashed var(--bz-border-strong);display:grid;gap:var(--bz-space-4)}
+.bz-detail .bz-detail-host-targets label{display:grid;gap:var(--bz-space-2);font-weight:650}
+.bz-detail .bz-detail-host-targets input{min-block-size:44px;padding-inline:var(--bz-space-4);border:1px solid var(--bz-border-strong);border-radius:var(--bz-radius-md);background:var(--bz-surface);color:var(--bz-text);font:inherit;max-inline-size:100%}
+.bz-detail .bz-detail-host-section{padding:var(--bz-space-4);border:1px solid var(--bz-border);border-radius:var(--bz-radius-md);font-weight:650}
 .bz-detail .bz-detail-panel{margin-block-start:var(--bz-space-6);padding:var(--bz-space-6);border:1px solid var(--bz-border);border-radius:var(--bz-radius-lg);background:var(--bz-surface)}
 .bz-detail .bz-detail-error{margin-block-start:var(--bz-space-6);padding:var(--bz-space-6);border:1px solid var(--bz-danger-text);border-radius:var(--bz-radius-lg);background:var(--bz-danger-tint);color:var(--bz-text)}
 .bz-detail .bz-detail-error h2,.bz-detail .bz-detail-error h3{display:flex;align-items:center;gap:var(--bz-space-3)}
@@ -119,7 +123,10 @@ const CSS = `
 .bz-detail .bz-detail-cell{padding:var(--bz-space-6);border:1px solid var(--bz-border);border-radius:var(--bz-radius-md);background:var(--bz-surface);min-inline-size:0}
 .bz-detail .bz-detail-cell-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--bz-space-3);margin-block-end:var(--bz-space-4)}
 .bz-detail .bz-detail-cell-meta{color:var(--bz-text-muted);font-size:.8125rem;margin-block-start:var(--bz-space-3);overflow-wrap:anywhere}
-.bz-detail .bz-detail-table-wrap{margin-block-start:var(--bz-space-4);overflow-x:auto;border:1px solid var(--bz-border);border-radius:var(--bz-radius-md);background:var(--bz-surface)}
+/* position:relative: containing block for any absolutely-positioned
+   visually-hidden descendants, so they stay inside the overflow-x
+   clipping instead of stretching document scrollWidth (BZC-GEO-001). */
+.bz-detail .bz-detail-table-wrap{position:relative;margin-block-start:var(--bz-space-4);overflow-x:auto;border:1px solid var(--bz-border);border-radius:var(--bz-radius-md);background:var(--bz-surface)}
 .bz-detail table{border-collapse:collapse;inline-size:100%;font-size:.9375rem}
 .bz-detail caption{text-align:start;padding:var(--bz-space-4) var(--bz-space-5);font-weight:650}
 .bz-detail th,.bz-detail td{text-align:start;vertical-align:top;padding:var(--bz-space-4) var(--bz-space-5);border-block-start:1px solid var(--bz-border)}
@@ -572,7 +579,7 @@ export async function mount(root, ctx = {}) {
         e.preventDefault();
         const id = a.dataset.anchor;
         writeQuery('section', id);
-        const heading = page.querySelector(`#bz-detail-h-${CSS.escape(id)}`);
+        const heading = page.querySelector(`#bz-detail-h-${globalThis.CSS.escape(id)}`);
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
           || document.documentElement.dataset.bzMotion === 'reduce';
         heading?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -588,11 +595,23 @@ export async function mount(root, ctx = {}) {
     const examplePreset = presets.find((p) => p.id === m.example?.presetId) || defaultPreset;
     const assignmentFor = (preset) => {
       if (!preset) return null;
-      if (Array.isArray(preset.attributes) || Array.isArray(preset.properties)) {
-        return { attributes: arr(preset.attributes), properties: arr(preset.properties), slots: arr(preset.slots) };
+      /* A preset fixture is attributes + properties + slots, plus
+         optional declared method calls (preset.calls: [{method, args}])
+         for components whose content only exists after a host calls a
+         method, e.g. bz-toast-stack push(). The calls carry fictional
+         demo data from the manifest and run once, after mount. */
+      if (Array.isArray(preset.attributes) || Array.isArray(preset.properties)
+        || Array.isArray(preset.calls)) {
+        return {
+          attributes: arr(preset.attributes), properties: arr(preset.properties),
+          slots: arr(preset.slots), calls: arr(preset.calls),
+        };
       }
       if (m.example && preset.id === m.example.presetId) {
-        return { attributes: arr(m.example.attributes), properties: arr(m.example.properties), slots: arr(m.example.slots) };
+        return {
+          attributes: arr(m.example.attributes), properties: arr(m.example.properties),
+          slots: arr(m.example.slots), calls: arr(m.example.calls),
+        };
       }
       return null;
     };
@@ -800,13 +819,38 @@ export async function mount(root, ctx = {}) {
       try { ctx.stampMount?.(el); } catch { /* shell stamps on flip */ }
       return el;
     };
-    const mountInto = (container, assignment) => {
+    const hostTargetsHTML = (assignment) => {
+      const seen = new Set();
+      const rows = [];
+      for (const prop of assignment.properties) {
+        if (!Array.isArray(prop.value)) continue;
+        for (const entry of prop.value) {
+          if (!entry || typeof entry !== 'object') continue;
+          const isField = entry.targetKind === 'field';
+          const id = isField ? entry.fieldId : entry.sectionId;
+          if (typeof id !== 'string' || !/^[A-Za-z][\w-]*$/.test(id) || seen.has(id)) continue;
+          seen.add(id);
+          const label = typeof entry.sectionLabel === 'string' && entry.sectionLabel
+            ? entry.sectionLabel : id;
+          rows.push(isField
+            ? `<label>${esc(label)}<input id="${esc(id)}" name="${esc(id)}" autocomplete="off"></label>`
+            : `<div class="bz-detail-host-section" id="${esc(id)}" tabindex="-1">${esc(label)}</div>`);
+        }
+      }
+      if (!rows.length) return '';
+      return `<div class="bz-detail-host-targets"><p class="bz-detail-caption">Host form targets the component links to. In a real checkout these fields belong to the host page; the playground renders them so every summary link lands somewhere real.</p>${rows.join('')}</div>`;
+    };
+    const mountInto = (container, assignment, { hostTargets = false } = {}) => {
       const el = makeElement(assignment);
       if (deferredOpen.has(el)) {
         const wrap = document.createElement('div');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'bz-detail-btn';
+        /* Stable hook so the browser-check driver (and any host
+           automation) can genuinely activate the deferred preview
+           instead of reaching into the closed overlay. */
+        btn.setAttribute('data-open-preview', '');
         btn.textContent = 'Open preview';
         const note = document.createElement('p');
         note.className = 'bz-detail-caption';
@@ -815,6 +859,30 @@ export async function mount(root, ctx = {}) {
         wrap.append(btn, note);
         container.replaceChildren(wrap, el);
       } else container.replaceChildren(el);
+      if (hostTargets) {
+        const html = hostTargetsHTML(assignment);
+        if (html) {
+          container.insertAdjacentHTML('beforeend', html);
+          /* Register the landing the component contract expects:
+             activating a summary link focuses the host field. */
+          if ('targets' in el) {
+            const targets = {};
+            for (const node of container.querySelectorAll('.bz-detail-host-targets [id]'))
+              targets[node.id] = () => node.focus();
+            try { el.targets = targets; } catch { /* read-only */ }
+          }
+        }
+      }
+      /* Declared preset method calls run after mount, in order, with
+         cloned fictional args. A missing method is a manifest defect
+         the controls probe reports as zero controls; it is not
+         papered over here. */
+      for (const call of arr(assignment.calls)) {
+        try {
+          if (call && typeof el[call.method] === 'function')
+            el[call.method](...arr(call.args).map((a) => clone(a)));
+        } catch { /* rejected demo call leaves the empty state visible */ }
+      }
       return el;
     };
 
@@ -894,7 +962,7 @@ export async function mount(root, ctx = {}) {
         if (remountControls) await mountControls();
         return;
       }
-      element = mountInto(stageBox, assignment);
+      element = mountInto(stageBox, assignment, { hostTargets: true });
       const slotNote = page.querySelector('[data-slot-note]');
       if (assignment.slots.length) {
         slotNote.hidden = false;

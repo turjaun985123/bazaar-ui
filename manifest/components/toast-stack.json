@@ -1816,7 +1816,34 @@
       },
       "scenarioId": "toast-stack-typical",
       "isDefault": true,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "placement",
+          "value": "page"
+        },
+        {
+          "name": "surface",
+          "value": "browse"
+        }
+      ],
+      "properties": [],
+      "slots": [],
+      "calls": [
+        {
+          "method": "push",
+          "args": [
+            {
+              "kind": "success",
+              "category": "echo",
+              "title": "Demo order placed",
+              "message": "Fictional demo toast.",
+              "key": "demo-typical",
+              "entityId": "demo-order-1"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "undo",
@@ -1826,7 +1853,38 @@
       },
       "scenarioId": "toast-stack-undo",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "placement",
+          "value": "page"
+        },
+        {
+          "name": "surface",
+          "value": "browse"
+        }
+      ],
+      "properties": [],
+      "slots": [],
+      "calls": [
+        {
+          "method": "push",
+          "args": [
+            {
+              "kind": "success",
+              "category": "undo",
+              "title": "Demo item removed",
+              "message": "Fictional demo toast.",
+              "key": "demo-undo",
+              "entityId": "demo-item-1",
+              "action": {
+                "label": "Undo",
+                "actionKind": "undo"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "warning",
@@ -1856,7 +1914,34 @@
       },
       "scenarioId": "toast-stack-queue",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "placement",
+          "value": "page"
+        },
+        {
+          "name": "surface",
+          "value": "browse"
+        }
+      ],
+      "properties": [],
+      "slots": [],
+      "calls": [
+        {
+          "method": "push",
+          "args": [
+            {
+              "kind": "info",
+              "category": "echo",
+              "title": "Demo update",
+              "message": "Fictional demo toast.",
+              "key": "demo-queue",
+              "entityId": "demo-order-1"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "inline",
@@ -1910,7 +1995,7 @@
       "id": "activate-action",
       "presetId": "undo",
       "action": "activate",
-      "target": "action",
+      "target": "Undo",
       "expectEvent": "bz-toast-action",
       "expectDetailKeys": [
         "id",
@@ -1926,7 +2011,7 @@
       "id": "dismiss-close",
       "presetId": "typical",
       "action": "activate",
-      "target": "close",
+      "target": "Dismiss",
       "expectEvent": "bz-toast-dismiss",
       "expectDetailKeys": [
         "id",
@@ -1951,6 +2036,22 @@
         "entityId",
         "value",
         "previousValue"
+      ],
+      "steps": [
+        {
+          "action": "call",
+          "method": "push",
+          "args": [
+            {
+              "kind": "info",
+              "category": "echo",
+              "title": "Demo update",
+              "message": "Fictional demo toast, updated.",
+              "key": "demo-queue",
+              "entityId": "demo-order-1"
+            }
+          ]
+        }
       ]
     }
   ],

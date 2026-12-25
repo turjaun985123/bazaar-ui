@@ -859,7 +859,7 @@ class BzMarketFooter extends HTMLElement {
     const fid = active?.dataset?.fid;
     el.innerHTML = html; el._html = html;
     if (fid && !this.shadowRoot.activeElement) {
-      this.shadowRoot.querySelector(`[data-fid="${CSS.escape(fid)}"]`)?.focus();
+      this.shadowRoot.querySelector(`[data-fid="${globalThis.CSS.escape(fid)}"]`)?.focus();
     }
   }
   _onWidth(w) {
@@ -877,11 +877,11 @@ class BzMarketFooter extends HTMLElement {
     if (!colId) return;
     if (wide && fid.startsWith("trig:")) {
       this.shadowRoot.querySelector(
-        `[data-col="${CSS.escape(colId)}"] a[data-fid]`)?.focus();
+        `[data-col="${globalThis.CSS.escape(colId)}"] a[data-fid]`)?.focus();
     } else if (!wide && fid.startsWith("link:")
       && !this.shadowRoot.activeElement) {
       this.shadowRoot.querySelector(
-        `[data-fid="trig:${CSS.escape(colId)}"]`)?.focus();
+        `[data-fid="trig:${globalThis.CSS.escape(colId)}"]`)?.focus();
     }
   }
   _onClick(e) {
@@ -1046,7 +1046,7 @@ class BzMarketFooter extends HTMLElement {
     }
     for (const [id, nav] of existing) if (!keep.has(id)) nav.remove();
     if (fid && !this.shadowRoot.activeElement) {
-      this.shadowRoot.querySelector(`[data-fid="${CSS.escape(fid)}"]`)?.focus();
+      this.shadowRoot.querySelector(`[data-fid="${globalThis.CSS.escape(fid)}"]`)?.focus();
     }
   }
   _engageHtml(apps, social) {

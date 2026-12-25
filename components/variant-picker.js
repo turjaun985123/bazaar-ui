@@ -160,7 +160,7 @@ check:'<path d="M4 12.8l5.2 5.2L20 6.8"/>',
 "warning-triangle":'<path d="M12 3.8l8.2 13.9a2 2 0 0 1-1.7 3H5.5a2 2 0 0 1-1.7-3Z"/><path d="M12 9.8v3.4"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor" stroke="none"/>',
 "error-cross":'<path d="M8.6 3.6h6.8l5 5v6.8l-5 5H8.6l-5-5V8.6Z"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',
 ruler:'<path d="M3.8 16.2L16.2 3.8a1.8 1.8 0 0 1 2.5 0l1.5 1.5a1.8 1.8 0 0 1 0 2.5L7.8 20.2a1.8 1.8 0 0 1-2.5 0l-1.5-1.5a1.8 1.8 0 0 1 0-2.5Z"/><path d="M8.2 13.4l2.4 2.4"/><path d="M11.2 10.4l2.4 2.4"/><path d="M14.2 7.4l2.4 2.4"/>'};
-const icon = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[k] || ICONS.generic}</svg>`;
+const icon = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="${ICONS[k] ? k : "generic"}">${ICONS[k] || ICONS.generic}</svg>`;
 /* Alias block from the canonical token table (reconciliation s2.4),
    applied form per ruling R-02: light var() fallbacks, dark media,
    explicit theme blocks. Hex lives only in these alias fallbacks. */
@@ -690,7 +690,7 @@ class BzVariantPicker extends HTMLElement {
     this._rovingId = o.id;
     this._patchTabindex();
     const el = this.shadowRoot.querySelector(
-      `.chip[data-id="${CSS.escape(o.id)}"]`);
+      `.chip[data-id="${globalThis.CSS.escape(o.id)}"]`);
     if (el) el.focus();
     this._activate(o.id, true);
   }
@@ -845,8 +845,8 @@ class BzVariantPicker extends HTMLElement {
         const bad = o.state === "out-of-stock" || o.state === "discontinued";
         badge.className = "badge" + (bad ? " bad" : "");
         const key = bad ? "error-cross" : "check";
-        if (badge.dataset.icon !== key) {
-          badge.dataset.icon = key;
+        if (badge.dataset.iconKey !== key) {
+          badge.dataset.iconKey = key;
           badge.innerHTML = icon(key, 12);
         }
         badge.setAttribute("aria-hidden", "true");

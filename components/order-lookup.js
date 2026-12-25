@@ -696,13 +696,18 @@ class BzOrderLookup extends HTMLElement {
         act = `<button type="button" class="secondary" data-act="step-up">${icon("lock", 16)}<span>${esc(this.#t("sendCode"))}</span></button>`;
       else if (state === "locked") act = this.#supportRoute(true);
       e.alertAct.hidden = !act;
-      e.alertAct.innerHTML = act;
-      const btn = e.alertAct.querySelector("[data-act]");
-      if (btn) btn.addEventListener("click", () => {
-        if (btn.dataset.act === "step-up")
-          this.#emit("bz-order-lookup-step-up", { source: "lookup" });
-        else this.#emit("bz-order-lookup-request", { kind: "support" });
-      });
+      /* Rewriting identical HTML would replace a focused button and
+         drop focus on every blur-triggered render. */
+      if (e.alertAct.dataset.html !== act) {
+        e.alertAct.dataset.html = act;
+        e.alertAct.innerHTML = act;
+        const btn = e.alertAct.querySelector("[data-act]");
+        if (btn) btn.addEventListener("click", () => {
+          if (btn.dataset.act === "step-up")
+            this.#emit("bz-order-lookup-step-up", { source: "lookup" });
+          else this.#emit("bz-order-lookup-request", { kind: "support" });
+        });
+      }
       if (this.#prevAlertKey !== null && this.#prevAlertKey !== alertKey)
         e.alertHeading.focus();
     }
@@ -756,10 +761,13 @@ class BzOrderLookup extends HTMLElement {
     e.help.hidden = !route;
     if (route) {
       e.helpText.textContent = this.#t("helpText");
-      e.helpRoute.innerHTML = route;
-      const btn = e.helpRoute.querySelector("[data-act='support']");
-      if (btn) btn.addEventListener("click", () =>
-        this.#emit("bz-order-lookup-request", { kind: "support" }));
+      if (e.helpRoute.dataset.html !== route) {
+        e.helpRoute.dataset.html = route;
+        e.helpRoute.innerHTML = route;
+        const btn = e.helpRoute.querySelector("[data-act='support']");
+        if (btn) btn.addEventListener("click", () =>
+          this.#emit("bz-order-lookup-request", { kind: "support" }));
+      }
     }
   }
 }

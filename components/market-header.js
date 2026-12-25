@@ -121,7 +121,7 @@ function icon(key, size) {
   return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}"`
     + ` fill="none" stroke="currentColor" stroke-width="1.8"`
     + ` stroke-linecap="round" stroke-linejoin="round"`
-    + ` aria-hidden="true" focusable="false"${flip}>${ICONS[key] || ICONS.generic}</svg>`;
+    + ` aria-hidden="true" focusable="false" data-icon="${ICONS[key] ? key : "generic"}"${flip}>${ICONS[key] || ICONS.generic}</svg>`;
 }
 /* bz-strings:begin */
 const STRINGS = {
@@ -630,7 +630,6 @@ class BzMarketHeader extends HTMLElement {
       this._r.wraps[a.id] = q(`[data-wrap="${a.id}"]`);
       this._r.lis[a.id] = q(".li-" + a.id);
     }
-    this.setAttribute("data-state", "expanded");
     this._onClick = (e) => this._click(e);
     this._onPointerDown = (e) => this._outside(e);
     this._onFocusIn = (e) => this._focusIn(e);
@@ -789,6 +788,8 @@ class BzMarketHeader extends HTMLElement {
     });
     this._ro.observe(this);
     this._w = this.getBoundingClientRect().width;
+    if (!this.hasAttribute("data-state"))
+      this.setAttribute("data-state", this._compact ? "compact" : "expanded");
     this._update();
     this._evalCompact("host");
     this._rendered = true;
@@ -850,8 +851,13 @@ class BzMarketHeader extends HTMLElement {
       bubbles: true, composed: true, cancelable: true,
       detail: { panel: next, previousPanel: prev, reason },
     });
-    if (!this.dispatchEvent(ev)) return false;
-    if (this._controlled()) { this._requested = next; return true; }
+    // Record the request before dispatch: a correct controlled host
+    // writes open-panel back synchronously inside its handler, and
+    // that write must be recognised as this request being honoured,
+    // not re-emitted as a second host panel-change.
+    if (this._controlled()) this._requested = next;
+    if (!this.dispatchEvent(ev)) { this._requested = null; return false; }
+    if (this._controlled()) return true;
     this._applyPanel(next, reason);
     return true;
   }
@@ -1048,7 +1054,13 @@ class BzMarketHeader extends HTMLElement {
     const focused = this.shadowRoot.activeElement;
     const focusedId = focused?.dataset?.kind;
     // Open panel whose slot was unassigned closes in the same frame.
-    if (this._open !== "none" && !this._assigned(this._open + "-panel"))
+    // Controlled mode is exempt: the host owns open-panel, so silently
+    // resetting _open would diverge from the attribute and swallow the
+    // Escape/outside panel-change request the host is owed (MH-26).
+    // The panel simply has no assigned content to show until the host
+    // writes a new value or assigns the slot.
+    if (this._open !== "none" && !this._controlled()
+      && !this._assigned(this._open + "-panel"))
       this._open = "none";
     const locState = this._a("location-state");
     const locOn = kind === "default" && !loading
@@ -1084,7 +1096,9 @@ class BzMarketHeader extends HTMLElement {
     r.search.inert = disabled || loading;
     for (const p of PANELS) {
       const w = r.panels[p];
-      w.hidden = this._open !== p;
+      // An open panel with no assigned slot content (controlled host
+      // state ahead of its content) shows no empty shell.
+      w.hidden = this._open !== p || !this._assigned(p + "-panel");
       w.inert = disabled || loading;
       if (p !== "category") {
         w.setAttribute("role", "region");
@@ -1248,8 +1262,8 @@ class BzMarketHeader extends HTMLElement {
         ? `<span class="act-err">${icon("error-cross", 16)}</span>` : ""}
       </${href ? "a" : "button"}>`;
     this._patch(wrap, a.id, sig, html, (el) => {
-      if (!loading && el.dataset.icon !== iconKey) {
-        el.dataset.icon = iconKey;
+      if (!loading && el.dataset.iconKey !== iconKey) {
+        el.dataset.iconKey = iconKey;
         const tmp = document.createElement("span");
         tmp.innerHTML = icon(iconKey, 24);
         el.querySelector(".iw svg")?.replaceWith(tmp.firstElementChild);

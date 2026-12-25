@@ -303,7 +303,11 @@ min-block-size:52px;padding:var(--bz-space-2) var(--bz-space-4) var(--bz-space-2
 font-family:var(--_mono);font-size:0.8125rem;line-height:1.55;tab-size:2;color:var(--_text)}
 .bz-dc .bz-dc-api-sub{margin-block-start:calc(var(--bz-space-8) + var(--bz-space-2))}
 .bz-dc .bz-dc-api-sub h3,.bz-dc .bz-dc-api-sub h4,.bz-dc .bz-dc-api-sub h5{font-size:1.0625rem;font-weight:700}
-.bz-dc .bz-dc-tablewrap{margin-block-start:var(--bz-space-5);overflow-x:auto;border:1px solid var(--_border);
+/* position:relative makes the wrap the containing block for the
+   absolutely-positioned .bz-sr spans in table cells; without it they
+   escape the overflow-x clipping and stretch document scrollWidth
+   past the viewport (BZC-GEO-001) even though nothing is visible. */
+.bz-dc .bz-dc-tablewrap{position:relative;margin-block-start:var(--bz-space-5);overflow-x:auto;border:1px solid var(--_border);
 border-radius:var(--bz-radius-md,12px);background:var(--_surface)}
 .bz-dc table{border-collapse:collapse;inline-size:100%;font-size:0.875rem}
 .bz-dc caption{text-align:start;padding:var(--bz-space-5);font-weight:650}
@@ -596,6 +600,14 @@ export function mountControls(root, options = {}) {
 
   const q = (sel) => root.querySelector(sel);
   const live = q('[data-live]');
+  /* Own the count nodes by reference. Re-querying root at event time
+     raced a remount that had emptied/replaced the controls root, so
+     q('[data-event-count]') returned null and setting textContent
+     threw during controls runs. A cached node is always writable;
+     after cleanup it is detached and the destroyed guard below
+     keeps a dead instance from writing at all. */
+  const controlCountEl = q('[data-control-count]');
+  const eventCountEl = q('[data-event-count]');
   const announce = (msg) => {
     if (typeof ctx.announce === 'function') { try { ctx.announce(msg); } catch { /* host sink */ } }
     live.textContent = '';
@@ -672,7 +684,7 @@ export function mountControls(root, options = {}) {
 
   /* ----- control sync ----- */
   const inputFor = (item) => root.querySelector(
-    `[data-control][data-kind="${item.kind}"][data-name="${CSS.escape(item.def.name)}"]`);
+    `[data-control][data-kind="${item.kind}"][data-name="${globalThis.CSS.escape(item.def.name)}"]`);
   function rowParts(item) {
     const input = inputFor(item);
     const row = input && input.closest('[data-row]');
@@ -766,7 +778,7 @@ export function mountControls(root, options = {}) {
       for (const g of root.querySelectorAll('[data-group]'))
         g.hidden = ![...g.querySelectorAll('[data-row]')].some((r) => !r.hidden);
       q('[data-no-match]').hidden = visible !== 0;
-      q('[data-control-count]').textContent = needle
+      controlCountEl.textContent = needle
         ? `${visible} of ${plan.length} controls` : `${plan.length} controls`;
       return;
     }
@@ -811,15 +823,18 @@ export function mountControls(root, options = {}) {
   const summaryEl = q('[data-log-summary]');
   let summaryTimer = null;
   function renderLogCount() {
+    if (destroyed) return;
     const n = logEl.querySelectorAll('.bz-dc-entry').length;
-    q('[data-event-count]').textContent = n ? `${n} logged` : '';
+    eventCountEl.textContent = n ? `${n} logged` : '';
   }
   function clearLog() {
+    if (destroyed) return;
     seq = 0; dropped = 0; startedAt = performance.now();
     logEl.innerHTML = '<p class="bz-dc-log-empty" data-log-empty>No events yet. Interact with the preview.</p>';
     renderLogCount();
   }
   function logEvent(eventDef, event) {
+    if (destroyed) return;
     seq++;
     const undeclared = !eventDef;
     if (undeclared) eventDef = { name: event.type, detail: [] };
@@ -890,6 +905,26 @@ export function mountControls(root, options = {}) {
 
   let boundHandlers = [];
   let originalDispatch = null;
+  /* The playground is the host, and a SPA host intercepts demo
+     navigation at its router (component specs: native navigation is
+     not prevented by the component; the host router intercepts).
+     Demo hrefs like /electronics or /shops/demo-s01 are not showcase
+     routes: following one would leave the documentation for a dead
+     path. Intercept same-origin path links inside the preview only;
+     hash routes, external URLs and modified clicks pass through. */
+  const interceptDemoNavigation = (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    const anchor = event.composedPath().find((n) =>
+      n instanceof Element && n.tagName === 'A' && n.hasAttribute('href'));
+    if (!anchor || anchor.target === '_blank') return;
+    const href = anchor.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('//') ||
+        /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    event.preventDefault();
+    announce(`Demo link ${href} intercepted: the playground host does not navigate away from the documentation.`);
+  };
   const declaredEvents = new Set(arr(manifest.events).map((e) => e.name));
   function bindElement() {
     unbindElement();
@@ -917,9 +952,11 @@ export function mountControls(root, options = {}) {
       el.addEventListener(eventDef.name, handler);
       boundHandlers.push([eventDef.name, handler]);
     }
+    el.addEventListener('click', interceptDemoNavigation);
     observer.observe(el, { attributes: true });
   }
   function unbindElement() {
+    el.removeEventListener('click', interceptDemoNavigation);
     for (const [name, handler] of boundHandlers) el.removeEventListener(name, handler);
     boundHandlers = [];
     if (originalDispatch) { delete el.dispatchEvent; originalDispatch = null; }
@@ -985,7 +1022,7 @@ export function mountControls(root, options = {}) {
     restore();
   }
 
-  q('[data-control-count]').textContent = `${plan.length} controls`;
+  controlCountEl.textContent = `${plan.length} controls`;
   captureSnapshot();
   bindElement();
   syncAll(true);

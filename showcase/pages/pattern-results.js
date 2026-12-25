@@ -1004,7 +1004,7 @@ export async function render(root, ctx = {}) {
       data = loaded;
       applyScenario(scenario, false);
       const section = query.section;
-      if (section) page.querySelector(`[data-section="${CSS.escape(section)}"]`)
+      if (section) page.querySelector(`[data-section="${globalThis.CSS.escape(section)}"]`)
         ?.scrollIntoView({ behavior: 'auto' });
     } catch (err) {
       if (!alive) return;

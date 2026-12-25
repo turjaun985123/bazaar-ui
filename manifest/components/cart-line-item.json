@@ -5003,7 +5003,83 @@
       },
       "scenarioId": "cart-line-low-stock",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "387000"
+        },
+        {
+          "name": "quantity",
+          "value": "3"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "3"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        },
+        {
+          "name": "quantity-max",
+          "value": "3"
+        },
+        {
+          "name": "quantity-max-reason",
+          "value": "stock"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "insufficient",
@@ -5013,7 +5089,83 @@
       },
       "scenarioId": "cart-line-insufficient",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "1"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        },
+        {
+          "name": "quantity-max",
+          "value": "1"
+        },
+        {
+          "name": "quantity-max-reason",
+          "value": "stock"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "out-of-stock",
@@ -5160,6 +5312,10 @@
       "expectEvent": "bz-quantity-change",
       "expectDetailKeys": [
         "entityId",
+        "productId",
+        "variantId",
+        "sellerId",
+        "parcelId",
         "value",
         "previousValue",
         "source",
@@ -5174,6 +5330,10 @@
       "expectEvent": "bz-quantity-change",
       "expectDetailKeys": [
         "entityId",
+        "productId",
+        "variantId",
+        "sellerId",
+        "parcelId",
         "value",
         "previousValue",
         "source",
@@ -5197,7 +5357,7 @@
     },
     {
       "id": "invalid-entry",
-      "presetId": "healthy",
+      "presetId": "insufficient",
       "action": "type",
       "target": "qtyFor",
       "expectEvent": "bz-quantity-invalid",
@@ -5215,6 +5375,10 @@
       "expectEvent": "bz-cart-remove",
       "expectDetailKeys": [
         "entityId",
+        "productId",
+        "variantId",
+        "sellerId",
+        "parcelId",
         "previousValue",
         "source"
       ]
@@ -5227,6 +5391,10 @@
       "expectEvent": "bz-cart-save",
       "expectDetailKeys": [
         "entityId",
+        "productId",
+        "variantId",
+        "sellerId",
+        "parcelId",
         "quantity",
         "unitPoisha",
         "currency"
@@ -5254,6 +5422,10 @@
       "expectEvent": "bz-quantity-change",
       "expectDetailKeys": [
         "entityId",
+        "productId",
+        "variantId",
+        "sellerId",
+        "parcelId",
         "value",
         "previousValue",
         "source",

@@ -1664,7 +1664,7 @@
       "id": "chip-remove",
       "presetId": "applied-row",
       "action": "activate",
-      "target": "applied chip",
+      "target": "Cash on delivery",
       "expectEvent": "bz-filter-remove",
       "expectDetailKeys": [
         "scopeId",
@@ -1676,10 +1676,10 @@
       ]
     },
     {
-      "id": "chip-remove-delete",
-      "presetId": "removal-focus",
+      "id": "chip-remove-enter",
+      "presetId": "applied-row",
       "action": "keyboard",
-      "target": "Delete or Backspace on focused chip",
+      "target": "Under 500",
       "expectEvent": "bz-filter-remove",
       "expectDetailKeys": [
         "scopeId",
@@ -1702,7 +1702,7 @@
       "id": "clear-all",
       "presetId": "applied-row",
       "action": "activate",
-      "target": "row-end clear all",
+      "target": "Clear all",
       "expectEvent": "bz-filter-change",
       "expectDetailKeys": [
         "scopeId",
@@ -1710,6 +1710,21 @@
         "previousValue",
         "source",
         "currency"
+      ]
+    },
+    {
+      "id": "chip-remove-delete",
+      "presetId": "applied-row",
+      "action": "keyboard",
+      "target": "Cash on delivery",
+      "expectEvent": "bz-filter-remove",
+      "expectDetailKeys": [
+        "scopeId",
+        "groupId",
+        "valueId",
+        "value",
+        "previousValue",
+        "source"
       ]
     }
   ],

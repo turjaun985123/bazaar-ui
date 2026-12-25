@@ -959,7 +959,7 @@ export async function mount(root, ctx = {}) {
     if (!alive) return () => {};
     buildDemo();
     if (query.section) {
-      page.querySelector(`[data-section="${CSS.escape(query.section)}"] h2`)
+      page.querySelector(`[data-section="${globalThis.CSS.escape(query.section)}"] h2`)
         ?.scrollIntoView({ block: 'start' });
     }
   } catch {

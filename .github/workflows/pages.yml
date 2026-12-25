@@ -168,6 +168,10 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           import { createHash } from 'node:crypto';
+          if (!process.env.PAGE_URL) {
+            console.error('FAIL PAGE_URL is empty; deploy job produced no page_url output');
+            process.exit(1);
+          }
           const base = process.env.PAGE_URL.endsWith('/')
             ? process.env.PAGE_URL : process.env.PAGE_URL + '/';
           const sha = process.env.BUILD_SHA;
@@ -207,7 +211,12 @@ jobs:
           };
           const mismatches = [];
           for (const entry of manifest.files) {
-            const url = new URL(entry.path.split('/').map(encodeURIComponent).join('/'), base);
+            // Cache-bust keyed to the expected digest: the marker poll
+            // above proves the new index propagated, but a plain fetch
+            // could still draw a stale CDN copy of a payload file and
+            // false-fail the hash compare. The query changes no bytes.
+            const url = new URL(entry.path.split('/').map(encodeURIComponent).join('/') +
+              '?bz-verify=' + entry.sha256, base);
             try {
               const res = await fetch(url);
               const body = Buffer.from(await res.arrayBuffer());
@@ -243,25 +252,33 @@ jobs:
       # component file fetched from the live origin, hash-checked
       # against the payload manifest, mounted standalone in a temp
       # fixture; it must define and render with zero network beyond
-      # itself.
+      # itself. The fixture and the downloaded file are served over
+      # http://127.0.0.1 on an ephemeral port (same pattern as
+      # tools/browser-check.mjs), never a file URL: a module script
+      # is CORS-gated and a file-URL page has origin null, so Chromium
+      # blocks the import before the component can define itself.
       - name: Fresh-download standalone component mount
         shell: bash
         env:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
         run: |
           node --input-type=module <<'NODE'
-          import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+          import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
           import { createHash } from 'node:crypto';
+          import { createServer } from 'node:http';
           import { tmpdir } from 'node:os';
           import { join } from 'node:path';
-          import { pathToFileURL } from 'node:url';
           import { chromium } from 'playwright';
+          if (!process.env.PAGE_URL) {
+            console.error('FAIL PAGE_URL is empty; deploy job produced no page_url output');
+            process.exit(1);
+          }
           const base = process.env.PAGE_URL.endsWith('/')
             ? process.env.PAGE_URL : process.env.PAGE_URL + '/';
           const manifest = JSON.parse(readFileSync('payload-manifest.json', 'utf8'));
           const entry = manifest.files.find((f) => f.path === 'components/product-card.js');
           if (!entry) { console.error('FAIL components/product-card.js not in payload manifest'); process.exit(1); }
-          const res = await fetch(new URL(entry.path, base));
+          const res = await fetch(new URL(entry.path + '?bz-verify=' + entry.sha256, base));
           if (res.status !== 200) { console.error('FAIL fresh download HTTP ' + res.status); process.exit(1); }
           const body = Buffer.from(await res.arrayBuffer());
           const digest = createHash('sha256').update(body).digest('hex');
@@ -284,32 +301,75 @@ jobs:
             '<script type="module" src="./product-card.js"></script>',
             '</body></html>',
           ].join('\n'));
-          const browser = await chromium.launch();
-          const page = await browser.newPage();
+          // Whitelist server: only the fixture, the downloaded
+          // component (read back from the temp dir it was copied to),
+          // and the browser's own favicon probe (204, so it cannot
+          // surface as a 404 console error; same as browser-check).
+          // Anything else is a 404, which the console-error assertion
+          // below still catches.
+          const served = new Map([
+            ['/fixture.html', 'text/html; charset=utf-8'],
+            ['/product-card.js', 'text/javascript; charset=utf-8'],
+          ]);
+          const server = createServer((request, response) => {
+            const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
+            if (pathname === '/favicon.ico') {
+              response.writeHead(204, { 'cache-control': 'no-store' });
+              response.end();
+              return;
+            }
+            if (!served.has(pathname) || (request.method !== 'GET' && request.method !== 'HEAD')) {
+              response.writeHead(404, { 'content-type': 'text/plain' });
+              response.end('not found');
+              return;
+            }
+            const fileBody = readFileSync(join(dir, pathname.slice(1)));
+            response.writeHead(200, {
+              'content-type': served.get(pathname),
+              'cache-control': 'no-store',
+              'content-length': fileBody.length,
+            });
+            response.end(request.method === 'HEAD' ? undefined : fileBody);
+          });
+          await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+          const origin = 'http://127.0.0.1:' + server.address().port;
           const requests = [];
           const errors = [];
-          page.on('request', (request) => requests.push(request.url()));
-          page.on('pageerror', (error) => errors.push(String(error)));
-          page.on('console', (message) => {
-            if (message.type() === 'error') errors.push(message.text());
-          });
-          await page.goto(pathToFileURL(join(dir, 'fixture.html')).href);
           let rendered = false;
+          let browser;
           try {
-            await page.waitForFunction(() => {
-              const el = document.querySelector('bz-product-card');
-              return Boolean(customElements.get('bz-product-card') && el && el.shadowRoot &&
-                el.shadowRoot.innerHTML.length > 0);
-            }, null, { timeout: 10000 });
-            rendered = true;
-          } catch { rendered = false; }
-          await browser.close();
-          const external = requests.filter((url) => !url.startsWith('file://'));
+            browser = await chromium.launch();
+            const page = await browser.newPage();
+            page.on('request', (request) => requests.push(request.url()));
+            page.on('pageerror', (error) => errors.push(String(error)));
+            page.on('console', (message) => {
+              if (message.type() === 'error') errors.push(message.text());
+            });
+            await page.goto(origin + '/fixture.html');
+            try {
+              await page.waitForFunction(() => {
+                const el = document.querySelector('bz-product-card');
+                return Boolean(customElements.get('bz-product-card') && el && el.shadowRoot &&
+                  el.shadowRoot.innerHTML.length > 0);
+              }, null, { timeout: 10000 });
+              rendered = true;
+            } catch { rendered = false; }
+          } finally {
+            if (browser) await browser.close();
+            server.closeAllConnections();
+            await new Promise((resolve) => server.close(resolve));
+            rmSync(dir, { recursive: true, force: true });
+          }
+          const external = requests.filter((url) => !url.startsWith(origin + '/'));
+          const scriptServed = requests.includes(origin + '/product-card.js');
           console.log('standalone mount rendered: ' + rendered +
+            ', origin: ' + origin +
             ', requests: ' + requests.length + ' (external ' + external.length + ')' +
+            ', component script requested: ' + scriptServed +
             ', page errors: ' + errors.length);
           for (const url of external) console.error('FAIL external request ' + url);
           for (const error of errors) console.error('FAIL page error ' + error);
-          if (!rendered || external.length > 0 || errors.length > 0) process.exit(1);
+          if (!scriptServed) console.error('FAIL component script was never requested from ' + origin);
+          if (!rendered || !scriptServed || external.length > 0 || errors.length > 0) process.exit(1);
           console.log('fresh-download standalone mount PASS');
           NODE

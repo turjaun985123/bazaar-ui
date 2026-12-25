@@ -2909,7 +2909,58 @@
       },
       "scenarioId": "market-header-tablet",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "brand-name",
+          "value": "Example Shop"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "3"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        },
+        {
+          "name": "open-panel",
+          "value": "category"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
     },
     {
       "id": "checkout",
@@ -2949,7 +3000,62 @@
       },
       "scenarioId": "market-header-error",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "brand-name",
+          "value": "Example Shop"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "3"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        },
+        {
+          "name": "error",
+          "value": "Demo header error."
+        },
+        {
+          "name": "error-dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
     },
     {
       "id": "rtl",
@@ -3055,9 +3161,9 @@
     },
     {
       "id": "escape-panel",
-      "presetId": "typical",
+      "presetId": "tablet",
       "action": "keyboard",
-      "target": "Escape inside account panel",
+      "target": "All categories",
       "expectEvent": "bz-header-panel-change",
       "expectDetailKeys": [
         "panel",

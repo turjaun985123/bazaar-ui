@@ -3207,7 +3207,59 @@
       },
       "scenarioId": "search-bar-inline",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "kind",
+          "value": "inline"
+        },
+        {
+          "name": "voice",
+          "value": ""
+        },
+        {
+          "name": "camera",
+          "value": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "groups",
+          "value": [
+            {
+              "id": "recent",
+              "kind": "recent",
+              "items": [
+                {
+                  "id": "r1",
+                  "label": "wireless headphones"
+                },
+                {
+                  "id": "r2",
+                  "label": "চালের বস্তা"
+                }
+              ]
+            },
+            {
+              "id": "trending",
+              "kind": "trending",
+              "sourceLabel": "Example marketplace searches",
+              "updatedAt": "2026-12-24T10:00:00+06:00",
+              "items": [
+                {
+                  "id": "t1",
+                  "label": "winter jacket"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": "wireless headphones"
+        }
+      ],
+      "slots": []
     },
     {
       "id": "search-bar-empty-no-data",
@@ -3227,7 +3279,47 @@
       },
       "scenarioId": "search-bar-live-suggestions",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "kind",
+          "value": "header"
+        },
+        {
+          "name": "voice",
+          "value": ""
+        },
+        {
+          "name": "camera",
+          "value": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "groups",
+          "value": [
+            {
+              "id": "live",
+              "kind": "live",
+              "items": [
+                {
+                  "id": "s1",
+                  "label": "wireless headphones"
+                },
+                {
+                  "id": "s2",
+                  "label": "wireless earbuds"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": "wireless"
+        }
+      ],
+      "slots": []
     },
     {
       "id": "search-bar-bangla-folded",
@@ -3375,10 +3467,10 @@
   ],
   "interactions": [
     {
-      "id": "arrow-select",
+      "id": "arrow-down-enter-select",
       "presetId": "search-bar-live-suggestions",
       "action": "keyboard",
-      "target": "ArrowDown then Enter",
+      "target": "Search products, brands and shops",
       "expectEvent": "bz-search-suggestion-select",
       "expectDetailKeys": [
         "itemId",
@@ -3389,12 +3481,14 @@
       ]
     },
     {
-      "id": "typed-submit",
-      "presetId": "search-bar-typical",
+      "id": "typed-submit-enter",
+      "presetId": "search-bar-inline",
       "action": "keyboard",
-      "target": "Enter with no active option",
+      "target": "Search products, brands and shops",
       "expectEvent": "bz-search-submit",
       "expectDetailKeys": [
+        "itemId",
+        "groupId",
         "query",
         "source"
       ]

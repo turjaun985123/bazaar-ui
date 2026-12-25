@@ -82,7 +82,7 @@ const ICONS = Object.freeze({
 });
 const FLIP = new Set(["flag", "tag"]);
 const icon = (k, s = 16, cls = "") =>
-  `<svg class="ic${FLIP.has(k) ? " flip" : ""}${cls ? " " + cls : ""}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[k]}</svg>`;
+  `<svg class="ic${FLIP.has(k) ? " flip" : ""}${cls ? " " + cls : ""}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="${k}">${ICONS[k]}</svg>`;
 /* bz-strings:begin */
 const STRINGS = {
 en: {
@@ -802,7 +802,7 @@ class BzReviewCard extends HTMLElement {
     this._syncPause();
     this._measure();
     if (fk) {
-      const next = this.shadowRoot.querySelector(`[data-fk="${CSS.escape(fk)}"]`)
+      const next = this.shadowRoot.querySelector(`[data-fk="${globalThis.CSS.escape(fk)}"]`)
         || this.shadowRoot.querySelector("[data-tombstone]");
       next?.focus({ preventScroll: true });
     }
@@ -1018,7 +1018,7 @@ class BzReviewCard extends HTMLElement {
     const ic = pending
       ? `<span class="spin">${icon("spinner-arc", 18)}</span>`
       : icon(kind === "helpful" ? "thumb-up" : "thumb-down", 18);
-    return `<button type="button" class="pill" data-fk="vote-${kind}" data-act="vote" data-kind="${kind}" aria-pressed="${pressed}" aria-label="${esc(aria)}"${pending ? ` aria-busy="true"` : ""}${dis ? ` aria-disabled="true"` : ""}${reasonId ? ` aria-describedby="${reasonId}"` : ""}><span data-icon>${ic}</span><span data-count><bdi>${esc(visible)}</bdi>${pending ? ` ${esc(this._t("saving"))}` : ""}</span></button>`;
+    return `<button type="button" class="pill" data-fk="vote-${kind}" data-act="vote" data-kind="${kind}" aria-pressed="${pressed}" aria-label="${esc(aria)}"${pending ? ` aria-busy="true"` : ""}${dis ? ` aria-disabled="true"` : ""}${reasonId ? ` aria-describedby="${reasonId}"` : ""}><span data-icon-slot>${ic}</span><span data-count><bdi>${esc(visible)}</bdi>${pending ? ` ${esc(this._t("saving"))}` : ""}</span></button>`;
   }
   _helpfulRow(d) {
     const own = this._own(d);
@@ -1150,8 +1150,8 @@ class BzReviewCard extends HTMLElement {
       else pill.removeAttribute("aria-busy");
       if (next.hasAttribute("aria-disabled")) pill.setAttribute("aria-disabled", "true");
       else pill.removeAttribute("aria-disabled");
-      pill.querySelector("[data-icon]").innerHTML =
-        next.querySelector("[data-icon]").innerHTML;
+      pill.querySelector("[data-icon-slot]").innerHTML =
+        next.querySelector("[data-icon-slot]").innerHTML;
       pill.querySelector("[data-count]").innerHTML =
         next.querySelector("[data-count]").innerHTML;
     }

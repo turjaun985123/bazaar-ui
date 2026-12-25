@@ -957,8 +957,8 @@ class BzDeliveryOptions extends HTMLElement {
     /* restore focus lost to a patch; never drop to body */
     if ((activeValue || activePoint) && !this.shadowRoot.activeElement) {
       const sel = activePoint
-        ? `input[data-point-input="${CSS.escape(activePoint)}"]`
-        : `input[data-value="${CSS.escape(activeValue)}"]`;
+        ? `input[data-point-input="${globalThis.CSS.escape(activePoint)}"]`
+        : `input[data-value="${globalThis.CSS.escape(activeValue)}"]`;
       const target = this.$.list.querySelector(sel) ||
         this.$.list.querySelector("input[data-value][tabindex='0']") ||
         this.$.head.querySelector("[id=heading]");

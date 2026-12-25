@@ -7654,7 +7654,23 @@
       },
       "scenarioId": "image-gallery-ready",
       "isDefault": true,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "product-name",
+          "value": "River Phone"
+        },
+        {
+          "name": "media",
+          "value": "[{\"id\":\"m1\",\"kind\":\"illustration\",\"art\":\"prod-phone\",\"view\":\"front\",\"source\":\"illustration\",\"alt\":\"Illustration of the River Phone, front view\"},{\"id\":\"m2\",\"kind\":\"illustration\",\"art\":\"prod-phone\",\"view\":\"detail\",\"source\":\"illustration\",\"alt\":\"Illustration of the River Phone, detail view\"}]"
+        },
+        {
+          "name": "viewer",
+          "value": "external"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "single",

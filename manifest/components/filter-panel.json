@@ -3658,7 +3658,80 @@
       },
       "scenarioId": "filter-panel-sheet-draft",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "presentation",
+          "value": "sheet"
+        },
+        {
+          "name": "open",
+          "value": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
     },
     {
       "id": "count-pending",
@@ -3790,7 +3863,7 @@
       "id": "inline-toggle",
       "presetId": "inline-all-kinds",
       "action": "toggle",
-      "target": "facet checkbox",
+      "target": "Home delivery",
       "expectEvent": "bz-filter-change",
       "expectDetailKeys": [
         "scopeId",
@@ -3804,7 +3877,7 @@
       "id": "sheet-draft-edit",
       "presetId": "sheet-draft",
       "action": "toggle",
-      "target": "facet checkbox in sheet",
+      "target": "Home delivery",
       "expectEvent": "bz-filter-draft-change",
       "expectDetailKeys": [
         "scopeId",
@@ -3818,7 +3891,7 @@
       "id": "sheet-apply",
       "presetId": "sheet-draft",
       "action": "activate",
-      "target": "apply button",
+      "target": "Show results",
       "expectEvent": "bz-filter-change",
       "expectDetailKeys": [
         "scopeId",
@@ -3826,6 +3899,16 @@
         "previousValue",
         "source",
         "currency"
+      ],
+      "steps": [
+        {
+          "action": "toggle",
+          "target": "Cash on delivery"
+        },
+        {
+          "action": "activate",
+          "target": "Show results"
+        }
       ]
     },
     {
@@ -3839,6 +3922,17 @@
         "draftValue",
         "value",
         "reason"
+      ],
+      "steps": [
+        {
+          "action": "toggle",
+          "target": "Home delivery"
+        },
+        {
+          "action": "keyboard",
+          "target": "Escape in sheet",
+          "key": "Escape"
+        }
       ]
     },
     {

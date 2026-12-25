@@ -3925,7 +3925,27 @@
       },
       "scenarioId": "variant-picker-capacity",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "axis-id",
+          "value": "capacity"
+        },
+        {
+          "name": "label",
+          "value": "Storage"
+        },
+        {
+          "name": "kind",
+          "value": "capacity"
+        },
+        {
+          "name": "options",
+          "value": "[{\"id\": \"128\", \"label\": \"128 GB\"}, {\"id\": \"256\", \"label\": \"256 GB\"}, {\"id\": \"512\", \"label\": \"512 GB\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "optional",
@@ -3935,7 +3955,31 @@
       },
       "scenarioId": "variant-picker-optional",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "axis-id",
+          "value": "size"
+        },
+        {
+          "name": "label",
+          "value": "Size"
+        },
+        {
+          "name": "kind",
+          "value": "size"
+        },
+        {
+          "name": "options",
+          "value": "[{\"id\": \"m\", \"label\": \"M\", \"sublabel\": \"Chest 38-40 in\"}, {\"id\": \"l\", \"label\": \"L\", \"state\": \"out-of-stock\", \"reason\": \"Out of stock in L\"}, {\"id\": \"xl\", \"label\": \"XL\", \"state\": \"not-made\", \"otherValue\": \"Deep maroon\"}]"
+        },
+        {
+          "name": "value",
+          "value": "m"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "empty",
@@ -4007,7 +4051,7 @@
       "id": "select",
       "presetId": "size",
       "action": "activate",
-      "target": "chip-m",
+      "target": "Chest 38-40 in",
       "expectEvent": "bz-variant-change",
       "expectDetailKeys": [
         "axisId",
@@ -4018,9 +4062,9 @@
     },
     {
       "id": "keyboard-select",
-      "presetId": "size",
+      "presetId": "capacity",
       "action": "arrow-right",
-      "target": "chip-m",
+      "target": "128 GB",
       "expectEvent": "bz-variant-change",
       "expectDetailKeys": [
         "axisId",
@@ -4033,7 +4077,7 @@
       "id": "clear-optional",
       "presetId": "optional",
       "action": "activate",
-      "target": "chip-selected",
+      "target": "Chest 38-40 in",
       "expectEvent": "bz-variant-change",
       "expectDetailKeys": [
         "axisId",

@@ -4577,7 +4577,43 @@
       },
       "scenarioId": "price-tag-emi",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "amount-poisha",
+          "value": "125000"
+        },
+        {
+          "name": "reference-poisha",
+          "value": "160000"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "emi-monthly-poisha",
+          "value": "11000"
+        },
+        {
+          "name": "emi-months",
+          "value": "12"
+        },
+        {
+          "name": "emi-total-poisha",
+          "value": "132000"
+        },
+        {
+          "name": "emi-terms-href",
+          "value": "/terms/demo-emi"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "emi-zero",

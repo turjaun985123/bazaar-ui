@@ -226,6 +226,7 @@ dialog.prefs-dialog{inline-size:min(360px,calc(100% - var(--bz-space-9)))}
   overflow-wrap:break-word}
 /* Static fallback */
 .static-main{max-inline-size:var(--bz-shell-reading);margin-inline:auto;padding:var(--bz-space-8) var(--bz-gutter)}
+.static-main pre{overflow-x:auto;max-inline-size:100%}
 .static-list{columns:2;column-gap:var(--bz-space-8);padding-inline-start:var(--bz-space-7)}
 .static-list li{break-inside:avoid;margin-block-end:var(--bz-space-3)}
 .static-list a{display:inline-flex;min-block-size:44px;align-items:center}

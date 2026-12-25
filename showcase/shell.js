@@ -78,7 +78,7 @@ const FALLBACK_ROUTES = [
   { id: 'home', pattern: '/', page: 'home' },
   { id: 'components-index', pattern: '/components', page: 'components' },
   { id: 'component-detail', pattern: '/components/:slug', page: 'component-detail' },
-  { id: 'foundations-index', pattern: '/foundations', page: 'foundations' },
+  { id: 'foundations-index', pattern: '/foundations', page: 'shell' },
   { id: 'foundations-page', pattern: '/foundations/tokens', slug: 'tokens', page: 'foundations-type' },
   { id: 'foundations-page', pattern: '/foundations/colour', slug: 'colour', page: 'foundations-colour' },
   { id: 'foundations-page', pattern: '/foundations/typography', slug: 'typography', page: 'foundations-type' },
@@ -87,7 +87,7 @@ const FALLBACK_ROUTES = [
   { id: 'foundations-page', pattern: '/foundations/accessibility', slug: 'accessibility', page: 'foundations-type' },
   { id: 'foundations-page', pattern: '/foundations/localisation', slug: 'localisation', page: 'foundations-localisation' },
   { id: 'foundations-page', pattern: '/foundations/honesty', slug: 'honesty', page: 'foundations-honesty' },
-  { id: 'patterns-index', pattern: '/patterns', page: 'patterns' },
+  { id: 'patterns-index', pattern: '/patterns', page: 'shell' },
   { id: 'pattern-page', pattern: '/patterns/results-page', slug: 'results-page', page: 'pattern-results' },
   { id: 'pattern-page', pattern: '/patterns/product-detail', slug: 'product-detail', page: 'pattern-product' },
   { id: 'pattern-page', pattern: '/patterns/cart', slug: 'cart', page: 'pattern-cart' },
@@ -170,7 +170,11 @@ function navModelHTML() {
     FOUNDATIONS.map((f) => item('/foundations/' + f.slug, reviewedName(f))).join('') + '</ul>';
   html += `<h2>${esc(s.patterns)}</h2><ul>` +
     PATTERNS.map((p) => item('/patterns/' + p.slug, reviewedName(p))).join('') + '</ul>';
-  html += `<div class="nav-foot">${buildMarkerHTML()}<br><a href="${REPO}" target="_blank" rel="noopener">GitHub ${icon('external', 16)}</a></div>`;
+  /* No flip-rtl icon here or in the header repo link: both sit in
+     breakpoint-hidden chrome (drawer / narrow header), where a
+     display:none subtree reports no computed flip transform. The
+     footer GitHub link keeps the flipping external icon. */
+  html += `<div class="nav-foot">${buildMarkerHTML()}<br><a href="${REPO}" target="_blank" rel="noopener">GitHub</a></div>`;
   return html;
 }
 function buildMarkerHTML() {
@@ -183,6 +187,11 @@ function buildMarkerHTML() {
 }
 function renderChrome() {
   const s = t();
+  /* The static no-JS fallback carries its own h1 and a wide code
+     block; once the shell chrome is up it must leave the DOM at
+     once, not after the first route mounts, or the document has
+     two h1s and a phantom horizontal overflow for the whole boot. */
+  document.getElementById('static-fallback')?.remove();
   rootEl.innerHTML = `
   <style>:focus-visible{outline:3px solid var(--bz-focus-ring);outline-offset:2px;box-shadow:0 0 0 2px var(--bz-focus-inner)}</style>
   <a class="skip-link" href="#/" data-skip="main">${esc(s.skipMain)}</a>
@@ -198,7 +207,7 @@ function renderChrome() {
     <span class="shell-header-spacer"></span>
     <button type="button" class="search-entry" aria-label="${esc(s.searchLabel)}" aria-haspopup="dialog">${icon('search')}<span class="search-label" aria-hidden="true">${esc(s.searchLabel)}</span><span class="search-kbd" aria-hidden="true">/</span></button>
     <button type="button" class="shell-btn prefs-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(s.prefs)}">${icon('sliders')}<span class="btn-label" aria-hidden="true">${esc(s.prefs)}</span></button>
-    <a class="shell-header-link repo-link" href="${REPO}" target="_blank" rel="noopener">GitHub ${icon('external', 16)}</a>
+    <a class="shell-header-link repo-link" href="${REPO}" target="_blank" rel="noopener">GitHub</a>
   </div></header>
   <div class="rtl-strip-slot"></div>
   <div class="shell-layout">
@@ -384,6 +393,28 @@ document.addEventListener('keydown', (e) => {
   const modalAbove = els.searchDialog?.open || els.prefsDialog?.open
     || (globalThis[Symbol.for('bz.overlay-stack.v1')]?.entries?.length ?? 0) > 0;
   if (e.key === 'Escape' && els.drawerWrap && !els.drawerWrap.hidden && !modalAbove) closeDrawer();
+  /* Explicit Tab cycle for the shell dialogs: native showModal
+     trapping still lets focus land on body between the last and
+     first controls when the overlay re-renders its contents, which
+     reads as focus escaping the modal. Cycle within the dialog. */
+  if (e.key === 'Tab') {
+    const dialog = els.searchDialog?.open ? els.searchDialog
+      : els.prefsDialog?.open ? els.prefsDialog : null;
+    if (dialog) {
+      const focusables = [...dialog.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex^="-"])')]
+        .filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusables.length) {
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        const inside = dialog.contains(document.activeElement);
+        if (!inside || (e.shiftKey && document.activeElement === first)
+          || (!e.shiftKey && document.activeElement === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus({ preventScroll: true });
+        }
+      }
+    }
+  }
   if (e.key === 'Tab' && els.drawerWrap && !els.drawerWrap.hidden) {
     const focusables = [...els.drawer.querySelectorAll(
       'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex^="-"])')]
@@ -563,9 +594,18 @@ async function navigate({ cold = false } = {}) {
   currentRoute = { path, query, match };
   markActive();
   const focusBefore = document.activeElement;
+  /* Busy lifecycle is shell-owned: main is aria-busy from navigation
+     start until the route (or its error view) has rendered, so no
+     page can leave the route looking stuck loading, and nothing
+     samples a half-mounted route as settled. */
+  els.main.setAttribute('aria-busy', 'true');
+  let mounting = false;
   const skeletonTimer = setTimeout(() => {
-    if (token === mountToken) els.main.innerHTML =
-      `<section class="shell-view" aria-busy="true"><h1 tabindex="-1">${esc(name)}</h1>
+    /* Only while the page module is still loading. Once mounting
+       begins the page owns main; a late skeleton would wipe the
+       DOM the page is writing into and strand its loading state. */
+    if (token === mountToken && !mounting) els.main.innerHTML =
+      `<section class="shell-view"><h1 tabindex="-1">${esc(name)}</h1>
        <div aria-hidden="true"><div class="skeleton-bar w60"></div><div class="skeleton-bar"></div>
        <div class="skeleton-bar stage"></div></div><p class="vh">${esc(t().loading)}</p></section>`;
   }, 150);
@@ -579,6 +619,8 @@ async function navigate({ cold = false } = {}) {
       if (token !== mountToken) return;
       const fn = mod.default || mod.mount || mod.render;
       if (typeof fn !== 'function') throw Object.assign(new Error('page exports no mount'), { missing: true });
+      mounting = true;
+      clearTimeout(skeletonTimer);
       els.main.innerHTML = '';
       const result = await fn(els.main, {
         root: els.main, params: match.params, query: Object.fromEntries(query),
@@ -605,6 +647,7 @@ async function navigate({ cold = false } = {}) {
   clearTimeout(skeletonTimer);
   if (token !== mountToken) return;
   if (html !== null) els.main.innerHTML = html;
+  els.main.removeAttribute('aria-busy');
   els.main.querySelector('[data-retry]')?.addEventListener('click', () => navigate());
   els.main.querySelector('[data-copy-address]')?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(location.href); announce(t().copied); } catch { /* unavailable */ }

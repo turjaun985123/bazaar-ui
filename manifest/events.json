@@ -436,13 +436,13 @@
    },
    {
     "file": "components/search-bar.js",
-    "line": 578,
+    "line": 579,
     "kind": "helper-definition",
     "argument": "name"
    },
    {
     "file": "components/seller-card.js",
-    "line": 1246,
+    "line": 1249,
     "kind": "helper-definition",
     "argument": "type"
    }
@@ -992,7 +992,7 @@
    "listeners": [
     {
      "file": "showcase/pages/component-detail.js",
-     "line": 778,
+     "line": 797,
      "via": "addEventListener"
     }
    ],
@@ -6033,7 +6033,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 1001,
+     "line": 1007,
      "detailKeys": [
       "compact",
       "previousCompact",
@@ -6078,7 +6078,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 895,
+     "line": 901,
      "detailKeys": [],
      "detailOptionalKeys": [],
      "detailPartial": false,
@@ -6162,7 +6162,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 819,
+     "line": 820,
      "detailKeys": [
       "panel",
       "previousPanel",
@@ -6175,7 +6175,7 @@
     },
     {
      "file": "components/market-header.js",
-     "line": 849,
+     "line": 850,
      "detailKeys": [
       "panel",
       "previousPanel",
@@ -6242,7 +6242,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 919,
+     "line": 925,
      "detailKeys": [
       "id",
       "href"
@@ -7908,7 +7908,7 @@
    "emitSites": [
     {
      "file": "components/order-lookup.js",
-     "line": 704,
+     "line": 708,
      "detailKeys": [
       "kind"
      ],
@@ -7919,7 +7919,7 @@
     },
     {
      "file": "components/order-lookup.js",
-     "line": 762,
+     "line": 769,
      "detailKeys": [
       "kind"
      ],
@@ -7986,7 +7986,7 @@
    "emitSites": [
     {
      "file": "components/order-lookup.js",
-     "line": 703,
+     "line": 707,
      "detailKeys": [
       "source"
      ],
@@ -8408,7 +8408,7 @@
    "emitSites": [
     {
      "file": "components/order-timeline.js",
-     "line": 1250,
+     "line": 1267,
      "detailKeys": [
       "entityId",
       "journey",
@@ -12395,7 +12395,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 462,
+     "line": 463,
      "detailKeys": [],
      "detailOptionalKeys": [],
      "detailPartial": false,
@@ -12452,7 +12452,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 1152,
+     "line": 1159,
      "detailKeys": [
       "value",
       "previousValue"
@@ -12464,7 +12464,7 @@
     },
     {
      "file": "components/search-bar.js",
-     "line": 1243,
+     "line": 1253,
      "detailKeys": [
       "value",
       "previousValue"
@@ -12519,7 +12519,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 1242,
+     "line": 1252,
      "detailKeys": [
       "previousValue"
      ],
@@ -12658,7 +12658,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 721,
+     "line": 728,
      "detailKeys": [
       "open",
       "value",
@@ -12673,7 +12673,7 @@
     },
     {
      "file": "components/search-bar.js",
-     "line": 738,
+     "line": 745,
      "detailKeys": [
       "open",
       "value",
@@ -12690,7 +12690,7 @@
    "listeners": [
     {
      "file": "components/market-header.js",
-     "line": 657,
+     "line": 656,
      "via": "addEventListener"
     }
    ],
@@ -12726,7 +12726,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 476,
+     "line": 477,
      "detailKeys": [],
      "detailOptionalKeys": [],
      "detailPartial": false,
@@ -12776,7 +12776,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 472,
+     "line": 473,
      "detailKeys": [
       "query"
      ],
@@ -12855,7 +12855,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 1262,
+     "line": 1272,
      "detailKeys": [
       "itemId",
       "groupId",
@@ -12869,7 +12869,7 @@
     },
     {
      "file": "components/search-bar.js",
-     "line": 1278,
+     "line": 1288,
      "detailKeys": [
       "itemId",
       "groupId",
@@ -12978,7 +12978,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 1274,
+     "line": 1284,
      "detailKeys": [
       "itemId",
       "groupId",
@@ -13043,7 +13043,7 @@
    "emitSites": [
     {
      "file": "components/search-bar.js",
-     "line": 460,
+     "line": 461,
      "detailKeys": [],
      "detailOptionalKeys": [],
      "detailPartial": false,
@@ -13091,7 +13091,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1279,
+     "line": 1282,
      "detailKeys": [
       "entityId"
      ],
@@ -13166,7 +13166,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1256,
+     "line": 1259,
      "detailKeys": [
       "entityId",
       "value",
@@ -13233,7 +13233,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1283,
+     "line": 1286,
      "detailKeys": [
       "entityId",
       "value",
@@ -13287,7 +13287,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1278,
+     "line": 1281,
      "detailKeys": [
       "entityId"
      ],

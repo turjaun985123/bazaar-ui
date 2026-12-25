@@ -4722,6 +4722,7 @@
         "campaignId",
         "campaignVersion",
         "tier",
+        "variant",
         "reason"
       ]
     },

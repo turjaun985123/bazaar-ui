@@ -130,7 +130,10 @@ closing evidence, ruling R-29) brought the validator to
 icon-registry, token-audit, manifest-check, event-check
 and numerals-check all clean. Extra seats beyond the 300
 ordered: 6 coordinator integration + 3 final integration
-= 9, recorded here, never counted into the 300. Emoji
++ 7 CI fix-round seats (D-J, after the first integrated
+push failed browser-check with 515 errors; local diagnosis
+brought that to 2, both then fixed) = 16, recorded here,
+never counted into the 300. Emoji
 hits 0. Bangla remains unreviewed everywhere
 (BN_REVIEWED=false, 42 catalogs); no native review is
 claimed. The integrated slice pushes once to main; CI and

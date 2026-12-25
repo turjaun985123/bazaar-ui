@@ -1110,7 +1110,7 @@ class BzSellerCard extends HTMLElement {
       const inner = `${ic}<span dir="auto">${esc(label)}</span>${check}${badge}` +
         (act.pending ? `<span class="vh">${esc(this.t("stillWorking"))}</span>` : "");
       if (key === "visit" && act.href && !disabled && !act.pending)
-        return `<a ${common} href="${esc(act.href)}">${inner}</a>`;
+        return `<a ${common} data-act="visit" href="${esc(act.href)}">${inner}</a>`;
       return `<button ${common} type="button" data-act="${key}">${inner}</button>`;
     }).join("");
     const reasonHtml = reasons.length ? `<div class="reasons">` + reasons.map((r) =>
@@ -1153,13 +1153,13 @@ class BzSellerCard extends HTMLElement {
       art.hidden = false;
       art.removeAttribute("aria-labelledby");
       art.setAttribute("aria-busy", "true");
-      art.innerHTML = this._skeleton(d);
+      art.innerHTML = this._skeleton(d); this._lastHtml = null;
       this._rendered = true;
       return;
     }
     art.setAttribute("aria-busy", "false");
     if (!d.name) {
-      art.hidden = true; art.innerHTML = ""; this._rendered = true; return;
+      art.hidden = true; art.innerHTML = ""; this._lastHtml = null; this._rendered = true; return;
     }
     art.hidden = false;
     const hid = `bz-name-${this._uid}`;
@@ -1233,8 +1233,11 @@ class BzSellerCard extends HTMLElement {
       `${icon("info-circle", 16)}<span class="tlabel" dir="auto">${esc(triggerLabel)}</span>` +
       `<span class="chev">${icon("chevron-down", 16)}</span></button>${updated}</div>` +
       (this._open ? this._panel(d) : "");
-    art.innerHTML = head + trust + notice + newLine + record + disc + this._actions(d) +
+    const html = head + trust + notice + newLine + record + disc + this._actions(d) +
       `<span class="vh" role="status">${esc(this._status)}</span>`;
+    /* Identical re-render must not replace nodes: it would drop focus
+       from a surviving control (e.g. logo error after focus landed). */
+    if (html !== this._lastHtml) { art.innerHTML = html; this._lastHtml = html; }
     this._rendered = true;
     if (focusKey) {
       const next = art.querySelector(`[data-focus="${focusKey}"]`)

@@ -1870,7 +1870,19 @@
       },
       "scenarioId": "sort-select-custom-sort",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "value",
+          "value": "relevance"
+        },
+        {
+          "name": "options",
+          "value": "[{\"value\": \"relevance\", \"label\": \"Relevance\", \"description\": \"Best match for your search. Sponsored results may appear in this order and are labelled.\"}, {\"value\": \"custom-nearest\", \"label\": \"Nearest seller first\", \"description\": \"Sellers nearest to your delivery area first.\"}, {\"value\": \"best-selling\", \"label\": \"Best selling, last 30 days\", \"description\": \"Units sold in the last 30 days. Paid placement is never counted as sales.\"}, {\"value\": \"price-asc\", \"label\": \"Price: low to high\", \"description\": \"Item price only. Coupons and EMI are excluded.\", \"priceBasis\": \"item\"}, {\"value\": \"price-desc\", \"label\": \"Price: high to low\", \"description\": \"Item price only. Coupons and EMI are excluded.\", \"priceBasis\": \"item\"}, {\"value\": \"rating\", \"label\": \"Top rated, weighted\", \"description\": \"Weighted rating from verified delivered reviews, so one review cannot outrank a long history.\"}, {\"value\": \"newest\", \"label\": \"Newest first\", \"description\": \"First published first. Edits and restocks do not change this order.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "price-basis-landed",
@@ -1920,7 +1932,19 @@
       },
       "scenarioId": "sort-select-invalid-value",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "value",
+          "value": "bogus-sort"
+        },
+        {
+          "name": "options",
+          "value": "[{\"value\": \"relevance\", \"label\": \"Relevance\", \"description\": \"Best match for your search. Sponsored results may appear in this order and are labelled.\"}, {\"value\": \"best-selling\", \"label\": \"Best selling, last 30 days\", \"description\": \"Units sold in the last 30 days. Paid placement is never counted as sales.\"}, {\"value\": \"price-asc\", \"label\": \"Price: low to high\", \"description\": \"Item price only. Coupons and EMI are excluded.\", \"priceBasis\": \"item\"}, {\"value\": \"price-desc\", \"label\": \"Price: high to low\", \"description\": \"Item price only. Coupons and EMI are excluded.\", \"priceBasis\": \"item\"}, {\"value\": \"rating\", \"label\": \"Top rated, weighted\", \"description\": \"Weighted rating from verified delivered reviews, so one review cannot outrank a long history.\"}, {\"value\": \"newest\", \"label\": \"Newest first\", \"description\": \"First published first. Edits and restocks do not change this order.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "invalid-options",
@@ -2063,8 +2087,8 @@
     {
       "id": "choose-price-desc",
       "presetId": "typical",
-      "action": "select",
-      "target": "sort.label",
+      "action": "type",
+      "target": "Price: low to high",
       "expectEvent": "bz-sort-change",
       "expectDetailKeys": [
         "scopeId",
@@ -2076,8 +2100,8 @@
     {
       "id": "recover-invalid-value",
       "presetId": "invalid-value",
-      "action": "select",
-      "target": "sort.label",
+      "action": "type",
+      "target": "Price: low to high",
       "expectEvent": "bz-sort-change",
       "expectDetailKeys": [
         "scopeId",
@@ -2089,8 +2113,8 @@
     {
       "id": "choose-custom-sort",
       "presetId": "custom-sort",
-      "action": "keyboard",
-      "target": "sort.label",
+      "action": "type",
+      "target": "Relevance",
       "expectEvent": "bz-sort-change",
       "expectDetailKeys": [
         "scopeId",

@@ -34,7 +34,8 @@
  *     light and dark, explicit/system reduced motion (animations
  *     settled) and motion-on; resolved axis state asserted per cell
  *     (BZC-CELL-003) so a cell cannot pass under the wrong label;
- *     dark/forced geometry parity vs the light core cell (BZC-GEO-007)
+ *     dark/forced geometry parity vs the light core cell on the
+ *     spec s7.8 named boxes (BZC-GEO-006 forced, BZC-GEO-007 dark)
  *   - keyboard journeys at both viewports (spec s9): skip links first,
  *     no positive tabindex, tab walk with focus-ring sample, Escape
  *     no-op, search/preferences dialog trap + Escape + focus return,
@@ -53,12 +54,15 @@
  *     manifest/components/*.json, bounded execution (up to
  *     MAX_INTERACTIONS_PER_COMPONENT declared interactions per shipped
  *     component at 390x844, grouped by preset page load; click, type
- *     and keyboard gestures; presence asserted for every shipped
- *     component; event exactly-once, detail-key set and declared
- *     no-event asserted when the target resolves to exactly one
- *     control, BZC-CTL-001/002/004/006). Declared vs attempted vs
- *     executed vs not-run-bounded (by reason) print every run;
- *     declared is never reported as executed.
+ *     and keyboard gestures, declared multi-step sequences
+ *     (steps[]: type/type/submit, toggle/Escape, method call) and
+ *     deferred-overlay preview activation before probing; copy
+ *     interactions run with granted clipboard permission; presence
+ *     asserted for every shipped component; event exactly-once,
+ *     detail-key set and declared no-event asserted when the target
+ *     resolves to exactly one control, BZC-CTL-001/002/004/006).
+ *     Declared vs attempted vs executed vs not-run-bounded (by
+ *     reason) print every run; declared is never reported as executed.
  *   - NOT-RUN registry: matrix items not implemented print by name
  *     with reasons every run (see NOT_RUN_MATRIX); bounded
  *     interactions and unimplemented tiers are reported, not hidden,
@@ -179,6 +183,7 @@ class Results {
       consoleErrors: 0, pageErrors: 0, consoleWarnings: 0,
       failedRequests: 0, requests: 0, externalRequests: 0,
       linksScanned: 0, deadLinks: 0, brokenRoutes: 0, brokenAnchors: 0,
+      hostRouteLinks: 0,
       externalLinks: 0, iconsRendered: 0, iconKeysChecked: 0,
       stringsScanned: 0, emojiHits: 0, overflowCellsPass: 0,
       screenshots: 0,
@@ -353,7 +358,21 @@ function linkRouteIndex(routesDoc) {
   const sections = new Set(
     (routesDoc.routes.find((r) => r.routeId === 'component-detail')?.queryKeys ?? [])
       .find((e) => (e.key ?? e) === 'section')?.values ?? []);
-  return { paths, globalKeys, shippedSlugs, proposedSlugs, aliasExact, sections };
+  /* Host demo routes (spec s7.5 classification): exact absolute-path
+     hrefs declared in routes.json hostDemoRoutes, each with its
+     manifest source. These are host-app routes a consumer supplies,
+     rendered from manifest example data; they are not relative file
+     references, so LNK-004 does not HEAD-sweep them. Anything not
+     declared here is still swept, and a declaration no cell renders
+     is stale and fails (checked after the cells run). */
+  const hostDemoRoutes = new Set();
+  const hostDemoDuplicates = [];
+  for (const entry of routesDoc.hostDemoRoutes?.routes ?? []) {
+    if (hostDemoRoutes.has(entry.href)) hostDemoDuplicates.push(entry.href);
+    hostDemoRoutes.add(entry.href);
+  }
+  return { paths, globalKeys, shippedSlugs, proposedSlugs, aliasExact, sections,
+    hostDemoRoutes, hostDemoDuplicates };
 }
 
 /** Classify one href. Returns null when valid, else {rule, why}. */
@@ -407,6 +426,7 @@ function classifyHref(href, index, elementIds) {
     return elementIds.has(id)
       ? null : { rule: 'BZC-LNK-003', why: 'in-page anchor has no element id' };
   }
+  if (index.hostDemoRoutes?.has(href)) return null; // declared host route
   return null; // relative file reference: HEAD sweep checks existence
 }
 
@@ -513,6 +533,10 @@ function collectPageState([emojiSource, exclusions, unreviewedBangla = []]) {
   };
   state.geometry = {
     header: box(document.querySelector('header')),
+    sidebar: box(document.querySelector('#shell-sidebar')),
+    toolbar: box(document.querySelector('.bz-detail-toolbar')),
+    stage: box(document.querySelector('[data-stage-box]')),
+    firstCard: box(document.querySelector('main article')),
     main: box(document.querySelector('main')),
     h1: box(document.querySelector('main h1, h1')),
   };
@@ -665,6 +689,16 @@ async function runCell(browser, baseUrl, route, viewport, ctx, screenshotManifes
       ? `${route.hash}${route.hash.includes('?') ? '&' : '?'}${options.query}`
       : route.hash;
     await page.goto(new URL(cellHash, baseUrl).href, { waitUntil: 'domcontentloaded' });
+    /* Settle (spec s7.10): network idle for 500ms, then heading
+       present and nothing aria-busy. h1 alone fires while async
+       content (search index, controls module) is still in flight,
+       which made geometry parity a race. Timeout is a failure. */
+    try {
+      await page.waitForLoadState('networkidle', { timeout: SETTLE_TIMEOUT_MS });
+    } catch {
+      results.fail('BZC-CELL-001', cellId,
+        `settle predicate timeout after ${SETTLE_TIMEOUT_MS}ms: network idle 500ms (spec s7.10)`);
+    }
     try {
       await page.waitForFunction(
         () => document.querySelector('main h1, h1')
@@ -748,7 +782,10 @@ async function runCell(browser, baseUrl, route, viewport, ctx, screenshotManifes
       if (link.target === '_blank' && !/\b(noopener|noreferrer)\b/.test(link.rel)) {
         results.fail('BZC-LNK-005', cellId, `target=_blank without rel=noopener href=${link.href}`);
       }
-      if (link.href && !link.href.startsWith('#') && !/^[a-z][a-z0-9+.-]*:/i.test(link.href)) {
+      if (link.href && linkIndex.hostDemoRoutes?.has(link.href)) {
+        results.counts.hostRouteLinks += 1;
+        ctx.hostRoutesSeen?.add(link.href);
+      } else if (link.href && !link.href.startsWith('#') && !/^[a-z][a-z0-9+.-]*:/i.test(link.href)) {
         relativeHrefs.add(link.href);
       }
     }
@@ -889,7 +926,7 @@ function axisCellPlan(sampled) {
   const tiers = [
     { tier: 'dark', label: 'dark-en-default-ltr-reduce-none', viewports: VIEWPORTS,
       query: 'theme=dark', context: { colorScheme: 'dark', reducedMotion: 'reduce' },
-      expect: { themeResolved: 'dark', mountTheme: 'dark', geometryParity: true } },
+      expect: { themeResolved: 'dark', mountTheme: 'dark', geometryParity: 'BZC-GEO-007' } },
     { tier: 'system-dark', label: 'systemdark-en-default-ltr-reduce-none', viewports: [phone],
       query: 'theme=system', context: { colorScheme: 'dark', reducedMotion: 'reduce' },
       expect: { themeResolved: 'dark', mountTheme: 'dark' } },
@@ -910,7 +947,7 @@ function axisCellPlan(sampled) {
       expect: { lang: 'bn', dir: 'rtl', rtlLabelled: true, noUnreviewedBangla: true } },
     { tier: 'forced-colors-light', label: 'light-en-default-ltr-reduce-forced', viewports: [desktop],
       query: '', context: { colorScheme: 'light', reducedMotion: 'reduce', forcedColors: 'active' },
-      expect: { forcedColors: true, geometryParity: true } },
+      expect: { forcedColors: true, geometryParity: 'BZC-GEO-006' } },
     { tier: 'forced-colors-dark', label: 'dark-en-default-ltr-reduce-forced', viewports: [phone],
       query: 'theme=dark', context: { colorScheme: 'dark', reducedMotion: 'reduce', forcedColors: 'active' },
       expect: { forcedColors: true, themeResolved: 'dark' } },
@@ -1021,11 +1058,24 @@ function assertAxisExpectations(state, expect, cellId, route, ctx) {
     if (!reference) results.counts.geometryParitySkipped += 1;
     if (reference) {
       results.counts.geometryParityChecks += 1;
-      for (const part of ['header', 'main', 'h1']) {
+      /* Spec s7.8 boxes: header, sidebar, toolbar, first card row,
+         stage frame (plus h1). Full main height is not a parity box:
+         under forced colors, cumulative border/wrap differences over
+         a 15k-70k px documentation page are legitimate, while a named
+         box shifting is a defect. Dark (GEO-007) additionally holds
+         main height, since a theme must not change layout at all. */
+      for (const part of ['header', 'sidebar', 'toolbar', 'stage', 'firstCard', 'h1', 'main']) {
         const a = reference[part];
         const b = state.geometry[part];
-        if (a && b && (Math.abs(a.width - b.width) > 1 || Math.abs(a.height - b.height) > 1)) {
-          fail('BZC-GEO-007', `${part} geometry ${b.width}x${b.height} differs from light core cell ${a.width}x${a.height} by more than 1px`);
+        if (!a && !b) continue;
+        if (!a || !b) {
+          fail(expect.geometryParity, `${part} geometry present in ${b ? 'this cell only' : 'light core cell only'}`);
+          continue;
+        }
+        const heightCounts = part !== 'main' || expect.geometryParity === 'BZC-GEO-007';
+        if (Math.abs(a.width - b.width) > 1
+          || (heightCounts && Math.abs(a.height - b.height) > 1)) {
+          fail(expect.geometryParity, `${part} geometry ${b.width}x${b.height} differs from light core cell ${a.width}x${a.height} by more than 1px`);
         }
       }
     }
@@ -1047,13 +1097,26 @@ async function focusedDescriptor(page) {
     if (!el || el === document.body) return { body: true, chain };
     const rect = el.getBoundingClientRect();
     const style = getComputedStyle(el);
+    /* Composed ancestry: el.closest() stops at a shadow boundary, so
+       focus inside a component shadow root inside an open dialog
+       (e.g. bz-search-bar in the search dialog) counted as escaped.
+       Walk parentElement, crossing each shadow root to its host;
+       focus truly outside the dialog still finds no dialog ancestor,
+       and body focus already returned above. */
+    let inDialog = false;
+    let inDrawer = false;
+    for (let node = el; node; node = node.parentElement
+      || node.getRootNode?.()?.host || null) {
+      if (node.matches?.('dialog[open]')) inDialog = true;
+      if (node.id === 'shell-drawer') inDrawer = true;
+    }
     return {
       body: false,
       chain,
       tag: el.tagName.toLowerCase(),
       text: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
-      inDialog: Boolean(el.closest?.('dialog[open]')),
-      inDrawer: Boolean(el.closest?.('#shell-drawer')),
+      inDialog,
+      inDrawer,
       width: Math.round(rect.width),
       height: Math.round(rect.height),
       outlineWidth: style.outlineWidth,
@@ -1507,21 +1570,53 @@ async function probeControls(page, tag) {
   return page.evaluate((hostTag) => {
     const host = document.querySelector(hostTag);
     if (!host) return { mounted: false, defined: false, controls: [] };
+    /* Accessible-name approximation: aria-label, aria-labelledby,
+       associated <label for> in the same root, wrapping <label>,
+       then text/value/placeholder. Inputs whose only name is their
+       label (order number, mobile number, facet checkboxes) were
+       previously nameless and unresolvable. Each control is tagged
+       with its probe index so the driver clicks the exact element
+       it resolved, never a same-named twin. */
+    const nameOf = (el) => {
+      const clean = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
+      const aria = clean(el.getAttribute('aria-label'));
+      if (aria) return aria;
+      const root = el.getRootNode();
+      const labelledBy = el.getAttribute('aria-labelledby');
+      if (labelledBy && root.querySelector) {
+        const text = labelledBy.split(/\s+/)
+          .map((id) => clean(root.querySelector(`#${globalThis.CSS.escape(id)}`)?.textContent))
+          .filter(Boolean).join(' ');
+        if (text) return text;
+      }
+      if (el.id && root.querySelector) {
+        const label = root.querySelector(
+          `label[for="${globalThis.CSS.escape(el.id)}"]`);
+        if (label) return clean(label.textContent);
+      }
+      const wrapping = el.closest?.('label');
+      if (wrapping) return clean(wrapping.textContent);
+      return clean(el.textContent || el.value
+        || el.getAttribute('placeholder') || '');
+    };
     const controls = [];
+    const seen = new Set();
     const collect = (root) => {
       for (const el of root.querySelectorAll(
         'button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [role="option"]')) {
+        if (seen.has(el) || controls.length >= 200) continue;
+        seen.add(el);
         const rect = el.getBoundingClientRect();
-        const name = (el.getAttribute('aria-label') || el.textContent || el.value
-          || el.getAttribute('placeholder') || '').replace(/\s+/g, ' ').trim();
+        const index = controls.length;
+        el.setAttribute('data-bzc-index', String(index));
         controls.push({
-          name,
+          index,
+          name: nameOf(el),
           tag: el.tagName.toLowerCase(),
           type: el.getAttribute('type') ?? '',
           visible: rect.width > 0 && rect.height > 0,
           disabled: Boolean(el.disabled) || el.getAttribute('aria-disabled') === 'true',
         });
-        if (controls.length >= 200) return;
       }
       for (const el of root.querySelectorAll('*')) {
         if (el.shadowRoot) collect(el.shadowRoot);
@@ -1533,28 +1628,36 @@ async function probeControls(page, tag) {
   }, tag);
 }
 
-async function tagControl(page, tag, name) {
-  return page.evaluate(({ hostTag, controlName }) => {
-    document.querySelectorAll('[data-bzc-target]').forEach((el) => el.removeAttribute('data-bzc-target'));
+/* Deferred-open overlays: the detail page mounts an open-preset
+   overlay closed behind an "Open preview" trigger outside the host
+   (data-open-preview) so documentation is not modal-trapped on load.
+   The interaction run genuinely activates that trigger before
+   probing/driving controls, and re-activates it before a later
+   interaction if a previous gesture closed the overlay. Returns
+   true when a trigger was clicked. */
+async function ensurePreviewOpen(page, tag) {
+  const state = await page.evaluate((hostTag) => {
     const host = document.querySelector(hostTag);
-    let found = null;
-    const collect = (root) => {
-      for (const el of root.querySelectorAll(
-        'button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [role="option"]')) {
-        const elName = (el.getAttribute('aria-label') || el.textContent || el.value
-          || el.getAttribute('placeholder') || '').replace(/\s+/g, ' ').trim();
-        const rect = el.getBoundingClientRect();
-        if (elName === controlName && rect.width > 0 && !el.disabled) found = el;
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) collect(el.shadowRoot);
-        if (el.hasAttribute?.('data-bzc-target')) el.removeAttribute('data-bzc-target');
-      }
-    };
-    if (host) { collect(host); if (host.shadowRoot) collect(host.shadowRoot); }
-    if (found) found.setAttribute('data-bzc-target', '1');
-    return Boolean(found);
-  }, { hostTag: tag, controlName: name });
+    if (!host) return { trigger: false, open: false };
+    /* The stage trigger sits in a wrap beside the stage host; a
+       states-gallery cell may carry its own trigger for the same
+       tag and must not be activated in the stage host's place. */
+    const trigger = [...document.querySelectorAll('[data-open-preview]')]
+      .find((btn) => btn.parentElement?.parentElement === host.parentElement);
+    if (!trigger) return { trigger: false, open: false };
+    trigger.setAttribute('data-bzc-open-preview', '1');
+    const open = host.hasAttribute('open')
+      || Boolean(host.shadowRoot?.querySelector('dialog[open]'));
+    return { trigger: true, open };
+  }, tag);
+  if (!state.trigger || state.open) return false;
+  await page.locator('[data-bzc-open-preview="1"]').first().click({ timeout: 2000 });
+  await page.waitForFunction((hostTag) => {
+    const host = document.querySelector(hostTag);
+    return host?.hasAttribute('open')
+      || Boolean(host?.shadowRoot?.querySelector('dialog[open]'));
+  }, tag, { timeout: 1500 }).catch(() => { /* probe asserts honestly */ });
+  return true;
 }
 
 function resolveTarget(interaction, usable) {
@@ -1577,6 +1680,104 @@ const CLICK_ACTIONS = new Set([
   'navigate', 'step-up', 'step-down',
 ]);
 const KEYBOARD_ACTIONS = new Set(['keyboard', 'arrow-right', 'arrow-left', 'escape']);
+
+/* One genuine gesture: click, type, keyboard, or a declared method
+   call (interaction step {action:"call", method, args} for hosts
+   whose content is method-driven, e.g. toast push). Multi-step
+   interactions declare steps[] in the manifest; the driver performs
+   each step in order against a fresh probe and asserts the declared
+   event exactly once across the whole sequence. No step is faked:
+   an unresolved target or undeclared method is not-run-bounded. */
+async function performGesture(page, component, interaction, gesture, results, cellId, options = {}) {
+  const isKeyboard = KEYBOARD_ACTIONS.has(gesture.action);
+  const isType = gesture.action === 'type' || gesture.action === 'blur';
+  const isCall = gesture.action === 'call';
+  if (!CLICK_ACTIONS.has(gesture.action) && !isKeyboard && !isType && !isCall) {
+    return { ok: false, reason: `action-${gesture.action}` };
+  }
+  if (isCall) {
+    const declared = (component.methods ?? []).some((m) => m.name === gesture.method);
+    if (!declared) return { ok: false, reason: 'call-undeclared-method' };
+    const called = await page.evaluate(async ({ tag, method, args }) => {
+      const host = document.querySelector(tag);
+      if (!host || typeof host[method] !== 'function') return false;
+      await host[method](...args);
+      return true;
+    }, { tag: component.tag, method: gesture.method, args: gesture.args ?? [] });
+    return called ? { ok: true } : { ok: false, reason: 'target-vanished' };
+  }
+  const probe = await probeControls(page, component.tag);
+  const usable = probe.controls.filter((c) => c.visible && !c.disabled);
+  const pool = isType
+    ? usable.filter((c) => ['input', 'textarea', 'select'].includes(c.tag))
+    : usable;
+  const { match, token } = resolveTarget(gesture, pool);
+  if (!match && !isKeyboard) {
+    return { ok: false, reason: token ? 'target-ambiguous-or-absent' : 'target-undeclared' };
+  }
+  const control = match
+    ? page.locator(`[data-bzc-index="${match.index}"]`).first() : null;
+  try {
+    if (isKeyboard) {
+      if (control) await control.focus({ timeout: 1500 });
+      else {
+        /* Keep focus where the previous step left it (inside an open
+           sheet/dialog); only seed focus on the host from body. */
+        await page.evaluate((tag) => {
+          if (document.activeElement === document.body) {
+            document.querySelector(tag)?.focus?.();
+          }
+        }, component.tag);
+      }
+      const keys = [];
+      if (gesture.key) keys.push(gesture.key === 'Space' ? ' ' : gesture.key);
+      else {
+        const keyText = `${gesture.target ?? ''} ${interaction.id ?? ''}`;
+        for (const key of ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Enter', 'Escape', 'Space', 'Tab']) {
+          if (new RegExp(key, 'i').test(keyText)) keys.push(key === 'Space' ? ' ' : key);
+        }
+        if (gesture.action === 'arrow-right' && keys.length === 0) keys.push('ArrowRight');
+        if (gesture.action === 'escape' && keys.length === 0) keys.push('Escape');
+        if (keys.length === 0) keys.push('Enter');
+      }
+      for (const key of keys) await page.keyboard.press(key);
+    } else if (isType) {
+      await control.focus({ timeout: 1500 });
+      if (match.tag === 'select') {
+        await page.keyboard.press('ArrowDown');
+      } else {
+        const sample = gesture.value ?? (/otp|code|digit/i.test(`${interaction.id} ${match.name}`)
+          ? '123456' : /phone|qty|quantity|amount/i.test(`${interaction.id} ${match.name}`)
+            ? '2' : 'Bazaar');
+        await control.fill(String(sample), { timeout: 1500 }).catch(async () => {
+          await page.keyboard.type(String(sample));
+        });
+      }
+      /* Declared steps type without submitting unless they name a
+         key; a lone type interaction keeps the legacy Enter/Tab. */
+      if (gesture.key) await page.keyboard.press(gesture.key);
+      else if (options.pressAfterType) {
+        await page.keyboard.press(gesture.action === 'blur' ? 'Tab' : 'Enter');
+      }
+    } else {
+      await control.focus({ timeout: 1500 }).catch(() => {});
+      const focused = await page.evaluate((index) => {
+        let el = document.activeElement;
+        while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+        return el?.getAttribute?.('data-bzc-index') === String(index);
+      }, match.index);
+      if (!focused) {
+        results.counts.controlFocusFailures += 1;
+        results.fail('BZC-CTL-007', cellId,
+          `control "${match.name}" for interaction ${interaction.id} is not focusable`);
+      }
+      await control.click({ timeout: 2000 });
+    }
+  } catch {
+    return { ok: false, reason: 'gesture-not-dispatched' };
+  }
+  return { ok: true };
+}
 
 async function runControls(browser, baseUrl, components, declaredEvents, results) {
   const viewport = VIEWPORTS[0];
@@ -1611,6 +1812,15 @@ async function runControls(browser, baseUrl, components, declaredEvents, results
         colorScheme: 'light',
         reducedMotion: 'reduce',
       });
+      /* Copy interactions get real clipboard permission for this
+         origin, as a user granting it would; the declared-event
+         assertion is unchanged and the click is a real gesture. */
+      const needsClipboard = group.some((interaction) => interaction
+        && /copy|clipboard/i.test(`${interaction.id} ${interaction.target ?? ''}`));
+      if (needsClipboard) {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'],
+          { origin: new URL(baseUrl).origin }).catch(() => { /* assertion stays honest */ });
+      }
       const page = await context.newPage();
       page.setDefaultTimeout(SETTLE_TIMEOUT_MS);
       const errors = [];
@@ -1650,6 +1860,11 @@ async function runControls(browser, baseUrl, components, declaredEvents, results
       try {
         await loadPreset();
         for (const interaction of group) {
+          /* Open a deferred overlay preview before probing, so a
+             closed modal is not misread as zero controls; repeat
+             before each interaction a previous gesture may have
+             closed. Opening events fire before eventsBefore below. */
+          await ensurePreviewOpen(page, component.tag);
           const probe = await probeControls(page, component.tag);
           if (!presenceChecked) {
             presenceChecked = true;
@@ -1668,79 +1883,23 @@ async function runControls(browser, baseUrl, components, declaredEvents, results
           }
           if (!interaction) continue;
           results.counts.interactionsAttempted += 1;
-          const usable = probe.controls.filter((c) => c.visible && !c.disabled);
-          const isKeyboard = KEYBOARD_ACTIONS.has(interaction.action);
-          const isType = interaction.action === 'type' || interaction.action === 'blur';
-          if (!CLICK_ACTIONS.has(interaction.action) && !isKeyboard && !isType) {
-            noteNotRunBounded(results, `action-${interaction.action}`);
-            continue;
-          }
-          let pool = usable;
-          if (isType) pool = usable.filter((c) => ['input', 'textarea', 'select'].includes(c.tag));
-          const { match, token } = resolveTarget(interaction, pool);
-          if (!match && !isKeyboard) {
-            noteNotRunBounded(results, token ? 'target-ambiguous-or-absent' : 'target-undeclared');
-            continue;
-          }
-          let control = null;
-          if (match) {
-            const tagged = await tagControl(page, component.tag, match.name);
-            if (!tagged) {
-              noteNotRunBounded(results, 'target-vanished');
-              continue;
-            }
-            control = page.locator('[data-bzc-target="1"]').first();
-          }
+          const steps = Array.isArray(interaction.steps) && interaction.steps.length > 0
+            ? interaction.steps : [interaction];
           const eventsBefore = await page.evaluate(() => window.__bzcEvents.length);
           const hashBefore = await page.evaluate(() => location.hash);
-          let dispatched = false;
-          try {
-            if (isKeyboard) {
-              if (control) await control.focus({ timeout: 1500 });
-              else await page.evaluate((tag) => document.querySelector(tag)?.focus?.(), component.tag);
-              const keyText = `${interaction.target ?? ''} ${interaction.id ?? ''}`;
-              const keys = [];
-              for (const key of ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Enter', 'Escape', 'Space', 'Tab']) {
-                if (new RegExp(key, 'i').test(keyText)) keys.push(key === 'Space' ? ' ' : key);
+          let dispatched = true;
+          for (const step of steps) {
+            const outcome = await performGesture(
+              page, component, interaction, step, results, cellId,
+              { pressAfterType: steps.length === 1 && step === interaction });
+            if (!outcome.ok) {
+              noteNotRunBounded(results, outcome.reason);
+              if (outcome.reason === 'gesture-not-dispatched') {
+                results.counts.gestureFailures += 1;
               }
-              if (interaction.action === 'arrow-right' && keys.length === 0) keys.push('ArrowRight');
-              if (interaction.action === 'escape' && keys.length === 0) keys.push('Escape');
-              if (keys.length === 0) keys.push('Enter');
-              for (const key of keys) await page.keyboard.press(key);
-              dispatched = true;
-            } else if (isType) {
-              await control.focus({ timeout: 1500 });
-              if (match.tag === 'select') {
-                await page.keyboard.press('ArrowDown');
-              } else {
-                const sample = /otp|code|digit/i.test(`${interaction.id} ${match.name}`)
-                  ? '123456' : /phone|qty|quantity|amount/i.test(`${interaction.id} ${match.name}`)
-                    ? '2' : 'Bazaar';
-                await control.fill(sample, { timeout: 1500 }).catch(async () => {
-                  await page.keyboard.type(sample);
-                });
-              }
-              await page.keyboard.press(interaction.action === 'blur' ? 'Tab' : 'Enter');
-              dispatched = true;
-            } else {
-              await control.focus({ timeout: 1500 }).catch(() => {});
-              const focused = await page.evaluate(() => {
-                let el = document.activeElement;
-                while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
-                return el?.getAttribute?.('data-bzc-target') === '1';
-              });
-              if (!focused) {
-                results.counts.controlFocusFailures += 1;
-                results.fail('BZC-CTL-007', cellId,
-                  `control "${match.name}" for interaction ${interaction.id} is not focusable`);
-              }
-              await control.click({ timeout: 2000 });
-              dispatched = true;
+              dispatched = false;
+              break;
             }
-          } catch (error) {
-            noteNotRunBounded(results, 'gesture-not-dispatched');
-            results.counts.gestureFailures += 1;
-            continue;
           }
           if (!dispatched) continue;
           await page.waitForFunction(
@@ -1992,8 +2151,12 @@ async function main() {
     console.log(`chromium ${browser.version()}`);
     const ctx = {
       results, linkIndex, iconKeys, routesDoc, plan, unreviewedBangla,
-      geometry: new Map(), shard,
+      geometry: new Map(), shard, hostRoutesSeen: new Set(),
     };
+    for (const href of linkIndex.hostDemoDuplicates ?? []) {
+      results.fail('BZC-LNK-004', 'link-sweep',
+        `hostDemoRoutes declares ${href} more than once in showcase/routes.json`);
+    }
     if (verifyLiveMode) {
       screenshotManifest = await verifyLive(browser, ctx);
     } else {
@@ -2026,7 +2189,15 @@ async function main() {
           { ...ctx, relativeHrefs }, screenshotManifest, cell);
       }
       const swept = await headSweep(serverHandle.baseUrl, relativeHrefs, results);
-      console.log(`relative href HEAD sweep: ${swept} unique hrefs`);
+      console.log(`relative href HEAD sweep: ${swept} unique hrefs; declared host demo routes rendered ${ctx.hostRoutesSeen.size}/${linkIndex.hostDemoRoutes.size} (${results.counts.hostRouteLinks} links)`);
+      if (!shard) {
+        for (const href of [...linkIndex.hostDemoRoutes].sort()) {
+          if (!ctx.hostRoutesSeen.has(href)) {
+            results.fail('BZC-LNK-004', 'link-sweep',
+              `declared host demo route ${href} rendered in no cell (stale hostDemoRoutes declaration)`);
+          }
+        }
+      }
       await runStandalone(browser, serverHandle.baseUrl, standaloneEntries,
         { ...ctx, relativeHrefs }, screenshotManifest);
       if (!shard || shard.index === 1) {
@@ -2072,7 +2243,7 @@ async function main() {
   console.log(`cells: planned ${c.cellsPlanned || c.cellsRun}, run ${c.cellsRun}, failed ${c.cellsFailed}`);
   console.log(`errors: console ${c.consoleErrors}, page ${c.pageErrors}, warnings ${c.consoleWarnings}, failed requests ${c.failedRequests}`);
   console.log(`requests: total ${c.requests}, external ${c.externalRequests}`);
-  console.log(`links scanned ${c.linksScanned} incl. shadow DOM: dead ${c.deadLinks}, broken-route ${c.brokenRoutes}, broken-anchor ${c.brokenAnchors}, external-unallowlisted ${c.externalLinks}`);
+  console.log(`links scanned ${c.linksScanned} incl. shadow DOM: dead ${c.deadLinks}, broken-route ${c.brokenRoutes}, broken-anchor ${c.brokenAnchors}, external-unallowlisted ${c.externalLinks}, declared-host-route ${c.hostRouteLinks}`);
   console.log(`icons rendered ${c.iconsRendered}, data-icon keys checked ${c.iconKeysChecked}`);
   console.log(`strings scanned ${c.stringsScanned}, emoji hits ${c.emojiHits}`);
   console.log(`overflow route cells pass ${c.overflowCellsPass}/${c.cellsRun} (axis cells run ${c.axisCellsRun})`);

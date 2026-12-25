@@ -3612,7 +3612,71 @@
       },
       "scenarioId": "price-summary-change-acknowledge",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "checkout"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        },
+        {
+          "name": "previous-total-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "change-reason",
+          "value": "delivery-zone"
+        },
+        {
+          "name": "change-requires-acknowledgement",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "reconciliation-error",
@@ -3632,7 +3696,63 @@
       },
       "scenarioId": "price-summary-collapsed",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "checkout"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        },
+        {
+          "name": "collapsible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "confirmation",

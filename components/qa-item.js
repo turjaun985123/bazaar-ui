@@ -482,7 +482,7 @@ class BzQaItem extends HTMLElement {
     const fk = active?.dataset?.fk;
     this._root.innerHTML = this._html();
     if (fk) {
-      const next = this.shadowRoot.querySelector(`[data-fk="${CSS.escape(fk)}"]`)
+      const next = this.shadowRoot.querySelector(`[data-fk="${globalThis.CSS.escape(fk)}"]`)
         || this.shadowRoot.querySelector("[data-tombstone]");
       next?.focus({ preventScroll: true });
     }

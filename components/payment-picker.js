@@ -1182,7 +1182,7 @@ class BzPaymentPicker extends HTMLElement {
           delete this._sigs.cards[key]; }
       if (focusValue && this.shadowRoot.activeElement === null) {
         const r = list.querySelector(
-          `input.radio[data-value="${CSS.escape(focusValue)}"]`);
+          `input.radio[data-value="${globalThis.CSS.escape(focusValue)}"]`);
         if (r) r.focus({ preventScroll: true });
       }
     }
@@ -1305,7 +1305,7 @@ class BzPaymentPicker extends HTMLElement {
       if (this._emiOpen.has(v)) this._emiOpen.delete(v);
       else this._emiOpen.add(v);
       this._render();
-      const btn = this.$.list.querySelector(`[data-emi="${CSS.escape(v)}"]`);
+      const btn = this.$.list.querySelector(`[data-emi="${globalThis.CSS.escape(v)}"]`);
       if (btn) btn.focus({ preventScroll: true });
       return;
     }
@@ -1393,7 +1393,7 @@ class BzPaymentPicker extends HTMLElement {
       model.methods[0];
     if (!target) return false;
     const r = this.$.list.querySelector(
-      `input.radio[data-value="${CSS.escape(target.value ?? "")}"]`);
+      `input.radio[data-value="${globalThis.CSS.escape(target.value ?? "")}"]`);
     if (!r) return false;
     r.focus();
     return true;

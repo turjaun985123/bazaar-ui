@@ -624,8 +624,8 @@ export function mount(root, ctx = {}) {
       render();
       writeUrl(true);
       const selector = els.rail.contains(groupBtn)
-        ? `.bz-idx-rail [data-group="${CSS.escape(state.group)}"]`
-        : `[data-group-chips] [data-group="${CSS.escape(state.group)}"]`;
+        ? `.bz-idx-rail [data-group="${globalThis.CSS.escape(state.group)}"]`
+        : `[data-group-chips] [data-group="${globalThis.CSS.escape(state.group)}"]`;
       root.querySelector(selector)?.focus({ preventScroll: true });
       announce(els.resultcount.textContent);
       return;
@@ -637,7 +637,7 @@ export function mount(root, ctx = {}) {
       else state.status.add(key);
       render();
       writeUrl(true);
-      root.querySelector(`[data-status="${CSS.escape(key)}"]`)
+      root.querySelector(`[data-status="${globalThis.CSS.escape(key)}"]`)
         ?.focus({ preventScroll: true });
       announce(els.resultcount.textContent);
       return;

@@ -3517,7 +3517,27 @@
       },
       "scenarioId": "delivery-options-zone-unknown",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "zone-state",
+          "value": "unknown"
+        },
+        {
+          "name": "value",
+          "value": "standard"
+        },
+        {
+          "name": "options",
+          "value": "[{\"value\":\"standard\",\"kind\":\"standard\",\"label\":\"Standard Delivery\",\"feeState\":\"exact\",\"amountPoisha\":6000,\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-08\"},\"cod\":{\"state\":\"available\"}},{\"value\":\"express\",\"kind\":\"express\",\"label\":\"Express Delivery\",\"feeState\":\"exact\",\"amountPoisha\":15000,\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-07\"},\"cutoffAt\":\"2026-01-06T16:00:00+06:00\",\"cod\":{\"state\":\"available\"}},{\"value\":\"pickup\",\"kind\":\"pickup\",\"label\":\"Pickup Point\",\"feeState\":\"free\",\"freeReason\":\"collect from seller shop\",\"eta\":{\"state\":\"known\",\"earliestDate\":\"2026-01-08\"},\"cod\":{\"state\":\"available\"},\"pickupPoints\":[{\"id\":\"point-1\",\"label\":\"Mirpur Pickup Point\",\"addressLabel\":\"Mirpur 10\",\"distanceMeters\":850,\"hoursLabel\":\"Open 9am – 9pm, Sat – Thu\",\"readyDate\":\"2026-01-08\"}]}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "upazila",
@@ -3527,7 +3547,35 @@
       },
       "scenarioId": "delivery-options-upazila",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "zone-state",
+          "value": "known"
+        },
+        {
+          "name": "zone-tier",
+          "value": "upazila"
+        },
+        {
+          "name": "zone-label",
+          "value": "Demo Upazila"
+        },
+        {
+          "name": "value",
+          "value": "standard"
+        },
+        {
+          "name": "options",
+          "value": "[{\"value\": \"standard\", \"kind\": \"standard\", \"label\": \"Standard Delivery\", \"feeState\": \"exact\", \"amountPoisha\": 6000, \"eta\": {\"state\": \"known\", \"earliestDate\": \"2026-01-08\"}, \"cod\": {\"state\": \"advance-required\", \"advancePoisha\": 6000, \"advanceKind\": \"delivery-charge\"}}, {\"value\": \"express\", \"kind\": \"express\", \"label\": \"Express Delivery\", \"feeState\": \"exact\", \"amountPoisha\": 15000, \"eta\": {\"state\": \"known\", \"earliestDate\": \"2026-01-07\"}, \"cutoffAt\": \"2026-01-06T16:00:00+06:00\", \"cod\": {\"state\": \"available\"}, \"disabled\": true, \"disabledReason\": \"zone-unserviceable\", \"disabledDetail\": \"Express is not available in this upazila yet.\"}, {\"value\": \"pickup\", \"kind\": \"pickup\", \"label\": \"Pickup Point\", \"feeState\": \"free\", \"freeReason\": \"collect from seller shop\", \"eta\": {\"state\": \"known\", \"earliestDate\": \"2026-01-08\"}, \"cod\": {\"state\": \"available\"}, \"pickupPoints\": [{\"id\": \"point-1\", \"label\": \"Mirpur Pickup Point\", \"addressLabel\": \"Mirpur 10\", \"distanceMeters\": 850, \"hoursLabel\": \"Open 9am \\u2013 9pm, Sat \\u2013 Thu\", \"readyDate\": \"2026-01-08\"}]}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "pickup-only",
@@ -3718,17 +3766,25 @@
     },
     {
       "id": "keyboard-commit",
-      "presetId": "metro",
+      "presetId": "zone-unknown",
       "action": "keyboard",
-      "target": "Standard Delivery",
+      "target": "Express Delivery",
       "expectEvent": "bz-delivery-change",
       "expectDetailKeys": [
         "parcelId",
         "value",
+        "previousValue",
+        "kind",
+        "zoneId",
+        "zoneTier",
         "feeState",
         "amountPoisha",
+        "minPoisha",
+        "maxPoisha",
         "currency",
-        "codState"
+        "codState",
+        "advancePoisha",
+        "pickupPointId"
       ]
     }
   ],

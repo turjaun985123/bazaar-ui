@@ -656,7 +656,7 @@ class BzImageGallery extends HTMLElement {
     const m = this._model();
     const thumb = m.active
       ? this.shadowRoot.querySelector(
-        `.thumb[data-id="${CSS.escape(m.active.id)}"]`) : null;
+        `.thumb[data-id="${globalThis.CSS.escape(m.active.id)}"]`) : null;
     const target = thumb
       || this.shadowRoot.querySelector(".thumb:not([disabled])")
       || this.shadowRoot.querySelector(".nav:not([disabled])");
@@ -1400,7 +1400,7 @@ class BzImageGallery extends HTMLElement {
       const selector = focusKind === "act"
         ? `[data-act="${focusKey}"]`
         : focusKind === "id"
-          ? `.thumb[data-id="${CSS.escape(focusKey)}"]`
+          ? `.thumb[data-id="${globalThis.CSS.escape(focusKey)}"]`
           : `[data-filter="${focusKey}"]`;
       const target = this.shadowRoot.querySelector(selector);
       if (target && !target.disabled)
@@ -1463,7 +1463,7 @@ class BzImageGallery extends HTMLElement {
     this._announceSelection(this._model());
     if (["swipe", "arrow", "thumb", "keyboard"].includes(origin)) {
       const thumb = this.shadowRoot.querySelector(
-        `.thumb[data-id="${CSS.escape(item.id)}"]`);
+        `.thumb[data-id="${globalThis.CSS.escape(item.id)}"]`);
       if (thumb) thumb.scrollIntoView(
         { block: "nearest", inline: "nearest" });
     }

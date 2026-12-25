@@ -733,11 +733,13 @@ function a11ySection(surface) {
           <rect x="28" y="17" width="138" height="47" rx="11" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/>
           <rect x="32" y="20" width="129" height="40" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
           <rect x="39" y="25" width="116" height="31" rx="7" fill="none" stroke="currentColor" stroke-width="1"/>
-          <text x="97" y="41" text-anchor="middle" fill="currentColor" font-size="11">element</text>
-          <text x="181" y="28" fill="currentColor" font-size="11">outer 3px</text>
-          <text x="181" y="41" fill="currentColor" font-size="11">inner 2px</text>
-          <text x="181" y="55" fill="currentColor" font-size="11">total 5px</text>
         </svg>
+        <ul class="fty-muted">
+          <li>Innermost box: the element.</li>
+          <li>Middle band: inner 2px.</li>
+          <li>Outer band: outer 3px.</li>
+          <li>Total footprint: 5px.</li>
+        </ul>
         <p>External, the default: <code dir="ltr">outline: 3px solid var(--bz-focus-ring);
         outline-offset: 2px; box-shadow: 0 0 0 2px var(--bz-focus-inner)</code>. No transparent gap;
         an elevation shadow is prepended to, never replaced. The ring appears instantly and is never
@@ -1046,7 +1048,7 @@ export async function mount(root, ctx = {}) {
   const sectionParam = query.get('section');
   if (sectionParam) {
     const slug = sectionParam.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const target = root.querySelector(`[data-section="${CSS.escape(slug)}"]`)
+    const target = root.querySelector(`[data-section="${globalThis.CSS.escape(slug)}"]`)
       || [...root.querySelectorAll('h2, h3')].find((h) =>
         h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug);
     target?.scrollIntoView({ block: 'start' });
@@ -1081,7 +1083,7 @@ export async function mount(root, ctx = {}) {
   }
   const pattern = query.get('pattern');
   if (pattern) {
-    const card = root.querySelector(`[data-pattern-card="${CSS.escape(pattern)}"]`);
+    const card = root.querySelector(`[data-pattern-card="${globalThis.CSS.escape(pattern)}"]`);
     if (card) card.querySelector('[data-stage]')?.classList.add('on');
   }
 

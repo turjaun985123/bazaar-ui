@@ -7197,7 +7197,63 @@
       },
       "scenarioId": "product-card-out-of-stock",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "art",
+          "value": "prod-fashion"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "159900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.6"
+        },
+        {
+          "name": "rating-count",
+          "value": "1284"
+        },
+        {
+          "name": "stock-state",
+          "value": "out-of-stock"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        },
+        {
+          "name": "notify",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
     },
     {
       "id": "illustration",
@@ -7339,7 +7395,7 @@
       "id": "notify",
       "presetId": "out-of-stock",
       "action": "activate",
-      "target": "cta",
+      "target": "Notify me",
       "expectEvent": "bz-restock-subscribe",
       "expectDetailKeys": [
         "productId",

@@ -399,7 +399,7 @@ const CSS = `
 .cd{margin-block-start:var(--_sp-5)}
 .cd[hidden]{display:none!important}
 .actions{margin-block-start:var(--_sp-6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--_sp-5)}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:var(--_sp-4);min-block-size:var(--_control-h);padding-block:var(--_sp-3);padding-inline:var(--_sp-7);border:0;border-radius:var(--_radius-pill);background:var(--_primary);color:var(--_on-primary);font:inherit;font-size:0.9375rem;font-weight:700;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--_duration-1)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:var(--_sp-4);min-block-size:var(--_control-h);padding-block:var(--_sp-3);padding-inline:var(--_sp-7);border:1px solid transparent;border-radius:var(--_radius-pill);background:var(--_primary);color:var(--_on-primary);font:inherit;font-size:0.9375rem;font-weight:700;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--_duration-1)}
 .banner.inline .cta,.banner.coupon .cta,.banner.neutral .cta{min-block-size:var(--_control-h-min)}
 .cta:hover{background:var(--_primary-hover)}
 .cta[aria-disabled="true"]{background:var(--_surface-muted);color:var(--_text-muted);cursor:not-allowed}
@@ -480,7 +480,7 @@ const CSS = `
 :host([motion="reduce"]) .sk::after{animation:none}
 :host([motion="reduce"]) .cta,:host([motion="reduce"]) .dismiss,:host([motion="reduce"]) .copybtn,:host([motion="reduce"]) .terms,:host([motion="reduce"]) .banner.leaving{transition:none}
 @media(forced-colors:active){
-.banner,.banner.hero,.banner.split,.banner.slim,.banner.neutral,.banner.ended,.banner.sold-out,.banner.error{background:Canvas;border:2px solid CanvasText;box-shadow:none;color:CanvasText}
+.banner,.banner.hero,.banner.split,.banner.slim,.banner.neutral,.banner.ended,.banner.sold-out,.banner.error{background:Canvas;border:1px solid CanvasText;box-shadow:none;color:CanvasText}
 .head,.claim,.disc,.reason,.changed,.status,.errhead,.errbody,.code{color:CanvasText}
 .sponsored,.pill,.chip,.illabel{background:Canvas;color:CanvasText;border:1px solid CanvasText}
 .cta,.copybtn{background:ButtonFace;color:ButtonText;border:1px solid ButtonBorder}

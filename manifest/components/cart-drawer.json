@@ -2542,7 +2542,46 @@
       },
       "scenarioId": "cart-single-exact-total",
       "isDefault": false,
-      "simulated": null
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "3"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "264000"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Demo Seller",
+              "itemCount": 3,
+              "subtotalPoisha": 258000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
     },
     {
       "id": "two-parcels",
@@ -2699,6 +2738,9 @@
       "expectDetailKeys": [
         "subtotalPoisha",
         "totalPoisha",
+        "deliveryState",
+        "itemCount",
+        "parcelIds",
         "currency"
       ]
     },

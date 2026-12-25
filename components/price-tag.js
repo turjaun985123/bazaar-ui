@@ -235,9 +235,15 @@ class BzPriceTag extends HTMLElement {
     this._money = {};
     this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="root"></div>`;
     this._root = this.shadowRoot.querySelector(".root");
+    const pre = {};
+    for (const p of [...ATTRS.map(camel), "strings"])
+      if (Object.prototype.hasOwnProperty.call(this, p)) {
+        pre[p] = this[p]; delete this[p];
+      }
     for (const a of ATTRS) {
       const p = camel(a);
       Object.defineProperty(this, p, {
+        configurable: true, enumerable: true,
         get: () => BOOLS.has(a) ? this.hasAttribute(a)
           : MONEY.has(a) ? this._moneyVal(a)
           : a === "emi-months" ? IA(this.getAttribute(a))
@@ -253,13 +259,11 @@ class BzPriceTag extends HTMLElement {
       });
     }
     Object.defineProperty(this, "strings", {
+      configurable: true, enumerable: true,
       get: () => this._strings,
       set: (v) => { this._strings = v && typeof v === "object" ? v : null; this._render(); },
     });
-    for (const p of [...ATTRS.map(camel), "strings"])
-      if (Object.prototype.hasOwnProperty.call(this, p)) {
-        const v = this[p]; delete this[p]; this[p] = v;
-      }
+    for (const [p, v] of Object.entries(pre)) this[p] = v;
   }
   connectedCallback() { this._render(); }
   attributeChangedCallback(n, o, v) {

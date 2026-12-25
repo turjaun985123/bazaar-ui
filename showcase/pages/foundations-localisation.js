@@ -572,7 +572,7 @@ export async function mount(root, ctx = {}) {
   }
   const sectionParam = new URLSearchParams(location.hash.split('?')[1] || '').get('section');
   if (sectionParam) {
-    host.querySelector(`#section-${CSS.escape(sectionParam)}`)
+    host.querySelector(`#section-${globalThis.CSS.escape(sectionParam)}`)
       ?.scrollIntoView({ block: 'start' });
   }
   host.addEventListener('click', onClick);

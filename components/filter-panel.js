@@ -1079,7 +1079,7 @@ class BzFilterPanel extends HTMLElement {
     if (kind !== "ready") return;
     const current = s._current();
     for (const g of facets) {
-      const groupEl = s._tree.querySelector(`[data-group="${CSS.escape(g.id)}"]`);
+      const groupEl = s._tree.querySelector(`[data-group="${globalThis.CSS.escape(g.id)}"]`);
       if (!groupEl) continue;
       const head = groupEl.querySelector(".ghead");
       const body = groupEl.querySelector(".gbody");
@@ -1118,8 +1118,8 @@ class BzFilterPanel extends HTMLElement {
       for (const v of g.values) {
         const sel = s._selected(g, v, current);
         const meta = s._optionMeta(g, v, sel);
-        const chip = groupEl.querySelector(`[data-chip][data-v="${CSS.escape(v.id)}"]`);
-        const row = groupEl.querySelector(`[data-row="${CSS.escape(g.id + ":" + v.id)}"]`);
+        const chip = groupEl.querySelector(`[data-chip][data-v="${globalThis.CSS.escape(v.id)}"]`);
+        const row = groupEl.querySelector(`[data-row="${globalThis.CSS.escape(g.id + ":" + v.id)}"]`);
         const el = chip || row;
         if (!el) continue;
         el.hidden = !visible.has(v.id);
@@ -1164,7 +1164,7 @@ class BzFilterPanel extends HTMLElement {
   _patchPrice(g, groupEl, current) {
     const s = this, e = current[g.id];
     for (const p of g.presets) {
-      const row = groupEl.querySelector(`[data-row="${CSS.escape(g.id + ":" + p.id)}"]`);
+      const row = groupEl.querySelector(`[data-row="${globalThis.CSS.escape(g.id + ":" + p.id)}"]`);
       if (!row) continue;
       const sel = e?.presetId === p.id;
       const meta = s._optionMeta(g, p, sel);
@@ -1213,11 +1213,11 @@ class BzFilterPanel extends HTMLElement {
     if (!k || (!k.g && !k.act)) return;
     const s = this;
     let el = null;
-    if (k.price) el = s._tree.querySelector(`[data-price="${k.price}"][data-g="${CSS.escape(k.g)}"]`);
-    else if (k.search) el = s._tree.querySelector(`[data-search="${CSS.escape(k.search)}"]`);
+    if (k.price) el = s._tree.querySelector(`[data-price="${k.price}"][data-g="${globalThis.CSS.escape(k.g)}"]`);
+    else if (k.search) el = s._tree.querySelector(`[data-search="${globalThis.CSS.escape(k.search)}"]`);
     else if (k.v) el = s._tree.querySelector(
-      `[data-g="${CSS.escape(k.g)}"][data-v="${CSS.escape(k.v)}"]`);
-    else if (k.act) el = s._tree.querySelector(`[data-act="${k.act}"][data-g="${CSS.escape(k.g || "")}"]`);
+      `[data-g="${globalThis.CSS.escape(k.g)}"][data-v="${globalThis.CSS.escape(k.v)}"]`);
+    else if (k.act) el = s._tree.querySelector(`[data-act="${k.act}"][data-g="${globalThis.CSS.escape(k.g || "")}"]`);
     if (el) {
       el.focus();
       if (k.start !== null && el.setSelectionRange) {
@@ -1291,7 +1291,7 @@ class BzFilterPanel extends HTMLElement {
     } else if (act === "clear-search") {
       s._search.delete(btn.dataset.g);
       s._render();
-      s._tree.querySelector(`[data-search="${CSS.escape(btn.dataset.g)}"]`)?.focus();
+      s._tree.querySelector(`[data-search="${globalThis.CSS.escape(btn.dataset.g)}"]`)?.focus();
     } else if (act === "retry") {
       s._emit("bz-filter-retry", { scopeId: s.scopeId, error: s.error });
     } else if (act === "clear-inline" || act === "clear-sheet") {
@@ -1337,7 +1337,7 @@ class BzFilterPanel extends HTMLElement {
       s._search.set(t.dataset.search, t.value);
       s._render();
       const again = s._tree.querySelector(
-        `[data-search="${CSS.escape(t.dataset.search)}"]`);
+        `[data-search="${globalThis.CSS.escape(t.dataset.search)}"]`);
       if (again && s.shadowRoot.activeElement !== again) {
         again.focus();
         again.setSelectionRange(again.value.length, again.value.length);
@@ -1421,7 +1421,7 @@ class BzFilterPanel extends HTMLElement {
   _priceBlock() {
     const s = this;
     const input = s._tree.querySelector(
-      `[data-price="min"][data-g="${CSS.escape(s._priceErr.gid)}"]`);
+      `[data-price="min"][data-g="${globalThis.CSS.escape(s._priceErr.gid)}"]`);
     input?.focus();
     s._say(s._priceErr.kind === "range"
       ? s._t("label-price-error-range",

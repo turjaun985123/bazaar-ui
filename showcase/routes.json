@@ -4841,7 +4841,7 @@
       "hash": "#/foundations",
       "slug": null,
       "module": "shell",
-      "page": "foundations",
+      "page": "shell",
       "chunks": [],
       "components": [],
       "budgetBytes": 0,
@@ -5557,7 +5557,7 @@
       "hash": "#/patterns",
       "slug": null,
       "module": "shell",
-      "page": "patterns",
+      "page": "shell",
       "chunks": [],
       "components": [],
       "budgetBytes": 0,
@@ -6257,6 +6257,136 @@
         ],
         "target": "#/components",
         "note": "exactly one trailing slash; empty interior segments are unknown"
+      }
+    ]
+  },
+  "hostDemoRoutes": {
+    "description": "Exact absolute-path hrefs rendered from manifest example/preset data in the playground. These are host-app routes a consumer supplies (component specs: the host router intercepts navigation; the playground host intercepts clicks in the preview), not showcase routes and not relative file references, so BZC-LNK-004 does not HEAD-sweep them. Every other relative or absolute href is still swept. A declared href that no cell renders is a stale declaration and fails; a rendered host href missing here fails the sweep. Add a row only with its manifest source.",
+    "routes": [
+      {
+        "href": "/account",
+        "source": "manifest/components/market-header.json + mobile-bottom-nav.json",
+        "justification": "host account page; account-href example value a consumer supplies"
+      },
+      {
+        "href": "/c/electronics",
+        "source": "manifest/components/pagination-bar.json + load-more.json",
+        "justification": "host category listing base route for the page={page} href template"
+      },
+      {
+        "href": "/c/electronics?page=2",
+        "source": "manifest/components/pagination-bar.json",
+        "justification": "page 2 link generated from the host href template /c/electronics?page={page}"
+      },
+      {
+        "href": "/c/electronics?page=3",
+        "source": "manifest/components/pagination-bar.json + load-more.json",
+        "justification": "page 3 link from the host href template; also the load-more example href"
+      },
+      {
+        "href": "/c/electronics?page=4",
+        "source": "manifest/components/pagination-bar.json",
+        "justification": "page 4 link generated from the host href template /c/electronics?page={page}"
+      },
+      {
+        "href": "/c/electronics?page=5",
+        "source": "manifest/components/pagination-bar.json",
+        "justification": "page 5 link generated from the host href template /c/electronics?page={page}"
+      },
+      {
+        "href": "/c/electronics?page=24",
+        "source": "manifest/components/pagination-bar.json",
+        "justification": "last-page link generated from the host href template /c/electronics?page={page}"
+      },
+      {
+        "href": "/campaign/demo",
+        "source": "manifest/components/promo-banner.json",
+        "justification": "host campaign landing page; promo cta-href example"
+      },
+      {
+        "href": "/cart",
+        "source": "manifest/components/market-header.json + mobile-bottom-nav.json",
+        "justification": "host cart page; cart-href example value a consumer supplies"
+      },
+      {
+        "href": "/categories",
+        "source": "manifest/components/category-rail.json + mobile-bottom-nav.json",
+        "justification": "host category index; rail/nav item href example"
+      },
+      {
+        "href": "/categories/electronics",
+        "source": "manifest/components/category-menu.json + category-rail.json",
+        "justification": "host category page; menu/rail item href example"
+      },
+      {
+        "href": "/categories/electronics/laptops",
+        "source": "manifest/components/category-menu.json",
+        "justification": "host subcategory page; menu child href example"
+      },
+      {
+        "href": "/categories/electronics/phones",
+        "source": "manifest/components/category-menu.json",
+        "justification": "host subcategory page; menu child href example"
+      },
+      {
+        "href": "/categories/fashion",
+        "source": "manifest/components/category-menu.json + category-rail.json",
+        "justification": "host category page; menu/rail item href example"
+      },
+      {
+        "href": "/categories/grocery",
+        "source": "manifest/components/category-menu.json + category-rail.json",
+        "justification": "host category page; menu/rail item href example"
+      },
+      {
+        "href": "/electronics",
+        "source": "manifest/components/breadcrumb-trail.json",
+        "justification": "host category page; breadcrumb item href example"
+      },
+      {
+        "href": "/electronics/audio",
+        "source": "manifest/components/breadcrumb-trail.json",
+        "justification": "host subcategory page; breadcrumb item href example"
+      },
+      {
+        "href": "/privacy",
+        "source": "manifest/components/market-footer.json",
+        "justification": "host privacy policy page; footer legal link example (showcase privacy route is #/privacy)"
+      },
+      {
+        "href": "/products",
+        "source": "manifest/components/empty-state.json",
+        "justification": "host product listing; empty-state action href example"
+      },
+      {
+        "href": "/products/demo-p01",
+        "source": "manifest/components/product-card.json",
+        "justification": "host product detail page; card href example with fictional demo id"
+      },
+      {
+        "href": "/returns",
+        "source": "manifest/components/market-footer.json",
+        "justification": "host returns policy page; footer trust policyHref example"
+      },
+      {
+        "href": "/shops/demo-s01",
+        "source": "manifest/components/seller-card.json",
+        "justification": "host shop page; seller card href example with fictional demo id"
+      },
+      {
+        "href": "/terms/demo-campaign",
+        "source": "manifest/components/promo-banner.json + flash-sale-countdown.json",
+        "justification": "host campaign terms page; terms-href example"
+      },
+      {
+        "href": "/track",
+        "source": "manifest/components/market-footer.json",
+        "justification": "host order tracking page; footer help link example"
+      },
+      {
+        "href": "/wishlist",
+        "source": "manifest/components/market-header.json + mobile-bottom-nav.json + empty-state.json",
+        "justification": "host wishlist page; wishlist-href example value a consumer supplies"
       }
     ]
   },

@@ -1869,7 +1869,7 @@ node --experimental-vm-modules tools/validate.mjs
 ```
 
 Size honesty: single-file completeness costs bytes. The
-validator summary measured the library at 654,162 gzip bytes in
+validator summary measured the library at 655,515 gzip bytes in
 total on 2026-12-25, across all 42 component files including
 the `bz-image-gallery` replacement, with per-component caps
 re-ratified from the measured corpus (measured size plus

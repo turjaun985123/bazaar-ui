@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "688bfa7986d61e5a3d49b480ab5c1369afe6cc267a07725b700efd0a6667f52e"
+    "sha256": "1041f2bc7a76839adaef3a09212f8ec8406dd384d81a1306eae5c5a34bd89a77"
   },
   "counts": {
     "shipped": 42,
@@ -267,8 +267,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 65882,
-        "gzip": 17631
+        "raw": 66837,
+        "gzip": 18015
       },
       "manifest": "manifest/components/market-header.json",
       "manifestMissing": false
@@ -427,8 +427,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 69281,
-        "gzip": 20136
+        "raw": 69347,
+        "gzip": 20147
       },
       "manifest": "manifest/components/category-menu.json",
       "manifestMissing": false
@@ -921,8 +921,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 73590,
-        "gzip": 21656
+        "raw": 73634,
+        "gzip": 21665
       },
       "manifest": "manifest/components/market-footer.json",
       "manifestMissing": false
@@ -1092,8 +1092,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 62967,
-        "gzip": 18403
+        "raw": 63657,
+        "gzip": 18702
       },
       "manifest": "manifest/components/search-bar.json",
       "manifestMissing": false
@@ -1275,8 +1275,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 86747,
-        "gzip": 23932
+        "raw": 86879,
+        "gzip": 23943
       },
       "manifest": "manifest/components/filter-panel.json",
       "manifestMissing": false
@@ -2168,8 +2168,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 81042,
-        "gzip": 22682
+        "raw": 81062,
+        "gzip": 22679
       },
       "manifest": "manifest/components/promo-banner.json",
       "manifestMissing": false
@@ -2662,8 +2662,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 30712,
-        "gzip": 9337
+        "raw": 30867,
+        "gzip": 9391
       },
       "manifest": "manifest/components/price-tag.json",
       "manifestMissing": false
@@ -2891,8 +2891,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 72308,
-        "gzip": 19385
+        "raw": 72319,
+        "gzip": 19394
       },
       "manifest": "manifest/components/rating-stars.json",
       "manifestMissing": false
@@ -3327,8 +3327,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 110736,
-        "gzip": 27547
+        "raw": 110769,
+        "gzip": 27565
       },
       "manifest": "manifest/components/image-gallery.json",
       "manifestMissing": false
@@ -3514,8 +3514,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 47705,
-        "gzip": 14033
+        "raw": 47762,
+        "gzip": 14059
       },
       "manifest": "manifest/components/variant-picker.json",
       "manifestMissing": false
@@ -3954,8 +3954,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 80541,
-        "gzip": 23112
+        "raw": 80827,
+        "gzip": 23231
       },
       "manifest": "manifest/components/seller-card.json",
       "manifestMissing": false
@@ -4258,8 +4258,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 85063,
-        "gzip": 22081
+        "raw": 85106,
+        "gzip": 22104
       },
       "manifest": "manifest/components/review-card.json",
       "manifestMissing": false
@@ -4535,8 +4535,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 59933,
-        "gzip": 17125
+        "raw": 59944,
+        "gzip": 17133
       },
       "manifest": "manifest/components/qa-item.json",
       "manifestMissing": false
@@ -5241,8 +5241,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 31020,
-        "gzip": 10808
+        "raw": 31074,
+        "gzip": 10813
       },
       "manifest": "manifest/components/coupon-box.json",
       "manifestMissing": false
@@ -5782,8 +5782,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 65813,
-        "gzip": 18238
+        "raw": 65835,
+        "gzip": 18244
       },
       "manifest": "manifest/components/delivery-options.json",
       "manifestMissing": false
@@ -5934,8 +5934,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 78788,
-        "gzip": 21698
+        "raw": 78821,
+        "gzip": 21706
       },
       "manifest": "manifest/components/payment-picker.json",
       "manifestMissing": false
@@ -6775,8 +6775,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 46810,
-        "gzip": 14200
+        "raw": 47146,
+        "gzip": 14300
       },
       "manifest": "manifest/components/order-lookup.json",
       "manifestMissing": false
@@ -6947,8 +6947,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 90589,
-        "gzip": 23350
+        "raw": 91258,
+        "gzip": 23616
       },
       "manifest": "manifest/components/order-timeline.json",
       "manifestMissing": false

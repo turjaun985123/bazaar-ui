@@ -2014,6 +2014,14 @@
       {
         "name": "ends-at",
         "value": "2027-01-01T00:00:00+06:00"
+      },
+      {
+        "name": "terms-href",
+        "value": "/terms/demo-campaign"
+      },
+      {
+        "name": "terms-label",
+        "value": "Offer terms"
       }
     ],
     "slots": [],

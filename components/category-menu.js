@@ -960,7 +960,7 @@ class BzCategoryMenu extends HTMLElement {
     /* Focus + scroll survive patching. */
     if (focusKey && !this.shadowRoot.activeElement) {
       const el = this.shadowRoot.querySelector(
-        `[data-fk="${CSS.escape(focusKey)}"]`);
+        `[data-fk="${globalThis.CSS.escape(focusKey)}"]`);
       el?.focus({ preventScroll: true });
     }
     const cats = this._body.querySelector("ul.cats");
@@ -1069,7 +1069,7 @@ class BzCategoryMenu extends HTMLElement {
         li.innerHTML = html;
         li._html = html;
         if (hadFocus && fk)
-          li.querySelector(`[data-fk="${CSS.escape(fk)}"]`)
+          li.querySelector(`[data-fk="${globalThis.CSS.escape(fk)}"]`)
             ?.focus({ preventScroll: true });
       }
       if (ul.children[idx] !== li)
@@ -1089,7 +1089,7 @@ class BzCategoryMenu extends HTMLElement {
       section.innerHTML = html;
       section._html = html;
       if (hadFocus && fk)
-        (section.querySelector(`[data-fk="${CSS.escape(fk)}"]`)
+        (section.querySelector(`[data-fk="${globalThis.CSS.escape(fk)}"]`)
           || this._body.querySelector(".row.exp"))
           ?.focus({ preventScroll: true });
     }
@@ -1227,7 +1227,7 @@ class BzCategoryMenu extends HTMLElement {
       this._render();
     }
     if (focusAll)
-      this.shadowRoot.querySelector(`[data-fk="all:${CSS.escape(id)}"]`)
+      this.shadowRoot.querySelector(`[data-fk="all:${globalThis.CSS.escape(id)}"]`)
         ?.focus();
   }
   _click(e) {
@@ -1260,7 +1260,7 @@ class BzCategoryMenu extends HTMLElement {
         this._render();
         if (this._expanded === id)
           this.shadowRoot
-            .querySelector(`[data-fk="row:${CSS.escape(id)}"]`)
+            .querySelector(`[data-fk="row:${globalThis.CSS.escape(id)}"]`)
             ?.scrollIntoView({ block: "nearest" });
       } else this._expand(id); /* panel/inline: never collapses */
       return;
@@ -1383,7 +1383,7 @@ class BzCategoryMenu extends HTMLElement {
     if (inChild && e.key === prevKey) {
       e.preventDefault();
       this.shadowRoot
-        .querySelector(`[data-fk="row:${CSS.escape(this._expanded ?? "")}"]`)
+        .querySelector(`[data-fk="row:${globalThis.CSS.escape(this._expanded ?? "")}"]`)
         ?.focus();
     }
   }

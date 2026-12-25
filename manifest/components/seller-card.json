@@ -5550,7 +5550,6 @@
         "name": "seller",
         "value": {
           "name": "Demo Shop",
-          "logoSrc": "/demo/demo-shop-logo.svg",
           "location": {
             "district": "Dhaka",
             "division": "Dhaka"

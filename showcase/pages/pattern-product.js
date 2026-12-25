@@ -571,12 +571,12 @@ export default async function mount(root, ctx = {}) {
     switch (e.type) {
       case 'bz-variant-change': {
         state.select[d.axisId] = d.value; state.modified = true;
-        const picker = demoBox.querySelector(`bz-variant-picker[axis-id="${CSS.escape(d.axisId)}"]`);
+        const picker = demoBox.querySelector(`bz-variant-picker[axis-id="${globalThis.CSS.escape(d.axisId)}"]`);
         picker?.setAttribute('value', d.value);
         /* Patch the other axis in place so focus stays on the picker used. */
         for (const axis of state.product.variants.axes) {
           if (axis.key === d.axisId) continue;
-          demoBox.querySelector(`bz-variant-picker[axis-id="${CSS.escape(axis.key)}"]`)
+          demoBox.querySelector(`bz-variant-picker[axis-id="${globalThis.CSS.escape(axis.key)}"]`)
             ?.setAttribute('options', JSON.stringify(axisOptions(state.product, axis, state.select)));
         }
         updateBuyState();
