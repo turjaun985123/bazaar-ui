@@ -200,7 +200,7 @@ bz-progress bz-loading-region bz-alert bz-trust-badge bz-assurance-list
 ## API reference
 
 This section is generated from `manifest/components/*.json`.
-It names 2299 declared attributes and 139 declared
+It names 2300 declared attributes and 139 declared
 events across 42 tags. Attribute types, defaults with their kinds,
 enum values, property mirrors, string keys, states, presets, and
 the canonical example for each component live in its manifest file;
@@ -415,14 +415,13 @@ Events (detail keys in payload order; flags as declared):
 #### `bz-market-footer`
 
 File `components/market-footer.js`, manifest `manifest/components/market-footer.json`.
-24 attributes, 3 events.
+25 attributes, 3 events.
 
 Attributes:
 
 ```text
-identity contact addresses claims columns payments legal apps
-social credentials copyright region-note tax-note back-to-top error loading
-expanded-columns heading-level label locale numerals theme as-of motion
+identity contact addresses claims columns payments legal apps social credentials copyright region-note tax-note
+back-to-top error loading expanded-columns heading-level label locale numerals variant theme as-of motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -436,6 +435,20 @@ Slots:
 ```text
 logo
 newsletter
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-market-footer variant="loud-bazaar" identity="{"brandName":"Example Shop","legalName":"Example Ltd"}" claims="[{"id":"returns","kind":"returns","guarantor":"Example Shop","scope":"unused items","limit":"7 days","remedy":"refund to the payment method","policyLabel":"Returns policy","policyHref":"/returns","validUntil":"2027-12-31T23:59:00+06:00","asOf":"2026-12-24T12:00:00+06:00"}]" columns="[{"id":"help","kind":"help","title":"Help","links":[{"id":"track","label":"Track order","href":"/track"}]}]" payments="[{"id":"cod","kind":"cod","label":"Cash on delivery","scopeNote":"Dhaka city, no advance"}]"></bz-market-footer>
 ```
 
 ### API: Discovery and listing

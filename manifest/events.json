@@ -5850,7 +5850,7 @@
    "emitSites": [
     {
      "file": "components/market-footer.js",
-     "line": 911,
+     "line": 1053,
      "detailKeys": [
       "columnId",
       "value",
@@ -5924,7 +5924,7 @@
    "emitSites": [
     {
      "file": "components/market-footer.js",
-     "line": 897,
+     "line": 1039,
      "detailKeys": [
       "id",
       "region",
@@ -5969,7 +5969,7 @@
    "emitSites": [
     {
      "file": "components/market-footer.js",
-     "line": 891,
+     "line": 1033,
      "detailKeys": [],
      "detailOptionalKeys": [],
      "detailPartial": false,

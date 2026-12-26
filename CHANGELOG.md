@@ -6,6 +6,7 @@ from the manifest records in `manifest/`, not typed from memory.
 
 ## Unreleased
 
+- Market footer design variants (shadcn/Magic-UI-grade polish, original code).
 - Cart/checkout design variants: cart-drawer, cart-line-item, coupon-box,
   price-summary, checkout-section, delivery-options, payment-picker.
 - Cart drawer design variants: `variant` selects one of eight

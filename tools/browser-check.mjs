@@ -2154,6 +2154,8 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'generic', event: "bz-delivery-change" },
     { slug: 'payment-picker', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-payment-change" },
+    { slug: 'market-footer', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-footer-column-toggle" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {
@@ -2186,11 +2188,13 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
   for (const config of configs) {
     const component = components.find((c) => c.slug === config.slug);
     const variantAttr = component?.attributes?.find((a) => a.name === 'variant');
+    const DESIGN_VALUES = ['loud-bazaar', 'premium-river', 'neo-brutal',
+      'rickshaw-art', 'swiss-grid', 'night-market', 'deal-machine', 'soft-clay'];
     const values = (variantAttr?.enumValues ?? [])
-      .filter((v) => !['tile', 'chip', 'list'].includes(v));
+      .filter((v) => DESIGN_VALUES.includes(v));
     if (!component || values.length !== 8) {
       results.fail('BZC-CTL-000', `variants/${config.slug}`,
-        `variant enum must declare exactly 8 values, found ${values.length}`);
+        `variant enum must declare the 8 design values, found ${values.length}`);
       continue;
     }
     for (const viewport of VIEWPORTS) {
@@ -2309,7 +2313,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
           document.querySelector('[data-stage-box] [data-open-preview]')?.click();
         });
         await page.waitForTimeout(350);
-        const outcome = await page.evaluate(({ tag, gesture }) => {
+        const outcome = await page.evaluate(({ tag, gesture, wantedEvent }) => {
           const host = document.querySelector(`[data-stage-box] ${tag}`);
           const root = host.shadowRoot;
           if (gesture === 'category-select') {
@@ -2337,7 +2341,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
               .filter((el) => !el.disabled && el.getClientRects().length
                 && el.getAttribute('aria-disabled') !== 'true');
             let tried = 0;
-            for (const el of cands.slice(0, 14)) {
+            for (const el of cands.slice(0, 24)) {
               tried += 1;
               try {
                 if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
@@ -2353,7 +2357,9 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
                   el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
                 } else el.click();
               } catch { /* try next candidate */ }
-              if (window.__bzcVariantEvents.length > before) break;
+              const got = window.__bzcVariantEvents.slice(before);
+              if (wantedEvent ? got.some((e) => e.type === wantedEvent)
+                : got.length) break;
             }
             return { ok: tried > 0, why: tried ? '' : 'no gesture candidate' };
           }
@@ -2371,7 +2377,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
           if (!cart) return { ok: false, why: 'no cart action', badges };
           cart.click();
           return { ok: true, badges };
-        }, { tag: component.tag, gesture: config.gesture });
+        }, { tag: component.tag, gesture: config.gesture, wantedEvent: config.event ?? null });
         if (!outcome.ok) {
           results.fail('BZC-CTL-000', cellId, `gesture target missing: ${outcome.why}`);
         } else {

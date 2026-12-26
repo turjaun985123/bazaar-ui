@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "787904fe6bca5e89608c680d6715a37bc23013ae73763528afada4319fa9f950"
+    "sha256": "905ee60e69595044d95980f05a1107bad753f4172afbada34bd77cb7616ab31e"
   },
   "counts": {
     "shipped": 42,
@@ -850,6 +850,7 @@
         "label",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "as-of",
         "motion"
@@ -919,7 +920,8 @@
         "--bz-ease-linear",
         "--bz-gutter",
         "--bz-period-shimmer",
-        "--bz-space-1"
+        "--bz-space-1",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "footer-columns",
@@ -928,8 +930,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 73634,
-        "gzip": 21665
+        "raw": 95984,
+        "gzip": 25547
       },
       "manifest": "manifest/components/market-footer.json",
       "manifestMissing": false

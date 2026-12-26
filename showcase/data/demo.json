@@ -12534,6 +12534,141 @@
    "captionKey": "payment-picker-variant-soft-clay",
    "resolution": "host-fixture",
    "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-default",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-loud-bazaar",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-premium-river",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-neo-brutal",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-rickshaw-art",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-swiss-grid",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-night-market",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-deal-machine",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-footer-variant-soft-clay",
+   "family": "navigation",
+   "components": [
+    "market-footer"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "market-footer-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
   }
  ],
  "unresolvedScenarioIds": [
@@ -12748,7 +12883,16 @@
   "payment-picker-variant-swiss-grid",
   "payment-picker-variant-night-market",
   "payment-picker-variant-deal-machine",
-  "payment-picker-variant-soft-clay"
+  "payment-picker-variant-soft-clay",
+  "market-footer-variant-default",
+  "market-footer-variant-loud-bazaar",
+  "market-footer-variant-premium-river",
+  "market-footer-variant-neo-brutal",
+  "market-footer-variant-rickshaw-art",
+  "market-footer-variant-swiss-grid",
+  "market-footer-variant-night-market",
+  "market-footer-variant-deal-machine",
+  "market-footer-variant-soft-clay"
  ],
  "unresolvedNote": "host-fixture scenarios resolve to entityRefs plus a component-specific host or invalid-data payload owned by the detail-page seat; they are not fully resolved by this dataset alone.",
  "knownDeviations": [
