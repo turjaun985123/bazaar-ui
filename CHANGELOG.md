@@ -6,6 +6,13 @@ from the manifest records in `manifest/`, not typed from memory.
 
 ## Unreleased
 
+- Product card default design polish from the reference study in
+  `docs/reference-study.md`: stacked tinted depth, inset arch media
+  stage with spotlight, price-led type hierarchy and a designed
+  hover surface. API, events and the eight variants are unchanged.
+  Tier2 seller/admin expansion is paused after seller stat cards;
+  the remaining five components are not built.
+
 - Seller and admin: `bz-seller-stat-cards` (Seller Stat Cards) with the eight design variants.
 
 - Market footer design variants (shadcn/Magic-UI-grade polish, original code).

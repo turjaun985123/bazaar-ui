@@ -9,7 +9,8 @@ strings renders labelled English fallback (lang="en" on the article).
 All 20 prod- scenes embedded (10 exact s7 + 10 recipe s8.1 bodies);
 unknown and view keys fall back to disclosed prod-generic.
 package icon is canonical box per reconciliation.
-Design variants (variant attribute, R-30): loud-bazaar,
+Default design: reference-study polish (stacked depth, arch media
+stage, price-led hierarchy). Design variants (variant attribute, R-30): loud-bazaar,
 premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market,
 deal-machine, soft-clay. Absent or unknown variant renders the
 default design unchanged. Variant palettes are private --_v-*
@@ -313,6 +314,43 @@ article:hover .tt{text-decoration:underline}.cta:not([aria-disabled="true"]):hov
 :host(:not([kind="list-row"])) .media{aspect-ratio:auto}
 :host(:not([kind="list-row"])) h2,:host(:not([kind="list-row"])) h3,:host(:not([kind="list-row"])) h4{padding-inline-end:var(--_sp11)}
 :host(:not([kind="list-row"])) .cta{justify-self:end;margin-inline-start:var(--_sp5)}}
+/* Default design polish (reference-study.md): stacked tinted depth,
+inset arch media stage with marigold spotlight, price-led type
+hierarchy, designed hover surface. Variants below are unchanged. */
+article[data-variant="default"]{--ttf:0.9375rem;--ttl:1.25rem;--prf:1.375rem;--prl:1.75rem;--ctaf:0.9375rem;
+border-color:transparent;border-radius:calc(var(--_radius-lg) + var(--_sp2));
+background:linear-gradient(180deg,var(--_surface),color-mix(in srgb,var(--_surface) 82%,var(--_muted)));
+box-shadow:0 0 0 1px var(--_border),0 1px 2px color-mix(in srgb,var(--_primary) 14%,transparent),0 16px 36px -18px color-mix(in srgb,var(--_primary) 55%,transparent);
+transition:transform var(--_duration-2) var(--_ease-enter)}
+article[data-variant="default"] .media{margin:var(--_sp4) var(--_sp4) 0;inline-size:calc(100% - var(--_sp4) - var(--_sp4));
+border-radius:calc(var(--_radius-lg) + var(--_sp2)) calc(var(--_radius-lg) + var(--_sp2)) var(--_radius-md) var(--_radius-md);
+background:radial-gradient(circle at 50% 78%,color-mix(in srgb,var(--_accent) 34%,transparent),transparent 58%),radial-gradient(circle at 82% 12%,color-mix(in srgb,var(--_primary-soft) 72%,transparent),transparent 46%),linear-gradient(165deg,var(--_primary-soft),var(--_inset) 72%)}
+article[data-variant="default"] .media::before{content:"";position:absolute;z-index:calc(var(--_z-base) + 1);inset-block-start:var(--_sp5);inset-inline:var(--_sp6);block-size:72%;border:1px solid color-mix(in srgb,var(--_primary) 34%,transparent);border-block-end:0;border-radius:999px 999px 0 0;pointer-events:none}
+article[data-variant="default"] .media::after{content:"";position:absolute;z-index:calc(var(--_z-base) + 1);inset-inline:0;inset-block-end:0;block-size:34%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--_primary) 16%,transparent));pointer-events:none}
+article[data-variant="default"] .media .art{padding:9%}
+article[data-variant="default"] .media .art,article[data-variant="default"] .media img,article[data-variant="default"] .media slot{transition:transform var(--_duration-2) var(--_ease-enter)}
+article[data-variant="default"] .chip{border-color:transparent;background:color-mix(in srgb,var(--_surface) 90%,transparent);box-shadow:0 4px 14px color-mix(in srgb,var(--_primary) 24%,transparent);font-weight:700}
+article[data-variant="default"] .slot-c.mk{background:var(--_primary);color:var(--_on-primary)}
+article[data-variant="default"] .wish .disc{inline-size:36px;block-size:36px;border-color:transparent;background:color-mix(in srgb,var(--_surface) 92%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--_primary) 28%,transparent)}
+article[data-variant="default"] h2,article[data-variant="default"] h3,article[data-variant="default"] h4{font-weight:700;letter-spacing:-.015em}
+article[data-variant="default"] .avg{background:var(--_muted);border-radius:var(--_radius-pill);padding:0 var(--_sp3)}
+article[data-variant="default"] .price{font-weight:800;letter-spacing:-.03em}
+article[data-variant="default"] .tag{background:linear-gradient(135deg,var(--_sale),color-mix(in srgb,var(--_sale) 72%,var(--_accent)));border-radius:var(--_radius-pill);box-shadow:0 5px 14px color-mix(in srgb,var(--_sale) 38%,transparent)}
+article[data-variant="default"] .meta{font-weight:600}
+article[data-variant="default"] .cta{background:linear-gradient(135deg,var(--_primary),var(--_primary-hover));border-radius:calc(var(--_radius-md) + var(--_sp1));font-weight:700;letter-spacing:-.01em;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--_primary) 72%,transparent)}
+article[data-variant="default"] .cta[aria-disabled="true"]{background:var(--_muted);box-shadow:none}
+:host([kind="list-row"]) article[data-variant="default"] .media{margin:0;inline-size:var(--mw);border-radius:var(--_radius-md)}
+@container bz-card (min-width:320.02px){:host(:not([kind="list-row"])) article[data-variant="default"] .media{margin:0;inline-size:var(--mw);border-radius:var(--_radius-md)}}
+@container bz-card (max-width:167.98px){article[data-variant="default"]{--ttf:0.8125rem;--ttl:1.125rem;--prf:1.0625rem;--prl:1.375rem}
+article[data-variant="default"] .media{margin:var(--_sp3) var(--_sp3) 0;inline-size:calc(100% - var(--_sp3) - var(--_sp3))}}
+@media(hover:hover) and (pointer:fine){article[data-variant="default"]:hover{transform:translateY(-4px);border-color:transparent}
+article[data-variant="default"]:hover .media .art,article[data-variant="default"]:hover .media img,article[data-variant="default"]:hover .media slot{transform:scale(1.05)}
+article[data-variant="default"] .cta:not([aria-disabled="true"]):hover{background:linear-gradient(135deg,var(--_primary-hover),var(--_primary))}}
+@media (prefers-reduced-motion:reduce){article[data-variant="default"],article[data-variant="default"] .media .art,article[data-variant="default"] .media img,article[data-variant="default"] .media slot{transition:none}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){article[data-variant="default"]:hover,article[data-variant="default"]:hover .media .art,article[data-variant="default"]:hover .media img,article[data-variant="default"]:hover .media slot{transform:none}}
+:host([motion="reduce"]) article[data-variant="default"],:host([motion="reduce"]) article[data-variant="default"] .media .art,:host([motion="reduce"]) article[data-variant="default"] .media img,:host([motion="reduce"]) article[data-variant="default"] .media slot{transition:none}
+@media(hover:hover) and (pointer:fine){:host([motion="reduce"]) article[data-variant="default"]:hover,:host([motion="reduce"]) article[data-variant="default"]:hover .media .art,:host([motion="reduce"]) article[data-variant="default"]:hover .media img,:host([motion="reduce"]) article[data-variant="default"]:hover .media slot{transform:none}}
+@media (forced-colors:active){article[data-variant="default"],article[data-variant="default"] .chip,article[data-variant="default"] .wish .disc,article[data-variant="default"] .tag,article[data-variant="default"] .cta{box-shadow:none}}
 /* Design variants (R-30): resolved marker article[data-variant];
 absent or unknown variant keeps the default design above. */
 .voff{position:absolute;z-index:calc(var(--_z-base) + 3);inset-block-start:var(--_sp5);inset-inline-start:var(--_sp5);padding:var(--_sp2) var(--_sp5);font-weight:800;font-size:0.8125rem;line-height:1.125rem;font-variant-numeric:tabular-nums}

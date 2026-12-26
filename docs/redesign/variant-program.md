@@ -106,3 +106,21 @@ must be renamed or dropped before any use, never co-loaded. Repo
 ## Tier2 seller/admin (new components)
 
 - seller-stat-cards: done
+
+## Core-set reference polish (2026-12-26 correction)
+
+Owner verdict: demo looked backdated; reference work not believable.
+Tier2 expansion paused after seller-stat-cards (orders table,
+product-form fields, payout card, moderation queue and seller
+sidebar are not built). Reference study recorded in
+`docs/reference-study.md`. Small core set first, default design
+improved, show before scaling:
+
+- product-card: default polish proof piece (this push)
+- market-header: pending owner judgement on proof piece
+- category-rail: pending
+- cart-drawer: pending
+- market-footer: pending
+- search-bar: pending
+- price-summary: pending
+- seller-stat-cards: pending

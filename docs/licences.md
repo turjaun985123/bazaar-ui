@@ -44,3 +44,7 @@ Licences: shadcn/ui MIT, Magic UI MIT; other references used as
 visual/pattern inspiration only, no code or assets copied.
 
 - seller-stat-cards: Polaris and Linear dashboard metric cards plus shadcn card surfaces (MIT): exact value first, signed delta with period, small trend line; rebuilt as arch/clay/neon variant chrome, original code.
+
+Full per-reference observations, patterns taken and creative changes
+are recorded in `docs/reference-study.md`. That file, not this
+licence notice, is the reference-work record.
