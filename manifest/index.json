@@ -557,8 +557,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 51660,
-        "gzip": 14981
+        "raw": 51682,
+        "gzip": 14979
       },
       "manifest": "manifest/components/category-rail.json",
       "manifestMissing": false

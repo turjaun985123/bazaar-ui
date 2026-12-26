@@ -389,11 +389,11 @@ class BzCategoryRail extends HTMLElement {
   _a(n) { return this.getAttribute(n); }
   get variant() { const v = this._a("variant");
     return ["tile","chip","list",...DESIGN_VARIANTS].includes(v) ? v : "tile"; }
-  get _design() { return DESIGN_VARIANTS.includes(this.variant) ? this.variant : null; }
-  get _presentation() { return this._design ? "tile" : this.variant; }
+  _design() { return DESIGN_VARIANTS.includes(this.variant) ? this.variant : null; }
+  _presentation() { return this._design() ? "tile" : this.variant; }
   set variant(v) { this.setAttribute("variant", v); }
   get layout() { const v = this._a("layout"), ok = { tile:["auto","scroll","grid"],
-    chip:["auto","scroll","wrap"], list:["auto"] }[this._presentation];
+    chip:["auto","scroll","wrap"], list:["auto"] }[this._presentation()];
     return ok.includes(v) ? v : "auto"; }
   set layout(v) { this.setAttribute("layout", v); }
   get mode() { return this._a("mode") ?? "navigation"; }
@@ -461,8 +461,8 @@ class BzCategoryRail extends HTMLElement {
   }
   _reduced() { return this.motion === "reduce" ||
     matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  _scrollable() { return this._presentation === "chip" ? this.layout !== "wrap"
-    : this._presentation === "tile" && (this.layout === "scroll" ||
+  _scrollable() { return this._presentation() === "chip" ? this.layout !== "wrap"
+    : this._presentation() === "tile" && (this.layout === "scroll" ||
       (this.layout === "auto" && this.clientWidth < 768)); }
   _render(first = false) {
     const mode = this.mode, badMode = !["navigation","filter"].includes(mode);
@@ -487,9 +487,9 @@ class BzCategoryRail extends HTMLElement {
     const w = this._wrap;
     w.lang = this._locale() === "bn" && !BN_REVIEWED && !this._strings ? "en" : this._locale();
     if (loading) w.setAttribute("aria-busy", "true"); else w.removeAttribute("aria-busy");
-    w.dataset.variant = this._design ?? this.variant;
-    w.className = "wrap " + this._presentation[0] + " " + this.layout[0] +
-      (this._design ? ` dv dv-${this._design}` : "") +
+    w.dataset.variant = this._design() ?? this.variant;
+    w.className = "wrap " + this._presentation()[0] + " " + this.layout[0] +
+      (this._design() ? ` dv dv-${this._design()}` : "") +
       (this.density === "compact" ? " cp" : "") +
       (this.arrows === "always" ? " aa" : this.arrows === "auto" ? " au" : "") +
       (this._ov ? " ov" : "") + (this._fs ? " fs" : "") + (this._fe ? " fe" : "");
@@ -511,8 +511,8 @@ class BzCategoryRail extends HTMLElement {
         <p>${esc(this._t("errorBody"))}</p></div>
         <button type="button" class="retry" data-retry>${esc(this._t("retry"))}</button></div>`;
     } else if (state === "loading") {
-      const n = this.skeletonCount ?? { tile:8, chip:6, list:6 }[this._presentation];
-      const cls = { tile:"tile", chip:"chip", list:"row" }[this._presentation];
+      const n = this.skeletonCount ?? { tile:8, chip:6, list:6 }[this._presentation()];
+      const cls = { tile:"tile", chip:"chip", list:"row" }[this._presentation()];
       const widths = [96,120,84,132];
       body = `<div class="skel" aria-hidden="true">${Array.from({ length:n }, (_, i) =>
         `<span class="sk ${cls}"${cls === "chip" ? ` style="width:${widths[i % 4]}px"` : ""}></span>`).join("")}</div>`;
@@ -560,23 +560,23 @@ class BzCategoryRail extends HTMLElement {
       && it.discountPercent >= 1 && it.discountPercent <= 99
       && typeof it.discountAsOf === "string" && it.discountAsOf.trim()
       ? it.discountPercent : null;
-    const size = this._design ? (this.density === "compact" ? 28 : 36)
-      : this._presentation === "tile" ? (this.density === "compact" ? 20 : 24)
-      : this._presentation === "list" ? 20 : 16;
+    const size = this._design() ? (this.density === "compact" ? 28 : 36)
+      : this._presentation() === "tile" ? (this.density === "compact" ? 20 : 24)
+      : this._presentation() === "list" ? 20 : 16;
     const nameParts = [];
     if (dis) nameParts.push(this._t("unavailable", { label: it.label, reason }));
     else {
       if (count !== null) nameParts.push(this._t("count", { label: it.label, count: this._count(count) }));
       if (sel && mode === "navigation")
         nameParts.push(this._t("current", { label: it.label }));
-      if (discount !== null && this._design === "deal-machine")
+      if (discount !== null && this._design() === "deal-machine")
         nameParts.push(this._t("discount",
           { percent: this._count(discount), date: it.discountAsOf }));
     }
     const hidden = nameParts.length
       ? `<span class="vh">${esc(nameParts.join(". "))}</span>` : "";
     const inner = `<span class="dw"><span class="disc${key === "categories" ? " all" : ""}"
-        ${tintSlot && key !== "categories" ? `style="--_tint:var(--_t${tintSlot})"` : ""}>${key === null && this._presentation === "chip" ? "" : icon(glyph, size)}</span>
+        ${tintSlot && key !== "categories" ? `style="--_tint:var(--_t${tintSlot})"` : ""}>${key === null && this._presentation() === "chip" ? "" : icon(glyph, size)}</span>
         <span class="badge">${icon("check", 14)}</span>
         ${discount !== null ? `<span class="off" aria-hidden="true">-${esc(this._count(discount))}%</span>` : ""}</span>
       <span class="mid"><span class="lab"><bdi${hidden ? ' aria-hidden="true"' : ""}>${esc(it.label)}</bdi>${hidden}</span>
