@@ -10,7 +10,7 @@ All 20 prod- scenes embedded (10 exact s7 + 10 recipe s8.1 bodies);
 unknown and view keys fall back to disclosed prod-generic.
 package icon is canonical box per reconciliation.
 Default design: reference-study polish (stacked depth, arch media
-stage, price-led hierarchy). Design variants (variant attribute, R-30): loud-bazaar,
+stage, price-led hierarchy, designed hover). Design variants (variant attribute, R-30): loud-bazaar,
 premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market,
 deal-machine, soft-clay. Absent or unknown variant renders the
 default design unchanged. Variant palettes are private --_v-*

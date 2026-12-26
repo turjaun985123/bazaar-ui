@@ -2568,8 +2568,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 95319,
-        "gzip": 24103
+        "raw": 95335,
+        "gzip": 24109
       },
       "manifest": "manifest/components/product-card.json",
       "manifestMissing": false
