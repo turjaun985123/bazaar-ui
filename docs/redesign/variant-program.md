@@ -86,3 +86,19 @@ Total: 42 components. Done 42, pending 0.
 Groups push in order: cart-drawer, navigation, discovery,
 product, cart and checkout, forms/orders/feedback. Each push is
 watched to CI and Pages verdicts before the next group starts.
+
+## Reference-idea audit (2026-12-26)
+
+All 42 components carry the eight identities. Identities differ by
+shape and type, not recolour only: arch forms, serif editorial,
+hard-shadow stickers, painted bands, square ruled grid, neon
+gradient glass, dense orange deal layout, warm clay rounding.
+Small components (price-tag, stock-status, skeleton-card) express
+identity through shape/colour only where no type surface exists;
+that is the honest limit. Reference mapping is recorded in
+docs/licences.md. Sprint catalogue gate: no bulk merge; cherry-pick
+one component at a time, footer first; eight exact tag collisions
+(bz-product-card, bz-category-rail, bz-search-bar, bz-address-form,
+bz-load-more, bz-promo-banner, bz-review-card, bz-variant-picker)
+must be renamed or dropped before any use, never co-loaded. Repo
+8-variant line is the identity line.
