@@ -2218,6 +2218,8 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'generic', event: null },
     { slug: 'empty-state', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-empty-action" },
+    { slug: 'seller-stat-cards', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-seller-stat-select" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {

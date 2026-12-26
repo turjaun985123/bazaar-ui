@@ -1,10 +1,10 @@
 /** BazaarUI showcase registry (seat 43; verified seat 87).
  * Component rows are generated from manifest/components/*.json and the
  * nine groups from manifest/index.json (the data files are the source;
- * regenerate, do not hand-edit rows). Registers all 42 redesigned
+ * regenerate, do not hand-edit rows). Registers all 43 redesigned
  * components, image-gallery included: its blocked seat (seat 11)
  * landed at the final gate, closing the apply-rulings R-05 absence,
- * so the registered count is COMPONENTS.length (42). The trust
+ * so the registered count is COMPONENTS.length (43). The trust
  * group has no shipped members yet (proposed only in the index); the
  * shell skips empty groups. Bangla names are draft copy, marked
  * bnReview unreviewed until native review; rating-stars bn diverges
@@ -22,6 +22,7 @@ export const GROUPS = [
   { slug: 'forms', name: { en: 'Forms and verification', bn: 'ফর্ম ও যাচাই', bnReview: 'unreviewed' } },
   { slug: 'orders', name: { en: 'Orders, delivery and returns', bn: 'অর্ডার, ডেলিভারি ও রিটার্ন', bnReview: 'unreviewed' } },
   { slug: 'feedback', name: { en: 'Feedback and state', bn: 'ফিডব্যাক ও অবস্থা', bnReview: 'unreviewed' } },
+  { slug: 'seller', name: { en: 'Seller and admin', bn: 'বিক্রেতা ও অ্যাডমিন', bnReview: 'unreviewed' } },
   { slug: 'trust', name: { en: 'Trust and engagement', bn: 'আস্থা ও সম্পৃক্ততা', bnReview: 'unreviewed' } },
 ];
 export const COMPONENTS = [
@@ -67,6 +68,7 @@ export const COMPONENTS = [
   { slug: 'toast-stack', tag: 'bz-toast-stack', file: 'toast-stack.js', group: 'feedback', order: 10, name: { en: 'Toast Stack', bn: 'টোস্ট স্ট্যাক', bnReview: 'unreviewed' } },
   { slug: 'skeleton-card', tag: 'bz-skeleton-card', file: 'skeleton-card.js', group: 'feedback', order: 20, name: { en: 'Skeleton Card', bn: 'কঙ্কাল কার্ড', bnReview: 'unreviewed' } },
   { slug: 'empty-state', tag: 'bz-empty-state', file: 'empty-state.js', group: 'feedback', order: 30, name: { en: 'Empty State', bn: 'খালি অবস্থা', bnReview: 'unreviewed' } },
+  { slug: 'seller-stat-cards', tag: 'bz-seller-stat-cards', file: 'seller-stat-cards.js', group: 'seller', order: 10, name: { en: 'Seller Stat Cards', bn: 'বিক্রেতার পরিসংখ্যান কার্ড', bnReview: 'unreviewed' } },
 ];
 export const FOUNDATIONS = [
   { slug: 'tokens', name: { en: 'Tokens', bn: 'টোকেন', bnReview: 'unreviewed' } },

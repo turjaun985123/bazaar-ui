@@ -190,7 +190,7 @@ export const QUERY_REGISTRY = Object.freeze({
   ]),
   groups: Object.freeze([
     'navigation', 'discovery', 'product', 'cart', 'checkout',
-    'forms', 'orders', 'feedback', 'trust',
+    'forms', 'orders', 'feedback', 'trust', 'seller',
   ]),
 });
 
@@ -206,7 +206,7 @@ const SHIPPED_SLUGS = new Set(('address-form breadcrumb-trail cart-drawer cart-l
   + 'pagination-bar payment-picker phone-field price-summary price-tag product-card '
   + 'promo-banner qa-item quantity-stepper rating-stars results-toolbar review-card '
   + 'search-bar seller-card skeleton-card sort-select sticky-buy-bar stock-status '
-  + 'toast-stack variant-picker').split(' '));
+  + 'toast-stack variant-picker seller-stat-cards').split(' '));
 const FOUNDATION_SLUGS = new Set(['tokens', 'colour', 'typography', 'icons', 'motion',
   'accessibility', 'localisation', 'honesty']);
 const PATTERN_SLUGS = new Set(['results-page', 'product-detail', 'cart', 'checkout',

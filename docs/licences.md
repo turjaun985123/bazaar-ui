@@ -42,3 +42,5 @@ Also surveyed for pattern ideas: Shopify Polaris, Ant Design,
 Origin UI/coss, Kibo UI, Motion Primitives, Tailark, ReUI.
 Licences: shadcn/ui MIT, Magic UI MIT; other references used as
 visual/pattern inspiration only, no code or assets copied.
+
+- seller-stat-cards: Polaris and Linear dashboard metric cards plus shadcn card surfaces (MIT): exact value first, signed delta with period, small trend line; rebuilt as arch/clay/neon variant chrome, original code.

@@ -3,19 +3,19 @@
   "description": "BazaarUI documentation search index (applier seat 70). Authored from showcase/routes.json, manifest/components/*.json, showcase/data/icons.json and showcase/data/tokens.json, plus the foundations and patterns design specs. Proposed components are labelled proposed, carry route null in meta, and link to the components index card, never to a detail route. Token entries carry no colour values; icon entries carry no SVG bodies. Attributes and events are space-joined name lists; empty lists are omitted. titleBn is omitted when it equals the identifier (icons, tokens). A shipped component API destination is href plus ?section=api. Counts are a snapshot; consumers compute counts from entries, never from typed literals in copy. Corpus digest is the first 16 hex characters of the sha256 of the compact JSON encoding (JSON.stringify form, UTF-8) of the entries array.",
   "bnReview": "unreviewed",
   "corpus": {
-    "entries": 302,
+    "entries": 303,
     "byKind": {
-      "component": 71,
+      "component": 72,
       "pattern": 5,
       "foundation": 8,
       "icon": 177,
       "token": 41
     },
     "componentsByStatus": {
-      "shipped": 42,
+      "shipped": 43,
       "proposed": 29
     },
-    "digest": "70e73fd05cc8ecb5"
+    "digest": "c31954ebb63e86c3"
   },
   "entries": [
     {
@@ -7859,6 +7859,33 @@
         ]
       },
       "href": "#/foundations/tokens?q=--bz-scrim"
+    },
+    {
+      "kind": "component",
+      "id": "seller-stat-cards",
+      "identifier": "bz-seller-stat-cards",
+      "title": "Seller Stat Cards",
+      "titleBn": "বিক্রেতার পরিসংখ্যান কার্ড",
+      "summary": "Seller dashboard metric cards with exact host values, signed deltas with their period, and trend lines from host points.",
+      "summaryBn": "বিক্রেতার ড্যাশবোর্ডের মেট্রিক কার্ড।",
+      "meta": {
+        "group": "seller",
+        "groupLabel": "Seller and admin",
+        "groupLabelBn": "বিক্রেতা ও অ্যাডমিন",
+        "status": "shipped"
+      },
+      "terms": {
+        "keywords": [
+          "seller dashboard",
+          "stat cards",
+          "metrics",
+          "revenue",
+          "বিক্রেতার পরিসংখ্যান কার্ড"
+        ],
+        "attributes": "heading-label heading-level items loading error error-label empty-label disabled locale numerals motion theme variant",
+        "events": "bz-seller-stat-select"
+      },
+      "href": "#/components/seller-stat-cards"
     }
   ]
 }

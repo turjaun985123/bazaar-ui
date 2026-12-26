@@ -5,8 +5,8 @@
   "countsNote": "51 was the spec-time expansion (32 shipped detail routes, 6 patterns). Phase 3 audit scope ratification builds 10 more components (42 shipped) and withholds the compare pattern (5 publishable patterns), so the applied expansion is 61 concrete routes including the privacy page. See deviations in the seat report.",
   "counts": {
     "templates": 10,
-    "concreteRoutes": 61,
-    "componentDetailRoutes": 42,
+    "concreteRoutes": 62,
+    "componentDetailRoutes": 43,
     "foundationsPages": 8,
     "patternPages": 5,
     "proposedComponents": 29,
@@ -253,6 +253,15 @@
       "label": {
         "en": "Trust and engagement",
         "bn": "আস্থা ও সম্পৃক্ততা",
+        "bnReview": "unreviewed"
+      }
+    },
+    {
+      "key": "seller",
+      "order": 10,
+      "label": {
+        "en": "Seller and admin",
+        "bn": "বিক্রেতা ও অ্যাডমিন",
         "bnReview": "unreviewed"
       }
     }
@@ -6171,6 +6180,112 @@
       "source": {
         "manifest": "routes.shell",
         "key": "privacy"
+      }
+    },
+    {
+      "routeId": "component-detail",
+      "path": "/components/seller-stat-cards",
+      "hash": "#/components/seller-stat-cards",
+      "slug": "seller-stat-cards",
+      "module": "showcase/pages/component-detail.js",
+      "page": "component-detail",
+      "chunks": [
+        "manifest/components/seller-stat-cards.json"
+      ],
+      "components": [
+        "seller-stat-cards"
+      ],
+      "budgetBytes": 35840,
+      "preload": "idle-neighbour",
+      "title": {
+        "en": "Seller Stat Cards - Components - BazaarUI",
+        "bn": "Seller Stat Cards - কম্পোনেন্ট - BazaarUI",
+        "bnReview": "unreviewed"
+      },
+      "heading": {
+        "en": "Seller Stat Cards",
+        "bn": "বিক্রেতার পরিসংখ্যান কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "breadcrumb": [
+        {
+          "label": {
+            "en": "Components",
+            "bn": "কম্পোনেন্ট",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components"
+        },
+        {
+          "label": {
+            "en": "Seller and admin",
+            "bn": "বিক্রেতা ও অ্যাডমিন",
+            "bnReview": "unreviewed"
+          },
+          "path": "/components?group=seller"
+        },
+        {
+          "label": {
+            "en": "Seller Stat Cards",
+            "bn": "বিক্রেতার পরিসংখ্যান কার্ড",
+            "bnReview": "unreviewed"
+          },
+          "path": null
+        }
+      ],
+      "navSection": "components",
+      "navLabel": {
+        "en": "Seller Stat Cards",
+        "bn": "বিক্রেতার পরিসংখ্যান কার্ড",
+        "bnReview": "unreviewed"
+      },
+      "navOrder": 910,
+      "queryKeys": [
+        {
+          "key": "section",
+          "values": [
+            "playground",
+            "code",
+            "states",
+            "api",
+            "accessibility",
+            "guidance",
+            "related"
+          ],
+          "write": "replace"
+        },
+        {
+          "key": "preset",
+          "values": "manifest:presets",
+          "write": "replace"
+        },
+        {
+          "key": "stage",
+          "values": [
+            "compact",
+            "phone",
+            "tablet",
+            "full"
+          ],
+          "write": "replace"
+        }
+      ],
+      "searchEntry": {
+        "kind": "component",
+        "id": "seller-stat-cards"
+      },
+      "screenshot": "core",
+      "aliases": [
+        "#bz-seller-stat-cards",
+        "#/components/bz-seller-stat-cards"
+      ],
+      "source": {
+        "manifest": "components",
+        "key": "seller-stat-cards",
+        "tag": "bz-seller-stat-cards",
+        "group": "seller",
+        "status": "shipped",
+        "file": "components/seller-stat-cards.js"
       }
     }
   ],

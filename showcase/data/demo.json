@@ -16854,6 +16854,201 @@
    "captionKey": "empty-state-variant-soft-clay",
    "resolution": "host-fixture",
    "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-typical",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-typical",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-empty",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-empty",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-loading",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-loading",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-error",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-error",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-default",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-loud-bazaar",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-premium-river",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-neo-brutal",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-rickshaw-art",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-swiss-grid",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-night-market",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-deal-machine",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-stat-cards-variant-soft-clay",
+   "family": "seller",
+   "components": [
+    "seller-stat-cards"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-stat-cards-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
   }
  ],
  "unresolvedScenarioIds": [

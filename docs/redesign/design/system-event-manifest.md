@@ -147,6 +147,7 @@ marked with an asterisk where the name changes).
 | return-refund | `bz-refund-action`, `bz-refund-destination-change`, `bz-refund-reference-copy`, `bz-refund-reference-copy-failed`, `bz-return-action`, `bz-return-close-request`, `bz-return-description-change`, `bz-return-destination-change`, `bz-return-evidence-add`, `bz-return-evidence-remove`, `bz-return-handover-change`, `bz-return-line-change`, `bz-return-reason-change`, `bz-return-resolution-change`, `bz-return-step-request`, `bz-return-submit` |
 | review-card | `bz-review-canonical-select`, `bz-review-delete-request`, `bz-review-edit-request`, `bz-review-expand-change`, `bz-review-helpful-vote`, `bz-review-photo-select` (shared), `bz-review-report` |
 | search-bar | `bz-search-camera-request`, `bz-search-change`, `bz-search-clear`, `bz-search-input`, `bz-search-open-change` (shared), `bz-search-recent-clear`, `bz-search-retry`, `bz-search-submit`, `bz-search-suggestion-select`, `bz-search-voice-request` |
+| seller-admin | `bz-seller-stat-select`, `bz-seller-order-select`, `bz-seller-orders-sort-change`, `bz-product-form-change`, `bz-product-form-submit-request`, `bz-seller-payout-request`, `bz-admin-moderation-action`, `bz-seller-nav-select`, `bz-seller-sidebar-toggle` |
 | seller-card | `bz-seller-chat`*, `bz-seller-disclosure`*, `bz-seller-follow`, `bz-seller-visit` |
 | skeleton-loading | `bz-loading-check-status`, `bz-loading-escape`*, `bz-loading-retry`, `bz-loading-timeout`* |
 | sort-toolbar | `bz-filter-open` (shared intent), `bz-sort-change` (and `bz-sort-select`, deleted as synonym) |

@@ -77,7 +77,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MANIFEST_PATH = 'manifest/events.json';
 export const SPEC_PATH = 'docs/redesign/design/system-event-manifest.md';
-const EXPECTED = { tableDistinct: 237, canonical: 225, specClaimedProposed: 229 };
+const EXPECTED = { tableDistinct: 246, canonical: 234, specClaimedProposed: 229 }; // R-33 Tier2 seller/admin events
 
 // ------------------------------------------------------------ canonical law
 

@@ -6,6 +6,8 @@ from the manifest records in `manifest/`, not typed from memory.
 
 ## Unreleased
 
+- Seller and admin: `bz-seller-stat-cards` (Seller Stat Cards) with the eight design variants.
+
 - Market footer design variants (shadcn/Magic-UI-grade polish, original code).
 - Cart/checkout design variants: cart-drawer, cart-line-item, coupon-box,
   price-summary, checkout-section, delivery-options, payment-picker.

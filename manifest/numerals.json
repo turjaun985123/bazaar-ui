@@ -51,11 +51,11 @@
   }
  },
  "summary": {
-  "filesScanned": 63,
-  "componentFiles": 42,
+  "filesScanned": 64,
+  "componentFiles": 43,
   "showcaseFiles": 21,
-  "bzNumCarriers": 41,
-  "bzNumMatch": 41,
+  "bzNumCarriers": 42,
+  "bzNumMatch": 42,
   "bzNumDrift": 0,
   "bzNumUnclosed": 0,
   "bzDateCarriers": 3,
@@ -63,8 +63,8 @@
   "bzDateDrift": 0,
   "showcaseCarriers": 0,
   "nonCarrierComponents": 1,
-  "foldOccurrences": 44,
-  "foldExact": 44,
+  "foldOccurrences": 45,
+  "foldExact": 45,
   "foldPartial": 0,
   "foldWrongOrInvalid": 0,
   "bannedFormatters": 0,
@@ -595,6 +595,20 @@
      "marker": "canonical",
      "openLine": 26,
      "closeLine": 71,
+     "lines": 44,
+     "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
+    },
+    "bz-date": null
+   }
+  },
+  {
+   "file": "components/seller-stat-cards.js",
+   "blocks": {
+    "bz-num": {
+     "status": "match",
+     "marker": "canonical",
+     "openLine": 23,
+     "closeLine": 68,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -1418,6 +1432,27 @@
   {
    "file": "components/seller-card.js",
    "line": 47,
+   "name": "bzFold",
+   "ranges": [
+    "U+09E6-U+09EF",
+    "U+0660-U+0669",
+    "U+06F0-U+06F9",
+    "U+FF10-U+FF19"
+   ],
+   "verdict": "exact",
+   "basesFound": [
+    "0x660",
+    "0x669",
+    "0x6f0",
+    "0x6f9",
+    "0x9e6",
+    "0x9ef",
+    "0xff10"
+   ]
+  },
+  {
+   "file": "components/seller-stat-cards.js",
+   "line": 44,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",

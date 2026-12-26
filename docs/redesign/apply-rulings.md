@@ -498,3 +498,18 @@ slots and parts contract. Slotted content keeps its own component
 design; variant rules frame slots and restyle the component's own
 chrome. No predicate is weakened. Program checklist:
 docs/redesign/variant-program.md.
+
+## R-33 Tier2 seller/admin components (2026-12-26)
+
+Owner and Mahin direction: build seller/admin components one
+checked component at a time, ideas from popular UI references
+(Polaris, Ant Design, Linear, Stripe, shadcn/ui, Magic UI),
+original code, never same-to-same, licences recorded in
+docs/licences.md. No bulk merge of the prototype catalogue;
+cherry-pick one component at a time checked desktop and
+390px; colliding prototype tags renamed or dropped, never
+co-loaded. The repo eight-variant line is the identity: each
+new component carries the eight identities from R-32 with a
+shadcn/Magic-grade default. A new seller manifest group and
+nine canonical seller/admin events (event spec section 2.2)
+are added for this tier. No predicate is weakened.

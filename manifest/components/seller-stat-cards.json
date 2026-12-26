@@ -1,0 +1,1687 @@
+{
+ "schemaVersion": 1,
+ "tag": "bz-seller-stat-cards",
+ "slug": "seller-stat-cards",
+ "name": {
+  "en": "Seller Stat Cards",
+  "bn": "বিক্রেতার পরিসংখ্যান কার্ড"
+ },
+ "group": "seller",
+ "order": 10,
+ "specFamily": "seller-admin",
+ "familyRole": "standalone",
+ "status": "shipped",
+ "statusNote": null,
+ "file": "seller-stat-cards.js",
+ "spec": "docs/redesign/design/component-seller-admin.md",
+ "since": "2026-12-26",
+ "purpose": {
+  "summary": {
+   "en": "Seller dashboard metric cards with exact host values, signed deltas with their period, and trend lines from host points.",
+   "bn": "বিক্রেতার ড্যাশবোর্ডের মেট্রিক কার্ড।"
+  },
+  "body": {
+   "en": "Each card renders one host metric: money in integer poisha or an exact count, a signed delta only with its comparison period, and a trend line only from host-supplied points. Selecting a card emits its id; the host navigates.",
+   "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+  }
+ },
+ "keywords": {
+  "en": [
+   "seller dashboard",
+   "stat cards",
+   "metrics",
+   "revenue"
+  ],
+  "bn": [
+   "বিক্রেতার পরিসংখ্যান কার্ড"
+  ],
+  "banglish": [
+   "seller dashboard",
+   "stat cards"
+  ]
+ },
+ "formAssociated": false,
+ "attributes": [
+  {
+   "name": "heading-label",
+   "type": "string",
+   "role": "content",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "content",
+   "description": {
+    "en": "heading-label for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "heading-level",
+   "type": "enum",
+   "role": "config",
+   "required": false,
+   "default": {
+    "kind": "presentational",
+    "value": "2",
+    "rationale": null
+   },
+   "enumValues": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "heading-level for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "items",
+   "type": "json",
+   "role": "data",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": {
+    "maxItems": 64
+   },
+   "reflects": false,
+   "sensitivity": "public",
+   "controlGroup": "content",
+   "description": {
+    "en": "Seller Stat Cards items as JSON, same schema as the items property. Invalid JSON renders the empty state, never demo data. At most 64 items; duplicate ids keep the first.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "empty",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "role": "state",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "loading for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "error",
+   "type": "boolean",
+   "role": "state",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "error for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "error-label",
+   "type": "string",
+   "role": "content",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "content",
+   "description": {
+    "en": "error-label for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "empty-label",
+   "type": "string",
+   "role": "content",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "content",
+   "description": {
+    "en": "empty-label for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "role": "state",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "disabled for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "role": "config",
+   "required": false,
+   "default": {
+    "kind": "mechanical",
+    "value": "locale-derived",
+    "rationale": null
+   },
+   "enumValues": null,
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "locale for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "numerals",
+   "type": "enum",
+   "role": "config",
+   "required": false,
+   "default": {
+    "kind": "mechanical",
+    "value": "locale-derived",
+    "rationale": null
+   },
+   "enumValues": [
+    "latn",
+    "beng"
+   ],
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "numerals for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "motion",
+   "type": "enum",
+   "role": "config",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": [
+    "reduce"
+   ],
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "motion for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "theme",
+   "type": "enum",
+   "role": "config",
+   "required": false,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "enumValues": [
+    "light",
+    "dark"
+   ],
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "theme for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": null,
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  },
+  {
+   "name": "variant",
+   "type": "enum",
+   "role": "config",
+   "required": false,
+   "default": {
+    "kind": "presentational",
+    "value": "default",
+    "rationale": null
+   },
+   "enumValues": [
+    "loud-bazaar",
+    "premium-river",
+    "neo-brutal",
+    "rickshaw-art",
+    "swiss-grid",
+    "night-market",
+    "deal-machine",
+    "soft-clay"
+   ],
+   "constraints": null,
+   "reflects": true,
+   "sensitivity": "public",
+   "controlGroup": "behaviour",
+   "description": {
+    "en": "One of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay). Absent or unknown values render the default design.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "example": "loud-bazaar",
+   "invalidBehaviour": "ignore",
+   "stringKey": null,
+   "legacyName": null
+  }
+ ],
+ "properties": [
+  {
+   "name": "headingLabel",
+   "type": "string",
+   "access": "read-write",
+   "attribute": "heading-label",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "heading-label for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "headingLevel",
+   "type": "enum",
+   "access": "read-write",
+   "attribute": "heading-level",
+   "enumValues": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "schema": null,
+   "default": {
+    "kind": "presentational",
+    "value": "2",
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "heading-level for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "items",
+   "type": "array",
+   "access": "read-write",
+   "attribute": "items",
+   "enumValues": null,
+   "schema": {
+    "kind": "array",
+    "maxItems": 64,
+    "fields": [
+     {
+      "name": "id",
+      "type": "id",
+      "required": true,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "id field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "label field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "valuePoisha",
+      "type": "money-poisha",
+      "required": false,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "valuePoisha field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "count",
+      "type": "integer",
+      "required": false,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "count field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "deltaPercent",
+      "type": "integer",
+      "required": false,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "deltaPercent field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "deltaLabel",
+      "type": "string",
+      "required": false,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "deltaLabel field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "iconKey",
+      "type": "icon-key",
+      "required": false,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "iconKey field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     },
+     {
+      "name": "trend",
+      "type": "array",
+      "required": false,
+      "enumValues": null,
+      "sensitivity": "public",
+      "description": {
+       "en": "trend field supplied by the host.",
+       "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+     }
+    ]
+   },
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "Seller Stat Cards items as JSON, same schema as the items property. Invalid JSON renders the empty state, never demo data. At most 64 items; duplicate ids keep the first.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "access": "read-write",
+   "attribute": "loading",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "loading for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "error",
+   "type": "boolean",
+   "access": "read-write",
+   "attribute": "error",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "error for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "errorLabel",
+   "type": "string",
+   "access": "read-write",
+   "attribute": "error-label",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "error-label for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "emptyLabel",
+   "type": "string",
+   "access": "read-write",
+   "attribute": "empty-label",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "empty-label for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "access": "read-write",
+   "attribute": "disabled",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "disabled for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "access": "read-write",
+   "attribute": "locale",
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "mechanical",
+    "value": "locale-derived",
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "locale for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "numerals",
+   "type": "enum",
+   "access": "read-write",
+   "attribute": "numerals",
+   "enumValues": [
+    "latn",
+    "beng"
+   ],
+   "schema": null,
+   "default": {
+    "kind": "mechanical",
+    "value": "locale-derived",
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "numerals for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "motion",
+   "type": "enum",
+   "access": "read-write",
+   "attribute": "motion",
+   "enumValues": [
+    "reduce"
+   ],
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "motion for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "theme",
+   "type": "enum",
+   "access": "read-write",
+   "attribute": "theme",
+   "enumValues": [
+    "light",
+    "dark"
+   ],
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "theme for Seller Stat Cards; absent or invalid values render the declared fallback and never invented data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "variant",
+   "type": "enum",
+   "access": "read-write",
+   "attribute": "variant",
+   "enumValues": [
+    "loud-bazaar",
+    "premium-river",
+    "neo-brutal",
+    "rickshaw-art",
+    "swiss-grid",
+    "night-market",
+    "deal-machine",
+    "soft-clay"
+   ],
+   "schema": null,
+   "default": {
+    "kind": "presentational",
+    "value": "default",
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "One of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay). Absent or unknown values render the default design.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "name": "strings",
+   "type": "strings-catalog",
+   "access": "read-write",
+   "attribute": null,
+   "enumValues": null,
+   "schema": null,
+   "default": {
+    "kind": "none",
+    "value": null,
+    "rationale": null
+   },
+   "sensitivity": "public",
+   "description": {
+    "en": "Host string catalog overriding built-in templates by key. Whole templates with named placeholders only.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "methods": [],
+ "slots": [],
+ "events": [
+  {
+   "name": "bz-seller-stat-select",
+   "description": {
+    "en": "A metric card was selected; the host navigates or filters.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "cancelable": false,
+   "vetoMeaning": null,
+   "bubbles": true,
+   "composed": true,
+   "noOpSuppressed": false,
+   "ordering": {
+    "after": [],
+    "before": []
+   },
+   "neverLog": false,
+   "detail": [
+    {
+     "key": "statId",
+     "type": "id",
+     "required": true,
+     "enumValues": null,
+     "sensitivity": "public",
+     "description": {
+      "en": "statId in the event payload, identity first.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+     }
+    },
+    {
+     "key": "source",
+     "type": "enum",
+     "required": true,
+     "enumValues": [
+      "user"
+     ],
+     "sensitivity": "public",
+     "description": {
+      "en": "source in the event payload, identity first.",
+      "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+     }
+    }
+   ]
+  }
+ ],
+ "strings": [
+  {
+   "key": "loading",
+   "placeholders": [],
+   "description": {
+    "en": "Catalog template rendering: Loading",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "error",
+   "placeholders": [],
+   "description": {
+    "en": "Catalog template rendering: This section is unavailable right now. Your data is unchanged.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "empty",
+   "placeholders": [],
+   "description": {
+    "en": "Catalog template rendering: No metrics yet. Metrics appear here once your shop has activity.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "heading",
+   "placeholders": [],
+   "description": {
+    "en": "Catalog template rendering: Shop performance",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "sub",
+   "placeholders": [],
+   "description": {
+    "en": "Catalog template rendering: Today so far, from your shop data.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "up",
+   "placeholders": [
+    "percent",
+    "period"
+   ],
+   "description": {
+    "en": "Catalog template rendering: up {percent}% {period}",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "down",
+   "placeholders": [
+    "percent",
+    "period"
+   ],
+   "description": {
+    "en": "Catalog template rendering: down {percent}% {period}",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "flat",
+   "placeholders": [
+    "period"
+   ],
+   "description": {
+    "en": "Catalog template rendering: unchanged {period}",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "trend",
+   "placeholders": [
+    "label"
+   ],
+   "description": {
+    "en": "Catalog template rendering: Trend for {label}",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "errorCodes": [],
+ "tokens": [
+  {
+   "name": "--bz-border",
+   "role": {
+    "en": "Perforation divider hairline",
+    "bn": "বিভাজক রেখা"
+   }
+  },
+  {
+   "name": "--bz-border-strong",
+   "role": {
+    "en": "Panel and control boundaries",
+    "bn": "প্যানেল ও নিয়ন্ত্রণের সীমানা"
+   }
+  },
+  {
+   "name": "--bz-control-h",
+   "role": {
+    "en": "Control height, 44px floor",
+    "bn": "নিয়ন্ত্রণের উচ্চতা"
+   }
+  },
+  {
+   "name": "--bz-danger-text",
+   "role": {
+    "en": "Code error text and border",
+    "bn": "ত্রুটির লেখা"
+   }
+  },
+  {
+   "name": "--bz-duration-1",
+   "role": {
+    "en": "Chevron transition duration",
+    "bn": "পরিবর্তনের সময়"
+   }
+  },
+  {
+   "name": "--bz-ease-standard",
+   "role": {
+    "en": "Chevron easing",
+    "bn": "ইজিং"
+   }
+  },
+  {
+   "name": "--bz-focus-inner",
+   "role": {
+    "en": "Focus inner band",
+    "bn": "ফোকাসের ভেতরের বলয়"
+   }
+  },
+  {
+   "name": "--bz-focus-ring",
+   "role": {
+    "en": "Focus outer band",
+    "bn": "ফোকাসের বাইরের বলয়"
+   }
+  },
+  {
+   "name": "--bz-font",
+   "role": {
+    "en": "Text stack with Bangla faces appended",
+    "bn": "লেখার ফন্ট"
+   }
+  },
+  {
+   "name": "--bz-font-mono",
+   "role": {
+    "en": "Code value stack",
+    "bn": "কোডের ফন্ট"
+   }
+  },
+  {
+   "name": "--bz-period-spinner",
+   "role": {
+    "en": "Spinner rotation period",
+    "bn": "খসড়া বাংলা অপর্যালোচিত।"
+   }
+  },
+  {
+   "name": "--bz-primary",
+   "role": {
+    "en": "Field focus border and button hover border",
+    "bn": "ফোকাস সীমানা"
+   }
+  },
+  {
+   "name": "--bz-primary-soft",
+   "role": {
+    "en": "Hover, disabled, and skeleton fill",
+    "bn": "হোভার পটভূমি"
+   }
+  },
+  {
+   "name": "--bz-primary-text",
+   "role": {
+    "en": "Secondary action label",
+    "bn": "বোতামের লেখা"
+   }
+  },
+  {
+   "name": "--bz-radius-md",
+   "role": {
+    "en": "Panel radius",
+    "bn": "প্যানেলের কোণ"
+   }
+  },
+  {
+   "name": "--bz-success-text",
+   "role": {
+    "en": "Applied code message",
+    "bn": "সফল বার্তা"
+   }
+  },
+  {
+   "name": "--bz-surface",
+   "role": {
+    "en": "Panel and field fill",
+    "bn": "প্যানেলের পটভূমি"
+   }
+  },
+  {
+   "name": "--bz-text",
+   "role": {
+    "en": "Claim, summary, and money text",
+    "bn": "মূল লেখা"
+   }
+  },
+  {
+   "name": "--bz-text-muted",
+   "role": {
+    "en": "Hint, heading, and meta text",
+    "bn": "সহায়ক লেখা"
+   }
+  },
+  {
+   "name": "--bz-warning-text",
+   "role": {
+    "en": "Warning message and invalidated border",
+    "bn": "সতর্কতার লেখা"
+   }
+  },
+  {
+   "name": "--bz-warning-tint",
+   "role": {
+    "en": "Invalidated block surface",
+    "bn": "অকার্যকর ব্লকের পটভূমি"
+   }
+  },
+  {
+   "name": "--bz-space-1",
+   "role": "semantic"
+  },
+  {
+   "name": "--bz-space-2",
+   "role": "semantic"
+  },
+  {
+   "name": "--bz-space-3",
+   "role": "semantic"
+  },
+  {
+   "name": "--bz-space-4",
+   "role": "semantic"
+  },
+  {
+   "name": "--bz-space-5",
+   "role": "semantic"
+  },
+  {
+   "name": "--bz-space-6",
+   "role": "semantic"
+  },
+  {
+   "name": "--bz-accent",
+   "role": {
+    "en": "Design variant surface",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "icons": [
+  {
+   "key": "coins",
+   "usage": {
+    "en": "coins icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "receipt",
+   "usage": {
+    "en": "receipt icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "box",
+   "usage": {
+    "en": "box icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "return-arrow",
+   "usage": {
+    "en": "return-arrow icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "arrow-up",
+   "usage": {
+    "en": "arrow-up icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "arrow-down",
+   "usage": {
+    "en": "arrow-down icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "key": "store",
+   "usage": {
+    "en": "store icon in Seller Stat Cards chrome.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "states": [
+  {
+   "id": "typical",
+   "label": {
+    "en": "Four shop metrics",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-typical",
+   "presetId": "typical"
+  },
+  {
+   "id": "empty",
+   "label": {
+    "en": "Empty",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "empty",
+   "scenarioId": "seller-stat-cards-empty",
+   "presetId": "empty"
+  },
+  {
+   "id": "loading",
+   "label": {
+    "en": "Loading",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "loading",
+   "scenarioId": "seller-stat-cards-loading",
+   "presetId": "loading"
+  },
+  {
+   "id": "error",
+   "label": {
+    "en": "Error",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "error",
+   "scenarioId": "seller-stat-cards-error",
+   "presetId": "error"
+  },
+  {
+   "id": "variant-default",
+   "label": {
+    "en": "Variant: Default",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-default",
+   "presetId": "variant-default"
+  },
+  {
+   "id": "variant-loud-bazaar",
+   "label": {
+    "en": "Variant: Loud Bazaar",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-loud-bazaar",
+   "presetId": "variant-loud-bazaar"
+  },
+  {
+   "id": "variant-premium-river",
+   "label": {
+    "en": "Variant: Premium River",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-premium-river",
+   "presetId": "variant-premium-river"
+  },
+  {
+   "id": "variant-neo-brutal",
+   "label": {
+    "en": "Variant: Neo Brutal",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-neo-brutal",
+   "presetId": "variant-neo-brutal"
+  },
+  {
+   "id": "variant-rickshaw-art",
+   "label": {
+    "en": "Variant: Rickshaw Art",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-rickshaw-art",
+   "presetId": "variant-rickshaw-art"
+  },
+  {
+   "id": "variant-swiss-grid",
+   "label": {
+    "en": "Variant: Swiss Grid",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-swiss-grid",
+   "presetId": "variant-swiss-grid"
+  },
+  {
+   "id": "variant-night-market",
+   "label": {
+    "en": "Variant: Night Market",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-night-market",
+   "presetId": "variant-night-market"
+  },
+  {
+   "id": "variant-deal-machine",
+   "label": {
+    "en": "Variant: Deal Machine",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-deal-machine",
+   "presetId": "variant-deal-machine"
+  },
+  {
+   "id": "variant-soft-clay",
+   "label": {
+    "en": "Variant: Soft Clay",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "kind": "typical",
+   "scenarioId": "seller-stat-cards-variant-soft-clay",
+   "presetId": "variant-soft-clay"
+  }
+ ],
+ "presets": [
+  {
+   "id": "typical",
+   "label": {
+    "en": "Four shop metrics",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-typical",
+   "isDefault": true,
+   "simulated": null
+  },
+  {
+   "id": "empty",
+   "label": {
+    "en": "Empty",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-empty",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "heading-label",
+     "value": "Seller Stat Cards"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "loading",
+   "label": {
+    "en": "Loading",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-loading",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "loading",
+     "value": ""
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "error",
+   "label": {
+    "en": "Error",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-error",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "error",
+     "value": ""
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-default",
+   "label": {
+    "en": "Variant: Default",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-default",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-loud-bazaar",
+   "label": {
+    "en": "Variant: Loud Bazaar",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-loud-bazaar",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "loud-bazaar"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-premium-river",
+   "label": {
+    "en": "Variant: Premium River",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-premium-river",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "premium-river"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-neo-brutal",
+   "label": {
+    "en": "Variant: Neo Brutal",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-neo-brutal",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "neo-brutal"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-rickshaw-art",
+   "label": {
+    "en": "Variant: Rickshaw Art",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-rickshaw-art",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "rickshaw-art"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-swiss-grid",
+   "label": {
+    "en": "Variant: Swiss Grid",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-swiss-grid",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "swiss-grid"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-night-market",
+   "label": {
+    "en": "Variant: Night Market",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-night-market",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "night-market"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-deal-machine",
+   "label": {
+    "en": "Variant: Deal Machine",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-deal-machine",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "deal-machine"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  },
+  {
+   "id": "variant-soft-clay",
+   "label": {
+    "en": "Variant: Soft Clay",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "scenarioId": "seller-stat-cards-variant-soft-clay",
+   "isDefault": false,
+   "simulated": null,
+   "attributes": [
+    {
+     "name": "variant",
+     "value": "soft-clay"
+    },
+    {
+     "name": "heading-label",
+     "value": "Shop performance"
+    },
+    {
+     "name": "items",
+     "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+    }
+   ],
+   "properties": [],
+   "slots": []
+  }
+ ],
+ "example": {
+  "presetId": "typical",
+  "attributes": [
+   {
+    "name": "heading-label",
+    "value": "Shop performance"
+   },
+   {
+    "name": "items",
+    "value": "[{\"id\": \"revenue\", \"label\": \"Revenue today\", \"valuePoisha\": 18450000, \"deltaPercent\": 12, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"coins\", \"trend\": [4, 6, 5, 8, 7, 10, 12]}, {\"id\": \"orders\", \"label\": \"Orders today\", \"count\": 148, \"deltaPercent\": 8, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"receipt\", \"trend\": [3, 5, 4, 7, 6, 8, 9]}, {\"id\": \"pending\", \"label\": \"Pending dispatch\", \"count\": 23, \"deltaPercent\": -5, \"deltaLabel\": \"vs yesterday\", \"iconKey\": \"box\", \"trend\": [9, 8, 8, 6, 7, 5, 4]}, {\"id\": \"returns\", \"label\": \"Returns this week\", \"count\": 6, \"deltaPercent\": 2, \"deltaLabel\": \"vs last week\", \"iconKey\": \"return-arrow\", \"trend\": [2, 3, 2, 4, 3, 4, 5]}]"
+   }
+  ],
+  "slots": [],
+  "properties": []
+ },
+ "controlledBindings": [],
+ "interactions": [
+  {
+   "id": "select-stat",
+   "presetId": "typical",
+   "action": "activate",
+   "target": "Revenue today",
+   "expectEvent": "bz-seller-stat-select",
+   "expectDetailKeys": [
+    "statId",
+    "source"
+   ]
+  }
+ ],
+ "guidance": [
+  {
+   "id": "host-owns-data",
+   "rule": {
+    "en": "Supply exact host metrics with their comparison period; never let a card imply growth without the period it was measured against.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "doScenarioId": "seller-stat-cards-typical",
+   "dontScenarioId": "seller-stat-cards-empty",
+   "consequence": {
+    "en": "Invented seller or admin figures mislead the operator and the buyer.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "guidanceNone": null,
+ "honesty": [
+  {
+   "claim": {
+    "en": "A delta renders only with its comparison period label, and a trend line only from host points.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "gate": [
+    "items"
+   ]
+  },
+  {
+   "claim": {
+    "en": "Absent or invalid data renders the declared empty, loading, or error state, never demo figures.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "gate": [
+    "items",
+    "loading",
+    "error"
+   ]
+  }
+ ],
+ "accessibility": [
+  {
+   "area": "structure",
+   "note": {
+    "en": "Metrics form a list of buttons; each name carries label, value, and signed delta with period in words.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "area": "keyboard",
+   "note": {
+    "en": "Every action is a real button, link, or form control in tab order with a visible focus indicator and a 44px minimum target.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "area": "names",
+   "note": {
+    "en": "Status and delta meaning is carried in text, never by colour alone.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "area": "motion",
+   "note": {
+    "en": "Hover motion uses transform only and stops under reduced-motion or motion=reduce.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "knownLimits": [
+  {
+   "limit": {
+    "en": "Bangla catalog is unreviewed and absent; bn locale renders labelled English fallback until native-speaker review is recorded.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "workaround": {
+    "en": "Host may supply reviewed strings through the strings property.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  },
+  {
+   "limit": {
+    "en": "Trend points are host aggregates; the component does not compute, smooth, or forecast them.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   },
+   "workaround": {
+    "en": "Host supplies the exact series it wants drawn.",
+    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+   }
+  }
+ ],
+ "related": [
+  "bz-seller-card",
+  "bz-price-summary",
+  "bz-seller-payout-card"
+ ],
+ "preview": {
+  "schematic": "form-fields",
+  "schematicVariant": null,
+  "liveEligible": true,
+  "stage": {
+   "defaultWidthPx": 900,
+   "fullBleed": false,
+   "sticky": false
+  }
+ },
+ "sizeTier": "m",
+ "sizeSubCap": null,
+ "sizeGroup": null,
+ "sizePartCaps": null,
+ "legacyNames": {
+  "attributes": {},
+  "events": {},
+  "category": "Seller and Admin"
+ }
+}

@@ -39,6 +39,7 @@ const SCHEMATICS = {
   "g-forms": '<rect x="8" y="10" width="70" height="9" rx="4"/><rect x="8" y="25" width="144" height="18" rx="5"/><rect x="8" y="53" width="70" height="9" rx="4"/><rect x="8" y="68" width="144" height="18" rx="5"/>',
   "g-orders": '<circle cx="20" cy="20" r="7"/><path d="M20 27v20"/><circle cx="20" cy="54" r="7"/><path d="M20 61v20"/><circle cx="20" cy="88" r="7"/><rect x="40" y="15" width="84" height="10" rx="5"/><rect x="40" y="49" width="64" height="10" rx="5"/><rect x="40" y="83" width="74" height="10" rx="5"/>',
   "g-feedback": '<rect x="8" y="10" width="110" height="24" rx="6"/><rect x="42" y="44" width="110" height="24" rx="6"/><rect x="8" y="78" width="86" height="12" rx="6"/>',
+  "g-seller": '<rect x="8" y="10" width="34" height="80" rx="4"/><rect x="52" y="10" width="100" height="22" rx="4"/><rect x="52" y="42" width="46" height="22" rx="4"/><rect x="106" y="42" width="46" height="22" rx="4"/><rect x="52" y="72" width="100" height="18" rx="4"/>',
   "g-trust": '<path d="M80 10l34 12v26c0 22-15 34-34 42C61 82 46 70 46 48V22Z"/><path d="M66 50l10 10 18-20"/>',
 };
 const schematic = (group) =>

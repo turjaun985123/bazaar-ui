@@ -3,15 +3,15 @@
   "generatedBy": "tools/manifest-check.mjs",
   "note": "Generated projection of manifest/components/*.json plus manifest/proposed.json. Do not hand-edit; regenerate with node tools/manifest-check.mjs. Proposed entries have no detail route and no import snippet. Entries with manifestMissing true ship a component file but have no authored manifest entry yet; their authored fields are null, never invented.",
   "corpus": {
-    "authoredEntries": 42,
+    "authoredEntries": 43,
     "proposedEntries": 29,
-    "componentFiles": 42,
-    "sha256": "0ca1694d446c717fd7bf863a6d7cbc64c9ba5db70f347c9828cb60effc874cfe"
+    "componentFiles": 43,
+    "sha256": "6534f334a155baebe05b3e4e72a1c3f7b3354aa729d3982c63c04e3d744c4e1e"
   },
   "counts": {
-    "shipped": 42,
+    "shipped": 43,
     "proposed": 29,
-    "total": 71,
+    "total": 72,
     "missingManifest": 0
   },
   "manifestCheck": {
@@ -98,6 +98,16 @@
       },
       "shellKey": "feedback",
       "homeKey": "feedback"
+    },
+    {
+      "key": "seller",
+      "order": 10,
+      "label": {
+        "en": "Seller and admin",
+        "bn": "বিক্রেতা ও অ্যাডমিন"
+      },
+      "shellKey": "seller",
+      "homeKey": "seller"
     },
     {
       "key": "trust",
@@ -7802,6 +7812,112 @@
       "manifestMissing": false,
       "risk": "H",
       "completes": "Capped claim list beside bz-trust-badge"
+    },
+    {
+      "tag": "bz-seller-stat-cards",
+      "slug": "seller-stat-cards",
+      "name": {
+        "en": "Seller Stat Cards",
+        "bn": "বিক্রেতার পরিসংখ্যান কার্ড"
+      },
+      "purposeSummary": {
+        "en": "Seller dashboard metric cards with exact host values, signed deltas with their period, and trend lines from host points.",
+        "bn": "বিক্রেতার ড্যাশবোর্ডের মেট্রিক কার্ড।"
+      },
+      "group": "seller",
+      "order": 10,
+      "specFamily": "seller-admin",
+      "familyRole": "standalone",
+      "status": "shipped",
+      "statusNote": null,
+      "file": "seller-stat-cards.js",
+      "since": "2026-12-26",
+      "spec": "docs/redesign/design/component-seller-admin.md",
+      "keywords": {
+        "en": [
+          "seller dashboard",
+          "stat cards",
+          "metrics",
+          "revenue"
+        ],
+        "bn": [
+          "বিক্রেতার পরিসংখ্যান কার্ড"
+        ],
+        "banglish": [
+          "seller dashboard",
+          "stat cards"
+        ]
+      },
+      "formAssociated": false,
+      "attributes": [
+        "heading-label",
+        "heading-level",
+        "items",
+        "loading",
+        "error",
+        "error-label",
+        "empty-label",
+        "disabled",
+        "locale",
+        "numerals",
+        "motion",
+        "theme",
+        "variant"
+      ],
+      "events": [
+        "bz-seller-stat-select"
+      ],
+      "icons": [
+        "coins",
+        "receipt",
+        "box",
+        "return-arrow",
+        "arrow-up",
+        "arrow-down",
+        "store"
+      ],
+      "tokens": [
+        "--bz-border",
+        "--bz-border-strong",
+        "--bz-control-h",
+        "--bz-danger-text",
+        "--bz-duration-1",
+        "--bz-ease-standard",
+        "--bz-focus-inner",
+        "--bz-focus-ring",
+        "--bz-font",
+        "--bz-font-mono",
+        "--bz-period-spinner",
+        "--bz-primary",
+        "--bz-primary-soft",
+        "--bz-primary-text",
+        "--bz-radius-md",
+        "--bz-success-text",
+        "--bz-surface",
+        "--bz-text",
+        "--bz-text-muted",
+        "--bz-warning-text",
+        "--bz-warning-tint",
+        "--bz-space-1",
+        "--bz-space-2",
+        "--bz-space-3",
+        "--bz-space-4",
+        "--bz-space-5",
+        "--bz-space-6",
+        "--bz-accent"
+      ],
+      "preview": {
+        "schematic": "form-fields",
+        "schematicVariant": null,
+        "liveEligible": true
+      },
+      "sizeTier": "m",
+      "size": {
+        "raw": 32450,
+        "gzip": 9386
+      },
+      "manifest": "manifest/components/seller-stat-cards.json",
+      "manifestMissing": false
     }
   ],
   "search": [
@@ -9739,6 +9855,39 @@
       "keywords": null,
       "href": null,
       "spec": "docs/redesign/design/component-trust-badge-assurance.md"
+    },
+    {
+      "id": "bz-seller-stat-cards",
+      "kind": "component",
+      "tag": "bz-seller-stat-cards",
+      "slug": "seller-stat-cards",
+      "group": "seller",
+      "status": "shipped",
+      "title": {
+        "en": "Seller Stat Cards",
+        "bn": "বিক্রেতার পরিসংখ্যান কার্ড"
+      },
+      "summary": {
+        "en": "Seller dashboard metric cards with exact host values, signed deltas with their period, and trend lines from host points.",
+        "bn": "বিক্রেতার ড্যাশবোর্ডের মেট্রিক কার্ড।"
+      },
+      "keywords": {
+        "en": [
+          "seller dashboard",
+          "stat cards",
+          "metrics",
+          "revenue"
+        ],
+        "bn": [
+          "বিক্রেতার পরিসংখ্যান কার্ড"
+        ],
+        "banglish": [
+          "seller dashboard",
+          "stat cards"
+        ]
+      },
+      "href": "#/components/bz-seller-stat-cards",
+      "spec": "docs/redesign/design/component-seller-admin.md"
     }
   ]
 }

@@ -20,15 +20,15 @@ property.
 
 | ID | Claim as stated in README | Gate | Evidence pointer |
 | --- | --- | --- | --- |
-| DOC-C01 | 42 component files in 9 manifest groups, plus 29 proposed | Generated | `manifest/index.json` counts and groups; `manifest/proposed.json` entries |
-| DOC-C02 | All 42 tags have an authored manifest entry | Generated | `manifest/components/*.json` file count; `manifest/index.json` counts.missingManifest is 0 |
+| DOC-C01 | 43 component files in 10 manifest groups, plus 29 proposed | Generated | `manifest/index.json` counts and groups; `manifest/proposed.json` entries |
+| DOC-C02 | All 43 tags have an authored manifest entry | Generated | `manifest/components/*.json` file count; `manifest/index.json` counts.missingManifest is 0 |
 | DOC-C03 | Each component is one self-contained file, zero dependencies, no build step | CI-proven | Validator zero-import and one-tag-per-file checks in `tools/validate.mjs` |
 | DOC-C04 | Including a file twice is harmless | CI-proven | Duplicate-registration guard `customElements.get` check in each component file, scanned by the validator |
 | DOC-C05 | Works in a plain HTML page and inside any framework that renders HTML; no framework named | CI-proven | Standard custom elements plus the standalone single-file fixture in the browser check; no framework fixture exists, so none is named |
 | DOC-C06 | Prices in taka (BDT) by default; money is integer poisha with a `-poisha` or `Poisha` suffix | Generated | Money attribute types in `manifest/components/*.json`; `manifest/numerals.json` |
 | DOC-C07 | Percent and save figures derive only from a `lowest-30d` reference | CI-proven | Price claim-gating checks in the validator; canonical example in `manifest/components/product-card.json` |
 | DOC-C08 | Quick-start example values are fictional demo data | Generated | Example block emitted from `manifest/components/product-card.json` example entry, disclosure line adjacent |
-| DOC-C09 | API reference names 2,330 declared attributes and 139 declared events across 42 tags | Generated | Counted from `manifest/components/*.json` at generation, gallery included from its own manifest entry |
+| DOC-C09 | API reference names 2,343 declared attributes and 140 declared events across 43 tags | Generated | Counted from `manifest/components/*.json` at generation, gallery included from its own manifest entry |
 | DOC-C10 | Every declared attribute and event name appears verbatim in the README | CI-proven | Validator rule BZV-API-006 over `manifest/components/*.json` |
 | DOC-C11 | Themed through `--bz-*` CSS custom properties, including dark mode; `theme` attribute selects the standalone scheme | Generated | Token alias blocks in component files; `manifest/tokens.json`; validator token checks |
 | DOC-C12 | 41 colour tokens, 8 non-colour families, 49 of 52 semantic slots spent | Generated | `manifest/tokens.json` budget block and family member counts |
@@ -60,6 +60,8 @@ property.
 | DOC-C39 | Category rail design variants keep the tile, chip and list contract; a discount badge renders only in deal-machine with percent and as-of date | CI-proven | Browser-check design-variant phase in `tools/browser-check.mjs`; manifest variant enum and items schema in `manifest/components/category-rail.json`; ruling R-31 |
 | DOC-C40 | Design variants on every component keep the default design and the full API contract; variant colour lives only in private aliases under R-30/R-32 | CI-proven | Browser-check design-variant phase in `tools/browser-check.mjs`; manifest variant enums; `docs/redesign/variant-program.md` |
 | DOC-C38 | Controlled state is host-owned; intent events are cancelable where the manifest marks them | Generated | `controlledBindings` and event `cancelable` flags in `manifest/components/*.json` |
+
+| DOC-C41 | Seller and admin Tier2 components carry the eight design variants, honest host-owned data, and one checked push per component | CI-proven | Browser-check design-variant phase; `docs/redesign/variant-program.md` Tier2 checklist; ruling R-33 |
 
 Claims deliberately absent from the README, because no gate backs
 them: download, star, fork, or contributor counts; testimonials

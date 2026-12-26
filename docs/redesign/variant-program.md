@@ -102,3 +102,7 @@ one component at a time, footer first; eight exact tag collisions
 bz-load-more, bz-promo-banner, bz-review-card, bz-variant-picker)
 must be renamed or dropped before any use, never co-loaded. Repo
 8-variant line is the identity line.
+
+## Tier2 seller/admin (new components)
+
+- seller-stat-cards: done

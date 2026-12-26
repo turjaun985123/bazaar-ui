@@ -76,6 +76,7 @@ const GROUPS = [
   { key: 'forms', order: 6, label: { en: 'Forms and verification', bn: 'ফর্ম ও যাচাই' }, shellKey: 'forms', homeKey: 'checkout' },
   { key: 'orders', order: 7, label: { en: 'Orders, delivery and returns', bn: 'অর্ডার, ডেলিভারি ও রিটার্ন' }, shellKey: 'feedback', homeKey: 'feedback' },
   { key: 'feedback', order: 8, label: { en: 'Feedback and state', bn: 'ফিডব্যাক ও অবস্থা' }, shellKey: 'feedback', homeKey: 'feedback' },
+  { key: 'seller', order: 10, label: { en: 'Seller and admin', bn: 'বিক্রেতা ও অ্যাডমিন' }, shellKey: 'seller', homeKey: 'seller' },
   { key: 'trust', order: 9, label: { en: 'Trust and engagement', bn: 'আস্থা ও সম্পৃক্ততা' }, shellKey: 'feedback', homeKey: 'feedback' },
 ];
 const GROUP_ORDER = new Map(GROUPS.map((g) => [g.key, g.order]));

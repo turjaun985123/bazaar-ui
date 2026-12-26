@@ -151,6 +151,7 @@ const allowHit = (id) => { const e = ALLOWLIST.find((a) => a.id === id); if (e) 
 // size is never a gate failure (R-01). A missing measured entry
 // fails as an unratified column, not as size.
 const MEASURED_GZIP = {
+  'seller-stat-cards': 9178,
   'address-form': 24642, 'breadcrumb-trail': 10564, 'cart-drawer': 13355,
   'cart-line-item': 16745, 'category-menu': 20136, 'category-rail': 12378,
   'checkout-section': 9209, 'coupon-box': 10808, 'delivery-options': 18238,

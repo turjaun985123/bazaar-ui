@@ -88,8 +88,8 @@ in `manifest/components/` carries its types, defaults, and example.
 
 ## Components
 
-42 component files in 9 manifest groups,
-plus 29 proposed components with no file. All 42 tags have an
+43 component files in 10 manifest groups,
+plus 29 proposed components with no file. All 43 tags have an
 authored manifest entry.
 The showcase index and detail pages are generated from the same
 manifest, so this table and the showcase cannot disagree about the
@@ -177,6 +177,13 @@ catalogue without a manifest change showing in both.
 | `bz-skeleton-card` | `components/skeleton-card.js` | shipped | Box-for-box loading placeholder for predictable layouts, silent and non-interactive, that never previews data. |
 | `bz-empty-state` | `components/empty-state.js` | shipped | Renders confirmed emptiness for 11 kinds and 6 reasons, or the honest unknown/error state when emptiness is unconfirmed. |
 
+### Seller and admin
+
+| Tag | File | Status | Purpose |
+| --- | --- | --- | --- |
+
+| `bz-seller-stat-cards` | `components/seller-stat-cards.js` | shipped | Seller dashboard metric cards with exact host values, signed deltas with their period, and trend lines from host points. |
+
 ### Trust and engagement
 
 No shipped component in this group yet. Proposed entries for the
@@ -200,8 +207,8 @@ bz-progress bz-loading-region bz-alert bz-trust-badge bz-assurance-list
 ## API reference
 
 This section is generated from `manifest/components/*.json`.
-It names 2300 declared attributes and 139 declared
-events across 42 tags. Attribute types, defaults with their kinds,
+It names 2343 declared attributes and 140 declared
+events across 43 tags. Attribute types, defaults with their kinds,
 enum values, property mirrors, string keys, states, presets, and
 the canonical example for each component live in its manifest file;
 this index exists so every declared name is visible in one place
@@ -2416,6 +2423,37 @@ Methods:
 
 ```text
 focus
+```
+
+### API: Seller and admin
+
+#### `bz-seller-stat-cards`
+
+File `components/seller-stat-cards.js`, manifest `manifest/components/seller-stat-cards.json`.
+13 attributes, 1 events.
+
+Attributes:
+
+```text
+heading-label heading-level items loading error error-label empty-label disabled locale numerals motion theme variant
+```
+
+Events (detail keys in payload order; flags as declared):
+
+- `bz-seller-stat-select`: statId source
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-seller-stat-cards variant="loud-bazaar" heading-label="Shop performance" items="[{"id": "revenue", "label": "Revenue today", "valuePoisha": 18450000, "deltaPercent": 12, "deltaLabel": "vs yesterday", "iconKey": "coins", "trend": [4, 6, 5, 8, 7, 10, 12]}, {"id": "orders", "label": "Orders today", "count": 148, "deltaPercent": 8, "deltaLabel": "vs yesterday", "iconKey": "receipt", "trend": [3, 5, 4, 7, 6, 8, 9]}, {"id": "pending", "label": "Pending dispatch", "count": 23, "deltaPercent": -5, "deltaLabel": "vs yesterday", "iconKey": "box", "trend": [9, 8, 8, 6, 7, 5, 4]}, {"id": "returns", "label": "Returns this week", "count": 6, "deltaPercent": 2, "deltaLabel": "vs last week", "iconKey": "return-arrow", "trend": [2, 3, 2, 4, 3, 4, 5]}]"></bz-seller-stat-cards>
 ```
 
 ## Theming
