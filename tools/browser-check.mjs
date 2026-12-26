@@ -2392,7 +2392,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
             return { ok: true };
           }
           if (gesture === 'generic') {
-            host.addEventListener('click', (e) => {
+            document.addEventListener('click', (e) => {
               const a = e.composedPath().find((n) => n.tagName === 'A');
               if (a) e.preventDefault();
             }, true);
@@ -2405,21 +2405,20 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
 );
             let tried = 0;
             cands.sort((a, b) => (a.tagName === 'A') - (b.tagName === 'A'));
-            for (const el of cands.slice(0, 24)) {
+            for (const el of cands.slice(0, 40)) {
               tried += 1;
               try {
                 if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
                   el.focus();
                   if (el.type === 'checkbox' || el.type === 'radio') el.click();
                   else {
-                    if (el.maxLength === 1) {
-                      document.execCommand('selectAll', false, null);
-                      document.execCommand('insertText', false, '1');
-                    } else el.value = el.type === 'number' ? '2' : 'test';
+                    el.value = el.type === 'number' ? '2' : el.maxLength === 1 ? '1' : 'test';
                     el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
                     el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-                    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
-                    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }));
+                    if (el.maxLength !== 1) {
+                      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+                      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }));
+                    }
                   }
                 } else if (el.tagName === 'SELECT') {
                   el.selectedIndex = Math.min(1, el.options.length - 1);
