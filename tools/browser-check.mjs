@@ -1102,6 +1102,36 @@ async function focusedDescriptor(page) {
     if (!el || el === document.body) return { body: true, chain };
     const rect = el.getBoundingClientRect();
     const style = getComputedStyle(el);
+    /* Focus rings are not always painted on the focused element:
+       stretched-link titles paint on ::after, and framed inputs
+       paint on a :focus-within frame ancestor. Sample those exact
+       carriers (bounded ancestor size, same shadow root) so a real
+       ring counts and an unrelated card shadow does not. */
+    let ringShadow = style.boxShadow;
+    let ringOutlineWidth = style.outlineWidth;
+    let ringOutlineStyle = style.outlineStyle;
+    const consider = (candidate) => {
+      if (ringShadow === 'none' && candidate.boxShadow !== 'none') {
+        ringShadow = candidate.boxShadow;
+      }
+      if (parseFloat(candidate.outlineWidth) > parseFloat(ringOutlineWidth || 0)
+        && candidate.outlineStyle !== 'none') {
+        ringOutlineWidth = candidate.outlineWidth;
+        ringOutlineStyle = candidate.outlineStyle;
+      }
+    };
+    consider(getComputedStyle(el, '::after'));
+    consider(getComputedStyle(el, '::before'));
+    let ancestor = el.parentElement;
+    for (let depth = 0; ancestor && depth < 4; depth += 1) {
+      const aRect = ancestor.getBoundingClientRect();
+      if (ancestor.matches(':focus-within')
+        && aRect.height <= rect.height + 40
+        && aRect.width <= rect.width + 180) {
+        consider(getComputedStyle(ancestor));
+      }
+      ancestor = ancestor.parentElement;
+    }
     /* Composed ancestry: el.closest() stops at a shadow boundary, so
        focus inside a component shadow root inside an open dialog
        (e.g. bz-search-bar in the search dialog) counted as escaped.
@@ -1124,9 +1154,9 @@ async function focusedDescriptor(page) {
       inDrawer,
       width: Math.round(rect.width),
       height: Math.round(rect.height),
-      outlineWidth: style.outlineWidth,
-      outlineStyle: style.outlineStyle,
-      boxShadow: style.boxShadow,
+      outlineWidth: ringOutlineWidth,
+      outlineStyle: ringOutlineStyle,
+      boxShadow: ringShadow,
     };
   });
 }
@@ -1154,6 +1184,14 @@ async function keyboardJourney(browser, baseUrl, viewport, results) {
       { timeout: SETTLE_TIMEOUT_MS },
     ).catch(() => {
       results.fail('BZC-KEY-000', cellId, 'home route did not settle for keyboard journey');
+    });
+    await page.waitForFunction(
+      () => document.querySelector('bz-product-card')?.shadowRoot
+        && document.querySelector('bz-quantity-stepper')?.shadowRoot,
+      null,
+      { timeout: SETTLE_TIMEOUT_MS },
+    ).catch(() => {
+      results.fail('BZC-KEY-000', cellId, 'home demo components did not mount for keyboard journey');
     });
     const positiveTabindex = await page.evaluate(() => {
       let count = 0;
