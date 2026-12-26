@@ -6,7 +6,7 @@
  * apply; non-apply close discards and emits bz-filter-discard.
  * Host owns facets schema, applied value, result count (host-fed with
  * result-count-seq token; zero stays enabled), routing and URL.
- * No data defaults: absent/invalid facets render the empty state.
+ * No data defaults: absent/invalid facets render the empty state. variant: loud-bazaar|premium-river|neo-brutal|rickshaw-art|swiss-grid|night-market|deal-machine|soft-clay; absent/unknown=default.
  * Money is integer poisha; empty price bound is open (null), never 0.
  * Zero emoji; custom inline SVG icons by key; single file, no imports.
  * Bangla strings are unreviewed drafts (audit B-01): they never render
@@ -175,7 +175,7 @@ const BN_REVIEWED = false;
 /* bz-strings:end */
 const LABEL_KEYS = Object.keys(STRINGS.en);
 const ATTRS = [
-  "presentation", "sheet-variant", "open", "facets",
+  "presentation", "sheet-variant", "variant", "open", "facets",
   "value", "currency", "scope-id", "result-count",
   "result-count-state", "result-count-seq", "disabled", "disabled-reason",
   "loading", "error", "heading-level", "locale",
@@ -192,6 +192,8 @@ const ATTRS = [
 const BOOLS = new Set(["open", "disabled", "loading"]);
 const camel = (a) => a.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 const KINDS = ["multi", "single", "toggle", "rating", "price"];
+const DESIGN_VARIANTS = ["loud-bazaar", "premium-river", "neo-brutal",
+  "rickshaw-art", "swiss-grid", "night-market", "deal-machine", "soft-clay"];
 const isId = (v) => typeof v === "string" && v !== "" && !/\s/.test(v) && v.length <= 128;
 const isCount = (v) => v === null || v === undefined ||
   (Number.isSafeInteger(v) && v >= 0);
@@ -562,6 +564,279 @@ dialog::backdrop{background:transparent}
 @media(prefers-contrast:more){:focus-visible,[data-bz-focus-ring]:focus{outline-width:4px}}
 @media(forced-colors:active){[data-bz-focus-ring]:focus{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}}
 h1,h2,h3,h4,p,li,button,a,label,legend{overflow-wrap:break-word}
+/* Design variants: .panel[data-variant] marker, dv classes also on
+   dialog; default above unchanged. Chrome only; slotted error/empty
+   content keeps its own design. */
+.panel.dv,dialog.dv{--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;--_v-ink:#111111;--_v-marigold:#F6B51E;--_v-gold-soft:#FFE9B8;--_v-pink:#FF3D71;--_v-yellow:#FFD23F;--_v-gold:#FFC300;--_v-green:#0A7A42;--_v-green-dark:#065C31;--_v-red:#C8102E;--_v-swiss:#E30613;--_v-grey:#F2F2F2;--_v-night:#0D0F1C;--_v-indigo:#1A1F42;--_v-violet:#7B2FF7;--_v-magenta:#F107A3;--_v-lilac:#B16CFF;--_v-orange:#F85606;--_v-orange-soft:#FF7A18;--_v-cream2:#FFF6EC;--_v-sand:#FFD9B8;--_v-clay-bg:#FDF1EC;--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;--_v-clay-soft:#FFAB8F;--_v-clay-pale:#FFE0CF;--_v-clay-cream:#FFE3CF;--_v-mint:#E8F7EE;--_v-rose-soft:#FDE8EC;--_v-mint-deep:#BFE0D6;--_v-amber-dark:#E08A00;--_v-blue-soft:#A2D8FF;--_v-green-soft:#B8F1CC;--_v-pink-soft:#FFC7D6;--_v-lilac-soft:#E3D7FF;--_v-amber-soft:#FFE3B3;--_v-teal-soft:#C7F0EA;--_v-peach-soft:#FFD9C7;--_v-gold-pale:#FFF3CF;--_v-gold2:#FFE0A1;--_v-marigold-soft:#F7C65C;--_v-sand-soft:#FFE7CF;--_accent:var(--bz-accent,#F0A202);}
+.panel.dv{padding:var(--_sp7)}
+.panel.dv .pending{margin-inline:calc(-1*var(--_sp7));margin-block-end:calc(-1*var(--_sp7))}
+.dv .ttl{font-size:1.3125rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.dv .glab{font-size:1rem;font-weight:800}
+.dv .badge{min-inline-size:22px;block-size:22px;animation:dvpop var(--_d3) var(--_ease-enter) 1}
+@keyframes dvpop{from{opacity:0}to{opacity:1}}
+.dv .row{border-radius:14px}
+.dv .glyph{border-radius:7px}
+.dv .search,.dv .pinput{border-radius:14px}
+.dv .chip{font-weight:700;transition:transform var(--_d1) var(--_ease-std),opacity var(--_d1) var(--_ease-std)}
+.dv .apply{font-weight:800;transition:transform var(--_d1) var(--_ease-std)}
+.dv button:focus-visible{outline:3px solid var(--_focus-ring);outline-offset:2px}
+.dv .chip:has(input:focus-visible),.dv .search:focus-within,.dv .pinput:focus-within,.dv .row input:focus-visible~.glyph,.dv .row.switch input:focus-visible~.track{outline:3px solid var(--_focus-ring);outline-offset:2px}
+.panel.dv-loud-bazaar,dialog.dv-loud-bazaar{background:var(--_v-cream);color:var(--_text);border:2px solid var(--_primary);border-radius:44px 44px 20px 20px;box-shadow:0 18px 36px color-mix(in srgb,var(--_v-marigold) 42%,transparent)}
+dialog.dv-loud-bazaar{border-radius:44px 44px 0 0}
+.dv-loud-bazaar .ihead,.dv-loud-bazaar .shead{background:linear-gradient(120deg,var(--_primary),var(--_primary-text));color:var(--_v-cream);border-radius:36px 36px 18px 18px;padding:var(--_sp5) var(--_sp6)}
+.dv-loud-bazaar .ihead{margin:calc(-1*var(--_sp2)) calc(-1*var(--_sp2)) var(--_sp5)}
+.dv-loud-bazaar .shead{border-block-end:0}
+.dv-loud-bazaar .ihead .clear,.dv-loud-bazaar .shead .x{color:var(--_v-gold-soft)}
+.dv-loud-bazaar .active-line{color:var(--_danger-text);font-weight:700}
+.dv-loud-bazaar .clear,.dv-loud-bazaar .more{color:var(--_danger-text)}
+.dv-loud-bazaar .group+.group{border-block-start:2px dashed var(--_v-marigold)}
+.dv-loud-bazaar .glab{color:var(--_danger-text)}
+.dv-loud-bazaar .badge{background:var(--_v-marigold);color:var(--_v-ink)}
+.dv-loud-bazaar .chev{inline-size:32px;block-size:32px;border-radius:50%;background:var(--_v-gold);color:var(--_danger-text)}
+.dv-loud-bazaar .row:hover{background:var(--_v-gold-pale)}
+.dv-loud-bazaar .row.sel{background:var(--_v-gold-soft)}
+.dv-loud-bazaar .glyph{background:var(--_v-paper);border-color:var(--_primary)}
+.dv-loud-bazaar .row.sel .glyph{background:var(--_primary);border-color:var(--_primary)}
+.dv-loud-bazaar .glyph.radio::after{background:var(--_primary)}
+.dv-loud-bazaar .ocount{color:var(--_danger-text);font-weight:700}
+.dv-loud-bazaar .chip{background:var(--_v-paper);border:2px dashed var(--_primary);color:var(--_primary-text)}
+.dv-loud-bazaar .chip.sel{background:linear-gradient(135deg,var(--_v-marigold),var(--_v-marigold-soft));border:2px solid var(--_danger-text);color:var(--_v-ink)}
+.dv-loud-bazaar .search,.dv-loud-bazaar .pinput{background:var(--_v-paper);border:2px dashed var(--_primary);color:var(--_primary-text)}
+.dv-loud-bazaar .apply{background:linear-gradient(135deg,var(--_accent),var(--_v-amber-dark));color:var(--_v-ink);border-radius:999px;box-shadow:0 10px 22px color-mix(in srgb,var(--_v-marigold) 45%,transparent)}
+.dv-loud-bazaar .row.sel .track{background:var(--_primary);border-color:var(--_primary)}
+.dv-loud-bazaar .pending,.dv-loud-bazaar .sfoot{background:var(--_v-gold-pale);border-block-start:2px dashed var(--_v-marigold)}
+.dv-loud-bazaar .notice{background:var(--_v-rose-soft)}
+.dv-loud-bazaar .handle{background:var(--_v-marigold)}
+.dv-loud-bazaar .state .sic{color:var(--_danger-text)}
+.dv-loud-bazaar .skel i{background:var(--_v-mint-deep)}
+.panel.dv-premium-river,dialog.dv-premium-river{background:color-mix(in srgb,var(--_primary) 76%,var(--_v-night));color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_accent) 44%,transparent);border-radius:10px;box-shadow:0 22px 44px color-mix(in srgb,var(--_v-night) 55%,transparent)}
+dialog.dv-premium-river{border-radius:10px 10px 0 0}
+.dv-premium-river .ttl,.dv-premium-river .glab{font-family:serif;font-weight:400}
+.dv-premium-river .ttl{font-size:1.5rem;letter-spacing:0}
+.dv-premium-river .glab{font-size:1.125rem;color:var(--_accent)}
+.dv-premium-river .ihead,.dv-premium-river .shead{border-block-end:1px solid color-mix(in srgb,var(--_accent) 40%,transparent)}
+.dv-premium-river .shead{padding-inline:var(--_sp7)}
+.dv-premium-river .active-line{color:var(--_accent);letter-spacing:.14em;text-transform:uppercase;font-size:.6875rem;font-weight:700}
+.dv-premium-river .clear,.dv-premium-river .more{color:var(--_accent)}
+.dv-premium-river .group+.group{border-block-start:1px solid color-mix(in srgb,var(--_accent) 36%,transparent)}
+.dv-premium-river .badge{background:var(--_accent);color:var(--_v-ink)}
+.dv-premium-river .chev{inline-size:32px;block-size:32px;border:1px solid color-mix(in srgb,var(--_accent) 55%,transparent);border-radius:50%;color:var(--_accent)}
+.dv-premium-river .row{color:var(--_v-cream)}
+.dv-premium-river .row:hover{background:color-mix(in srgb,var(--_v-cream) 7%,transparent)}
+.dv-premium-river .ocount,.dv-premium-river .hint,.dv-premium-river .bounds,.dv-premium-river .state p{color:color-mix(in srgb,var(--_v-cream) 72%,var(--_primary))}
+.dv-premium-river .glyph{background:transparent;border-color:color-mix(in srgb,var(--_accent) 55%,transparent);color:var(--_v-ink)}
+.dv-premium-river .row.sel .glyph{background:var(--_accent);border-color:var(--_accent)}
+.dv-premium-river .glyph.radio{background:transparent}
+.dv-premium-river .row.sel .glyph.radio{background:transparent;border-color:var(--_accent)}
+.dv-premium-river .glyph.radio::after{background:var(--_accent)}
+.dv-premium-river .chip{background:transparent;border:1px solid color-mix(in srgb,var(--_accent) 44%,transparent);color:var(--_v-cream);border-radius:2px}
+.dv-premium-river .chip.sel{background:var(--_accent);border-color:var(--_accent);color:var(--_v-ink)}
+.dv-premium-river .search,.dv-premium-river .pinput{background:color-mix(in srgb,var(--_v-cream) 6%,transparent);border:1px solid color-mix(in srgb,var(--_accent) 48%,transparent);border-radius:0;color:var(--_accent)}
+.dv-premium-river .search input,.dv-premium-river .pinput input{color:var(--_v-cream)}
+.dv-premium-river .apply{background:var(--_accent);color:var(--_v-ink);border-radius:2px;letter-spacing:.13em;text-transform:uppercase;font-size:.8125rem}
+.dv-premium-river .track{background:transparent;border-color:color-mix(in srgb,var(--_accent) 55%,transparent)}
+.dv-premium-river .row.sel .track{background:var(--_accent);border-color:var(--_accent)}
+.dv-premium-river .pending,.dv-premium-river .sfoot{background:color-mix(in srgb,var(--_primary) 55%,var(--_v-night));border-block-start:1px solid color-mix(in srgb,var(--_accent) 40%,transparent)}
+.dv-premium-river .notice,.dv-premium-river .perror{background:color-mix(in srgb,var(--_v-cream) 8%,transparent);color:var(--_v-gold2)}
+.dv-premium-river .handle{background:var(--_accent)}
+.dv-premium-river .x:hover{background:color-mix(in srgb,var(--_v-cream) 10%,transparent)}
+.dv-premium-river .state .sic{color:var(--_accent)}
+.dv-premium-river .skel i{background:color-mix(in srgb,var(--_v-cream) 14%,transparent)}
+.panel.dv-neo-brutal,dialog.dv-neo-brutal{background:var(--_v-paper);color:var(--_v-ink);border:3px solid var(--_v-ink);border-radius:0;box-shadow:10px 10px 0 var(--_v-ink)}
+.dv-neo-brutal .ihead,.dv-neo-brutal .shead{background:var(--_v-yellow);border-block-end:3px solid var(--_v-ink);padding:var(--_sp4) var(--_sp5)}
+.dv-neo-brutal .ihead{margin:calc(-1*var(--_sp4)) calc(-1*var(--_sp4)) var(--_sp5)}
+.dv-neo-brutal .ttl{text-transform:uppercase;font-weight:900}
+.dv-neo-brutal .active-line{display:inline-block;padding:var(--_sp2) var(--_sp4);background:var(--_v-pink);color:var(--_v-paper);border:2px solid var(--_v-ink);box-shadow:3px 3px 0 var(--_v-ink);font-weight:800}
+.dv-neo-brutal .clear,.dv-neo-brutal .more{color:var(--_v-ink);text-transform:uppercase;font-weight:800}
+.dv-neo-brutal .group+.group{border-block-start:3px solid var(--_v-ink)}
+.dv-neo-brutal .glab{text-transform:uppercase;letter-spacing:.06em}
+.dv-neo-brutal .badge{background:var(--_v-pink);color:var(--_v-paper);border:2px solid var(--_v-ink);border-radius:0;box-shadow:2px 2px 0 var(--_v-ink)}
+.dv-neo-brutal .chev{inline-size:32px;block-size:32px;background:var(--_v-pink-soft);border:2px solid var(--_v-ink);box-shadow:3px 3px 0 var(--_v-ink);color:var(--_v-ink)}
+.dv-neo-brutal .row{border-radius:0}
+.dv-neo-brutal .row:hover{background:var(--_v-blue-soft)}
+.dv-neo-brutal .row.sel{background:var(--_v-green-soft)}
+.dv-neo-brutal .glyph{background:var(--_v-paper);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-paper)}
+.dv-neo-brutal .row.sel .glyph{background:var(--_v-pink);border-color:var(--_v-ink)}
+.dv-neo-brutal .glyph.radio::after{background:var(--_v-pink)}
+.dv-neo-brutal .ocount{color:var(--_v-ink);font-weight:800}
+.dv-neo-brutal .chip{background:var(--_v-amber-soft);border:2px solid var(--_v-ink);border-radius:0;box-shadow:4px 4px 0 var(--_v-ink);color:var(--_v-ink);text-transform:uppercase}
+.dv-neo-brutal .chips .chip:nth-child(2){background:var(--_v-blue-soft)}
+.dv-neo-brutal .chips .chip:nth-child(3){background:var(--_v-green-soft)}
+.dv-neo-brutal .chips .chip:nth-child(4){background:var(--_v-pink-soft)}
+.dv-neo-brutal .chips .chip:nth-child(5){background:var(--_v-lilac-soft)}
+.dv-neo-brutal .chips .chip:nth-child(6){background:var(--_v-teal-soft)}
+.dv-neo-brutal .chips .chip:nth-child(7){background:var(--_v-peach-soft)}
+.dv-neo-brutal .chip.sel{background:var(--_v-pink);color:var(--_v-paper);transform:rotate(-1deg)}
+.dv-neo-brutal .search{background:var(--_v-green-soft);border:3px solid var(--_v-ink);border-radius:0;box-shadow:5px 5px 0 var(--_v-ink);color:var(--_v-ink)}
+.dv-neo-brutal .pinput{background:var(--_v-lilac-soft);border:3px solid var(--_v-ink);border-radius:0;box-shadow:5px 5px 0 var(--_v-ink);color:var(--_v-ink)}
+.dv-neo-brutal .search input,.dv-neo-brutal .pinput input{color:var(--_v-ink)}
+.dv-neo-brutal .apply{background:var(--_v-pink);color:var(--_v-paper);border:3px solid var(--_v-ink);border-radius:0;box-shadow:5px 5px 0 var(--_v-ink);text-transform:uppercase;letter-spacing:.06em}
+.dv-neo-brutal .track{background:var(--_v-paper);border:2px solid var(--_v-ink)}
+.dv-neo-brutal .row.sel .track{background:var(--_v-green-soft);border-color:var(--_v-ink)}
+.dv-neo-brutal .thumb{border-color:var(--_v-ink)}
+.dv-neo-brutal .pending,.dv-neo-brutal .sfoot{background:var(--_v-yellow);border-block-start:3px solid var(--_v-ink)}
+.dv-neo-brutal .handle{background:var(--_v-ink);border-radius:0}
+.dv-neo-brutal .state .sic{color:var(--_v-pink)}
+.dv-neo-brutal .skel i{background:var(--_v-pink-soft);border-radius:0}
+.panel.dv-rickshaw-art,dialog.dv-rickshaw-art{background:repeating-linear-gradient(90deg,var(--_v-green) 0 26px,var(--_accent) 26px 52px,var(--_v-red) 52px 78px,var(--_primary) 78px 104px) top/100% 14px no-repeat,var(--_v-paper);color:var(--_text);border:2px solid color-mix(in srgb,var(--_v-green) 45%,transparent);border-radius:22px;box-shadow:0 16px 34px color-mix(in srgb,var(--_v-green) 26%,transparent)}
+.panel.dv-rickshaw-art{padding-block-start:calc(var(--_sp7) + var(--_sp5))}
+dialog.dv-rickshaw-art{border-radius:22px 22px 0 0}
+.dv-rickshaw-art .ttl{color:var(--_v-green-dark)}
+.dv-rickshaw-art .active-line{color:var(--_v-red);font-weight:800}
+.dv-rickshaw-art .clear,.dv-rickshaw-art .more{color:var(--_v-red)}
+.dv-rickshaw-art .group+.group{border-block-start:3px dashed color-mix(in srgb,var(--_v-green) 50%,transparent)}
+.dv-rickshaw-art .glab{color:var(--_v-green-dark)}
+.dv-rickshaw-art .badge{background:var(--_v-red);color:var(--_v-cream);border:2px dashed var(--_v-gold)}
+.dv-rickshaw-art .chev{inline-size:32px;block-size:32px;border-radius:50%;background:var(--_v-green);border:2px dashed var(--_v-gold);color:var(--_v-cream)}
+.dv-rickshaw-art .row:hover{background:var(--_v-gold-pale)}
+.dv-rickshaw-art .row.sel{background:var(--_v-mint)}
+.dv-rickshaw-art .glyph{background:radial-gradient(circle at 50% 38%,var(--_v-gold-pale),var(--_v-gold-soft));border:3px dashed color-mix(in srgb,var(--_v-green) 55%,transparent);border-radius:50%;color:var(--_v-cream)}
+.dv-rickshaw-art .row.sel .glyph{background:var(--_v-red);border-color:var(--_v-red)}
+.dv-rickshaw-art .glyph.radio::after{background:var(--_v-red)}
+.dv-rickshaw-art .ocount{color:var(--_v-red);font-weight:700}
+.dv-rickshaw-art .chip{background:var(--_v-gold-pale);border:3px dashed color-mix(in srgb,var(--_v-green) 55%,transparent);color:var(--_v-green-dark)}
+.dv-rickshaw-art .chip.sel{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));border:3px solid var(--_v-green-dark);color:var(--_v-cream)}
+.dv-rickshaw-art .search{background:var(--_v-gold-pale);border:3px dashed color-mix(in srgb,var(--_v-green) 55%,transparent);border-radius:16px;color:var(--_v-green)}
+.dv-rickshaw-art .pinput{background:var(--_v-mint);border:3px dashed color-mix(in srgb,var(--_v-green) 55%,transparent);border-radius:16px;color:var(--_v-green)}
+.dv-rickshaw-art .apply{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));color:var(--_v-cream);border-radius:13px;box-shadow:0 5px 0 var(--_v-green-dark)}
+.dv-rickshaw-art .row.sel .track{background:var(--_v-green);border-color:var(--_v-green)}
+.dv-rickshaw-art .pending,.dv-rickshaw-art .sfoot{background:var(--_v-mint);border-block-start:3px dashed color-mix(in srgb,var(--_v-green) 50%,transparent)}
+.dv-rickshaw-art .handle{background:var(--_v-red)}
+.dv-rickshaw-art .state .sic{color:var(--_v-green)}
+.dv-rickshaw-art .skel i{background:var(--_v-gold-soft)}
+.panel.dv-swiss-grid,dialog.dv-swiss-grid{background:var(--_v-paper);color:var(--_v-ink);border:2px solid var(--_v-ink);border-block-start:8px solid var(--_v-swiss);border-radius:0;box-shadow:none}
+.dv-swiss-grid .ttl{font-size:1.375rem;letter-spacing:-.03em}
+.dv-swiss-grid .ihead,.dv-swiss-grid .shead{border-block-end:4px solid var(--_v-ink)}
+.dv-swiss-grid .active-line{color:var(--_v-swiss);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:800}
+.dv-swiss-grid .clear,.dv-swiss-grid .more{color:var(--_v-ink);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:800;text-decoration:underline}
+.dv-swiss-grid .group+.group{border-block-start:2px solid var(--_v-ink)}
+.dv-swiss-grid .glab{text-transform:uppercase;letter-spacing:.12em;font-size:.8125rem}
+.dv-swiss-grid .badge{background:var(--_v-swiss);color:var(--_v-paper);border-radius:0}
+.dv-swiss-grid .chev{inline-size:32px;block-size:32px;background:var(--_v-swiss);color:var(--_v-paper);border-radius:0}
+.dv-swiss-grid .row{border-radius:0}
+.dv-swiss-grid .row:hover{background:var(--_v-grey)}
+.dv-swiss-grid .row.sel{background:var(--_v-grey)}
+.dv-swiss-grid .glyph{background:var(--_v-paper);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-paper)}
+.dv-swiss-grid .row.sel .glyph{background:var(--_v-swiss);border-color:var(--_v-swiss)}
+.dv-swiss-grid .glyph.radio::after{background:var(--_v-swiss)}
+.dv-swiss-grid .ocount{color:var(--_v-ink);font-weight:700}
+.dv-swiss-grid .chip{background:var(--_v-paper);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink);text-transform:uppercase;letter-spacing:.06em;font-size:.8125rem}
+.dv-swiss-grid .chip.sel{background:var(--_v-ink);border-color:var(--_v-ink);color:var(--_v-paper)}
+.dv-swiss-grid .search,.dv-swiss-grid .pinput{background:var(--_v-paper);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink)}
+.dv-swiss-grid .search input,.dv-swiss-grid .pinput input{color:var(--_v-ink)}
+.dv-swiss-grid .apply{background:var(--_v-swiss);color:var(--_v-paper);border-radius:0;text-transform:uppercase;letter-spacing:.08em}
+.dv-swiss-grid .track{background:var(--_v-grey);border:2px solid var(--_v-ink);border-radius:0}
+.dv-swiss-grid .row.sel .track{background:var(--_v-swiss);border-color:var(--_v-swiss)}
+.dv-swiss-grid .thumb{border-color:var(--_v-ink);border-radius:0}
+.dv-swiss-grid .pending,.dv-swiss-grid .sfoot{background:var(--_v-grey);border-block-start:2px solid var(--_v-ink)}
+.dv-swiss-grid .handle{background:var(--_v-swiss);border-radius:0}
+.dv-swiss-grid .state .sic{color:var(--_v-swiss)}
+.dv-swiss-grid .skel i{background:var(--_v-grey);border-radius:0}
+.panel.dv-night-market,dialog.dv-night-market{background:linear-gradient(150deg,var(--_v-night),var(--_v-indigo));color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_v-violet) 48%,transparent);border-radius:26px;box-shadow:0 0 0 1px color-mix(in srgb,var(--_v-violet) 36%,transparent),0 22px 48px color-mix(in srgb,var(--_v-magenta) 30%,transparent)}
+dialog.dv-night-market{border-radius:26px 26px 0 0}
+.dv-night-market .ttl{background:linear-gradient(90deg,var(--_v-lilac),var(--_v-magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dv-night-market .ihead,.dv-night-market .shead{border-block-end:1px solid color-mix(in srgb,var(--_v-cream) 16%,transparent)}
+.dv-night-market .active-line{color:var(--_v-lilac);letter-spacing:.12em;text-transform:uppercase;font-size:.6875rem;font-weight:700}
+.dv-night-market .clear,.dv-night-market .more{color:var(--_v-lilac)}
+.dv-night-market .group+.group{border-block-start:1px solid color-mix(in srgb,var(--_v-cream) 16%,transparent)}
+.dv-night-market .glab{color:var(--_v-cream)}
+.dv-night-market .badge{background:linear-gradient(135deg,var(--_v-violet),var(--_v-magenta));color:var(--_v-paper);box-shadow:0 8px 20px color-mix(in srgb,var(--_v-magenta) 42%,transparent)}
+.dv-night-market .chev{inline-size:32px;block-size:32px;background:color-mix(in srgb,var(--_v-cream) 9%,transparent);border:1px solid color-mix(in srgb,var(--_v-cream) 16%,transparent);border-radius:12px;color:var(--_v-lilac)}
+.dv-night-market .row{color:var(--_v-cream)}
+.dv-night-market .row:hover{background:color-mix(in srgb,var(--_v-cream) 6%,transparent)}
+.dv-night-market .row.sel{background:color-mix(in srgb,var(--_v-violet) 22%,transparent)}
+.dv-night-market .ocount,.dv-night-market .hint,.dv-night-market .bounds,.dv-night-market .state p{color:color-mix(in srgb,var(--_v-cream) 66%,var(--_v-violet))}
+.dv-night-market .glyph{background:transparent;border-color:var(--_v-lilac);color:var(--_v-paper)}
+.dv-night-market .row.sel .glyph{background:linear-gradient(145deg,var(--_v-violet),var(--_v-magenta));border-color:transparent}
+.dv-night-market .glyph.radio{background:transparent}
+.dv-night-market .row.sel .glyph.radio{background:transparent;border-color:var(--_v-magenta)}
+.dv-night-market .glyph.radio::after{background:var(--_v-magenta)}
+.dv-night-market .chip{background:color-mix(in srgb,var(--_v-cream) 6%,transparent);border:1px solid color-mix(in srgb,var(--_v-cream) 18%,transparent);color:var(--_v-cream);border-radius:14px}
+.dv-night-market .chip.sel{background:linear-gradient(135deg,var(--_v-violet),var(--_v-magenta));border-color:transparent;color:var(--_v-paper);box-shadow:0 14px 28px color-mix(in srgb,var(--_v-magenta) 38%,transparent)}
+.dv-night-market .search,.dv-night-market .pinput{background:color-mix(in srgb,var(--_v-cream) 6%,transparent);border:1px solid color-mix(in srgb,var(--_v-violet) 42%,transparent);color:var(--_v-lilac)}
+.dv-night-market .search input,.dv-night-market .pinput input{color:var(--_v-cream)}
+.dv-night-market .apply{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));color:var(--_v-paper);border-radius:15px;box-shadow:0 14px 28px color-mix(in srgb,var(--_v-magenta) 38%,transparent)}
+.dv-night-market .track{background:color-mix(in srgb,var(--_v-cream) 8%,transparent);border-color:color-mix(in srgb,var(--_v-cream) 22%,transparent)}
+.dv-night-market .row.sel .track{background:var(--_v-violet);border-color:var(--_v-violet)}
+.dv-night-market .pending,.dv-night-market .sfoot{background:var(--_v-indigo);border-block-start:1px solid color-mix(in srgb,var(--_v-violet) 42%,transparent)}
+.dv-night-market .notice,.dv-night-market .perror{background:color-mix(in srgb,var(--_v-cream) 8%,transparent);color:var(--_v-pink-soft)}
+.dv-night-market .handle{background:var(--_v-lilac)}
+.dv-night-market .x:hover{background:color-mix(in srgb,var(--_v-cream) 10%,transparent)}
+.dv-night-market .state .sic{color:var(--_v-lilac)}
+.dv-night-market .skel i{background:color-mix(in srgb,var(--_v-violet) 34%,var(--_v-indigo))}
+.dv-premium-river .row.off,.dv-premium-river .chip.off,.dv-night-market .row.off,.dv-night-market .chip.off{color:color-mix(in srgb,var(--_v-cream) 58%,var(--_v-night))}
+.panel.dv-deal-machine,dialog.dv-deal-machine{background:var(--_v-cream2);color:var(--_v-ink);border:1px solid var(--_v-sand);border-radius:14px;box-shadow:0 16px 34px color-mix(in srgb,var(--_v-orange) 24%,transparent)}
+dialog.dv-deal-machine{border-radius:14px 14px 0 0}
+.dv-deal-machine .ihead,.dv-deal-machine .shead{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));color:var(--_v-cream);border-radius:12px;padding:var(--_sp4) var(--_sp5)}
+.dv-deal-machine .ihead{margin:calc(-1*var(--_sp3)) calc(-1*var(--_sp3)) var(--_sp4)}
+.dv-deal-machine .shead{border-block-end:0;border-radius:12px 12px 0 0}
+.dv-deal-machine .ttl{text-transform:uppercase;font-weight:900;font-style:italic}
+.dv-deal-machine .ihead .clear,.dv-deal-machine .shead .x{color:var(--_v-cream)}
+.dv-deal-machine .active-line{display:inline-block;padding:var(--_sp2) var(--_sp4);border-radius:999px;background:var(--_v-yellow);color:var(--_v-ink);font-weight:900}
+.dv-deal-machine .clear,.dv-deal-machine .more{color:var(--_v-orange);text-transform:uppercase;font-weight:800}
+.dv-deal-machine .group{padding-block:var(--_sp3) var(--_sp4)}
+.dv-deal-machine .rows{gap:var(--_sp1)}
+.dv-deal-machine .group+.group{border-block-start:2px dashed var(--_v-sand)}
+.dv-deal-machine .glab{color:var(--_v-orange);text-transform:uppercase;letter-spacing:.08em;font-size:.875rem}
+.dv-deal-machine .badge{background:var(--_v-orange);color:var(--_v-paper)}
+.dv-deal-machine .chev{inline-size:32px;block-size:32px;background:color-mix(in srgb,var(--_v-cream) 22%,transparent);border-radius:10px;color:var(--_v-cream)}
+.dv-deal-machine .row{border-radius:10px;font-size:.875rem}
+.dv-deal-machine .row:hover{background:var(--_v-sand-soft)}
+.dv-deal-machine .row.sel{background:var(--_v-sand-soft)}
+.dv-deal-machine .glyph{background:var(--_v-paper);border-color:var(--_v-orange);color:var(--_v-paper)}
+.dv-deal-machine .row.sel .glyph{background:var(--_v-orange);border-color:var(--_v-orange)}
+.dv-deal-machine .glyph.radio::after{background:var(--_v-orange)}
+.dv-deal-machine .ocount{color:var(--_v-orange);font-weight:900}
+.dv-deal-machine .chip{background:var(--_v-paper);border:1px solid var(--_v-sand);border-radius:10px;color:var(--_v-ink);font-size:.8125rem}
+.dv-deal-machine .chip.sel{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));border-color:transparent;color:var(--_v-paper)}
+.dv-deal-machine .search,.dv-deal-machine .pinput{background:var(--_v-paper);border:2px solid var(--_v-orange);border-radius:10px;color:var(--_v-orange);box-shadow:0 8px 18px color-mix(in srgb,var(--_v-orange) 22%,transparent)}
+.dv-deal-machine .search input,.dv-deal-machine .pinput input{color:var(--_v-ink)}
+.dv-deal-machine .apply{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));color:var(--_v-paper);border-radius:10px;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 10px 20px color-mix(in srgb,var(--_v-orange) 34%,transparent)}
+.dv-deal-machine .row.sel .track{background:var(--_v-orange);border-color:var(--_v-orange)}
+.dv-deal-machine .pending,.dv-deal-machine .sfoot{background:var(--_v-sand-soft);border-block-start:2px dashed var(--_v-sand)}
+.dv-deal-machine .handle{background:var(--_v-orange)}
+.dv-deal-machine .state .sic{color:var(--_v-orange)}
+.dv-deal-machine .skel i{background:var(--_v-sand)}
+.panel.dv-soft-clay,dialog.dv-soft-clay{background:var(--_v-clay-bg);color:var(--_v-clay-ink);border:1px solid var(--_v-clay-pale);border-radius:34px;box-shadow:0 20px 40px color-mix(in srgb,var(--_v-clay) 22%,transparent)}
+dialog.dv-soft-clay{border-radius:34px 34px 0 0}
+.dv-soft-clay .ttl{color:var(--_v-clay-ink)}
+.dv-soft-clay .active-line{color:var(--_v-clay);font-weight:700}
+.dv-soft-clay .clear,.dv-soft-clay .more{color:var(--_v-clay)}
+.dv-soft-clay .group+.group{border-block-start:2px dashed var(--_v-clay-soft)}
+.dv-soft-clay .glab{color:var(--_v-clay-ink)}
+.dv-soft-clay .badge{background:var(--_v-clay);color:var(--_v-clay-bg)}
+.dv-soft-clay .chev{inline-size:34px;block-size:34px;border-radius:50%;background:var(--_v-cream);color:var(--_v-clay);box-shadow:0 8px 18px color-mix(in srgb,var(--_v-clay) 24%,transparent)}
+.dv-soft-clay .row{border-radius:20px}
+.dv-soft-clay .row:hover{background:var(--_v-clay-cream)}
+.dv-soft-clay .row.sel{background:var(--_v-clay-pale)}
+.dv-soft-clay .glyph{background:var(--_v-cream);border-color:var(--_v-clay-soft);border-radius:9px;color:var(--_v-clay-bg)}
+.dv-soft-clay .row.sel .glyph{background:var(--_v-clay-ink);border-color:var(--_v-clay-ink)}
+.dv-soft-clay .glyph.radio::after{background:var(--_v-clay)}
+.dv-soft-clay .ocount{color:var(--_v-clay);font-weight:700}
+.dv-soft-clay .chip{background:var(--_v-cream);border:1px solid var(--_v-clay-pale);border-radius:999px;color:var(--_v-clay-ink);box-shadow:inset 0 6px 14px color-mix(in srgb,var(--_v-clay) 12%,transparent)}
+.dv-soft-clay .chip.sel{background:linear-gradient(150deg,var(--_v-clay-ink),color-mix(in srgb,var(--_v-clay-ink) 78%,var(--_v-clay)));border-color:transparent;color:var(--_v-clay-bg);box-shadow:0 14px 26px color-mix(in srgb,var(--_v-clay-ink) 30%,transparent)}
+.dv-soft-clay .search{background:var(--_v-cream);border:1px solid var(--_v-clay-pale);border-radius:999px;color:var(--_v-clay);box-shadow:inset 0 6px 14px color-mix(in srgb,var(--_v-clay) 14%,transparent)}
+.dv-soft-clay .pinput{background:var(--_v-cream);border:1px solid var(--_v-clay-pale);border-radius:18px;color:var(--_v-clay)}
+.dv-soft-clay .search input,.dv-soft-clay .pinput input{color:var(--_v-clay-ink)}
+.dv-soft-clay .apply{background:var(--_v-clay-ink);color:var(--_v-clay-bg);border-radius:999px;box-shadow:0 14px 26px color-mix(in srgb,var(--_v-clay-ink) 34%,transparent)}
+.dv-soft-clay .track{background:var(--_v-clay-pale);border-color:var(--_v-clay-soft)}
+.dv-soft-clay .row.sel .track{background:var(--_v-clay);border-color:var(--_v-clay)}
+.dv-soft-clay .pending,.dv-soft-clay .sfoot{background:var(--_v-clay-cream);border-block-start:2px dashed var(--_v-clay-soft)}
+.dv-soft-clay .handle{background:var(--_v-clay-soft)}
+.dv-soft-clay .state .sic{color:var(--_v-clay)}
+.dv-soft-clay .skel i{background:var(--_v-clay-pale)}
+@media(prefers-reduced-motion:reduce){.dv .chip,.dv .apply{transition:none}.dv .badge{animation:none}}
+:host([motion="reduce"]) .dv .chip,:host([motion="reduce"]) .dv .apply{transition:none}
+:host([motion="reduce"]) .dv .badge{animation:none}
+@media(forced-colors:active){
+.panel.dv,dialog.dv,.dv .ihead,.dv .shead,.dv .pending,.dv .sfoot{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}
+.dv .ttl{background:none;color:CanvasText}
+.dv .chip,.dv .search,.dv .pinput,.dv .glyph,.dv .track{background:Field;color:FieldText;border-color:ButtonBorder;box-shadow:none}
+.dv .chip.sel,.dv .row.sel .glyph,.dv .badge{background:Highlight;color:HighlightText;border-color:Highlight}
+.dv .apply{background:ButtonFace;color:ButtonText;border:1.5px solid ButtonText;box-shadow:none}
+.dv .glab,.dv .active-line,.dv .ocount,.dv .clear,.dv .more{color:CanvasText}
+.dv .skel i{background:Canvas;border:1px solid CanvasText}
+.dv button:focus-visible,.dv .chip:has(input:focus-visible),.dv .search:focus-within,.dv .pinput:focus-within{outline:3px solid Highlight;box-shadow:none}}
 `;
 let SEQ = 0;
 class BzFilterPanel extends HTMLElement {
@@ -641,6 +916,11 @@ class BzFilterPanel extends HTMLElement {
   set presentation(v) { this._setAttr("presentation", v); }
   get sheetVariant() { return this._getAttr("sheet-variant") === "overlay" ? "overlay" : "bottom"; }
   set sheetVariant(v) { this._setAttr("sheet-variant", v); }
+  get variant() { const v = this._getAttr("variant");
+    return DESIGN_VARIANTS.includes(v) ? v : "default"; }
+  set variant(v) { this._setAttr("variant", v); }
+  _design() { const v = this._getAttr("variant");
+    return DESIGN_VARIANTS.includes(v) ? v : null; }
   get open() { return this._sheetOpen; }
   set open(v) { this._setAttr("open", !!v); }
   get facets() { return this._facets(); }
@@ -775,7 +1055,7 @@ class BzFilterPanel extends HTMLElement {
     const s = this;
     s._built = true;
     s.shadowRoot.innerHTML = `<style>${CSS}</style>
-<div class="panel" data-presentation="inline">
+<div class="panel" data-presentation="inline" data-variant="default">
   <div class="ihead"><span class="ttl" data-h></span>
     <button type="button" class="clear" data-act="clear-inline"></button></div>
   <p class="active-line" data-active></p>
@@ -844,6 +1124,15 @@ class BzFilterPanel extends HTMLElement {
       `[data-tree-host="${sheet ? "sheet" : "inline"}"]`);
     if (s._tree.parentElement !== host) host.append(s._tree);
     s.$.panel.hidden = sheet;
+    /* Design marker on the panel root; dialog keeps data-variant for
+       sheet-variant and carries the same dv classes (state class
+       `on` preserved), so both presentations share the identity. */
+    const dv = s._design();
+    s.$.panel.dataset.variant = dv ?? "default";
+    for (const el of [s.$.panel, s.$.dlg]) {
+      el.classList.remove("dv", ...DESIGN_VARIANTS.map((d) => "dv-" + d));
+      if (dv) el.classList.add("dv", "dv-" + dv);
+    }
     s.$.dlg.dataset.variant = s.sheetVariant;
     s.$.handle.hidden = s.sheetVariant === "overlay";
   }

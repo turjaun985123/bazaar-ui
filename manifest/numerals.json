@@ -96,8 +96,8 @@
     "bz-num": {
      "status": "match",
      "marker": "canonical",
-     "openLine": 12,
-     "closeLine": 57,
+     "openLine": 14,
+     "closeLine": 59,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -703,7 +703,7 @@
   },
   {
    "file": "components/breadcrumb-trail.js",
-   "line": 33,
+   "line": 35,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",

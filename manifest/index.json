@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "905ee60e69595044d95980f05a1107bad753f4172afbada34bd77cb7616ab31e"
+    "sha256": "8e24bea9a319caefe49b467215f3c1292cbbfafef8d9d52125ab66d68bedad98"
   },
   "counts": {
     "shipped": 42,
@@ -328,6 +328,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "panel-landmark",
         "items",
@@ -419,7 +420,8 @@
         "--bz-space-5",
         "--bz-space-6",
         "--bz-space-8",
-        "--bz-z-base"
+        "--bz-z-base",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "category-menu",
@@ -428,8 +430,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 69347,
-        "gzip": 20147
+        "raw": 104830,
+        "gzip": 25402
       },
       "manifest": "manifest/components/category-menu.json",
       "manifestMissing": false
@@ -609,6 +611,7 @@
         "overflow-expanded",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "motion"
       ],
@@ -653,7 +656,8 @@
         "--bz-surface-overlay",
         "--bz-text",
         "--bz-text-muted",
-        "--bz-z-popover"
+        "--bz-z-popover",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "breadcrumb-line",
@@ -662,8 +666,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 34277,
-        "gzip": 10564
+        "raw": 52846,
+        "gzip": 13824
       },
       "manifest": "manifest/components/breadcrumb-trail.json",
       "manifestMissing": false
@@ -718,6 +722,7 @@
         "error-label",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "motion"
       ],
@@ -772,7 +777,8 @@
         "--bz-space-3",
         "--bz-space-4",
         "--bz-space-6",
-        "--bz-z-base"
+        "--bz-z-base",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "bottom-nav-five",
@@ -781,8 +787,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 34572,
-        "gzip": 10881
+        "raw": 51101,
+        "gzip": 13878
       },
       "manifest": "manifest/components/mobile-bottom-nav.json",
       "manifestMissing": false
@@ -930,8 +936,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 95984,
-        "gzip": 25547
+        "raw": 96078,
+        "gzip": 25554
       },
       "manifest": "manifest/components/market-footer.json",
       "manifestMissing": false
@@ -999,6 +1005,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "submit-label",
         "clear-label",
@@ -1092,7 +1099,8 @@
         "--bz-text-muted",
         "--bz-z-popover",
         "--bz-space-1",
-        "--bz-space-10"
+        "--bz-space-10",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "search-bar",
@@ -1101,8 +1109,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 63657,
-        "gzip": 18702
+        "raw": 94411,
+        "gzip": 23409
       },
       "manifest": "manifest/components/search-bar.json",
       "manifestMissing": false
@@ -1164,6 +1172,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "label-heading",
         "label-sheet-title",
@@ -1284,8 +1293,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 86879,
-        "gzip": 23943
+        "raw": 116907,
+        "gzip": 28697
       },
       "manifest": "manifest/components/filter-panel.json",
       "manifestMissing": false
@@ -1339,6 +1348,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "label-chips-region",
         "label-chip",
@@ -1381,7 +1391,8 @@
         "--bz-space-4",
         "--bz-space-5",
         "--bz-space-6",
-        "--bz-space-8"
+        "--bz-space-8",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "filter-chips",
@@ -1390,8 +1401,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 34702,
-        "gzip": 11029
+        "raw": 51432,
+        "gzip": 14014
       },
       "manifest": "manifest/components/filter-chips.json",
       "manifestMissing": false

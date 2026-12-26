@@ -2,7 +2,10 @@
   "schemaVersion": 1,
   "tag": "bz-breadcrumb-trail",
   "slug": "breadcrumb-trail",
-  "name": { "en": "Breadcrumb Trail", "bn": "ব্রেডক্রাম্ব ট্রেইল" },
+  "name": {
+    "en": "Breadcrumb Trail",
+    "bn": "ব্রেডক্রাম্ব ট্রেইল"
+  },
   "group": "navigation",
   "order": 30,
   "specFamily": "breadcrumb-trail",
@@ -23,164 +26,403 @@
     }
   },
   "keywords": {
-    "en": ["breadcrumb", "navigation path", "trail"],
-    "bn": ["ব্রেডক্রাম্ব", "পথ"],
-    "banglish": ["breadcrumb", "poth", "navigation"]
+    "en": [
+      "breadcrumb",
+      "navigation path",
+      "trail"
+    ],
+    "bn": [
+      "ব্রেডক্রাম্ব",
+      "পথ"
+    ],
+    "banglish": [
+      "breadcrumb",
+      "poth",
+      "navigation"
+    ]
   },
   "formAssociated": false,
   "attributes": [
     {
-      "name": "items", "type": "json", "role": "data", "required": false,
-      "default": { "kind": "none", "value": null, "rationale": null },
-      "enumValues": null, "constraints": { "maxItems": 64 },
-      "reflects": false, "sensitivity": "public", "controlGroup": "content",
+      "name": "items",
+      "type": "json",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "maxItems": 64
+      },
+      "reflects": false,
+      "sensitivity": "public",
+      "controlGroup": "content",
       "description": {
         "en": "JSON array of crumbs in path order, at most 64. Absent, empty, or whitespace renders nothing; invalid JSON or an invalid item renders the error row, never a fabricated trail.",
         "bn": "পথের ক্রমে ক্রাম্বের JSON তালিকা, সর্বোচ্চ ৬৪টি। না থাকলে কিছুই দেখায় না; ভুল তথ্যে ত্রুটির সারি দেখায়।"
       },
       "example": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]",
-      "invalidBehaviour": "unavailable", "stringKey": null, "legacyName": "items"
+      "invalidBehaviour": "unavailable",
+      "stringKey": null,
+      "legacyName": "items"
     },
     {
-      "name": "label", "type": "string", "role": "label", "required": false,
-      "default": { "kind": "presentational", "value": "Breadcrumb", "rationale": null },
-      "enumValues": null, "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "content",
+      "name": "label",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "presentational",
+        "value": "Breadcrumb",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
       "description": {
         "en": "Accessible name of the nav landmark. An instance label wins over the strings catalog; give distinct labels when a page hosts two trails. Empty falls back to the catalog default.",
         "bn": "নেভ ল্যান্ডমার্কের অ্যাক্সেসযোগ্য নাম। একটি পৃষ্ঠায় দুটি ট্রেইল থাকলে আলাদা নাম দিন।"
       },
       "example": "Breadcrumb",
-      "invalidBehaviour": "ignore", "stringKey": "breadcrumb.nav.name", "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": "breadcrumb.nav.name",
+      "legacyName": null
     },
     {
-      "name": "loading", "type": "boolean", "role": "state", "required": false,
-      "default": { "kind": "none", "value": null, "rationale": null },
-      "enumValues": null, "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "state",
+      "name": "loading",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
       "description": {
         "en": "Presence only. Without items it shows three skeleton bars with aria-busy; with items the trail stays rendered and operable.",
         "bn": "শুধু উপস্থিতি। তথ্য ছাড়া কঙ্কাল বার দেখায়; তথ্য থাকলে ট্রেইল ব্যবহারযোগ্য থাকে।"
       },
       "example": "",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "error", "type": "string", "role": "state", "required": false,
-      "default": { "kind": "none", "value": null, "rationale": null },
-      "enumValues": null, "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "state",
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
       "description": {
         "en": "Host error message shown in the error row only when no valid items exist; empty uses the built-in unavailable template. With valid items the trail renders normally.",
         "bn": "বৈধ তথ্য না থাকলে দেখানো হোস্টের ত্রুটি বার্তা। বৈধ তথ্য থাকলে ট্রেইল স্বাভাবিক থাকে।"
       },
       "example": "Catalogue path could not be loaded",
-      "invalidBehaviour": "empty", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "retryable", "type": "boolean", "role": "state", "required": false,
-      "default": { "kind": "none", "value": null, "rationale": null },
-      "enumValues": null, "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "state",
+      "name": "retryable",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
       "description": {
         "en": "Presence only. Shows the retry button in the error row; the host owns refetching and clearing error.",
         "bn": "শুধু উপস্থিতি। ত্রুটির সারিতে আবার চেষ্টার বোতাম দেখায়।"
       },
       "example": "",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "overflow-expanded", "type": "boolean", "role": "state", "required": false,
-      "default": { "kind": "none", "value": null, "rationale": null },
-      "enumValues": null, "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "state",
+      "name": "overflow-expanded",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
       "description": {
         "en": "Overflow panel state. Uncontrolled by default and reflected; setting the attribute or property makes it host-controlled, and user toggles then emit bz-breadcrumb-overflow-change as a request. Inert when nothing is collapsed.",
         "bn": "অতিরিক্ত প্যানেলের অবস্থা। হোস্ট সেট করলে হোস্টই নিয়ন্ত্রণ করে; ব্যবহারকারীর চাপ অনুরোধ হিসেবে যায়।"
       },
       "example": "",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "locale", "type": "string", "role": "config", "required": false,
-      "default": { "kind": "mechanical", "value": "en", "rationale": null },
-      "enumValues": null, "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "behaviour",
+      "name": "locale",
+      "type": "string",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "en",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
       "description": {
         "en": "BCP 47 language for component chrome. Resolution: this attribute, nearest ancestor lang, document lang, then English; only en and bn resolve, anything else falls through. Unreviewed Bangla never renders, so bn shows labelled English fallback until speaker review is recorded.",
         "bn": "উপাদানের ভাষা। শুধু en ও bn গ্রহণযোগ্য; পর্যালোচনা ছাড়া বাংলা দেখায় না, ইংরেজি বিকল্প দেখায়।"
       },
       "example": "bn",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "numerals", "type": "enum", "role": "config", "required": false,
-      "default": { "kind": "mechanical", "value": "locale-derived", "rationale": null },
-      "enumValues": ["latn", "beng"], "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "behaviour",
+      "name": "numerals",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
       "description": {
         "en": "Digit system for the hidden-level count, a prose count. Absent follows language: Bengali digits in Bangla, Latin in English. Invalid values are treated as absent.",
         "bn": "লুকানো স্তরের সংখ্যার অঙ্ক পদ্ধতি। না থাকলে ভাষা অনুযায়ী হয়।"
       },
       "example": "beng",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "theme", "type": "enum", "role": "config", "required": false,
-      "default": { "kind": "mechanical", "value": "system-derived", "rationale": null },
-      "enumValues": ["light", "dark"], "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "behaviour",
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system-derived",
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
       "description": {
         "en": "Explicit light or dark theme; absent follows host --bz-* tokens then OS prefers-color-scheme. An explicit theme does not override host-set --bz-* tokens on ancestors.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       },
       "example": "dark",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-      "name": "motion", "type": "enum", "role": "config", "required": false,
-      "default": { "kind": "mechanical", "value": "auto", "rationale": "OS reduced-motion always wins." },
-      "enumValues": ["auto", "reduce"], "constraints": null,
-      "reflects": true, "sensitivity": "public", "controlGroup": "behaviour",
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": "OS reduced-motion always wins."
+      },
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
       "description": {
         "en": "reduce removes the overflow panel enter animation and crumb background transition with identical end states. There is no value that countermands an OS reduce setting.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       },
       "example": "reduce",
-      "invalidBehaviour": "ignore", "stringKey": null, "legacyName": null
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
     }
   ],
   "properties": [
     {
-      "name": "items", "type": "array", "access": "read-write", "attribute": "items",
+      "name": "items",
+      "type": "array",
+      "access": "read-write",
+      "attribute": "items",
       "enumValues": null,
       "schema": {
-        "kind": "array", "maxItems": 64,
+        "kind": "array",
+        "maxItems": 64,
         "fields": [
-          { "name": "id", "type": "id", "required": false, "enumValues": null,
+          {
+            "name": "id",
+            "type": "id",
+            "required": false,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "Stable unlocalised identity echoed in events; duplicates make the array invalid.", "bn": "স্থির পরিচয়; একই পরিচয় দুবার থাকলে তালিকা অবৈধ।" } },
-          { "name": "label", "type": "string", "required": true, "enumValues": null,
+            "description": {
+              "en": "Stable unlocalised identity echoed in events; duplicates make the array invalid.",
+              "bn": "স্থির পরিচয়; একই পরিচয় দুবার থাকলে তালিকা অবৈধ।"
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "Non-empty crumb text, rendered as text and bidi-isolated.", "bn": "ক্রাম্বের লেখা, পাঠ্য হিসেবেই দেখায়।" } },
-          { "name": "href", "type": "url", "required": false, "enumValues": null,
+            "description": {
+              "en": "Non-empty crumb text, rendered as text and bidi-isolated.",
+              "bn": "ক্রাম্বের লেখা, পাঠ্য হিসেবেই দেখায়।"
+            }
+          },
+          {
+            "name": "href",
+            "type": "url",
+            "required": false,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "Relative, http, or https URL. Other schemes and protocol-relative URLs are dropped and the crumb renders as non-link text.", "bn": "আপেক্ষিক, http বা https ঠিকানা। অন্য স্কিম বাদ যায়।" } },
-          { "name": "icon", "type": "icon-key", "required": false, "enumValues": null,
+            "description": {
+              "en": "Relative, http, or https URL. Other schemes and protocol-relative URLs are dropped and the crumb renders as non-link text.",
+              "bn": "আপেক্ষিক, http বা https ঠিকানা। অন্য স্কিম বাদ যায়।"
+            }
+          },
+          {
+            "name": "icon",
+            "type": "icon-key",
+            "required": false,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "Decorative icon key beside the label. Only home is embedded in this component; any other key is dropped with a console warning and the label still renders.", "bn": "লেখার পাশে সাজসজ্জার আইকন। শুধু home এখানে আছে; অন্য কী বাদ যায়।" } },
-          { "name": "current", "type": "boolean", "required": false, "enumValues": null,
+            "description": {
+              "en": "Decorative icon key beside the label. Only home is embedded in this component; any other key is dropped with a console warning and the label still renders.",
+              "bn": "লেখার পাশে সাজসজ্জার আইকন। শুধু home এখানে আছে; অন্য কী বাদ যায়।"
+            }
+          },
+          {
+            "name": "current",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "True only on the last item, at most once. Absent everywhere means the last item is current; a single item marked false renders as a plain link.", "bn": "শুধু শেষ আইটেমে সত্য হতে পারে। না থাকলে শেষ আইটেমই বর্তমান।" } },
-          { "name": "disabled", "type": "boolean", "required": false, "enumValues": null,
+            "description": {
+              "en": "True only on the last item, at most once. Absent everywhere means the last item is current; a single item marked false renders as a plain link.",
+              "bn": "শুধু শেষ আইটেমে সত্য হতে পারে। না থাকলে শেষ আইটেমই বর্তমান।"
+            }
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "Unavailable crumb; requires disabledReason and is never the current item. Without a reason it renders as a non-link ancestor.", "bn": "অনুপলব্ধ ক্রাম্ব; কারণ আবশ্যক, বর্তমান আইটেম হতে পারে না।" } },
-          { "name": "disabledReason", "type": "string", "required": false, "enumValues": null,
+            "description": {
+              "en": "Unavailable crumb; requires disabledReason and is never the current item. Without a reason it renders as a non-link ancestor.",
+              "bn": "অনুপলব্ধ ক্রাম্ব; কারণ আবশ্যক, বর্তমান আইটেম হতে পারে না।"
+            }
+          },
+          {
+            "name": "disabledReason",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
             "sensitivity": "public",
-            "description": { "en": "Host wording for why the crumb is unavailable, carried in its accessible name and shown in the overflow panel.", "bn": "কেন অনুপলব্ধ তার হোস্টের ব্যাখ্যা।" } }
+            "description": {
+              "en": "Host wording for why the crumb is unavailable, carried in its accessible name and shown in the overflow panel.",
+              "bn": "কেন অনুপলব্ধ তার হোস্টের ব্যাখ্যা।"
+            }
+          }
         ]
       },
-      "default": { "kind": "none", "value": null, "rationale": null },
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
       "sensitivity": "public",
       "description": {
         "en": "The path as structured data; setting a new array patches in place, closes the panel, and recomputes collapse. Null or empty renders the empty state. No data default exists.",
@@ -188,38 +430,89 @@
       }
     },
     {
-      "name": "label", "type": "string", "access": "read-write", "attribute": "label",
-      "enumValues": null, "schema": null,
-      "default": { "kind": "presentational", "value": "Breadcrumb", "rationale": null },
+      "name": "label",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "presentational",
+        "value": "Breadcrumb",
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Nav accessible name; reads back the resolved default when unset.", "bn": "নেভের অ্যাক্সেসযোগ্য নাম।" }
+      "description": {
+        "en": "Nav accessible name; reads back the resolved default when unset.",
+        "bn": "নেভের অ্যাক্সেসযোগ্য নাম।"
+      }
     },
     {
-      "name": "loading", "type": "boolean", "access": "read-write", "attribute": "loading",
-      "enumValues": null, "schema": null,
-      "default": { "kind": "none", "value": false, "rationale": null },
+      "name": "loading",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "loading",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Loading state; see the loading attribute.", "bn": "লোডিং অবস্থা।" }
+      "description": {
+        "en": "Loading state; see the loading attribute.",
+        "bn": "লোডিং অবস্থা।"
+      }
     },
     {
-      "name": "error", "type": "string", "access": "read-write", "attribute": "error",
-      "enumValues": null, "schema": null,
-      "default": { "kind": "none", "value": null, "rationale": null },
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Host error message; see the error attribute.", "bn": "হোস্টের ত্রুটি বার্তা।" }
+      "description": {
+        "en": "Host error message; see the error attribute.",
+        "bn": "হোস্টের ত্রুটি বার্তা।"
+      }
     },
     {
-      "name": "retryable", "type": "boolean", "access": "read-write", "attribute": "retryable",
-      "enumValues": null, "schema": null,
-      "default": { "kind": "none", "value": false, "rationale": null },
+      "name": "retryable",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "retryable",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Whether the error row offers retry.", "bn": "ত্রুটির সারিতে আবার চেষ্টা থাকবে কিনা।" }
+      "description": {
+        "en": "Whether the error row offers retry.",
+        "bn": "ত্রুটির সারিতে আবার চেষ্টা থাকবে কিনা।"
+      }
     },
     {
-      "name": "overflowExpanded", "type": "boolean", "access": "read-write",
+      "name": "overflowExpanded",
+      "type": "boolean",
+      "access": "read-write",
       "attribute": "overflow-expanded",
-      "enumValues": null, "schema": null,
-      "default": { "kind": "none", "value": false, "rationale": null },
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": false,
+        "rationale": null
+      },
       "sensitivity": "public",
       "description": {
         "en": "Overflow panel state. Setting it takes host control; user toggles then emit the change event as a request and the panel follows this value.",
@@ -227,37 +520,125 @@
       }
     },
     {
-      "name": "locale", "type": "string", "access": "read-write", "attribute": "locale",
-      "enumValues": null, "schema": null,
-      "default": { "kind": "mechanical", "value": "en", "rationale": null },
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "en",
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Resolved language, en or bn; see the locale attribute.", "bn": "নির্ধারিত ভাষা, en বা bn।" }
+      "description": {
+        "en": "Resolved language, en or bn; see the locale attribute.",
+        "bn": "নির্ধারিত ভাষা, en বা bn।"
+      }
     },
     {
-      "name": "numerals", "type": "enum", "access": "read-write", "attribute": "numerals",
-      "enumValues": ["latn", "beng"], "schema": null,
-      "default": { "kind": "mechanical", "value": "locale-derived", "rationale": null },
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "locale-derived",
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Digit system for the hidden count, or null when absent and language-derived.", "bn": "লুকানো সংখ্যার অঙ্ক পদ্ধতি, না থাকলে ভাষা থেকে।" }
+      "description": {
+        "en": "Digit system for the hidden count, or null when absent and language-derived.",
+        "bn": "লুকানো সংখ্যার অঙ্ক পদ্ধতি, না থাকলে ভাষা থেকে।"
+      }
     },
     {
-      "name": "theme", "type": "enum", "access": "read-write", "attribute": "theme",
-      "enumValues": ["light", "dark"], "schema": null,
-      "default": { "kind": "mechanical", "value": "system-derived", "rationale": null },
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Theme attribute value or null when absent and system-derived.", "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।" }
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
     },
     {
-      "name": "motion", "type": "enum", "access": "read-write", "attribute": "motion",
-      "enumValues": ["auto", "reduce"], "schema": null,
-      "default": { "kind": "mechanical", "value": "auto", "rationale": "OS reduced-motion always wins." },
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system-derived",
+        "rationale": null
+      },
       "sensitivity": "public",
-      "description": { "en": "Motion attribute value: reduce, or auto when absent or invalid.", "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।" }
+      "description": {
+        "en": "Theme attribute value or null when absent and system-derived.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     },
     {
-      "name": "strings", "type": "strings-catalog", "access": "read-write", "attribute": null,
-      "enumValues": null, "schema": null,
-      "default": { "kind": "mechanical", "value": null, "rationale": null },
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "auto",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "auto",
+        "rationale": "OS reduced-motion always wins."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Motion attribute value: reduce, or auto when absent or invalid.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "strings-catalog",
+      "access": "read-write",
+      "attribute": null,
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": null,
+        "rationale": null
+      },
       "sensitivity": "public",
       "description": {
         "en": "Flat partial template catalog for the resolved locale, merged per key over built-in defaults. Instance label attributes win over the catalog. Unknown keys are ignored and placeholder-mismatched templates are rejected per key. Host strings render as given; the host asserts their review.",
@@ -274,14 +655,28 @@
         "en": "A crumb link is activated, in the row or the overflow panel. Native navigation is not prevented; single-page hosts intercept at their router. Identity only: no label, href, or index is echoed.",
         "bn": "ক্রাম্ব লিংক সক্রিয় হলে। স্বাভাবিক নেভিগেশন বন্ধ হয় না; শুধু পরিচয় যায়।"
       },
-      "cancelable": false, "vetoMeaning": null,
-      "bubbles": true, "composed": true, "noOpSuppressed": true,
-      "ordering": { "after": [], "before": [] },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
       "neverLog": false,
       "detail": [
-        { "key": "id", "type": "id", "required": true, "enumValues": null,
+        {
+          "key": "id",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
           "sensitivity": "public",
-          "description": { "en": "The activated item id exactly as supplied, or null when the item has no id.", "bn": "সক্রিয় আইটেমের পরিচয়, না থাকলে null।" } }
+          "description": {
+            "en": "The activated item id exactly as supplied, or null when the item has no id.",
+            "bn": "সক্রিয় আইটেমের পরিচয়, না থাকলে null।"
+          }
+        }
       ]
     },
     {
@@ -290,23 +685,61 @@
         "en": "The overflow panel opens or closes by user action, or a controlled host is asked to change it. Not fired for resize-driven collapse, host-forced state, or closing because a panel link was activated.",
         "bn": "ব্যবহারকারীর কাজে প্যানেল খুললে বা বন্ধ হলে। আকার বদলে ভাঁজ হলে যায় না।"
       },
-      "cancelable": false, "vetoMeaning": null,
-      "bubbles": true, "composed": true, "noOpSuppressed": true,
-      "ordering": { "after": [], "before": [] },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
       "neverLog": false,
       "detail": [
-        { "key": "value", "type": "boolean", "required": true, "enumValues": null,
+        {
+          "key": "value",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
           "sensitivity": "public",
-          "description": { "en": "Requested or resulting expanded state.", "bn": "চাওয়া বা ফলাফলের বিস্তৃত অবস্থা।" } },
-        { "key": "previousValue", "type": "boolean", "required": true, "enumValues": null,
+          "description": {
+            "en": "Requested or resulting expanded state.",
+            "bn": "চাওয়া বা ফলাফলের বিস্তৃত অবস্থা।"
+          }
+        },
+        {
+          "key": "previousValue",
+          "type": "boolean",
+          "required": true,
+          "enumValues": null,
           "sensitivity": "public",
-          "description": { "en": "Expanded state before this action.", "bn": "এই কাজের আগের বিস্তৃত অবস্থা।" } },
-        { "key": "hiddenCount", "type": "integer", "required": true, "enumValues": null,
+          "description": {
+            "en": "Expanded state before this action.",
+            "bn": "এই কাজের আগের বিস্তৃত অবস্থা।"
+          }
+        },
+        {
+          "key": "hiddenCount",
+          "type": "integer",
+          "required": true,
+          "enumValues": null,
           "sensitivity": "public",
-          "description": { "en": "Exact number of collapsed levels.", "bn": "ভাঁজ হওয়া স্তরের সঠিক সংখ্যা।" } },
-        { "key": "hiddenIds", "type": "array", "required": true, "enumValues": null,
+          "description": {
+            "en": "Exact number of collapsed levels.",
+            "bn": "ভাঁজ হওয়া স্তরের সঠিক সংখ্যা।"
+          }
+        },
+        {
+          "key": "hiddenIds",
+          "type": "array",
+          "required": true,
+          "enumValues": null,
           "sensitivity": "public",
-          "description": { "en": "Collapsed item ids in path order, null where an item has no id.", "bn": "পথের ক্রমে ভাঁজ হওয়া আইটেমের পরিচয়।" } }
+          "description": {
+            "en": "Collapsed item ids in path order, null where an item has no id.",
+            "bn": "পথের ক্রমে ভাঁজ হওয়া আইটেমের পরিচয়।"
+          }
+        }
       ]
     },
     {
@@ -315,123 +748,801 @@
         "en": "The retry button in the error row is activated. The host owns refetching and clearing error.",
         "bn": "ত্রুটির সারির আবার চেষ্টার বোতাম সক্রিয় হলে।"
       },
-      "cancelable": false, "vetoMeaning": null,
-      "bubbles": true, "composed": true, "noOpSuppressed": true,
-      "ordering": { "after": [], "before": [] },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": true,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
       "neverLog": false,
       "detail": []
     }
   ],
   "strings": [
-    { "key": "breadcrumb.nav.name", "placeholders": [],
-      "description": { "en": "Nav landmark accessible name.", "bn": "নেভ ল্যান্ডমার্কের নাম।" } },
-    { "key": "breadcrumb.overflow.name.one", "placeholders": ["count"],
-      "description": { "en": "Overflow trigger accessible name, singular plural category; count is formatted per locale and numerals.", "bn": "অতিরিক্ত বোতামের নাম, একবচন রূপ।" } },
-    { "key": "breadcrumb.overflow.name.other", "placeholders": ["count"],
-      "description": { "en": "Overflow trigger accessible name, other plural category; count is formatted per locale and numerals.", "bn": "অতিরিক্ত বোতামের নাম, অন্য রূপ।" } },
-    { "key": "breadcrumb.error", "placeholders": [],
-      "description": { "en": "Default error row message when the host supplies none.", "bn": "হোস্ট বার্তা না দিলে ত্রুটির লেখা।" } },
-    { "key": "breadcrumb.retry", "placeholders": [],
-      "description": { "en": "Retry button label in the error row.", "bn": "আবার চেষ্টার বোতামের লেখা।" } },
-    { "key": "breadcrumb.disabled.name", "placeholders": ["label", "reason"],
-      "description": { "en": "Disabled crumb accessible name: label plus host reason.", "bn": "অনুপলব্ধ ক্রাম্বের নাম: লেখা ও কারণ।" } }
+    {
+      "key": "breadcrumb.nav.name",
+      "placeholders": [],
+      "description": {
+        "en": "Nav landmark accessible name.",
+        "bn": "নেভ ল্যান্ডমার্কের নাম।"
+      }
+    },
+    {
+      "key": "breadcrumb.overflow.name.one",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Overflow trigger accessible name, singular plural category; count is formatted per locale and numerals.",
+        "bn": "অতিরিক্ত বোতামের নাম, একবচন রূপ।"
+      }
+    },
+    {
+      "key": "breadcrumb.overflow.name.other",
+      "placeholders": [
+        "count"
+      ],
+      "description": {
+        "en": "Overflow trigger accessible name, other plural category; count is formatted per locale and numerals.",
+        "bn": "অতিরিক্ত বোতামের নাম, অন্য রূপ।"
+      }
+    },
+    {
+      "key": "breadcrumb.error",
+      "placeholders": [],
+      "description": {
+        "en": "Default error row message when the host supplies none.",
+        "bn": "হোস্ট বার্তা না দিলে ত্রুটির লেখা।"
+      }
+    },
+    {
+      "key": "breadcrumb.retry",
+      "placeholders": [],
+      "description": {
+        "en": "Retry button label in the error row.",
+        "bn": "আবার চেষ্টার বোতামের লেখা।"
+      }
+    },
+    {
+      "key": "breadcrumb.disabled.name",
+      "placeholders": [
+        "label",
+        "reason"
+      ],
+      "description": {
+        "en": "Disabled crumb accessible name: label plus host reason.",
+        "bn": "অনুপলব্ধ ক্রাম্বের নাম: লেখা ও কারণ।"
+      }
+    }
   ],
   "errorCodes": [],
   "tokens": [
-    { "name": "--bz-border", "role": { "en": "Overflow panel hairline border", "bn": "প্যানেলের সরু সীমানা" } },
-    { "name": "--bz-border-strong", "role": { "en": "Overflow trigger border", "bn": "অতিরিক্ত বোতামের সীমানা" } },
-    { "name": "--bz-control-h-min", "role": { "en": "44px minimum row and target height", "bn": "সর্বনিম্ন সারি ও লক্ষ্যের উচ্চতা" } },
-    { "name": "--bz-danger-text", "role": { "en": "Error icon colour", "bn": "ত্রুটি আইকনের রঙ" } },
-    { "name": "--bz-duration-1", "role": { "en": "Hover paint transition", "bn": "হোভার রঙের সময়" } },
-    { "name": "--bz-duration-2", "role": { "en": "Overflow panel enter duration", "bn": "প্যানেল আসার সময়" } },
-    { "name": "--bz-ease-enter", "role": { "en": "Overflow panel enter easing", "bn": "প্যানেল আসার গতি" } },
-    { "name": "--bz-ease-standard", "role": { "en": "Crumb background transition easing", "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।" } },
-    { "name": "--bz-focus-inner", "role": { "en": "Inner focus ring band", "bn": "ভেতরের ফোকাস বলয়" } },
-    { "name": "--bz-focus-ring", "role": { "en": "Outer focus ring band", "bn": "বাইরের ফোকাস বলয়" } },
-    { "name": "--bz-font", "role": { "en": "Host font list, Bangla faces appended outside it", "bn": "হোস্টের ফন্ট তালিকা" } },
-    { "name": "--bz-primary-soft", "role": { "en": "Hover and expanded fill", "bn": "হোভার ও বিস্তৃত ভরাট" } },
-    { "name": "--bz-primary-text", "role": { "en": "Ancestor link and trigger colour", "bn": "পূর্ববর্তী লিংক ও বোতামের রঙ" } },
-    { "name": "--bz-radius-lg", "role": { "en": "Overflow panel radius", "bn": "প্যানেলের কোণ" } },
-    { "name": "--bz-radius-pill", "role": { "en": "Overflow trigger radius", "bn": "অতিরিক্ত বোতামের কোণ" } },
-    { "name": "--bz-radius-sm", "role": { "en": "Crumb box radius", "bn": "ক্রাম্ব বাক্সের কোণ" } },
-    { "name": "--bz-radius-xs", "role": { "en": "Skeleton bar radius", "bn": "কঙ্কাল বারের কোণ" } },
-    { "name": "--bz-shadow-3", "role": { "en": "Overflow panel elevation shadow", "bn": "প্যানেলের ছায়া" } },
-    { "name": "--bz-space-2", "role": { "en": "Separator margin and panel padding", "bn": "বিভাজকের ফাঁক ও প্যানেলের প্যাডিং" } },
-    { "name": "--bz-space-3", "role": { "en": "Trigger icon to count gap", "bn": "বোতামে আইকন ও সংখ্যার ফাঁক" } },
-    { "name": "--bz-space-4", "role": { "en": "Crumb padding and icon to label gap", "bn": "ক্রাম্ব প্যাডিং ও আইকন-লেখার ফাঁক" } },
-    { "name": "--bz-space-5", "role": { "en": "Panel item inline padding", "bn": "প্যানেল আইটেমের প্যাডিং" } },
-    { "name": "--bz-space-8", "role": { "en": "Skeleton bar gap", "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।" } },
-    { "name": "--bz-surface", "role": { "en": "Overflow trigger fill", "bn": "অতিরিক্ত বোতামের ভরাট" } },
-    { "name": "--bz-surface-inset", "role": { "en": "Active fill and skeleton bars", "bn": "সক্রিয় ভরাট ও কঙ্কাল বার" } },
-    { "name": "--bz-surface-muted", "role": { "en": "Disabled crumb fill", "bn": "অনুপলব্ধ ক্রাম্বের ভরাট" } },
-    { "name": "--bz-surface-overlay", "role": { "en": "Overflow panel fill", "bn": "প্যানেলের ভরাট" } },
-    { "name": "--bz-text", "role": { "en": "Current crumb and error message colour", "bn": "বর্তমান ক্রাম্ব ও ত্রুটি বার্তার রঙ" } },
-    { "name": "--bz-text-muted", "role": { "en": "Non-link, disabled, and separator colour", "bn": "লিংকহীন, অনুপলব্ধ ও বিভাজকের রঙ" } },
-    { "name": "--bz-z-popover", "role": { "en": "Overflow panel stacking band", "bn": "প্যানেলের স্তর" } }
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Overflow panel hairline border",
+        "bn": "প্যানেলের সরু সীমানা"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Overflow trigger border",
+        "bn": "অতিরিক্ত বোতামের সীমানা"
+      }
+    },
+    {
+      "name": "--bz-control-h-min",
+      "role": {
+        "en": "44px minimum row and target height",
+        "bn": "সর্বনিম্ন সারি ও লক্ষ্যের উচ্চতা"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Error icon colour",
+        "bn": "ত্রুটি আইকনের রঙ"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Hover paint transition",
+        "bn": "হোভার রঙের সময়"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Overflow panel enter duration",
+        "bn": "প্যানেল আসার সময়"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Overflow panel enter easing",
+        "bn": "প্যানেল আসার গতি"
+      }
+    },
+    {
+      "name": "--bz-ease-standard",
+      "role": {
+        "en": "Crumb background transition easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Inner focus ring band",
+        "bn": "ভেতরের ফোকাস বলয়"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Outer focus ring band",
+        "bn": "বাইরের ফোকাস বলয়"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Host font list, Bangla faces appended outside it",
+        "bn": "হোস্টের ফন্ট তালিকা"
+      }
+    },
+    {
+      "name": "--bz-primary-soft",
+      "role": {
+        "en": "Hover and expanded fill",
+        "bn": "হোভার ও বিস্তৃত ভরাট"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Ancestor link and trigger colour",
+        "bn": "পূর্ববর্তী লিংক ও বোতামের রঙ"
+      }
+    },
+    {
+      "name": "--bz-radius-lg",
+      "role": {
+        "en": "Overflow panel radius",
+        "bn": "প্যানেলের কোণ"
+      }
+    },
+    {
+      "name": "--bz-radius-pill",
+      "role": {
+        "en": "Overflow trigger radius",
+        "bn": "অতিরিক্ত বোতামের কোণ"
+      }
+    },
+    {
+      "name": "--bz-radius-sm",
+      "role": {
+        "en": "Crumb box radius",
+        "bn": "ক্রাম্ব বাক্সের কোণ"
+      }
+    },
+    {
+      "name": "--bz-radius-xs",
+      "role": {
+        "en": "Skeleton bar radius",
+        "bn": "কঙ্কাল বারের কোণ"
+      }
+    },
+    {
+      "name": "--bz-shadow-3",
+      "role": {
+        "en": "Overflow panel elevation shadow",
+        "bn": "প্যানেলের ছায়া"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Separator margin and panel padding",
+        "bn": "বিভাজকের ফাঁক ও প্যানেলের প্যাডিং"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Trigger icon to count gap",
+        "bn": "বোতামে আইকন ও সংখ্যার ফাঁক"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Crumb padding and icon to label gap",
+        "bn": "ক্রাম্ব প্যাডিং ও আইকন-লেখার ফাঁক"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Panel item inline padding",
+        "bn": "প্যানেল আইটেমের প্যাডিং"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Skeleton bar gap",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Overflow trigger fill",
+        "bn": "অতিরিক্ত বোতামের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-surface-inset",
+      "role": {
+        "en": "Active fill and skeleton bars",
+        "bn": "সক্রিয় ভরাট ও কঙ্কাল বার"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Disabled crumb fill",
+        "bn": "অনুপলব্ধ ক্রাম্বের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-surface-overlay",
+      "role": {
+        "en": "Overflow panel fill",
+        "bn": "প্যানেলের ভরাট"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Current crumb and error message colour",
+        "bn": "বর্তমান ক্রাম্ব ও ত্রুটি বার্তার রঙ"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Non-link, disabled, and separator colour",
+        "bn": "লিংকহীন, অনুপলব্ধ ও বিভাজকের রঙ"
+      }
+    },
+    {
+      "name": "--bz-z-popover",
+      "role": {
+        "en": "Overflow panel stacking band",
+        "bn": "প্যানেলের স্তর"
+      }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
   ],
   "icons": [
-    { "key": "chevron-right", "usage": { "en": "Separator between crumbs, flips in RTL", "bn": "ক্রাম্বের মাঝের বিভাজক, RTL-এ উল্টায়" } },
-    { "key": "error-cross", "usage": { "en": "Error row icon", "bn": "ত্রুটির সারির আইকন" } },
-    { "key": "home", "usage": { "en": "Per-item decorative icon when the host declares icon home", "bn": "হোস্ট ঘোষণা করলে আইটেমের আইকন" } },
-    { "key": "list", "usage": { "en": "Overflow trigger icon, flips in RTL", "bn": "অতিরিক্ত বোতামের আইকন, RTL-এ উল্টায়" } }
+    {
+      "key": "chevron-right",
+      "usage": {
+        "en": "Separator between crumbs, flips in RTL",
+        "bn": "ক্রাম্বের মাঝের বিভাজক, RTL-এ উল্টায়"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Error row icon",
+        "bn": "ত্রুটির সারির আইকন"
+      }
+    },
+    {
+      "key": "home",
+      "usage": {
+        "en": "Per-item decorative icon when the host declares icon home",
+        "bn": "হোস্ট ঘোষণা করলে আইটেমের আইকন"
+      }
+    },
+    {
+      "key": "list",
+      "usage": {
+        "en": "Overflow trigger icon, flips in RTL",
+        "bn": "অতিরিক্ত বোতামের আইকন, RTL-এ উল্টায়"
+      }
+    }
   ],
   "states": [
-    { "id": "typical", "label": { "en": "Typical trail", "bn": "সাধারণ ট্রেইল" },
-      "kind": "typical", "scenarioId": "breadcrumb-trail-typical", "presetId": "typical" },
-    { "id": "collapsed", "label": { "en": "Nine crumbs collapsing", "bn": "নয়টি ক্রাম্ব ভাঁজ হচ্ছে" },
-      "kind": "edge", "scenarioId": "breadcrumb-trail-edge", "presetId": "collapsed" },
-    { "id": "empty", "label": { "en": "No items", "bn": "কোনো আইটেম নেই" },
-      "kind": "empty", "scenarioId": "breadcrumb-trail-empty", "presetId": "empty" },
-    { "id": "error", "label": { "en": "Invalid items with retry", "bn": "ভুল তথ্য, আবার চেষ্টাসহ" },
-      "kind": "error", "scenarioId": "breadcrumb-trail-error", "presetId": "error" },
-    { "id": "loading", "label": { "en": "Loading without items", "bn": "তথ্য ছাড়া লোড হচ্ছে" },
-      "kind": "loading", "scenarioId": "breadcrumb-trail-loading", "presetId": "loading" },
-    { "id": "long-text", "label": { "en": "Long Bangla labels", "bn": "লম্বা বাংলা লেখা" },
-      "kind": "long-text", "scenarioId": "breadcrumb-trail-long-text", "presetId": "long-text" },
-    { "id": "rtl", "label": { "en": "Right to left layout", "bn": "ডান থেকে বাম বিন্যাস" },
-      "kind": "rtl", "scenarioId": "breadcrumb-trail-rtl", "presetId": null }
+    {
+      "id": "typical",
+      "label": {
+        "en": "Typical trail",
+        "bn": "সাধারণ ট্রেইল"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-typical",
+      "presetId": "typical"
+    },
+    {
+      "id": "collapsed",
+      "label": {
+        "en": "Nine crumbs collapsing",
+        "bn": "নয়টি ক্রাম্ব ভাঁজ হচ্ছে"
+      },
+      "kind": "edge",
+      "scenarioId": "breadcrumb-trail-edge",
+      "presetId": "collapsed"
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "No items",
+        "bn": "কোনো আইটেম নেই"
+      },
+      "kind": "empty",
+      "scenarioId": "breadcrumb-trail-empty",
+      "presetId": "empty"
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Invalid items with retry",
+        "bn": "ভুল তথ্য, আবার চেষ্টাসহ"
+      },
+      "kind": "error",
+      "scenarioId": "breadcrumb-trail-error",
+      "presetId": "error"
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Loading without items",
+        "bn": "তথ্য ছাড়া লোড হচ্ছে"
+      },
+      "kind": "loading",
+      "scenarioId": "breadcrumb-trail-loading",
+      "presetId": "loading"
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long Bangla labels",
+        "bn": "লম্বা বাংলা লেখা"
+      },
+      "kind": "long-text",
+      "scenarioId": "breadcrumb-trail-long-text",
+      "presetId": "long-text"
+    },
+    {
+      "id": "rtl",
+      "label": {
+        "en": "Right to left layout",
+        "bn": "ডান থেকে বাম বিন্যাস"
+      },
+      "kind": "rtl",
+      "scenarioId": "breadcrumb-trail-rtl",
+      "presetId": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "breadcrumb-trail-variant-soft-clay",
+      "presetId": "variant-soft-clay"
+    }
   ],
   "presets": [
-    { "id": "typical", "label": { "en": "Typical trail", "bn": "সাধারণ ট্রেইল" },
-      "scenarioId": "breadcrumb-trail-typical", "isDefault": true, "simulated": null },
-    { "id": "collapsed", "label": { "en": "Collapsed middle", "bn": "ভাঁজ হওয়া মাঝের অংশ" },
-      "scenarioId": "breadcrumb-trail-edge", "isDefault": false, "simulated": null },
-    { "id": "empty", "label": { "en": "Empty", "bn": "খালি" },
-      "scenarioId": "breadcrumb-trail-empty", "isDefault": false, "simulated": null },
-    { "id": "error", "label": { "en": "Error with retry", "bn": "আবার চেষ্টাসহ ত্রুটি" },
-      "scenarioId": "breadcrumb-trail-error", "isDefault": false, "simulated": null },
-    { "id": "loading", "label": { "en": "Simulated loading", "bn": "অনুকরণ করা লোডিং" },
-      "scenarioId": "breadcrumb-trail-loading", "isDefault": false,
-      "simulated": { "timingMs": 1200, "canFail": true,
-        "caption": { "en": "Simulated: resolves to a trail or the error row after 1200 ms.",
-          "bn": "অনুকরণ: ১২০০ মিলিসেকেন্ড পরে ট্রেইল বা ত্রুটি দেখায়।" } } },
-    { "id": "long-text", "label": { "en": "Long Bangla labels", "bn": "লম্বা বাংলা লেখা" },
-      "scenarioId": "breadcrumb-trail-long-text", "isDefault": false, "simulated": null }
+    {
+      "id": "typical",
+      "label": {
+        "en": "Typical trail",
+        "bn": "সাধারণ ট্রেইল"
+      },
+      "scenarioId": "breadcrumb-trail-typical",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "collapsed",
+      "label": {
+        "en": "Collapsed middle",
+        "bn": "ভাঁজ হওয়া মাঝের অংশ"
+      },
+      "scenarioId": "breadcrumb-trail-edge",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "empty",
+      "label": {
+        "en": "Empty",
+        "bn": "খালি"
+      },
+      "scenarioId": "breadcrumb-trail-empty",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "error",
+      "label": {
+        "en": "Error with retry",
+        "bn": "আবার চেষ্টাসহ ত্রুটি"
+      },
+      "scenarioId": "breadcrumb-trail-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "loading",
+      "label": {
+        "en": "Simulated loading",
+        "bn": "অনুকরণ করা লোডিং"
+      },
+      "scenarioId": "breadcrumb-trail-loading",
+      "isDefault": false,
+      "simulated": {
+        "timingMs": 1200,
+        "canFail": true,
+        "caption": {
+          "en": "Simulated: resolves to a trail or the error row after 1200 ms.",
+          "bn": "অনুকরণ: ১২০০ মিলিসেকেন্ড পরে ট্রেইল বা ত্রুটি দেখায়।"
+        }
+      }
+    },
+    {
+      "id": "long-text",
+      "label": {
+        "en": "Long Bangla labels",
+        "bn": "লম্বা বাংলা লেখা"
+      },
+      "scenarioId": "breadcrumb-trail-long-text",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "breadcrumb-trail-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    }
   ],
   "example": {
     "presetId": "typical",
     "attributes": [
-      { "name": "items",
-        "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]" }
+      {
+        "name": "items",
+        "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\",\"icon\":\"home\"},{\"id\":\"electronics\",\"label\":\"Electronics\",\"href\":\"/electronics\"},{\"id\":\"audio\",\"label\":\"Audio\",\"href\":\"/electronics/audio\"},{\"id\":\"headphones\",\"label\":\"Wireless Headphones\",\"current\":true}]"
+      }
     ],
     "slots": [],
     "properties": []
   },
   "controlledBindings": [
-    { "event": "bz-breadcrumb-overflow-change", "target": "overflow-expanded",
-      "detailKey": "value" }
+    {
+      "event": "bz-breadcrumb-overflow-change",
+      "target": "overflow-expanded",
+      "detailKey": "value"
+    }
   ],
   "interactions": [
-    { "id": "select-crumb", "presetId": "typical", "action": "activate",
-      "target": "Electronics", "expectEvent": "bz-breadcrumb-select",
-      "expectDetailKeys": ["id"] },
-    { "id": "toggle-overflow", "presetId": "collapsed", "action": "toggle",
+    {
+      "id": "select-crumb",
+      "presetId": "typical",
+      "action": "activate",
+      "target": "Electronics",
+      "expectEvent": "bz-breadcrumb-select",
+      "expectDetailKeys": [
+        "id"
+      ]
+    },
+    {
+      "id": "toggle-overflow",
+      "presetId": "collapsed",
+      "action": "toggle",
       "target": "breadcrumb.overflow.name.other",
       "expectEvent": "bz-breadcrumb-overflow-change",
-      "expectDetailKeys": ["value", "previousValue", "hiddenCount", "hiddenIds"] },
-    { "id": "retry-error", "presetId": "error", "action": "activate",
-      "target": "breadcrumb.retry", "expectEvent": "bz-breadcrumb-retry",
-      "expectDetailKeys": [] }
+      "expectDetailKeys": [
+        "value",
+        "previousValue",
+        "hiddenCount",
+        "hiddenIds"
+      ]
+    },
+    {
+      "id": "retry-error",
+      "presetId": "error",
+      "action": "activate",
+      "target": "breadcrumb.retry",
+      "expectEvent": "bz-breadcrumb-retry",
+      "expectDetailKeys": []
+    }
   ],
   "guidance": [
     {
@@ -468,64 +1579,87 @@
         "en": "No trail is ever fabricated: absent items render nothing and invalid items render the error row.",
         "bn": "কখনো পথ বানানো হয় না: তথ্য না থাকলে কিছুই নয়, ভুল তথ্যে ত্রুটি।"
       },
-      "gate": ["items"]
+      "gate": [
+        "items"
+      ]
     },
     {
       "claim": {
         "en": "The overflow trigger count and name state the exact number of collapsed levels.",
         "bn": "অতিরিক্ত বোতামের সংখ্যা ভাঁজ হওয়া স্তরের সঠিক সংখ্যা বলে।"
       },
-      "gate": ["items", "overflow-expanded"]
+      "gate": [
+        "items",
+        "overflow-expanded"
+      ]
     },
     {
       "claim": {
         "en": "The current crumb is never a link, even when its item carries an href.",
         "bn": "বর্তমান ক্রাম্ব কখনো লিংক নয়, href থাকলেও নয়।"
       },
-      "gate": ["items"]
+      "gate": [
+        "items"
+      ]
     }
   ],
   "accessibility": [
-    { "area": "structure",
+    {
+      "area": "structure",
       "note": {
         "en": "One named nav landmark containing one ordered list; exactly one aria-current page; collapsed crumbs exist once, inside the panel, and leave the accessibility tree while it is closed.",
         "bn": "নামসহ একটি নেভ ও একটি ক্রমিক তালিকা; বর্তমান পৃষ্ঠা ঠিক একটি।"
-      } },
-    { "area": "keyboard",
+      }
+    },
+    {
+      "area": "keyboard",
       "note": {
         "en": "Every visible crumb and the trigger is a Tab stop with no roving tabindex. Escape closes the panel and returns focus to the trigger; ArrowDown, ArrowUp, Home, and End move inside the open panel only.",
         "bn": "প্রতিটি দৃশ্যমান ক্রাম্ব ও বোতাম Tab-এ পৌঁছায়; Escape প্যানেল বন্ধ করে।"
-      } },
-    { "area": "names",
+      }
+    },
+    {
+      "area": "names",
       "note": {
         "en": "Visible crumb text is the accessible name, untruncated; the trigger name states the exact hidden count; a disabled crumb is focusable and named with its reason.",
         "bn": "দেখানো লেখাই নাম; বোতামের নামে সঠিক লুকানো সংখ্যা থাকে।"
-      } },
-    { "area": "targets",
+      }
+    },
+    {
+      "area": "targets",
       "note": {
         "en": "Crumb, trigger, panel item, and retry targets are at least 44px tall; the trail is one line and never scrolls horizontally.",
         "bn": "সব লক্ষ্য অন্তত ৪৪ পিক্সেল উঁচু; ট্রেইল এক লাইনে থাকে।"
-      } },
-    { "area": "rtl",
+      }
+    },
+    {
+      "area": "rtl",
       "note": {
         "en": "DOM order never changes; layout mirrors by logical properties, chevron-right and list flip, home and error-cross keep, and each label is bidi-isolated.",
         "bn": "ক্রম বদলায় না; বিন্যাস আয়নার মতো হয়, প্রতিটি লেখা আলাদা থাকে।"
-      } },
-    { "area": "forced-colors",
+      }
+    },
+    {
+      "area": "forced-colors",
       "note": {
         "en": "Links are underlined LinkText, the current crumb is bold CanvasText, the panel carries a 2px CanvasText border, and the expanded trigger gains a Highlight outline.",
         "bn": "লিংকে আন্ডারলাইন থাকে, প্যানেলে মোটা সীমানা থাকে।"
-      } },
-    { "area": "motion",
+      }
+    },
+    {
+      "area": "motion",
       "note": {
         "en": "Panel entry uses the duration and easing tokens and collapses to instant under reduced motion; collapse on resize is instant in both modes and is never announced.",
         "bn": "কম গতিতে প্যানেল সঙ্গে সঙ্গে আসে; আকার বদলের ভাঁজ ঘোষণা হয় না।"
-      } },
-    { "area": "announcements",
+      }
+    },
+    {
+      "area": "announcements",
       "note": {
         "en": "The error message sits in a status region; resize-driven collapse changes are not announced, and the trigger name always states the current hidden count.",
         "bn": "ত্রুটি বার্তা স্ট্যাটাস অঞ্চলে থাকে; ভাঁজের বদল ঘোষণা হয় না।"
-      } }
+      }
+    }
   ],
   "knownLimits": [
     {
@@ -587,19 +1721,29 @@
       "workaround": null
     }
   ],
-  "related": ["bz-market-header", "bz-category-rail", "bz-mobile-bottom-nav"],
+  "related": [
+    "bz-market-header",
+    "bz-category-rail",
+    "bz-mobile-bottom-nav"
+  ],
   "preview": {
     "schematic": "breadcrumb-line",
     "schematicVariant": null,
     "liveEligible": true,
-    "stage": { "defaultWidthPx": 768, "fullBleed": false, "sticky": false }
+    "stage": {
+      "defaultWidthPx": 768,
+      "fullBleed": false,
+      "sticky": false
+    }
   },
   "sizeTier": "s",
   "sizeSubCap": null,
   "sizeGroup": null,
   "sizePartCaps": null,
   "legacyNames": {
-    "attributes": { "items": "items" },
+    "attributes": {
+      "items": "items"
+    },
     "events": {},
     "category": "Navigation & Layout"
   }

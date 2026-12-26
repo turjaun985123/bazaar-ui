@@ -507,6 +507,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -1645,6 +1678,33 @@
       "description": {
         "en": "Host motion override; reduce collapses durations with exact end-state parity.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
     {
@@ -3637,6 +3697,96 @@
       "kind": "edge",
       "scenarioId": "filter-panel-pending-apply",
       "presetId": "pending-apply"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "filter-panel-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -3772,6 +3922,749 @@
       "scenarioId": "filter-panel-selected-zero",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "filter-panel-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        }
+      ],
+      "properties": [
+        {
+          "name": "facets",
+          "value": [
+            {
+              "id": "delivery",
+              "label": "Delivery and payment",
+              "kind": "multi",
+              "values": [
+                {
+                  "id": "cod",
+                  "label": "Cash on delivery",
+                  "count": 1240
+                },
+                {
+                  "id": "home",
+                  "label": "Home delivery",
+                  "count": 980
+                }
+              ]
+            },
+            {
+              "id": "price",
+              "label": "Price",
+              "kind": "price",
+              "presets": [
+                {
+                  "id": "under-500",
+                  "label": "Under 500",
+                  "minPoisha": null,
+                  "maxPoisha": 50000,
+                  "count": 412
+                }
+              ],
+              "bounds": {
+                "minPoisha": 0,
+                "maxPoisha": 25000000
+              }
+            },
+            {
+              "id": "rating",
+              "label": "Rating",
+              "kind": "rating",
+              "values": [
+                {
+                  "id": "4up",
+                  "label": "4 and above",
+                  "count": 312
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "value": {
+            "delivery": [
+              "cod"
+            ]
+          }
+        }
+      ],
+      "slots": []
     }
   ],
   "example": {

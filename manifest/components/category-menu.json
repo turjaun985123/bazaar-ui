@@ -406,6 +406,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -1044,6 +1077,33 @@
       "description": {
         "en": "Reduce forces reduced motion. There is no value that countermands an OS reduce setting.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
     {
@@ -2079,6 +2139,13 @@
         "en": "Local stacking base for badge and focus layers",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -2359,6 +2426,96 @@
       "kind": "rtl",
       "scenarioId": "category-menu-rtl",
       "presetId": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-menu-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -2428,6 +2585,614 @@
           "bn": "সিমুলেটেড উত্তর ১২০০ মিলিসেকেন্ডে আসে।"
         }
       }
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-menu-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "presentation",
+          "value": "inline"
+        },
+        {
+          "name": "label",
+          "value": "All categories"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "children": [
+                {
+                  "id": "phones",
+                  "label": "Phones",
+                  "href": "/categories/electronics/phones"
+                },
+                {
+                  "id": "laptops",
+                  "label": "Laptops",
+                  "href": "/categories/electronics/laptops"
+                }
+              ]
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "children": []
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "children": []
+            }
+          ]
+        }
+      ],
+      "slots": []
     }
   ],
   "example": {

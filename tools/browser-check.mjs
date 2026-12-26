@@ -2156,6 +2156,18 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'generic', event: "bz-payment-change" },
     { slug: 'market-footer', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-footer-column-toggle" },
+    { slug: 'category-menu', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-category-menu-toggle" },
+    { slug: 'breadcrumb-trail', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-breadcrumb-select" },
+    { slug: 'mobile-bottom-nav', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-nav-select" },
+    { slug: 'search-bar', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-search-suggestion-select" },
+    { slug: 'filter-panel', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-filter-change" },
+    { slug: 'filter-chips', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-filter-remove" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {

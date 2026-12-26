@@ -370,6 +370,39 @@
       "type": "enum"
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "constraints": null,
       "controlGroup": "presentation",
       "default": {
@@ -771,6 +804,33 @@
       "schema": null,
       "sensitivity": "public",
       "type": "enum"
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
     },
     {
       "access": "read-write",
@@ -1234,6 +1294,13 @@
         "en": "Local stacking base for badge and focus layers",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -1392,6 +1459,96 @@
       },
       "presetId": null,
       "scenarioId": "mobile-bottom-nav-rtl"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "mobile-bottom-nav-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -1461,6 +1618,272 @@
       },
       "scenarioId": "mobile-bottom-nav-suppressed",
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "mobile-bottom-nav-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "label",
+          "value": "Primary navigation"
+        },
+        {
+          "name": "value",
+          "value": "cart"
+        },
+        {
+          "name": "items",
+          "value": "[{\"id\":\"home\",\"label\":\"Home\",\"href\":\"/\"},{\"id\":\"categories\",\"label\":\"Categories\",\"href\":\"/categories\"},{\"id\":\"cart\",\"label\":\"Cart\",\"href\":\"/cart\",\"badge\":{\"kind\":\"count\",\"value\":3},\"badgeLabel\":\"3 items in cart\"},{\"id\":\"wishlist\",\"label\":\"Wishlist\",\"href\":\"/wishlist\"},{\"id\":\"account\",\"label\":\"Account\",\"href\":\"/account\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {

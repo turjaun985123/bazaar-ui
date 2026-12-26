@@ -298,14 +298,15 @@ header chrome, badges and category row.
 #### `bz-category-menu`
 
 File `components/category-menu.js`, manifest `manifest/components/category-menu.json`.
-29 attributes, 2 events.
+30 attributes, 2 events.
 
 Attributes:
 
 ```text
 label value open presentation heading-level density skeleton-count disabled disabled-reason loading
-error locale numerals motion theme panel-landmark items label-categories label-all-in-category label-current
-label-unavailable label-unavailable-reason label-count label-close label-loading label-error-heading label-error-body label-retry label-empty
+error locale numerals motion variant theme panel-landmark items label-categories
+label-all-in-category label-current label-unavailable label-unavailable-reason label-count
+label-close label-loading label-error-heading label-error-body label-retry label-empty
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -326,6 +327,20 @@ Methods:
 show
 hide
 toggle
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-category-menu variant="loud-bazaar" presentation="inline" label="All categories"></bz-category-menu>
 ```
 
 #### `bz-category-rail`
@@ -382,12 +397,12 @@ only when the item carries both `discountPercent` and its
 #### `bz-breadcrumb-trail`
 
 File `components/breadcrumb-trail.js`, manifest `manifest/components/breadcrumb-trail.json`.
-10 attributes, 3 events.
+11 attributes, 3 events.
 
 Attributes:
 
 ```text
-items label loading error retryable overflow-expanded locale numerals theme motion
+items label loading error retryable overflow-expanded locale numerals variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -396,21 +411,49 @@ Events (detail keys in payload order; flags as declared):
 - `bz-breadcrumb-overflow-change`: value previousValue hiddenCount hiddenIds
 - `bz-breadcrumb-retry`
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-breadcrumb-trail variant="loud-bazaar" items="[{"id":"home","label":"Home","href":"/","icon":"home"},{"id":"electronics","label":"Electronics","href":"/electronics"},{"id":"audio","label":"Audio","href":"/electronics/audio"},{"id":"headphones","label":"Wireless Headphones","current":true}]"></bz-breadcrumb-trail>
+```
+
 #### `bz-mobile-bottom-nav`
 
 File `components/mobile-bottom-nav.js`, manifest `manifest/components/mobile-bottom-nav.json`.
-15 attributes, 1 events.
+16 attributes, 1 events.
 
 Attributes:
 
 ```text
-items value label mode suppressed keyboard-open hide-on-scroll disabled
-loading error error-label locale numerals theme motion
+items value label mode suppressed keyboard-open hide-on-scroll disabled loading error error-label
+locale numerals variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
 
 - `bz-nav-select` (cancelable): id href previousId
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-mobile-bottom-nav variant="loud-bazaar" label="Primary navigation" value="cart"></bz-mobile-bottom-nav>
+```
 
 #### `bz-market-footer`
 
@@ -456,18 +499,22 @@ parts contract.
 #### `bz-search-bar`
 
 File `components/search-bar.js`, manifest `manifest/components/search-bar.json`.
-53 attributes, 9 events.
+54 attributes, 9 events.
 
 Attributes:
 
 ```text
-kind label placeholder hint name disabled loading submit-pending error suggestions-error
-voice camera voice-state camera-state voice-error camera-error min-query-length max-length autocomplete locale
-numerals motion theme submit-label clear-label voice-label camera-label listbox-label recent-heading-label
+kind label placeholder hint name disabled loading submit-pending error suggestions-error voice
+camera voice-state camera-state voice-error camera-error min-query-length max-length autocomplete
+locale numerals motion variant theme submit-label clear-label voice-label camera-label listbox-label
+recent-heading-label
 trending-heading-label
-suggested-heading-label live-heading-label category-heading-label shop-heading-label sponsored-heading-label sponsored-word-label clear-history-label empty-submit-hint-label
-cleared-label loading-label still-searching-label search-anyway-label no-suggestions-label search-for-label suggestions-available-one-label suggestions-available-label
-suggestions-shown-label retry-label provider-error-label provenance-label voice-listening-label voice-processing-label camera-processing-label
+suggested-heading-label live-heading-label
+category-heading-label shop-heading-label sponsored-heading-label sponsored-word-label
+clear-history-label empty-submit-hint-label cleared-label loading-label still-searching-label
+search-anyway-label no-suggestions-label search-for-label suggestions-available-one-label
+suggestions-available-label suggestions-shown-label retry-label provider-error-label
+provenance-label voice-listening-label voice-processing-label camera-processing-label
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -488,20 +535,36 @@ Slots:
 label
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-search-bar variant="loud-bazaar" kind="header" voice=""></bz-search-bar>
+```
+
 #### `bz-filter-panel`
 
 File `components/filter-panel.js`, manifest `manifest/components/filter-panel.json`.
-51 attributes, 5 events.
+52 attributes, 5 events.
 
 Attributes:
 
 ```text
 presentation sheet-variant open facets value currency scope-id result-count result-count-state
-result-count-seq disabled disabled-reason loading error heading-level locale numerals motion
-theme label-heading label-sheet-title label-active-count label-close label-clear-all label-apply label-apply-count label-apply-zero
-label-apply-pending label-count-unavailable label-show-more label-show-less label-search-facet label-clear-search label-search-no-match label-option-count
-label-group-selected label-price-min label-price-max label-price-bounds label-price-error-range label-price-error-invalid label-loading label-empty
-label-error-heading label-error-body label-retry label-discarded label-draft-cleared label-pending-apply label-pending-discard label-zero-reason
+result-count-seq disabled disabled-reason loading error heading-level locale numerals motion variant
+theme label-heading label-sheet-title label-active-count label-close label-clear-all label-apply
+label-apply-count label-apply-zero label-apply-pending label-count-unavailable label-show-more
+label-show-less label-search-facet label-clear-search label-search-no-match label-option-count
+label-group-selected label-price-min label-price-max label-price-bounds label-price-error-range
+label-price-error-invalid label-loading label-empty label-error-heading label-error-body label-retry
+label-discarded label-draft-cleared label-pending-apply label-pending-discard label-zero-reason
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -528,16 +591,31 @@ serializeFilters
 parseFilters
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-filter-panel variant="loud-bazaar" presentation="inline"></bz-filter-panel>
+```
+
 #### `bz-filter-chips`
 
 File `components/filter-chips.js`, manifest `manifest/components/filter-chips.json`.
-21 attributes, 2 events.
+22 attributes, 2 events.
 
 Attributes:
 
 ```text
-facets value currency scope-id clear-all reserve-space focus-fallback locale numerals motion theme
-label-chips-region label-chip label-chip-remove label-chip-unknown label-chip-removed label-clear-all label-cleared label-price-range label-price-from label-price-up-to
+facets value currency scope-id clear-all reserve-space focus-fallback locale numerals motion variant
+theme label-chips-region label-chip label-chip-remove label-chip-unknown label-chip-removed
+label-clear-all label-cleared label-price-range label-price-from label-price-up-to
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -555,6 +633,20 @@ chip-check
 chip-label
 chip-remove
 clear-all
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-filter-chips variant="loud-bazaar" clear-all=""></bz-filter-chips>
 ```
 
 #### `bz-sort-select`
