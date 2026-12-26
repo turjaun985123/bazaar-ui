@@ -334,8 +334,8 @@
     "bz-num": {
      "status": "match",
      "marker": "canonical",
-     "openLine": 35,
-     "closeLine": 80,
+     "openLine": 41,
+     "closeLine": 86,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -474,8 +474,8 @@
     "bz-num": {
      "status": "match",
      "marker": "canonical",
-     "openLine": 13,
-     "closeLine": 58,
+     "openLine": 22,
+     "closeLine": 67,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -1039,7 +1039,7 @@
   },
   {
    "file": "components/market-header.js",
-   "line": 56,
+   "line": 62,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",
@@ -1249,7 +1249,7 @@
   },
   {
    "file": "components/product-card.js",
-   "line": 34,
+   "line": 43,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",

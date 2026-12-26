@@ -74,6 +74,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "mode",
       "type": "enum",
       "role": "config",
@@ -1026,6 +1059,33 @@
       "sensitivity": "public",
       "description": {
         "en": "CamelCase mirror of kind with pre-upgrade capture. Property sets are stored as overrides and are not reflected to the attribute; a later attribute write wins.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
     },
@@ -3076,6 +3136,722 @@
       "scenarioId": "market-header-long-text",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default (none)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "market-header-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "brand-name",
+          "value": "BazaarUI"
+        },
+        {
+          "name": "home-href",
+          "value": "/"
+        },
+        {
+          "name": "location-label",
+          "value": "Dhaka"
+        },
+        {
+          "name": "location-state",
+          "value": "set"
+        },
+        {
+          "name": "wishlist-label",
+          "value": "Wishlist"
+        },
+        {
+          "name": "wishlist-count",
+          "value": "3"
+        },
+        {
+          "name": "notifications-label",
+          "value": "Notifications"
+        },
+        {
+          "name": "notifications-count",
+          "value": "0"
+        },
+        {
+          "name": "account-state",
+          "value": "guest"
+        },
+        {
+          "name": "account-label",
+          "value": "Sign in"
+        },
+        {
+          "name": "cart-label",
+          "value": "Cart"
+        },
+        {
+          "name": "cart-count",
+          "value": "2"
+        },
+        {
+          "name": "category-label",
+          "value": "All categories"
+        }
+      ],
+      "properties": [],
+      "slots": [
+        {
+          "name": "search"
+        },
+        {
+          "name": "category-links"
+        },
+        {
+          "name": "category-panel"
+        }
+      ]
     }
   ],
   "example": {
@@ -3369,7 +4145,7 @@
   "knownLimits": [
     {
       "limit": {
-        "en": "Size tier l is breached at this revision: 1360 lines, 65204 bytes raw, 17380 bytes gzip against the 4500-byte design tier. Per apply ruling R-01 completeness and correctness come first and the measured size is reported honestly.",
+        "en": "Size tier l is breached at this revision: 1583 lines, 77691 bytes raw, 20072 bytes gzip against the 4500-byte design tier. Per apply ruling R-01 completeness and correctness come first and the measured size is reported honestly.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       },
       "workaround": {
@@ -3444,6 +4220,16 @@
       },
       "workaround": {
         "en": "Compose bz-search-bar, bz-category-menu and the notification centre into the named slots when those components land.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Design variant palettes are private literal aliases under R-30; automated contrast pairs cover canonical tokens only, so variant combinations carry no automated contrast verdict. Search, category links and utility content are host-slotted, so variant search framing wraps the host component rather than restyling its internals.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "workaround": {
+        "en": "Owner design verdict from the live showcase presets with a composed search bar.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
     }

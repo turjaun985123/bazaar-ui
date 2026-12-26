@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "819031271fdcf6c081c0577e7b3d20da2151a7d3b667c905e75ea0d4e9ac8b57"
+    "sha256": "f79b02ab39f4210ecd5eb63723af914d425b17ee3554e53ba75150f5a3f8370b"
   },
   "counts": {
     "shipped": 42,
@@ -153,6 +153,7 @@
       "formAssociated": false,
       "attributes": [
         "kind",
+        "variant",
         "mode",
         "compact-state",
         "value",
@@ -267,8 +268,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 66837,
-        "gzip": 18015
+        "raw": 77691,
+        "gzip": 20069
       },
       "manifest": "manifest/components/market-header.json",
       "manifestMissing": false
@@ -2312,7 +2313,14 @@
         "href",
         "heading-level",
         "kind",
+        "variant",
+        "category-label",
         "seller-name",
+        "seller-identity-checked",
+        "identity-checked-by",
+        "identity-checked-at",
+        "brand-shop",
+        "brand-name",
         "image",
         "art",
         "fulfilment",
@@ -2341,6 +2349,10 @@
         "cod",
         "cod-advance-poisha",
         "cod-scope",
+        "sold-count",
+        "sold-as-of",
+        "sale-allocated-count",
+        "sale-ends-at",
         "listed-at",
         "server-now",
         "sponsored",
@@ -2434,7 +2446,14 @@
         "label-error-stock-changed",
         "label-error-notify-failed",
         "label-error-wishlist-failed",
-        "label-error-invalid-data"
+        "label-error-invalid-data",
+        "label-identity-checked",
+        "label-brand-shop",
+        "label-delivery-included",
+        "label-sold-count",
+        "label-flash-sale",
+        "label-sale-ends",
+        "label-claimed-percent"
       ],
       "events": [
         "bz-product-open",
@@ -2467,11 +2486,14 @@
         "--bz-border-strong",
         "--bz-danger-text",
         "--bz-danger-tint",
+        "--bz-duration-2",
+        "--bz-ease-enter",
         "--bz-focus-inner",
         "--bz-focus-ring",
         "--bz-font",
         "--bz-on-primary",
         "--bz-on-sale",
+        "--bz-period-spinner",
         "--bz-primary",
         "--bz-primary-hover",
         "--bz-primary-soft",
@@ -2481,6 +2503,15 @@
         "--bz-radius-pill",
         "--bz-sale",
         "--bz-saved",
+        "--bz-space-1",
+        "--bz-space-11",
+        "--bz-space-2",
+        "--bz-space-3",
+        "--bz-space-4",
+        "--bz-space-5",
+        "--bz-space-6",
+        "--bz-space-7",
+        "--bz-space-8",
         "--bz-star-stroke",
         "--bz-success",
         "--bz-surface",
@@ -2489,14 +2520,6 @@
         "--bz-text",
         "--bz-text-muted",
         "--bz-warning-text",
-        "--bz-period-spinner",
-        "--bz-space-1",
-        "--bz-space-11",
-        "--bz-space-2",
-        "--bz-space-3",
-        "--bz-space-4",
-        "--bz-space-5",
-        "--bz-space-6",
         "--bz-z-base"
       ],
       "preview": {
@@ -2506,8 +2529,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 62661,
-        "gzip": 18288
+        "raw": 89110,
+        "gzip": 23288
       },
       "manifest": "manifest/components/product-card.json",
       "manifestMissing": false

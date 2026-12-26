@@ -46,6 +46,10 @@
  *     light and OS-dark repeats; defined, rendered non-empty, emoji
  *     scan, overflow, network exactly fixture + component file
  *     (favicon counted as harness), thumbnail screenshot
+ *   - design variants (R-30): product-card and market-header eight
+ *     manifest-enum identities each render their shadow marker with
+ *     no console error and no overflow at both viewports; primary
+ *     gesture fires exactly once in two variants per component
  *   - named preflight failures: route page module missing on disk,
  *     detail slug without a component manifest, component file
  *     without a manifest. Those routes/fixtures still run; they are
@@ -201,6 +205,7 @@ class Results {
       standaloneRequests: 0, standaloneHarnessRequests: 0,
       namedMissingFiles: 0,
       liveFilesCompared: 0, liveHashMismatches: 0,
+      designVariantsChecked: 0, designVariantGestures: 0,
     };
   }
   fail(rule, cellId, detail) {
@@ -2091,6 +2096,226 @@ async function verifyLive(browser, ctx) {
 /* ------------------------------------------------------------------ */
 /* Main                                                                */
 /* ------------------------------------------------------------------ */
+/* Design variants (R-30): product-card and market-header each carry
+   eight selectable design identities. The enum is read from each
+   manifest, never typed here; every value must render its shadow
+   marker with no console error and no horizontal overflow at both
+   viewports, and the primary gesture must still fire in two
+   variants per component. */
+async function runDesignVariants(browser, baseUrl, components, results, screenshotManifest) {
+  const configs = [
+    { slug: 'product-card', marker: 'article', preset: 'variant-loud-bazaar',
+      gesture: 'cart-add' },
+    { slug: 'market-header', marker: 'header', preset: 'variant-loud-bazaar',
+      gesture: 'search' },
+  ];
+  const composeHeader = async (page) => {
+    await page.evaluate(async () => {
+      const host = document.querySelector('[data-stage-box] bz-market-header');
+      if (!host || host.querySelector('[slot="search"]')) return;
+      await import('/components/search-bar.js');
+      const search = document.createElement('bz-search-bar');
+      search.setAttribute('slot', 'search');
+      search.setAttribute('kind', 'header');
+      host.append(search);
+      for (const label of ['Flash Sale', 'Electronics', 'Fashion',
+        'Grocery', 'Home and Living', 'Beauty', 'Sports']) {
+        const a = document.createElement('a');
+        a.setAttribute('slot', 'category-links');
+        a.href = '#/components/market-header';
+        a.textContent = label;
+        host.append(a);
+      }
+      const panel = document.createElement('div');
+      panel.setAttribute('slot', 'category-panel');
+      panel.textContent = 'Category panel fixture';
+      host.append(panel);
+    });
+    await page.waitForFunction(() => {
+      const search = document.querySelector(
+        '[data-stage-box] bz-market-header [slot="search"]');
+      return Boolean(search?.shadowRoot?.querySelector('input'));
+    }, null, { timeout: SETTLE_TIMEOUT_MS });
+  };
+  for (const config of configs) {
+    const component = components.find((c) => c.slug === config.slug);
+    const variantAttr = component?.attributes?.find((a) => a.name === 'variant');
+    const values = variantAttr?.enumValues ?? [];
+    if (!component || values.length !== 8) {
+      results.fail('BZC-CTL-000', `variants/${config.slug}`,
+        `variant enum must declare exactly 8 values, found ${values.length}`);
+      continue;
+    }
+    for (const viewport of VIEWPORTS) {
+      const cellId = `variants/${config.slug}/${viewport.name}`;
+      const context = await browser.newContext({
+        viewport: { width: viewport.width, height: viewport.height },
+        colorScheme: 'light', reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      page.setDefaultTimeout(SETTLE_TIMEOUT_MS);
+      const errors = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(String(e)));
+      try {
+        const hash = `#/components/${config.slug}?preset=${config.preset}`;
+        await page.goto(new URL(hash, baseUrl).href, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction((tag) => {
+          const host = document.querySelector(`[data-stage-box] ${tag}`);
+          return host && host.shadowRoot
+            && document.querySelectorAll('[aria-busy="true"]').length === 0;
+        }, component.tag, { timeout: SETTLE_TIMEOUT_MS });
+        if (config.slug === 'market-header') await composeHeader(page);
+        for (const value of values) {
+          const errorsBefore = errors.length;
+          await page.evaluate(({ tag, v }) => {
+            document.querySelector(`[data-stage-box] ${tag}`).setAttribute('variant', v);
+          }, { tag: component.tag, v: value });
+          const rendered = await page.waitForFunction(({ tag, marker, v }) => {
+            const host = document.querySelector(`[data-stage-box] ${tag}`);
+            const root = host?.shadowRoot?.querySelector(`${marker}[data-variant="${v}"]`);
+            return Boolean(root) && root.getBoundingClientRect().width > 0;
+          }, { tag: component.tag, marker: config.marker, v: value },
+          { timeout: SETTLE_TIMEOUT_MS }).then(() => true).catch(() => false);
+          results.counts.designVariantsChecked += 1;
+          if (!rendered) {
+            results.fail('BZC-CTL-000', cellId,
+              `variant ${value} did not render ${config.marker}[data-variant] marker`);
+            continue;
+          }
+          const geo = await page.evaluate((tag) => {
+            const host = document.querySelector(`[data-stage-box] ${tag}`);
+            const box = document.querySelector('[data-stage-box]');
+            return {
+              pageOverflow: document.documentElement.scrollWidth
+                > document.documentElement.clientWidth + 1,
+              hostWidth: host.getBoundingClientRect().width,
+              boxWidth: box.getBoundingClientRect().width,
+            };
+          }, component.tag);
+          if (geo.pageOverflow || geo.hostWidth > geo.boxWidth + 1) {
+            results.fail('BZC-GEO-001', cellId,
+              `variant ${value} horizontal overflow host=${Math.round(geo.hostWidth)} box=${Math.round(geo.boxWidth)} page=${geo.pageOverflow}`);
+          }
+          const shotName = `variants--${config.slug}--${value}--${viewport.name}.png`;
+          const shotPath = join(ARTIFACT_DIR, shotName);
+          await page.screenshot({ path: shotPath });
+          const shotBytes = await readFile(shotPath);
+          results.counts.screenshots += 1;
+          screenshotManifest.push({
+            file: shotName, cell: cellId, route: hash, viewport: viewport.name,
+            deviceScaleFactor: 1, kind: 'viewport', bytes: shotBytes.length,
+            sha256: createHash('sha256').update(shotBytes).digest('hex'),
+          });
+          if (errors.length > errorsBefore) {
+            results.fail('BZC-ERR-001', cellId,
+              `variant ${value} console error: ${errors[errorsBefore]}`);
+          }
+        }
+      } catch (error) {
+        results.fail('BZC-CTL-000', cellId, `variant phase error: ${error.message}`);
+      } finally {
+        results.counts.consoleErrors += errors.length;
+        await context.close();
+      }
+    }
+    /* Primary gesture in two variants, fresh load each so a state
+       change in one cannot mask the other. */
+    for (const value of [values[0], values[values.length - 1]]) {
+      const cellId = `variants/${config.slug}/gesture-${value}`;
+      const context = await browser.newContext({
+        viewport: { width: VIEWPORTS[0].width, height: VIEWPORTS[0].height },
+        colorScheme: 'light', reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      page.setDefaultTimeout(SETTLE_TIMEOUT_MS);
+      const errors = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.addInitScript(() => {
+        window.__bzcVariantEvents = [];
+        const original = EventTarget.prototype.dispatchEvent;
+        EventTarget.prototype.dispatchEvent = function dispatch(event) {
+          if (event && typeof event.type === 'string' && event.type.startsWith('bz-')) {
+            window.__bzcVariantEvents.push({
+              type: event.type,
+              keys: event.detail && typeof event.detail === 'object'
+                ? Object.keys(event.detail).sort() : [],
+            });
+          }
+          return original.call(this, event);
+        };
+      });
+      try {
+        const hash = `#/components/${config.slug}?preset=variant-${value}`;
+        await page.goto(new URL(hash, baseUrl).href, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(({ tag, marker, v }) => {
+          const host = document.querySelector(`[data-stage-box] ${tag}`);
+          return Boolean(host?.shadowRoot?.querySelector(`${marker}[data-variant="${v}"]`));
+        }, { tag: component.tag, marker: config.marker, v: value },
+        { timeout: SETTLE_TIMEOUT_MS });
+        if (config.slug === 'market-header') await composeHeader(page);
+        const outcome = await page.evaluate(({ tag, gesture }) => {
+          const host = document.querySelector(`[data-stage-box] ${tag}`);
+          const root = host.shadowRoot;
+          if (gesture === 'cart-add') {
+            const button = root.querySelector('button.cta');
+            if (!button) return { ok: false, why: 'no cta button' };
+            button.click();
+            return { ok: true };
+          }
+          const search = host.querySelector('[slot="search"]');
+          const input = search?.shadowRoot?.querySelector('input');
+          const form = search?.shadowRoot?.querySelector('form');
+          if (!input || !form) return { ok: false, why: 'no slotted search form' };
+          const badges = [...root.querySelectorAll('.bdg:not([hidden])')]
+            .map((b) => b.textContent.trim()).filter(Boolean);
+          input.focus();
+          input.value = 'earbuds';
+          input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+          form.requestSubmit();
+          const cart = root.querySelector('[data-kind="cart"]');
+          if (!cart) return { ok: false, why: 'no cart action', badges };
+          cart.click();
+          return { ok: true, badges };
+        }, { tag: component.tag, gesture: config.gesture });
+        if (!outcome.ok) {
+          results.fail('BZC-CTL-000', cellId, `gesture target missing: ${outcome.why}`);
+        } else {
+          const events = await page.evaluate(() => window.__bzcVariantEvents);
+          const wanted = config.gesture === 'cart-add' ? 'bz-cart-add' : 'bz-search-submit';
+          const fired = events.filter((e) => e.type === wanted);
+          results.counts.designVariantGestures += 1;
+          if (fired.length !== 1) {
+            results.fail('BZC-CTL-001', cellId,
+              `${wanted} fired ${fired.length} times, expected exactly once`);
+          }
+          if (config.gesture === 'search') {
+            const selected = events.filter((e) => e.type === 'bz-header-select');
+            if (selected.length !== 1) {
+              results.fail('BZC-CTL-001', cellId,
+                `bz-header-select fired ${selected.length} times, expected exactly once`);
+            }
+            const badges = outcome.badges ?? [];
+            if (!badges.includes('3') || !badges.includes('2')) {
+              results.fail('BZC-CTL-000', cellId,
+                `cart/wishlist badges did not render counts 3 and 2 in variant: ${badges.join(',')}`);
+            }
+          }
+        }
+        if (errors.length > 0) {
+          results.fail('BZC-ERR-001', cellId, `console error: ${errors[0]}`);
+        }
+      } catch (error) {
+        results.fail('BZC-CTL-000', cellId, `variant gesture error: ${error.message}`);
+      } finally {
+        results.counts.consoleErrors += errors.length;
+        await context.close();
+      }
+    }
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const verifyLiveMode = args.includes('--verify-live')
@@ -2205,10 +2430,12 @@ async function main() {
           await keyboardJourney(browser, serverHandle.baseUrl, viewport, results);
         }
         await runControls(browser, serverHandle.baseUrl, components, declaredEvents, results);
+        await runDesignVariants(browser, serverHandle.baseUrl, components, results, screenshotManifest);
       } else {
         console.log('keyboard journeys and controls: NOT-RUN in this shard (shard 1 owns them)');
         results.notRun.push({ item: 'keyboard-journeys', reason: 'shard 1 owns keyboard journeys' });
         results.notRun.push({ item: 'controls', reason: 'shard 1 owns controls' });
+        results.notRun.push({ item: 'design-variants', reason: 'shard 1 owns design variants' });
       }
       console.log(`static server requests served: ${serverHandle.served.count}`);
     }
@@ -2249,6 +2476,7 @@ async function main() {
   console.log(`overflow route cells pass ${c.overflowCellsPass}/${c.cellsRun} (axis cells run ${c.axisCellsRun})`);
   console.log(`axis evidence: bangla cells ${c.banglaCellsChecked}, fallback-label cells ${c.banglaFallbackLabelCells}, unreviewed-bangla hits ${c.unreviewedBanglaHits}, bengali-digit cells ${c.bengaliDigitCells}, rtl cells ${c.rtlCellsChecked}, flip icons checked ${c.rtlFlipIconsChecked}, forced-colors cells ${c.forcedColorsCellsChecked}, motion-settled cells ${c.motionCellsChecked}, geometry parity checks ${c.geometryParityChecks} skipped ${c.geometryParitySkipped}`);
   console.log(`keyboard journeys: passed ${c.keyboardJourneysPassed}/${c.keyboardJourneysPlanned}, tab stops ${c.keyboardTabStops}, ringless stops ${c.keyboardRinglessStops}, trap checks ${c.keyboardTrapChecks}, focus returns ${c.keyboardFocusReturns}`);
+  console.log(`design variants: checked ${c.designVariantsChecked}, gestures ${c.designVariantGestures}`);
   console.log(`standalone fixtures: planned ${c.standalonePlanned}, run ${c.standaloneRun}, not-run-shard ${c.standaloneNotRunShard}, product requests ${c.standaloneRequests}, harness favicon requests ${c.standaloneHarnessRequests}`);
   console.log(`interactions: declared ${c.interactionsDeclared}, attempted ${c.interactionsAttempted}, executed ${c.interactionsExecuted}, not-run-bounded ${c.interactionsNotRunBounded}, control presence checked ${c.controlPresenceChecked} components, focus failures ${c.controlFocusFailures}, gesture failures ${c.gestureFailures}, display-only components with controls ${c.displayOnlyWithControls}`);
   const boundedReasons = Object.entries(results.notRunBoundedReasons)

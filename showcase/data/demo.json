@@ -5817,6 +5817,132 @@
    "resolution": "entity"
   },
   {
+   "id": "market-header-variant-default",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-loud-bazaar",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-premium-river",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-neo-brutal",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-rickshaw-art",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-swiss-grid",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-night-market",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-deal-machine",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "market-header-variant-soft-clay",
+   "family": "navigation",
+   "components": [
+    "market-header"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-cart-canonical"
+   ],
+   "captionKey": "market-header-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
    "id": "mobile-bottom-nav-badges",
    "family": "navigation",
    "components": [
@@ -7890,6 +8016,141 @@
    "captionKey": "product-card-vague-stock",
    "resolution": "host-fixture",
    "overrideNote": "Component-specific host/invalid payload is supplied by the detail-page seat; entityRefs name the demo world it must stay consistent with."
+  },
+  {
+   "id": "product-card-variant-default",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-loud-bazaar",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-premium-river",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-neo-brutal",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-rickshaw-art",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-swiss-grid",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-night-market",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-deal-machine",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "product-card-variant-soft-clay",
+   "family": "product",
+   "components": [
+    "product-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-s01"
+   ],
+   "captionKey": "product-card-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
   },
   {
    "id": "promo-banner-bangla-rtl",
@@ -11235,6 +11496,15 @@
   "market-header-cart-disagreement",
   "market-header-guest-flash",
   "market-header-tablet-incomplete",
+  "market-header-variant-default",
+  "market-header-variant-loud-bazaar",
+  "market-header-variant-premium-river",
+  "market-header-variant-neo-brutal",
+  "market-header-variant-rickshaw-art",
+  "market-header-variant-swiss-grid",
+  "market-header-variant-night-market",
+  "market-header-variant-deal-machine",
+  "market-header-variant-soft-clay",
   "mobile-bottom-nav-hide-everywhere",
   "mobile-bottom-nav-split-counts",
   "mobile-bottom-nav-two-bars",
@@ -11268,6 +11538,15 @@
   "price-tag-unlabelled-reference",
   "product-card-sponsored-unlabelled",
   "product-card-vague-stock",
+  "product-card-variant-default",
+  "product-card-variant-loud-bazaar",
+  "product-card-variant-premium-river",
+  "product-card-variant-neo-brutal",
+  "product-card-variant-rickshaw-art",
+  "product-card-variant-swiss-grid",
+  "product-card-variant-night-market",
+  "product-card-variant-deal-machine",
+  "product-card-variant-soft-clay",
   "promo-banner-degraded",
   "qa-item-duplicate",
   "qa-item-removed-answer",

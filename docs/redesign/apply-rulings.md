@@ -432,3 +432,28 @@ delegated rules. Honest limit: Pages can deploy a SHA whose CI
 browser-check is still running or later fails; the deployed
 payload is byte-identical to the checked commit, but the
 ordering guarantee is CI-verdict-as-gate, not deploy-blocking.
+
+## R-30 Design-variant palettes and claim companions (2026-12-26)
+
+Owner order: the eight design-lab identities (loud-bazaar,
+premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market,
+deal-machine, soft-clay) become selectable `variant` values on
+product-card and market-header, one place at a time. Their
+palettes are design identity, not semantic tokens, and several
+hues exist in no canonical token or category recipe.
+
+Ruling: variant colour lives only in private `--_v-*` literal
+aliases inside those two component files, enumerated exactly as
+DESIGN_VARIANT_VALUES in tools/token-audit.mjs and audited as
+recipe-class aliases. Any other novel hex, in any file or alias,
+still fails as drift; canonical tokens still govern every
+non-variant surface and the default design is unchanged. No new
+semantic token slots are spent.
+
+Claim companions, same ruling: identity-check and brand-shop
+chips render only with their structured companions (checker and
+date; brand name), sold count only with its as-of date, claimed
+percent only derived from sold over allocated, sale end only as
+an absolute instant read against server-now. Copy stays inside
+the existing banned-phrase and review-word law; no predicate is
+weakened.

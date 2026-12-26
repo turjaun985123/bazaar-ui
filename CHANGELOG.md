@@ -4,6 +4,15 @@ All notable changes to BazaarUI are recorded here, newest first.
 Entries state user-visible changes in plain words. Counts are taken
 from the manifest records in `manifest/`, not typed from memory.
 
+## Unreleased
+
+- Product card design variants: `variant` selects one of eight
+  design identities (loud-bazaar, premium-river, neo-brutal,
+  rickshaw-art, swiss-grid, night-market, deal-machine,
+  soft-clay); absent or unknown values keep the default design.
+  Variant fact chips and lines render only from structured data
+  with their companions, under ruling R-30.
+
 ## 0.2.0 - 2026-12-26
 
 The redesign described below, released as `v0.2.0` on 2026-12-26.

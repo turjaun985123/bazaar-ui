@@ -219,6 +219,63 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "category-label",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Category words shown as the variant eyebrow; absent renders no eyebrow.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Audio",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "seller-name",
       "type": "string",
       "role": "data",
@@ -241,6 +298,126 @@
       "invalidBehaviour": "omit-claim",
       "stringKey": null,
       "legacyName": "seller"
+    },
+    {
+      "name": "seller-identity-checked",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host assertion that seller identity was checked; renders only with checker and date companions.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "identity-checked-by",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Name of the party that checked seller identity; required companion for the identity check mark.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "BazaarUI checks",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "identity-checked-at",
+      "type": "date",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Date the seller identity check completed; required companion for the identity check mark.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-20",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "brand-shop",
+      "type": "boolean",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Host assertion that the shop is run by the brand; renders only with brand-name.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "empty",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "brand-name",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Brand that runs the shop; required companion for the brand shop chip.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "Gadget Bazar",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
     },
     {
       "name": "image",
@@ -986,6 +1163,106 @@
         "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       },
       "example": "delivery charge only",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sold-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Exact units sold; renders only with sold-as-of, never compacted.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "3200",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sold-as-of",
+      "type": "date",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Date the sold count was taken; required companion for sold-count.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-25",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sale-allocated-count",
+      "type": "count",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 0
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Units allocated to the sale; claimed percent derives from sold over allocated.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "4000",
+      "invalidBehaviour": "omit-claim",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "sale-ends-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Absolute sale end instant; renders only while future against server-now.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "2026-12-27T14:09:00+06:00",
       "invalidBehaviour": "omit-claim",
       "stringKey": null,
       "legacyName": null
@@ -3273,6 +3550,174 @@
       "invalidBehaviour": "fallback-template",
       "stringKey": "errorInvalidData",
       "legacyName": null
+    },
+    {
+      "name": "label-identity-checked",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Identity checked by {verifier} on {date}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string identityChecked; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "identityChecked",
+      "legacyName": null
+    },
+    {
+      "name": "label-brand-shop",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Brand shop: {brand}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string brandShop; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "brandShop",
+      "legacyName": null
+    },
+    {
+      "name": "label-delivery-included",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Delivery included",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string deliveryIncluded; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "deliveryIncluded",
+      "legacyName": null
+    },
+    {
+      "name": "label-sold-count",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{count} sold as of {date}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string soldCount; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "soldCount",
+      "legacyName": null
+    },
+    {
+      "name": "label-flash-sale",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Flash sale",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string flashSale; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "flashSale",
+      "legacyName": null
+    },
+    {
+      "name": "label-sale-ends",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "Sale ends {date}",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string saleEnds; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "saleEnds",
+      "legacyName": null
+    },
+    {
+      "name": "label-claimed-percent",
+      "type": "string",
+      "role": "label",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "{percent}% claimed",
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "content",
+      "description": {
+        "en": "Whole-template override for string claimedPercent; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": null,
+      "invalidBehaviour": "fallback-template",
+      "stringKey": "claimedPercent",
+      "legacyName": null
     }
   ],
   "properties": [
@@ -3410,6 +3855,51 @@
       }
     },
     {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "categoryLabel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "category-label",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Category words shown as the variant eyebrow; absent renders no eyebrow.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
       "name": "sellerName",
       "type": "string",
       "access": "read-write",
@@ -3424,6 +3914,96 @@
       "sensitivity": "public",
       "description": {
         "en": "Seller display name for meta row; text only, never a link or trust badge.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "sellerIdentityChecked",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "seller-identity-checked",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host assertion that seller identity was checked; renders only with checker and date companions.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "identityCheckedBy",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "identity-checked-by",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Name of the party that checked seller identity; required companion for the identity check mark.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "identityCheckedAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "identity-checked-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Date the seller identity check completed; required companion for the identity check mark.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "brandShop",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "brand-shop",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Host assertion that the shop is run by the brand; renders only with brand-name.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "brandName",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "brand-name",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Brand that runs the shop; required companion for the brand shop chip.",
         "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
@@ -3980,6 +4560,78 @@
       "sensitivity": "public",
       "description": {
         "en": "Scope words required with a COD advance.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "soldCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sold-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Exact units sold; renders only with sold-as-of, never compacted.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "soldAsOf",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sold-as-of",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Date the sold count was taken; required companion for sold-count.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "saleAllocatedCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sale-allocated-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Units allocated to the sale; claimed percent derives from sold over allocated.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "saleEndsAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "sale-ends-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Absolute sale end instant; renders only while future against server-now.",
         "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
@@ -5738,6 +6390,132 @@
         "en": "Whole-template override for string errorInvalidData; placeholder set must match the catalog template.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
+    },
+    {
+      "name": "labelIdentityChecked",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-identity-checked",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Identity checked by {verifier} on {date}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string identityChecked; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelBrandShop",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-brand-shop",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Brand shop: {brand}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string brandShop; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelDeliveryIncluded",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-delivery-included",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Delivery included",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string deliveryIncluded; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSoldCount",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-sold-count",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{count} sold as of {date}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string soldCount; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelFlashSale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-flash-sale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Flash sale",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string flashSale; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelSaleEnds",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-sale-ends",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "Sale ends {date}",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string saleEnds; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "labelClaimedPercent",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "label-claimed-percent",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "{percent}% claimed",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Whole-template override for string claimedPercent; placeholder set must match the catalog template.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "methods": [
@@ -6743,6 +7521,74 @@
         "en": "Template for errorInvalidData: This product information could not be shown.",
         "bn": "errorInvalidData টেমপ্লেটের খসড়া বাংলা অনুবাদ পর্যালোচনা বাকি।"
       }
+    },
+    {
+      "key": "identityChecked",
+      "placeholders": [
+        "verifier",
+        "date"
+      ],
+      "description": {
+        "en": "Variant fact template: Identity checked by {verifier} on {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "brandShop",
+      "placeholders": [
+        "brand"
+      ],
+      "description": {
+        "en": "Variant fact template: Brand shop: {brand}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "deliveryIncluded",
+      "placeholders": [],
+      "description": {
+        "en": "Variant fact template: Delivery included",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "soldCount",
+      "placeholders": [
+        "count",
+        "date"
+      ],
+      "description": {
+        "en": "Variant fact template: {count} sold as of {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "flashSale",
+      "placeholders": [],
+      "description": {
+        "en": "Variant fact template: Flash sale",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "saleEnds",
+      "placeholders": [
+        "date"
+      ],
+      "description": {
+        "en": "Variant fact template: Sale ends {date}",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "key": "claimedPercent",
+      "placeholders": [
+        "percent"
+      ],
+      "description": {
+        "en": "Variant fact template: {percent}% claimed",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "errorCodes": [
@@ -6811,6 +7657,14 @@
       "role": "semantic"
     },
     {
+      "name": "--bz-duration-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": "semantic"
+    },
+    {
       "name": "--bz-focus-inner",
       "role": "semantic"
     },
@@ -6828,6 +7682,10 @@
     },
     {
       "name": "--bz-on-sale",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-period-spinner",
       "role": "semantic"
     },
     {
@@ -6867,6 +7725,42 @@
       "role": "semantic"
     },
     {
+      "name": "--bz-space-1",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-11",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-2",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-3",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-4",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-5",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-6",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-7",
+      "role": "semantic"
+    },
+    {
+      "name": "--bz-space-8",
+      "role": "semantic"
+    },
+    {
       "name": "--bz-star-stroke",
       "role": "semantic"
     },
@@ -6896,38 +7790,6 @@
     },
     {
       "name": "--bz-warning-text",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-period-spinner",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-1",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-11",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-2",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-3",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-4",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-5",
-      "role": "semantic"
-    },
-    {
-      "name": "--bz-space-6",
       "role": "semantic"
     },
     {
@@ -7274,6 +8136,1100 @@
       "scenarioId": "product-card-unavailable",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default (none)",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: River",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "scenarioId": "product-card-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "product-id",
+          "value": "demo-p01"
+        },
+        {
+          "name": "name",
+          "value": "Wireless Earbuds Pro"
+        },
+        {
+          "name": "href",
+          "value": "/products/demo-p01"
+        },
+        {
+          "name": "category-label",
+          "value": "Audio"
+        },
+        {
+          "name": "seller-name",
+          "value": "Gadget Bazar, Dhaka"
+        },
+        {
+          "name": "seller-identity-checked",
+          "value": ""
+        },
+        {
+          "name": "identity-checked-by",
+          "value": "BazaarUI checks"
+        },
+        {
+          "name": "identity-checked-at",
+          "value": "2026-12-20"
+        },
+        {
+          "name": "brand-shop",
+          "value": ""
+        },
+        {
+          "name": "brand-name",
+          "value": "Gadget Bazar"
+        },
+        {
+          "name": "art",
+          "value": "prod-electronics"
+        },
+        {
+          "name": "price-poisha",
+          "value": "124900"
+        },
+        {
+          "name": "reference-price-poisha",
+          "value": "199900"
+        },
+        {
+          "name": "reference-kind",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "rating-average",
+          "value": "4.8"
+        },
+        {
+          "name": "rating-count",
+          "value": "2314"
+        },
+        {
+          "name": "stock-state",
+          "value": "in-stock"
+        },
+        {
+          "name": "delivery-state",
+          "value": "free"
+        },
+        {
+          "name": "delivery-reason",
+          "value": "Orders over 999 taka"
+        },
+        {
+          "name": "cod",
+          "value": ""
+        },
+        {
+          "name": "sold-count",
+          "value": "3200"
+        },
+        {
+          "name": "sold-as-of",
+          "value": "2026-12-25"
+        },
+        {
+          "name": "sale-allocated-count",
+          "value": "4000"
+        },
+        {
+          "name": "sale-ends-at",
+          "value": "2026-12-27T14:09:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-26T12:00:00+06:00"
+        },
+        {
+          "name": "wishlist",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {
@@ -7509,6 +9465,24 @@
         "stock-checked-at",
         "server-now"
       ]
+    },
+    {
+      "claim": {
+        "en": "Variant trust and demand facts render only with structured companions; claimed percent derives from sold over allocated.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "gate": [
+        "seller-identity-checked",
+        "identity-checked-by",
+        "identity-checked-at",
+        "brand-shop",
+        "brand-name",
+        "sold-count",
+        "sold-as-of",
+        "sale-allocated-count",
+        "sale-ends-at",
+        "server-now"
+      ]
     }
   ],
   "accessibility": [
@@ -7558,7 +9532,7 @@
   "knownLimits": [
     {
       "limit": {
-        "en": "Size tier l breach per R-01 completeness-first: measured 54965 raw bytes, 16228 gzip against tier l caps 12000 raw and 4500 gzip; no golfing applied.",
+        "en": "Size tier l breach per R-01 completeness-first: measured 89110 raw bytes, 23288 gzip against tier l caps 12000 raw and 4500 gzip; no golfing applied.",
         "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       },
       "workaround": {
@@ -7623,6 +9597,16 @@
         "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       },
       "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Design variant palettes are private literal aliases under R-30; automated contrast pairs cover canonical tokens only, so variant combinations carry no automated contrast verdict.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "workaround": {
+        "en": "Owner design verdict from the live showcase presets.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
     }
   ],
   "related": [
@@ -7759,6 +9743,69 @@
       "name": "error",
       "description": {
         "en": "Error region shown when the card cannot render its data",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "badge-discount",
+      "description": {
+        "en": "Variant discount badge overlaid on the media frame",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "sale-strip",
+      "description": {
+        "en": "Deal-machine sale strip with absolute end and claimed percent",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant-band",
+      "description": {
+        "en": "Rickshaw-art painted band above the card body",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "category",
+      "description": {
+        "en": "Variant category eyebrow",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "seller",
+      "description": {
+        "en": "Variant seller line with identity check mark",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant-chips",
+      "description": {
+        "en": "Variant fact chips for delivery, cash on delivery and brand shop",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant-save",
+      "description": {
+        "en": "Variant save amount with reference kind",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant-meta",
+      "description": {
+        "en": "Variant sold and delivery meta line",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant-stock",
+      "description": {
+        "en": "Deal-machine claimed stock bar",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
     }

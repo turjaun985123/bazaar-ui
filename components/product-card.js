@@ -8,7 +8,16 @@ Bangla drafts live in the manifest only; bn locale without host
 strings renders labelled English fallback (lang="en" on the article).
 All 20 prod- scenes embedded (10 exact s7 + 10 recipe s8.1 bodies);
 unknown and view keys fall back to disclosed prod-generic.
-package icon is canonical box per reconciliation. */
+package icon is canonical box per reconciliation.
+Design variants (variant attribute, R-30): loud-bazaar,
+premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market,
+deal-machine, soft-clay. Absent or unknown variant renders the
+default design unchanged. Variant palettes are private --_v-*
+literal aliases enumerated in tools/token-audit.mjs. Trust and
+demand facts render only with their companion data: identity check
+needs checker and date, brand shop needs brand name, sold count
+needs its as-of date, claimed percent derives from sold over
+allocated, sale end needs server-now and a future instant. */
 const BN_REVIEWED = false;
 /* bz-num v1: numerals/locale pattern, copy verbatim, hash-checked. */
 const BZ_BENG = "০১২৩৪৫৬৭৮৯";
@@ -157,13 +166,20 @@ const STR = {
   errorStockChanged: "Stock changed. Check availability before adding.",
   errorNotifyFailed: "Setting the notification failed. No notification was set; try again.",
   errorWishlistFailed: "Saving to wishlist failed. Your wishlist is unchanged; try again.",
-  errorInvalidData: "This product information could not be shown."
+  errorInvalidData: "This product information could not be shown.",
+  identityChecked: "Identity checked by {verifier} on {date}",
+  brandShop: "Brand shop: {brand}",
+  deliveryIncluded: "Delivery included",
+  soldCount: "{count} sold as of {date}",
+  flashSale: "Flash sale",
+  saleEnds: "Sale ends {date}",
+  claimedPercent: "{percent}% claimed"
 };
 /* bz-strings:end */
 const kebab = (k) => k.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-const BASE = ("product-id variant-id seller-id name href heading-level kind seller-name image art fulfilment price-state price-poisha price-max-poisha price-from reference-price-poisha reference-kind unit-price-poisha unit-label free-reason currency rating-average rating-count stock-state stock-count stock-threshold stock-checked-at ship-date delivery-state delivery-charge-poisha delivery-charge-max-poisha delivery-reason delivery-date cod cod-advance-poisha cod-scope listed-at server-now sponsored sponsor-name wishlist wishlisted wishlist-pending action action-state variant-required notify disabled disabled-reason loading error locale numerals motion theme").split(" ");
+const BASE = ("product-id variant-id seller-id name href heading-level kind variant category-label seller-name seller-identity-checked identity-checked-by identity-checked-at brand-shop brand-name image art fulfilment price-state price-poisha price-max-poisha price-from reference-price-poisha reference-kind unit-price-poisha unit-label free-reason currency rating-average rating-count stock-state stock-count stock-threshold stock-checked-at ship-date delivery-state delivery-charge-poisha delivery-charge-max-poisha delivery-reason delivery-date cod cod-advance-poisha cod-scope sold-count sold-as-of sale-allocated-count sale-ends-at listed-at server-now sponsored sponsor-name wishlist wishlisted wishlist-pending action action-state variant-required notify disabled disabled-reason loading error locale numerals motion theme").split(" ");
 const ATTRS = BASE.concat(Object.keys(STR).map((k) => "label-" + kebab(k)));
-const BOOLS = new Set(["price-from", "cod", "sponsored", "wishlist", "wishlisted", "wishlist-pending", "variant-required", "notify", "disabled", "loading"]);
+const BOOLS = new Set(["price-from", "cod", "seller-identity-checked", "brand-shop", "sponsored", "wishlist", "wishlisted", "wishlist-pending", "variant-required", "notify", "disabled", "loading"]);
 const CSS = `:host{--_period-spinner:var(--bz-period-spinner,900ms);display:block;container:bz-card / inline-size;color-scheme:light dark;color:var(--_text);
 --_surface:var(--bz-surface,light-dark(#FFFDF7,#1E1C1A));--_muted:var(--bz-surface-muted,light-dark(#F0E7D3,#272421));
 --_inset:var(--bz-surface-inset,light-dark(#EAE0C9,#0F0E0C));--_text:var(--bz-text,light-dark(#1D2A23,#F7ECDE));
@@ -181,7 +197,15 @@ const CSS = `:host{--_period-spinner:var(--bz-period-spinner,900ms);display:bloc
 --_cat3:light-dark(#F2E6DE,#422E20);--_cat4:light-dark(#F3E2EB,#4F2437);
 --_cat5:light-dark(#E2E9F3,#253347);--_cat6:light-dark(#F3E4E2,#4D2922);--_cat7:light-dark(#EEE6F5,#442556);
 --_radius-md:var(--bz-radius-md,12px);--_radius-lg:var(--bz-radius-lg,16px);--_radius-pill:var(--bz-radius-pill,999px);
---_font:var(--bz-font,system-ui,-apple-system,"Segoe UI",Roboto),"Noto Sans Bengali","Hind Siliguri",sans-serif;--_sp1:var(--bz-space-1,0.125rem);--_sp2:var(--bz-space-2,0.25rem);--_sp3:var(--bz-space-3,0.375rem);--_sp4:var(--bz-space-4,0.5rem);--_sp5:var(--bz-space-5,0.75rem);--_sp6:var(--bz-space-6,1rem);--_sp11:var(--bz-space-11,3rem);--_tk-gap:.06em;--_z-base:var(--bz-z-base,0);font-family:var(--_font)}
+--_font:var(--bz-font,system-ui,-apple-system,"Segoe UI",Roboto),"Noto Sans Bengali","Hind Siliguri",sans-serif;--_sp1:var(--bz-space-1,0.125rem);--_sp2:var(--bz-space-2,0.25rem);--_sp3:var(--bz-space-3,0.375rem);--_sp4:var(--bz-space-4,0.5rem);--_sp5:var(--bz-space-5,0.75rem);--_sp6:var(--bz-space-6,1rem);--_sp7:var(--bz-space-7,1.25rem);--_sp8:var(--bz-space-8,1.5rem);--_sp11:var(--bz-space-11,3rem);
+--_duration-2:var(--bz-duration-2,180ms);--_ease-enter:var(--bz-ease-enter,cubic-bezier(0.2, 0, 0, 1));
+--_v-white:#FFFFFF;--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;--_v-ink:#111111;--_v-marigold2:#F6B51E;--_v-gold-soft:#FFE9B8;
+--_v-pink:#FF3D71;--_v-yellow:#FFD23F;--_v-yellow2:#FFC300;--_v-green:#0A7A42;--_v-green-dark:#065C31;
+--_v-red:#C8102E;--_v-swiss:#E30613;--_v-grey:#F2F2F2;--_v-night:#0D0F1C;--_v-night2:#1A1F42;
+--_v-violet:#7B2FF7;--_v-magenta:#F107A3;--_v-lilac:#B16CFF;--_v-orange:#F85606;--_v-orange2:#FF7A18;
+--_v-cream2:#FFF6EC;--_v-peach:#FFD9B8;--_v-clay-bg:#FDF1EC;--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;
+--_v-clay-soft:#FFAB8F;--_v-clay-pale:#FFE0CF;--_v-sand:#FFE3CF;--_v-mint:#E8F7EE;--_v-rose:#FDE8EC;
+--_tk-gap:.06em;--_z-base:var(--bz-z-base,0);font-family:var(--_font)}
 :host([theme="dark"]){color-scheme:dark}:host([theme="light"]){color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 svg.ic{flex:none}.vh{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -288,9 +312,136 @@ article:hover .tt{text-decoration:underline}.cta:not([aria-disabled="true"]):hov
 :host(:not([kind="list-row"])) .media{aspect-ratio:auto}
 :host(:not([kind="list-row"])) h2,:host(:not([kind="list-row"])) h3,:host(:not([kind="list-row"])) h4{padding-inline-end:var(--_sp11)}
 :host(:not([kind="list-row"])) .cta{justify-self:end;margin-inline-start:var(--_sp5)}}
-@media (prefers-reduced-motion:reduce){.spn{animation:none}.cta:active,.wish:active .disc{transform:none}}
+/* Design variants (R-30): resolved marker article[data-variant];
+absent or unknown variant keeps the default design above. */
+.voff{position:absolute;z-index:calc(var(--_z-base) + 3);inset-block-start:var(--_sp5);inset-inline-start:var(--_sp5);padding:var(--_sp2) var(--_sp5);font-weight:800;font-size:0.8125rem;line-height:1.125rem;font-variant-numeric:tabular-nums}
+.vflash{position:absolute;z-index:calc(var(--_z-base) + 3);inset-block-end:0;inset-inline:0;display:flex;justify-content:space-between;gap:var(--_sp4);padding:var(--_sp3) var(--_sp5);font-size:0.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.vband{flex:none;block-size:25px;background:repeating-linear-gradient(90deg,var(--_v-green) 0 26px,var(--_accent) 26px 52px,var(--_v-red) 52px 78px,var(--_primary) 78px 104px)}
+.veyebrow{font-size:0.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.vseller{display:flex;align-items:center;gap:var(--_sp3);font-size:0.8125rem;font-weight:700;overflow:hidden;white-space:nowrap}
+.vseller .tx{overflow:hidden;text-overflow:ellipsis}
+.vchips{display:flex;flex-wrap:wrap;gap:var(--_sp3)}
+.vchips i{font-style:normal;font-size:0.6875rem;font-weight:800;line-height:1rem;padding:var(--_sp2) var(--_sp4);border-radius:var(--_radius-pill)}
+.vsave{font-size:0.8125rem;font-weight:800}
+.vmeta2{display:flex;justify-content:space-between;gap:var(--_sp4);font-size:0.75rem;font-weight:600;opacity:.78}
+.vstock{block-size:8px;border-radius:var(--_radius-pill);overflow:hidden}
+.vstock b{display:block;block-size:100%}
+.meta.vhide{display:none}
+:host article[data-variant]:not([data-variant="default"]){--adir:column;--apad:0;--agap:0;--amin:auto;--mw:100%;--mrad:0;--vmh:204px;flex-direction:column;flex-wrap:nowrap;transition:transform var(--_duration-2) var(--_ease-enter)}
+:host article[data-variant]:not([data-variant="default"]) .media{aspect-ratio:auto;block-size:var(--vmh)}
+:host article[data-variant]:not([data-variant="default"]) .media img{object-fit:cover}
+:host article[data-variant]:not([data-variant="default"]) .media .art{padding:var(--_sp4)}
+:host article[data-variant]:not([data-variant="default"]) .body{display:flex;flex-direction:column;gap:var(--_sp3);padding:calc(var(--_sp5) + var(--_sp2)) var(--_sp5) var(--_sp5)}
+:host article[data-variant]:not([data-variant="default"]) h2,:host article[data-variant]:not([data-variant="default"]) h3,:host article[data-variant]:not([data-variant="default"]) h4{font-size:1.125rem;line-height:1.375rem;padding-inline-end:0}
+:host article[data-variant]:not([data-variant="default"]) .price{font-size:1.875rem;line-height:2.25rem;font-weight:800;letter-spacing:-.03em}
+:host article[data-variant]:not([data-variant="default"]) .price .ref,:host article[data-variant]:not([data-variant="default"]) .price .tag,:host article[data-variant]:not([data-variant="default"]) .lseller{display:none}
+:host article[data-variant]:not([data-variant="default"]) .cta{justify-self:stretch;margin-inline-start:0;min-block-size:48px;border-radius:var(--_radius-pill);font-weight:800}
+:host article[data-variant]:not([data-variant="default"]) .wish{inset-block-start:var(--_sp4);inset-inline-end:var(--_sp4)}
+:host article[data-variant]:not([data-variant="default"]) .wish .disc{inline-size:40px;block-size:40px}
+:host article[data-variant]:not([data-variant="default"]) .media .art,:host article[data-variant]:not([data-variant="default"]) .media img{transition:transform var(--_duration-2) var(--_ease-enter)}
+@media(hover:hover) and (pointer:fine){:host article[data-variant]:not([data-variant="default"]):hover{transform:translateY(-6px)}
+:host article[data-variant]:not([data-variant="default"]):hover .media .art,:host article[data-variant]:not([data-variant="default"]):hover .media img{transform:scale(1.06) rotate(-1deg)}}
+/* loud-bazaar */
+:host article[data-variant="loud-bazaar"]{--vmh:222px;background:var(--_v-cream);color:var(--_text);border:0;border-radius:152px 152px 24px 24px;box-shadow:0 20px 44px color-mix(in srgb,var(--_v-ink) 55%,transparent)}
+:host article[data-variant="loud-bazaar"] .media{background:radial-gradient(circle at 50% 82%,var(--_v-marigold2) 0 30%,var(--_accent) 31% 42%,var(--_sale) 43% 62%,var(--_primary) 63%)}
+:host article[data-variant="loud-bazaar"] .media::before{content:"";position:absolute;inset-block-start:var(--_sp5);inset-inline:var(--_sp5);block-size:118px;border:2px dashed color-mix(in srgb,var(--_v-cream) 45%,transparent);border-block-end:0;border-radius:140px 140px 0 0;pointer-events:none}
+:host article[data-variant="loud-bazaar"] .voff{inset-block-start:var(--_sp8);inset-inline-start:0;background:var(--_sale);color:var(--_v-gold-soft);border-radius:0 var(--_radius-pill) var(--_radius-pill) 0}
+:host article[data-variant="loud-bazaar"] .wish .disc{background:var(--_v-cream);color:var(--_sale)}
+:host article[data-variant="loud-bazaar"] .vseller{color:var(--_text-muted)}
+:host article[data-variant="loud-bazaar"] .vchips i{background:var(--_primary-soft);color:var(--_primary-text)}
+:host article[data-variant="loud-bazaar"] .vchips i:nth-child(2){background:var(--_v-gold-soft);color:var(--_star-stroke)}
+:host article[data-variant="loud-bazaar"] .price{color:var(--_sale)}
+:host article[data-variant="loud-bazaar"] .vsave{color:var(--_v-green)}
+:host article[data-variant="loud-bazaar"] .cta{background:linear-gradient(135deg,var(--_primary),var(--_primary-text));color:var(--_v-cream)}
+/* premium-river */
+:host article[data-variant="premium-river"]{--vmh:238px;background:color-mix(in srgb,var(--_primary) 72%,var(--_v-night));color:var(--_v-cream);border:0;border-radius:8px;box-shadow:0 26px 54px color-mix(in srgb,var(--_v-ink) 65%,transparent)}
+:host article[data-variant="premium-river"] .media{background:radial-gradient(circle at 50% 72%,color-mix(in srgb,var(--_accent) 22%,transparent),transparent 55%),linear-gradient(165deg,var(--_primary),var(--_v-night) 78%)}
+:host article[data-variant="premium-river"] .media::after{content:"";position:absolute;inset-block-end:var(--_sp7);inset-inline:0;margin-inline:auto;inline-size:150px;block-size:74px;border:1px solid color-mix(in srgb,var(--_accent) 45%,transparent);border-block-end:0;border-radius:90px 90px 0 0;pointer-events:none}
+:host article[data-variant="premium-river"] .voff{background:transparent;color:var(--_accent);border:1px solid color-mix(in srgb,var(--_accent) 55%,transparent);letter-spacing:.14em}
+:host article[data-variant="premium-river"] .wish .disc{background:color-mix(in srgb,var(--_v-ink) 25%,transparent);color:var(--_accent);border-color:color-mix(in srgb,var(--_v-cream) 30%,transparent)}
+:host article[data-variant="premium-river"] .veyebrow{color:var(--_accent);letter-spacing:.3em}
+:host article[data-variant="premium-river"] h2,:host article[data-variant="premium-river"] h3,:host article[data-variant="premium-river"] h4{font-family:serif;font-weight:400;font-size:1.625rem;line-height:1.15}
+:host article[data-variant="premium-river"] .vseller,:host article[data-variant="premium-river"] .rating,:host article[data-variant="premium-river"] .meta{color:color-mix(in srgb,var(--_v-cream) 72%,var(--_primary))}
+:host article[data-variant="premium-river"] .vchips i{background:color-mix(in srgb,var(--_v-cream) 10%,transparent);color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_accent) 40%,transparent)}
+:host article[data-variant="premium-river"] .price{font-family:serif;font-weight:400;color:var(--_v-cream)}
+:host article[data-variant="premium-river"] .vsave{color:var(--_accent)}
+:host article[data-variant="premium-river"] .cta{background:var(--_accent);color:var(--_v-ink);border-radius:4px;letter-spacing:.13em;text-transform:uppercase;font-size:0.75rem}
+/* neo-brutal */
+:host article[data-variant="neo-brutal"]{--vmh:198px;background:var(--_v-white);color:var(--_v-ink);border:3px solid var(--_v-ink);border-radius:0;box-shadow:10px 10px 0 var(--_v-ink)}
+:host article[data-variant="neo-brutal"] .media{background:radial-gradient(circle at 82% 18%,var(--_v-pink) 0 26px,transparent 27px),repeating-linear-gradient(45deg,var(--_v-yellow) 0 18px,var(--_v-yellow2) 18px 36px);border-block-end:3px solid var(--_v-ink)}
+:host article[data-variant="neo-brutal"] .voff{background:var(--_v-pink);color:var(--_v-white);border:3px solid var(--_v-ink);border-radius:0;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--_v-ink)}
+:host article[data-variant="neo-brutal"] .wish .disc{background:var(--_v-white);color:var(--_v-ink);border:3px solid var(--_v-ink);border-radius:0;box-shadow:4px 4px 0 var(--_v-ink)}
+:host article[data-variant="neo-brutal"] h2,:host article[data-variant="neo-brutal"] h3,:host article[data-variant="neo-brutal"] h4{font-weight:900;text-transform:uppercase;font-size:1.1875rem}
+:host article[data-variant="neo-brutal"] .vseller{background:var(--_focus-ring);align-self:flex-start;padding:var(--_sp2) var(--_sp4);border:2px solid var(--_v-ink);box-shadow:3px 3px 0 var(--_v-ink)}
+:host article[data-variant="neo-brutal"] .vchips i{background:var(--_v-yellow);color:var(--_v-ink);border:2px solid var(--_v-ink);border-radius:0}
+:host article[data-variant="neo-brutal"] .price{color:var(--_v-ink)}
+:host article[data-variant="neo-brutal"] .cta{background:var(--_v-ink);color:var(--_v-yellow);border-radius:0;text-transform:uppercase;letter-spacing:.07em}
+@media(hover:hover) and (pointer:fine){:host article[data-variant="neo-brutal"]:hover{box-shadow:14px 14px 0 var(--_v-pink)}}
+/* rickshaw-art */
+:host article[data-variant="rickshaw-art"]{--vmh:202px;background:var(--_v-paper);color:var(--_text);border:0;border-radius:20px;box-shadow:0 18px 40px color-mix(in srgb,var(--_v-ink) 50%,transparent)}
+:host article[data-variant="rickshaw-art"] .media{background:radial-gradient(circle at 50% 38%,var(--_v-gold-soft),var(--_v-peach) 55%,var(--_v-marigold2))}
+:host article[data-variant="rickshaw-art"] .voff{inset-inline-start:auto;inset-inline-end:var(--_sp5);background:var(--_v-red);color:var(--_v-white);inline-size:60px;block-size:60px;display:grid;place-items:center;border-radius:50%;border:3px dashed var(--_v-white);transform:rotate(11deg)}
+:host article[data-variant="rickshaw-art"] .wish{inset-inline-end:auto;inset-inline-start:var(--_sp5)}
+:host article[data-variant="rickshaw-art"] .wish .disc{background:var(--_v-white);color:var(--_v-red)}
+:host article[data-variant="rickshaw-art"] .vseller{color:var(--_v-green)}
+:host article[data-variant="rickshaw-art"] .vchips i{background:var(--_v-mint);color:var(--_v-green)}
+:host article[data-variant="rickshaw-art"] .vchips i:nth-child(2){background:var(--_v-rose);color:var(--_v-red)}
+:host article[data-variant="rickshaw-art"] .price{color:var(--_v-red)}
+:host article[data-variant="rickshaw-art"] .vsave{color:var(--_v-green)}
+:host article[data-variant="rickshaw-art"] .cta{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));color:var(--_v-white);border-radius:13px;box-shadow:0 5px 0 var(--_v-green-dark)}
+/* swiss-grid */
+:host article[data-variant="swiss-grid"]{--vmh:216px;background:var(--_v-white);color:var(--_v-ink);border:0;border-radius:0;box-shadow:0 14px 34px color-mix(in srgb,var(--_v-ink) 45%,transparent)}
+:host article[data-variant="swiss-grid"] .media{background:linear-gradient(90deg,var(--_v-grey) 0 68%,var(--_v-swiss) 68%)}
+:host article[data-variant="swiss-grid"] .voff{inset-block-start:auto;inset-block-end:var(--_sp4);inset-inline-start:auto;inset-inline-end:var(--_sp3);background:transparent;color:var(--_v-white);font-size:2rem;font-weight:900;letter-spacing:-.05em;writing-mode:vertical-rl;padding:0}
+:host article[data-variant="swiss-grid"] .wish .disc{background:var(--_v-white);color:var(--_v-ink)}
+:host article[data-variant="swiss-grid"] .veyebrow{color:color-mix(in srgb,var(--_v-ink) 55%,var(--_v-white));letter-spacing:.2em}
+:host article[data-variant="swiss-grid"] h2,:host article[data-variant="swiss-grid"] h3,:host article[data-variant="swiss-grid"] h4{font-size:1.4375rem;letter-spacing:-.035em;line-height:1.08}
+:host article[data-variant="swiss-grid"] .vseller{color:color-mix(in srgb,var(--_v-ink) 55%,var(--_v-white))}
+:host article[data-variant="swiss-grid"] .vchips i{background:var(--_v-grey);color:var(--_v-ink);border-radius:0}
+:host article[data-variant="swiss-grid"] .price{color:var(--_v-ink)}
+:host article[data-variant="swiss-grid"] .vsave{color:var(--_v-swiss)}
+:host article[data-variant="swiss-grid"] .cta{background:var(--_v-ink);color:var(--_v-white);border-radius:0}
+/* night-market */
+:host article[data-variant="night-market"]{--vmh:216px;background:var(--_v-night);color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_v-violet) 45%,var(--_v-night));border-radius:26px;box-shadow:0 24px 52px color-mix(in srgb,var(--_v-ink) 80%,transparent)}
+:host article[data-variant="night-market"] .media{background:radial-gradient(circle at 50% 68%,color-mix(in srgb,var(--_v-magenta) 38%,transparent),transparent 58%),radial-gradient(circle at 18% 18%,color-mix(in srgb,var(--_primary-text) 35%,transparent),transparent 42%),linear-gradient(180deg,var(--_v-night2),var(--_v-night))}
+:host article[data-variant="night-market"] .voff{background:linear-gradient(90deg,var(--_v-magenta),var(--_v-orange2));color:var(--_v-white);border-radius:var(--_radius-pill)}
+:host article[data-variant="night-market"] .wish .disc{background:color-mix(in srgb,var(--_v-white) 12%,transparent);color:var(--_v-white);border-color:color-mix(in srgb,var(--_v-white) 22%,transparent);border-radius:13px}
+:host article[data-variant="night-market"] .vseller,:host article[data-variant="night-market"] .rating,:host article[data-variant="night-market"] .meta{color:color-mix(in srgb,var(--_v-cream) 62%,var(--_v-violet))}
+:host article[data-variant="night-market"] .vchips i{background:color-mix(in srgb,var(--_v-white) 9%,transparent);color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_v-white) 16%,transparent)}
+:host article[data-variant="night-market"] .price{background:linear-gradient(90deg,var(--_primary-text),var(--_v-lilac),var(--_v-magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+:host article[data-variant="night-market"] .vsave{color:var(--_primary-text)}
+:host article[data-variant="night-market"] .cta{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));color:var(--_v-white);border-radius:15px}
+/* deal-machine */
+:host article[data-variant="deal-machine"]{--vmh:176px;background:var(--_v-white);color:var(--_v-ink);border:0;border-radius:12px;box-shadow:0 14px 32px color-mix(in srgb,var(--_v-ink) 50%,transparent)}
+:host article[data-variant="deal-machine"] .media{background:radial-gradient(circle at 50% 80%,var(--_v-peach),transparent 62%),linear-gradient(135deg,var(--_v-cream2),var(--_v-sand))}
+:host article[data-variant="deal-machine"] .voff{inset-block-start:0;inset-inline-start:0;background:linear-gradient(135deg,var(--_v-orange2),var(--_v-orange));color:var(--_v-white);border-radius:12px 0 16px 0}
+:host article[data-variant="deal-machine"] .vflash{background:var(--_v-orange);color:var(--_v-white)}
+:host article[data-variant="deal-machine"] .wish .disc{background:var(--_v-white);color:var(--_v-orange)}
+:host article[data-variant="deal-machine"] h2,:host article[data-variant="deal-machine"] h3,:host article[data-variant="deal-machine"] h4{font-size:1rem;line-height:1.32}
+:host article[data-variant="deal-machine"] .vseller{color:color-mix(in srgb,var(--_v-ink) 60%,var(--_v-white))}
+:host article[data-variant="deal-machine"] .vchips i{background:var(--_v-cream2);color:var(--_v-orange);border-radius:5px}
+:host article[data-variant="deal-machine"] .vchips i:nth-child(2){background:var(--_v-mint);color:var(--_v-green)}
+:host article[data-variant="deal-machine"] .price{color:var(--_v-orange);font-size:1.75rem}
+:host article[data-variant="deal-machine"] .vsave{color:var(--_v-green)}
+:host article[data-variant="deal-machine"] .vstock{background:var(--_v-sand)}
+:host article[data-variant="deal-machine"] .vstock b{background:linear-gradient(90deg,var(--_v-orange2),var(--_v-orange))}
+:host article[data-variant="deal-machine"] .cta{background:linear-gradient(135deg,var(--_v-orange2),var(--_v-orange));color:var(--_v-white);border-radius:9px}
+/* soft-clay */
+:host article[data-variant="soft-clay"]{--vmh:206px;background:var(--_v-clay-bg);color:var(--_v-clay-ink);border:0;border-radius:36px;box-shadow:inset 0 2px 0 var(--_v-white),0 22px 42px color-mix(in srgb,var(--_v-ink) 50%,transparent)}
+:host article[data-variant="soft-clay"] .media{margin:var(--_sp5);inline-size:calc(100% - var(--_sp5) - var(--_sp5));border-radius:28px;background:radial-gradient(circle at 50% 78%,color-mix(in srgb,var(--_v-white) 40%,transparent),transparent 55%),linear-gradient(150deg,var(--_v-clay-pale),var(--_v-clay-soft));box-shadow:inset 0 -14px 28px color-mix(in srgb,var(--_v-clay) 16%,transparent),inset 0 10px 20px color-mix(in srgb,var(--_v-white) 60%,transparent)}
+:host article[data-variant="soft-clay"] .voff{background:var(--_v-white);color:var(--_v-clay);border-radius:var(--_radius-pill)}
+:host article[data-variant="soft-clay"] .wish .disc{background:var(--_v-white);color:var(--_v-clay)}
+:host article[data-variant="soft-clay"] .vseller{color:color-mix(in srgb,var(--_v-clay-ink) 62%,var(--_v-clay-bg))}
+:host article[data-variant="soft-clay"] .vchips i{background:var(--_v-white);color:var(--_v-clay)}
+:host article[data-variant="soft-clay"] .price{color:var(--_v-clay)}
+:host article[data-variant="soft-clay"] .vsave{color:var(--_v-green)}
+:host article[data-variant="soft-clay"] .cta{background:var(--_v-clay-ink);color:var(--_v-clay-bg)}
+@media (prefers-reduced-motion:reduce){.spn{animation:none}.cta:active,.wish:active .disc{transform:none}:host article[data-variant]:not([data-variant="default"]),:host article[data-variant]:not([data-variant="default"]) .media .art,:host article[data-variant]:not([data-variant="default"]) .media img{transition:none}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){:host article[data-variant]:not([data-variant="default"]):hover,:host article[data-variant]:not([data-variant="default"]):hover .media .art,:host article[data-variant]:not([data-variant="default"]):hover .media img{transform:none}}
 :host([motion="reduce"]) .spn{animation:none}
 :host([motion="reduce"]) .cta:active,:host([motion="reduce"]) .wish:active .disc{transform:none}
+:host([motion="reduce"]) article[data-variant]:not([data-variant="default"]),:host([motion="reduce"]) article[data-variant]:not([data-variant="default"]) .media .art,:host([motion="reduce"]) article[data-variant]:not([data-variant="default"]) .media img{transition:none}
+@media(hover:hover) and (pointer:fine){:host([motion="reduce"]) article[data-variant]:not([data-variant="default"]):hover,:host([motion="reduce"]) article[data-variant]:not([data-variant="default"]):hover .media .art,:host([motion="reduce"]) article[data-variant]:not([data-variant="default"]):hover .media img{transform:none}}
 @media (forced-colors:active){article,.media,.chip,.spon,.tag,.wish .disc{background:Canvas;color:CanvasText;border-color:CanvasText}
 .rating,.meta,.ref,.unit,.pend,.unav,.free-r{color:CanvasText}.tt{color:LinkText}
 .cta{background:ButtonFace;color:ButtonText;border-color:ButtonBorder}
@@ -301,6 +452,9 @@ article:hover .tt{text-decoration:underline}.cta:not([aria-disabled="true"]):hov
 .pa-stage,.pa-ground{fill:Canvas}.pa-arch{stroke:ButtonBorder}
 [class*="pa-f-"]{fill:Canvas}.pa-dot{fill:CanvasText}
 .pa-o6,.pa-o4,.pa-od{stroke:CanvasText}
+:host article[data-variant]:not([data-variant="default"]),:host article[data-variant]:not([data-variant="default"]) .media,:host article[data-variant]:not([data-variant="default"]) .body{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}
+.voff,.vflash,.vchips i{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+.vstock{background:Canvas;border:1px solid CanvasText}.vstock b{background:Highlight}
 a.tt:focus-visible::after,button.tt:focus-visible::after,.wish:focus-visible,.cta:focus-visible{box-shadow:none;outline:3px solid Highlight;outline-offset:2px}}
 [data-bz-focus-ring]:focus{outline:3px solid currentColor;outline-offset:2px}
 @media(prefers-contrast:more){:focus-visible,[data-bz-focus-ring]:focus{outline-width:4px}}
@@ -310,6 +464,7 @@ h1,h2,h3,h4,p,li,button,a,label,legend{overflow-wrap:break-word}
 `;
 const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MOB = ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
+const VARIANTS = ["loud-bazaar", "premium-river", "neo-brutal", "rickshaw-art", "swiss-grid", "night-market", "deal-machine", "soft-clay"];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 class BzProductCard extends HTMLElement {
   static observedAttributes = ATTRS;
@@ -328,12 +483,15 @@ class BzProductCard extends HTMLElement {
     }
     if (Object.prototype.hasOwnProperty.call(this, "strings")) { pre.strings = this.strings; delete this.strings; }
     this.attachShadow({ mode: "open" });
-    this.shadowRoot.innerHTML = `<style>${CSS}</style><article part="card"><div class="media" part="media"><slot name="media"></slot><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden><div class="art" hidden></div><span class="chip slot-a" part="badge-new" hidden></span><span class="chip slot-c" part="badge-fulfilment" hidden></span><span class="chip slot-d" part="badge-illustration" hidden></span></div><div class="body" part="body"><span class="spon" part="sponsored" hidden></span><h3 part="title"></h3><button class="wish" part="wishlist" type="button" hidden></button><div class="rating row" part="rating"></div><div class="price row" part="price"></div><div class="meta row" part="meta"></div><button class="cta" part="cta" type="button"></button></div><div class="err" part="error" hidden></div></article>`;
+    this.shadowRoot.innerHTML = `<style>${CSS}</style><article part="card"><div class="media" part="media"><slot name="media"></slot><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden><div class="art" hidden></div><span class="chip slot-a" part="badge-new" hidden></span><span class="chip slot-c" part="badge-fulfilment" hidden></span><span class="chip slot-d" part="badge-illustration" hidden></span><span class="voff" part="badge-discount" hidden></span><div class="vflash" part="sale-strip" hidden></div></div><div class="vband" part="variant-band" hidden></div><div class="body" part="body"><span class="spon" part="sponsored" hidden></span><div class="veyebrow" part="category" hidden></div><h3 part="title"></h3><div class="vseller" part="seller" hidden></div><button class="wish" part="wishlist" type="button" hidden></button><div class="rating row" part="rating"></div><div class="vchips" part="variant-chips" hidden></div><div class="price row" part="price"></div><div class="vsave" part="variant-save" hidden></div><div class="vmeta2" part="variant-meta" hidden></div><div class="vstock" part="variant-stock" hidden><b></b></div><div class="meta row" part="meta"></div><button class="cta" part="cta" type="button"></button></div><div class="err" part="error" hidden></div></article>`;
     const q = (s) => this.shadowRoot.querySelector(s);
     this.R = { art: q("article"), media: q(".media"), slot: q('slot[name="media"]'), img: q("img"),
       artBox: q(".art"), chipA: q(".slot-a"), chipC: q(".slot-c"), chipD: q(".slot-d"),
       spon: q(".spon"), hd: q("h3"), wish: q(".wish"), rating: q(".rating"),
-      price: q(".price"), meta: q(".meta"), cta: q(".cta"), err: q(".err") };
+      price: q(".price"), meta: q(".meta"), cta: q(".cta"), err: q(".err"),
+      voff: q(".voff"), vflash: q(".vflash"), vband: q(".vband"), veyebrow: q(".veyebrow"),
+      vseller: q(".vseller"), vchips: q(".vchips"), vsave: q(".vsave"),
+      vmeta2: q(".vmeta2"), vstock: q(".vstock") };
     this.R.slot.addEventListener("slotchange", () => this._render());
     this.R.img.addEventListener("error", () => { this._imgFailSrc = this.R.img.getAttribute("src"); this._render(); });
     this.R.wish.addEventListener("click", () => this._onWish());
@@ -473,7 +631,25 @@ class BzProductCard extends HTMLElement {
     const variantId = this.s("variant-id");
     const needVariant = (this.b("variant-required") && !variantId) || (range && !variantId);
     const disabled = this.b("disabled");
-    return { loc, sysP, sysProse, pid, name, sponsored, sponsor, unavail, kind,
+    const variant = this.e("variant", VARIANTS);
+    const category = this.s("category-label");
+    const verifiedBy = this.s("identity-checked-by");
+    const verifiedAt = this.s("identity-checked-at");
+    const identityChecked = this.b("seller-identity-checked") && !!verifiedBy
+      && !!this.dateStr(verifiedAt, sysProse);
+    const brand = this.s("brand-name");
+    const brandShop = this.b("brand-shop") && !!brand;
+    const sold = this.i("sold-count");
+    const soldAsOf = this.s("sold-as-of");
+    const soldOk = sold !== null && sold >= 0 && !!this.dateStr(soldAsOf, sysProse);
+    const allocated = this.i("sale-allocated-count");
+    const claimed = soldOk && allocated !== null && allocated > 0 && sold <= allocated
+      ? Math.floor((sold * 100) / allocated) : null;
+    const saleEndsAt = this.dt("sale-ends-at");
+    const saleLive = saleEndsAt !== null && serverNow !== null && saleEndsAt > serverNow;
+    return { variant, category, identityChecked, verifiedBy, verifiedAt,
+      brandShop, brand, sold: soldOk ? sold : null, soldAsOf, claimed,
+      saleEndsAt, saleLive, loc, sysP, sysProse, pid, name, sponsored, sponsor, unavail, kind,
       price, priceMax, priceState, freeReason, range, ref, refKind, showRef, percent,
       unit: unit !== null && unitLabel ? unit : null, unitLabel,
       avg, cnt, rating, stock, count, low, staleOut, checked, serverNow, listed, isNew,
@@ -481,16 +657,16 @@ class BzProductCard extends HTMLElement {
   }
   _meta(d) {
     const T = (k, v) => this.t(k, v);
-    if (d.disabled) return { icon: "error-cross", cls: "strong", text: this.s("disabled-reason") || T("cardUnavailable") };
+    if (d.disabled) return { critical: true, icon: "error-cross", cls: "strong", text: this.s("disabled-reason") || T("cardUnavailable") };
     const ship = this.dateStr(this.s("ship-date"), d.sysProse);
-    if (d.stock === "out-of-stock") return { icon: "error-cross", cls: "dg", text: T("stockOut"),
+    if (d.stock === "out-of-stock") return { critical: true, icon: "error-cross", cls: "dg", text: T("stockOut"),
       extra: d.staleOut ? T("stockChecked", { date: this.dateMs(d.checked, d.sysProse) }) : "" };
-    if (d.stock === "discontinued") return { icon: "error-cross", cls: "dg", text: T("stockDiscontinued") };
+    if (d.stock === "discontinued") return { critical: true, icon: "error-cross", cls: "dg", text: T("stockDiscontinued") };
     if (["preorder", "backorder", "made-to-order"].includes(d.stock)) {
       const key = d.stock === "preorder" ? "stockPreorder" : d.stock === "backorder" ? "stockBackorder" : "stockMadeToOrder";
-      return { icon: "clock", cls: "strong", text: ship ? T(key, { date: ship }) : T("stockShipsUnknown") };
+      return { critical: true, icon: "clock", cls: "strong", text: ship ? T(key, { date: ship }) : T("stockShipsUnknown") };
     }
-    if (d.low) return { icon: "warning-triangle", cls: "wn", text: T("stockLow", { count: bzCount(d.count, d.sysProse) }) };
+    if (d.low) return { critical: true, icon: "warning-triangle", cls: "wn", text: T("stockLow", { count: bzCount(d.count, d.sysProse) }) };
     const dstate = this.e("delivery-state", ["unknown", "pending", "exact", "range", "free", "pickup-only", "no-service"]) || "unknown";
     const dcharge = this.m("delivery-charge-poisha"), dmax = this.m("delivery-charge-max-poisha");
     const dreason = this.s("delivery-reason"), ddate = this.dateStr(this.s("delivery-date"), d.sysProse);
@@ -503,7 +679,7 @@ class BzProductCard extends HTMLElement {
     else if (dstate === "free" && dreason) delivery = T("deliveryFree", { reason: dreason });
     else if (dstate === "pending" || dstate === "exact" || dstate === "range" || dstate === "free") delivery = T("deliveryPending");
     if (delivery && ddate && dstate !== "no-service" && dstate !== "pickup-only")
-      delivery = [delivery, T("deliveryDate", { date: ddate })].join(" · ");
+      delivery = [delivery, T("deliveryDate", { date: ddate })].join(" \u00b7 ");
     let codText = null;
     if (this.b("cod")) {
       const adv = this.m("cod-advance-poisha"), scope = this.s("cod-scope");
@@ -513,10 +689,10 @@ class BzProductCard extends HTMLElement {
       else codText = T("cod");
     }
     const seller = this.s("seller-name");
-    const shipSeg = delivery && codText ? [delivery, codText].join(" · ") : delivery || codText;
+    const shipSeg = delivery && codText ? [delivery, codText].join(" \u00b7 ") : delivery || codText;
     const shipIcon = delivery ? dIcon : "pay-cod";
     if (dstate === "no-service" || (dstate === "pickup-only" && d.fulfil !== "pickup-only"))
-      return { icon: dIcon, cls: "strong", text: delivery };
+      return { critical: true, icon: dIcon, cls: "strong", text: delivery };
     if (seller && shipSeg) return { icon: shipIcon, cls: "", seller, text: shipSeg };
     if (seller) return { icon: "store", cls: "", sellerOnly: true, text: T("seller", { seller }) };
     if (shipSeg) return { icon: shipIcon, cls: "", text: shipSeg };
@@ -542,6 +718,8 @@ class BzProductCard extends HTMLElement {
     R.art.classList.toggle("sp", d.sponsored && !d.unavail);
     R.art.classList.toggle("dim", ["out-of-stock", "discontinued"].includes(d.stock) && !d.unavail);
     R.art.setAttribute("aria-busy", this.b("loading") ? "true" : "false");
+    const V = !d.unavail && d.variant ? d.variant : null;
+    R.art.dataset.variant = V || "default";
     const slotted = R.slot.assignedNodes().length > 0 && !d.unavail;
     const imgUrl = d.unavail ? null : this.url("image");
     const showImg = !slotted && !!imgUrl && this._imgFailSrc !== imgUrl;
@@ -563,14 +741,14 @@ class BzProductCard extends HTMLElement {
     R.artBox.hidden = !artKey;
     R.chipD.hidden = !disclose;
     if (disclose) R.chipD.innerHTML = `<span class="tx">${esc(T("illustration"))}</span>`;
-    const showFulfil = !d.unavail && (d.fulfil === "marketplace" || d.fulfil === "pickup-only");
+    const showFulfil = !V && !d.unavail && (d.fulfil === "marketplace" || d.fulfil === "pickup-only");
     R.chipC.hidden = !showFulfil;
     if (showFulfil) {
       R.chipC.classList.toggle("mk", d.fulfil === "marketplace");
       R.chipC.innerHTML = icon(d.fulfil === "marketplace" ? "box" : "pin", 14) +
         `<span class="tx">${esc(T(d.fulfil === "marketplace" ? "fulfilmentMarketplace" : "fulfilmentPickup"))}</span>`;
     }
-    const showNew = !d.unavail && d.isNew && !showFulfil && !d.sponsored;
+    const showNew = !V && !d.unavail && d.isNew && !showFulfil && !d.sponsored;
     R.chipA.hidden = !showNew;
     if (showNew) {
       R.chipA.innerHTML = `<span class="tx">${esc(T("new"))}</span>`;
@@ -671,6 +849,56 @@ class BzProductCard extends HTMLElement {
       R.meta.innerHTML = `<span class="vh">${esc(vh)}</span><span class="row" aria-hidden="true">${icon(meta.icon, 16)}${seg}</span>`;
       R.meta.title = vh;
     }
+    R.vband.hidden = V !== "rickshaw-art";
+    R.veyebrow.hidden = !(V && d.category);
+    if (!R.veyebrow.hidden) R.veyebrow.textContent = d.category;
+    const sellerName = this.s("seller-name");
+    R.vseller.hidden = !(V && sellerName);
+    if (!R.vseller.hidden) {
+      const checked = d.identityChecked
+        ? T("identityChecked", { verifier: d.verifiedBy, date: this.dateStr(d.verifiedAt, d.sysProse) }) : "";
+      R.vseller.innerHTML = (d.identityChecked ? icon("check", 15) : "") +
+        `<span class="tx">${esc(sellerName)}</span>` +
+        (checked ? `<span class="vh">${esc(checked)}</span>` : "");
+      R.vseller.title = checked || sellerName;
+    }
+    const dstate2 = this.e("delivery-state", ["unknown", "pending", "exact", "range", "free", "pickup-only", "no-service"]) || "unknown";
+    const chips = [];
+    if (V && dstate2 === "free" && this.s("delivery-reason"))
+      chips.push({ tx: T("deliveryIncluded"), title: T("deliveryFree", { reason: this.s("delivery-reason") }) });
+    if (V && this.b("cod")) chips.push({ tx: T("cod"), title: T("cod") });
+    if (V && d.brandShop) chips.push({ tx: T("brandShop", { brand: d.brand }), title: T("brandShop", { brand: d.brand }) });
+    if (V && d.fulfil === "marketplace") chips.push({ tx: T("fulfilmentMarketplace"), title: T("fulfilmentMarketplace") });
+    R.vchips.hidden = !chips.length;
+    if (chips.length) R.vchips.innerHTML = chips.map((ch) =>
+      `<i title="${esc(ch.title)}">${esc(ch.tx)}</i>`).join("");
+    R.vsave.hidden = !(V && d.percent !== null);
+    if (!R.vsave.hidden) {
+      const rk = d.refKind === "lowest-30d" ? "refLowestShort" : d.refKind === "mrp" ? "refMrpShort" : "refPreviousShort";
+      R.vsave.textContent = T("save", { amount: bzMoney(d.ref - d.price, d.sysP, false) }) +
+        ", " + T(rk) + " " + T("percentOff", { percent: bzDig(d.percent, d.sysP) });
+    }
+    const dcharge2 = this.m("delivery-charge-poisha");
+    const meta2 = [];
+    if (V && d.sold !== null) meta2.push(T("soldCount", { count: bzCount(d.sold, d.sysProse), date: this.dateStr(d.soldAsOf, d.sysProse) }));
+    if (V && dstate2 === "exact" && dcharge2 !== null)
+      meta2.push(T("deliveryCharge", { amount: bzMoney(dcharge2, d.sysP, false) }));
+    R.vmeta2.hidden = !meta2.length;
+    if (meta2.length) R.vmeta2.innerHTML = meta2.map((tx) => `<span>${esc(tx)}</span>`).join("");
+    R.vstock.hidden = !(V === "deal-machine" && d.claimed !== null);
+    if (!R.vstock.hidden) {
+      R.vstock.firstElementChild.style.inlineSize = d.claimed + "%";
+      R.vstock.title = T("claimedPercent", { percent: bzDig(d.claimed, d.sysP) });
+    }
+    R.voff.hidden = !(V && d.percent !== null);
+    if (!R.voff.hidden) R.voff.textContent = "-" + bzDig(d.percent, d.sysP) + "%";
+    R.vflash.hidden = !(V === "deal-machine" && (d.saleLive || d.claimed !== null));
+    if (!R.vflash.hidden) {
+      const ends = d.saleLive ? T("saleEnds", { date: this.dateMs(d.saleEndsAt, d.sysProse) }) : "";
+      const cl = d.claimed !== null ? T("claimedPercent", { percent: bzDig(d.claimed, d.sysP) }) : "";
+      R.vflash.innerHTML = `<span>${esc(T("flashSale"))}</span><span>${esc([ends, cl].filter(Boolean).join(", "))}</span>`;
+    }
+    R.meta.classList.toggle("vhide", !!V && !(meta && meta.critical));
     const c = this._ctaMode(d);
     R.cta.hidden = c.mode === "none";
     if (c.mode !== "none") {

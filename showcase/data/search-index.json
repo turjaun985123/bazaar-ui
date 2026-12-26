@@ -15,7 +15,7 @@
       "shipped": 42,
       "proposed": 29
     },
-    "digest": "f43debf3f3c4159d"
+    "digest": "70e73fd05cc8ecb5"
   },
   "entries": [
     {
@@ -45,7 +45,7 @@
           "uporer bar",
           "cart"
         ],
-        "attributes": "kind mode compact-state value open-panel brand-name home-href wishlist-label cart-label notifications-label category-label help-label account-label account-name account-state location-label location-state location-required wishlist-href cart-href notifications-href account-href location-href help-href cart-count wishlist-count notifications-count wishlist-dot notifications-dot account-dot disabled loading error error-dismissible theme motion locale numerals",
+        "attributes": "kind variant mode compact-state value open-panel brand-name home-href wishlist-label cart-label notifications-label category-label help-label account-label account-name account-state location-label location-state location-required wishlist-href cart-href notifications-href account-href location-href help-href cart-count wishlist-count notifications-count wishlist-dot notifications-dot account-dot disabled loading error error-dismissible theme motion locale numerals",
         "events": "bz-header-select bz-header-panel-change bz-header-compact-change bz-header-error-dismiss"
       },
       "href": "#/components/market-header"
@@ -497,7 +497,7 @@
           "ponno",
           "dam"
         ],
-        "attributes": "product-id variant-id seller-id name href heading-level kind seller-name image art fulfilment price-state price-poisha price-max-poisha price-from reference-price-poisha reference-kind unit-price-poisha unit-label free-reason currency rating-average rating-count stock-state stock-count stock-threshold stock-checked-at ship-date delivery-state delivery-charge-poisha delivery-charge-max-poisha delivery-reason delivery-date cod cod-advance-poisha cod-scope listed-at server-now sponsored sponsor-name wishlist wishlisted wishlist-pending action action-state variant-required notify disabled disabled-reason loading error locale numerals motion theme",
+        "attributes": "product-id variant-id seller-id name href heading-level kind variant category-label seller-name seller-identity-checked identity-checked-by identity-checked-at brand-shop brand-name image art fulfilment price-state price-poisha price-max-poisha price-from reference-price-poisha reference-kind unit-price-poisha unit-label free-reason currency rating-average rating-count stock-state stock-count stock-threshold stock-checked-at ship-date delivery-state delivery-charge-poisha delivery-charge-max-poisha delivery-reason delivery-date cod cod-advance-poisha cod-scope sold-count sold-as-of sale-allocated-count sale-ends-at listed-at server-now sponsored sponsor-name wishlist wishlisted wishlist-pending action action-state variant-required notify disabled disabled-reason loading error locale numerals motion theme",
         "events": "bz-product-open bz-wishlist-toggle bz-cart-add bz-restock-subscribe"
       },
       "href": "#/components/product-card"

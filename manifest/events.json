@@ -2322,7 +2322,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 742,
+     "line": 970,
      "detailKeys": [
       "productId",
       "variantId",
@@ -6033,7 +6033,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 1007,
+     "line": 1207,
      "detailKeys": [
       "compact",
       "previousCompact",
@@ -6078,7 +6078,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 901,
+     "line": 1101,
      "detailKeys": [],
      "detailOptionalKeys": [],
      "detailPartial": false,
@@ -6162,7 +6162,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 820,
+     "line": 1020,
      "detailKeys": [
       "panel",
       "previousPanel",
@@ -6175,7 +6175,7 @@
     },
     {
      "file": "components/market-header.js",
-     "line": 850,
+     "line": 1050,
      "detailKeys": [
       "panel",
       "previousPanel",
@@ -6242,7 +6242,7 @@
    "emitSites": [
     {
      "file": "components/market-header.js",
-     "line": 925,
+     "line": 1125,
      "detailKeys": [
       "id",
       "href"
@@ -9662,7 +9662,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 715,
+     "line": 943,
      "detailKeys": [
       "productId",
       "variantId",
@@ -11296,7 +11296,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 737,
+     "line": 965,
      "detailKeys": [
       "productId",
       "variantId",
@@ -12690,7 +12690,7 @@
    "listeners": [
     {
      "file": "components/market-header.js",
-     "line": 656,
+     "line": 852,
      "via": "addEventListener"
     }
    ],
@@ -14829,7 +14829,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 723,
+     "line": 951,
      "detailKeys": [
       "productId",
       "variantId",

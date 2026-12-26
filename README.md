@@ -200,7 +200,7 @@ bz-progress bz-loading-region bz-alert bz-trust-badge bz-assurance-list
 ## API reference
 
 This section is generated from `manifest/components/*.json`.
-It names 2274 declared attributes and 139 declared
+It names 2293 declared attributes and 139 declared
 events across 42 tags. Attribute types, defaults with their kinds,
 enum values, property mirrors, string keys, states, presets, and
 the canonical example for each component live in its manifest file;
@@ -233,12 +233,12 @@ Conventions that hold across the library:
 #### `bz-market-header`
 
 File `components/market-header.js`, manifest `manifest/components/market-header.json`.
-38 attributes, 4 events.
+39 attributes, 4 events.
 
 Attributes:
 
 ```text
-kind mode compact-state value open-panel brand-name home-href wishlist-label cart-label notifications-label
+kind variant mode compact-state value open-panel brand-name home-href wishlist-label cart-label notifications-label
 category-label help-label account-label account-name account-state location-label location-state location-required wishlist-href cart-href
 notifications-href account-href location-href help-href cart-count wishlist-count notifications-count wishlist-dot notifications-dot
 account-dot disabled loading error error-dismissible theme motion locale numerals
@@ -270,6 +270,29 @@ Shadow parts:
 
 ```text
 bar
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract. Search, category links and utility content stay
+host-slotted; variant rules frame those slots and restyle the
+header chrome, badges and category row.
+
+```html
+<bz-market-header variant="loud-bazaar" brand-name="BazaarUI"
+  home-href="/" location-label="Dhaka" location-state="set"
+  wishlist-label="Wishlist" wishlist-count="3"
+  account-state="guest" account-label="Sign in"
+  cart-label="Cart" cart-count="2"
+  category-label="All categories">
+  <bz-search-bar slot="search" kind="header"></bz-search-bar>
+</bz-market-header>
 ```
 
 #### `bz-category-menu`
@@ -641,15 +664,15 @@ voucher
 #### `bz-product-card`
 
 File `components/product-card.js`, manifest `manifest/components/product-card.json`.
-130 attributes, 4 events.
+148 attributes, 4 events.
 
 Attributes:
 
 ```text
-product-id variant-id seller-id name href heading-level kind seller-name image art
+product-id variant-id seller-id name href heading-level kind variant category-label seller-name seller-identity-checked identity-checked-by identity-checked-at brand-shop brand-name image art
 fulfilment price-state price-poisha price-max-poisha price-from reference-price-poisha reference-kind unit-price-poisha unit-label free-reason
 currency rating-average rating-count stock-state stock-count stock-threshold stock-checked-at ship-date delivery-state delivery-charge-poisha
-delivery-charge-max-poisha delivery-reason delivery-date cod cod-advance-poisha cod-scope listed-at server-now sponsored sponsor-name
+delivery-charge-max-poisha delivery-reason delivery-date cod cod-advance-poisha cod-scope sold-count sold-as-of sale-allocated-count sale-ends-at listed-at server-now sponsored sponsor-name
 wishlist wishlisted wishlist-pending action action-state variant-required notify disabled disabled-reason
 loading error locale numerals motion theme label-sponsored label-sponsored-by label-sponsored-name
 label-new label-new-listed label-fulfilment-marketplace label-fulfilment-pickup label-illustration label-no-ratings label-rating-unavailable label-rating label-review-count
@@ -659,7 +682,7 @@ label-unit-price label-seller label-stock-low label-stock-out label-stock-discon
 label-stock-checked label-delivery-charge label-delivery-range label-delivery-pending label-delivery-free label-delivery-date label-delivery-no-service label-delivery-pickup label-cod
 label-cod-advance label-cod-advance-no-scope label-wishlist-add label-wishlist-remove label-saved label-save-label label-add-to-cart label-add-to-cart-name label-choose-options
 label-choose-options-name label-notify-me label-notify-me-name label-notify-subscribed label-notify-subscribed-name label-added label-added-name label-still-working label-action-disabled
-label-card-unavailable label-error label-retry label-error-add-failed label-error-price-changed label-error-stock-changed label-error-notify-failed label-error-wishlist-failed label-error-invalid-data
+label-card-unavailable label-error label-retry label-error-add-failed label-error-price-changed label-error-stock-changed label-error-notify-failed label-error-wishlist-failed label-error-invalid-data label-identity-checked label-brand-shop label-delivery-included label-sold-count label-flash-sale label-sale-ends label-claimed-percent
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -698,6 +721,39 @@ price
 meta
 cta
 error
+badge-discount
+sale-strip
+variant-band
+category
+seller
+variant-chips
+variant-save
+variant-meta
+variant-stock
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown
+values render the default design unchanged, and every variant
+keeps the same attributes, events and parts contract. Variant
+fact chips and lines render only from structured data with their
+companions: identity check with checker and date, brand shop
+with brand name, sold count with its as-of date, claimed percent
+derived from sold over allocated, and a sale end read against
+`server-now`.
+
+```html
+<bz-product-card variant="loud-bazaar" product-id="demo-p01"
+  name="Wireless Earbuds Pro" seller-name="Gadget Bazar, Dhaka"
+  art="prod-electronics" price-poisha="124900"
+  reference-price-poisha="199900" reference-kind="lowest-30d"
+  rating-average="4.8" rating-count="2314" wishlist>
+</bz-product-card>
 ```
 
 #### `bz-price-tag`

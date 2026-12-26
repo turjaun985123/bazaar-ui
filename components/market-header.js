@@ -28,6 +28,12 @@
  *   bz-header-panel-change {panel, previousPanel, reason} cancelable
  *   bz-header-compact-change {compact, previousCompact, reason}
  *   bz-header-error-dismiss {} cancelable
+ * Design variants: variant selects one of loud-bazaar,
+ * premium-river, neo-brutal, rickshaw-art, swiss-grid,
+ * night-market, deal-machine or soft-clay (R-30 palettes).
+ * Absent or unknown values render the default design unchanged;
+ * attributes, events, slots and parts are identical in every
+ * variant, and search/category/utility content stays host-slotted.
  * Bangla catalog below is draft, speaker-review-required: until
  * review is recorded, bn locale renders labelled English fallback
  * for component chrome; host strings render as supplied.
@@ -182,7 +188,7 @@ const BN_REVIEWED = false; /* draft Bangla never renders: labelled English fallb
 /* bz-strings:end */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ATTRS = ["kind", "mode", "compact-state", "value", "open-panel",
+const ATTRS = ["kind", "variant", "mode", "compact-state", "value", "open-panel",
   "brand-name", "home-href", "wishlist-label", "cart-label",
   "notifications-label", "category-label", "help-label", "account-label",
   "account-name", "account-state", "location-label", "location-state",
@@ -196,6 +202,9 @@ const BOOLS = new Set(["location-required", "wishlist-dot",
   "error-dismissible"]);
 const COUNTS = new Set(["cart-count", "wishlist-count", "notifications-count"]);
 const PANELS = ["category", "account", "notifications", "location"];
+const VARIANTS = ["loud-bazaar", "premium-river", "neo-brutal",
+  "rickshaw-art", "swiss-grid", "night-market", "deal-machine",
+  "soft-clay"];
 const camel = (a) => a.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 // Href allowlist: relative and http/https only; protocol-relative,
 // other schemes and embedded whitespace/control characters rejected.
@@ -246,6 +255,17 @@ const CSS = `
 --_ease:var(--bz-ease-standard,cubic-bezier(0.4, 0, 0.2, 1));--_period-spinner:var(--bz-period-spinner,900ms);--_ease-linear:var(--bz-ease-linear,linear);--_z-base:var(--bz-z-base,0);
 --_z-pop:var(--bz-z-popover,200);--_z-bar:var(--bz-z-sticky,100);
 --_font:var(--bz-font,system-ui,-apple-system,"Segoe UI",Roboto);
+--_v-white:#FFFFFF;--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;
+--_v-ink:#111111;--_v-wine:#7C1D2E;--_v-teal-deep:#063F4A;
+--_v-cream-text:#F6F0E2;--_v-marigold:#F0A202;--_v-gold-soft:#FFE9B8;
+--_v-pink:#FF3D71;--_v-yellow:#FFD23F;--_v-yellow2:#FFC300;
+--_v-green:#0A7A42;--_v-green-dark:#065C31;--_v-red:#C8102E;
+--_v-swiss:#E30613;--_v-grey:#F2F2F2;--_v-night:#0D0F1C;
+--_v-night2:#1A1F42;--_v-violet:#7B2FF7;--_v-magenta:#F107A3;
+--_v-lilac:#B16CFF;--_v-orange:#F85606;--_v-orange2:#FF7A18;
+--_v-cream2:#FFF6EC;--_v-peach:#FFD9B8;--_v-clay-bg:#FDF1EC;
+--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;--_v-mint:#E8F7EE;
+--_v-rose:#FDE8EC;
 color:var(--_text);font-family:var(--_font),"Noto Sans Bengali",
 "Hind Siliguri","Noto Sans",Arial,sans-serif;text-size-adjust:100%}
 @media(prefers-color-scheme:dark){:host{color-scheme:dark;
@@ -507,6 +527,175 @@ inset 0 0 0 2px var(--_focus-inner),inset 0 0 0 5px var(--_focus-ring)}
 .logo:focus-visible,.act:focus-visible,.loc-btn:focus-visible{
 box-shadow:inset 0 0 0 2px var(--_focus-inner),
 inset 0 0 0 5px var(--_focus-ring)}}
+/* Design variants (R-30): eight identities, default unchanged.
+   Search, category links and utility content stay host-slotted;
+   variant rules frame those slots and restyle header chrome. */
+header[data-variant]:not([data-variant="default"]){
+transition:background-color var(--_d1) var(--_ease),
+color var(--_d1) var(--_ease),border-color var(--_d1) var(--_ease)}
+header[data-variant]:not([data-variant="default"]) .search{
+padding-inline:var(--_sp-4);border:2px solid transparent}
+header[data-variant]:not([data-variant="default"]) .act{
+border-radius:var(--_r-round)}
+header[data-variant]:not([data-variant="default"]) .cat-trig{
+background:transparent;color:inherit}
+header[data-variant]:not([data-variant="default"])
+.cat-links ::slotted(a){color:inherit}
+header[data-variant]:not([data-variant="default"])
+.utility ::slotted(a){color:inherit}
+header[data-variant]:not([data-variant="default"]).is-disabled{
+background:var(--_muted);color:var(--_text-muted)}
+@media(hover:hover) and (pointer:fine){
+header[data-variant]:not([data-variant="default"]) .act:hover,
+header[data-variant]:not([data-variant="default"]) .logo:hover,
+header[data-variant]:not([data-variant="default"]) .loc-btn:hover,
+header[data-variant]:not([data-variant="default"])
+.cat-links ::slotted(a:hover),
+header[data-variant]:not([data-variant="default"])
+.utility ::slotted(a:hover){
+background:color-mix(in srgb,currentColor 12%,transparent)}}
+header[data-variant="loud-bazaar"]{background:var(--_v-cream);
+color:var(--_text);border-block-end:2px solid var(--_primary)}
+header[data-variant="loud-bazaar"] .logo{background:var(--_primary);
+color:var(--_v-white);border-radius:var(--_r-md)}
+header[data-variant="loud-bazaar"] .search{background:var(--_v-white);
+border-color:var(--_primary);border-radius:var(--_r-pill)}
+header[data-variant="loud-bazaar"] .act{background:var(--_primary-soft)}
+header[data-variant="loud-bazaar"] .bdg{background:var(--_v-marigold);
+color:var(--_v-ink);box-shadow:0 0 0 2px var(--_v-cream)}
+header[data-variant="loud-bazaar"] .loc-btn{color:var(--_primary-text);
+border-color:transparent}
+header[data-variant="loud-bazaar"] .catrow{background:var(--_v-wine);
+color:var(--_v-gold-soft);border-radius:var(--_r-md)}
+header[data-variant="premium-river"]{background:var(--_v-teal-deep);
+color:var(--_v-cream-text);border-block-end:1px solid var(--_v-marigold);
+border-radius:var(--_r-md)}
+header[data-variant="premium-river"] .brand{font-family:serif;
+font-weight:400;font-size:1.5rem;letter-spacing:.01em}
+header[data-variant="premium-river"] .search{
+background:color-mix(in srgb,var(--_v-white) 8%,transparent);
+border:1px solid color-mix(in srgb,var(--_v-marigold) 55%,transparent);
+border-radius:var(--_r-md)}
+header[data-variant="premium-river"] .act{background:transparent;
+border:1px solid color-mix(in srgb,var(--_v-white) 35%,transparent)}
+header[data-variant="premium-river"] .bdg{background:var(--_v-marigold);
+color:var(--_v-ink);box-shadow:0 0 0 2px var(--_v-teal-deep)}
+header[data-variant="premium-river"] .loc-btn{color:var(--_v-marigold);
+border-color:transparent}
+header[data-variant="premium-river"] .loc-prefix{color:var(--_v-gold-soft)}
+header[data-variant="premium-river"] .catrow{
+border-block-start:1px solid
+color-mix(in srgb,var(--_v-marigold) 35%,transparent);
+letter-spacing:.14em;text-transform:uppercase;font-size:0.75rem}
+header[data-variant="neo-brutal"]{background:var(--_v-yellow);
+color:var(--_v-ink);border:3px solid var(--_v-ink);border-radius:0;
+box-shadow:8px 8px 0 var(--_v-ink)}
+header[data-variant="neo-brutal"] .brand{text-transform:uppercase;
+font-weight:900}
+header[data-variant="neo-brutal"] .search{background:var(--_v-white);
+border:3px solid var(--_v-ink);border-radius:0;
+box-shadow:4px 4px 0 var(--_v-ink)}
+header[data-variant="neo-brutal"] .act{background:var(--_v-white);
+border:3px solid var(--_v-ink);border-radius:0;
+box-shadow:4px 4px 0 var(--_v-ink)}
+header[data-variant="neo-brutal"] .bdg{background:var(--_v-pink);
+color:var(--_v-white);border:2px solid var(--_v-ink);box-shadow:none}
+header[data-variant="neo-brutal"] .loc-btn{border:3px solid var(--_v-ink);
+border-radius:0;background:var(--_v-yellow2)}
+header[data-variant="neo-brutal"] .catrow{background:var(--_v-ink);
+color:var(--_v-yellow);text-transform:uppercase}
+header[data-variant="rickshaw-art"]{background:var(--_v-paper);
+color:var(--_text);border-block-end:2px solid var(--_v-green)}
+header[data-variant="rickshaw-art"]::before{content:"";display:block;
+block-size:14px;background:repeating-linear-gradient(90deg,
+var(--_v-green) 0 26px,var(--_v-marigold) 26px 52px,
+var(--_v-red) 52px 78px,var(--_primary) 78px 104px)}
+header[data-variant="rickshaw-art"] .search{background:var(--_v-white);
+border-color:var(--_v-green);border-radius:var(--_r-pill)}
+header[data-variant="rickshaw-art"] .act{background:var(--_v-mint)}
+header[data-variant="rickshaw-art"] .bdg{background:var(--_v-red);
+color:var(--_v-white);box-shadow:0 0 0 2px var(--_v-paper)}
+header[data-variant="rickshaw-art"] .loc-btn{color:var(--_v-red);
+border-color:transparent}
+header[data-variant="rickshaw-art"] .catrow{background:var(--_v-green);
+color:var(--_v-white);border-radius:var(--_r-md)}
+header[data-variant="rickshaw-art"] .cat-trig{color:var(--_v-white)}
+header[data-variant="rickshaw-art"] .cat-trig[aria-expanded="true"]{
+background:var(--_v-green-dark);color:var(--_v-white)}
+header[data-variant="swiss-grid"]{background:var(--_v-white);
+color:var(--_v-ink);border-block-end:1px solid var(--_v-grey);
+border-radius:0;box-shadow:none}
+header[data-variant="swiss-grid"] .main{
+border-block-end:4px solid var(--_v-ink)}
+header[data-variant="swiss-grid"] .brand{font-size:1.5rem;font-weight:900;
+letter-spacing:-.03em}
+header[data-variant="swiss-grid"] .search{background:var(--_v-grey);
+border-radius:0}
+header[data-variant="swiss-grid"] .act{background:var(--_v-grey);
+border-radius:0}
+header[data-variant="swiss-grid"] .bdg{background:var(--_v-swiss);
+color:var(--_v-white);box-shadow:0 0 0 2px var(--_v-white)}
+header[data-variant="swiss-grid"] .loc-btn{border-color:transparent;
+border-radius:0}
+header[data-variant="swiss-grid"] .catrow{letter-spacing:.16em;
+text-transform:uppercase;font-size:0.75rem}
+header[data-variant="night-market"]{background:var(--_v-night);
+color:var(--_v-cream-text);border:1px solid var(--_v-violet);
+border-radius:24px;box-shadow:0 18px 40px
+color-mix(in srgb,var(--_v-violet) 35%,transparent)}
+header[data-variant="night-market"] .brand{
+background:linear-gradient(90deg,var(--_primary-text),
+var(--_v-lilac),var(--_v-magenta));
+-webkit-background-clip:text;background-clip:text;color:transparent}
+header[data-variant="night-market"] .search{background:var(--_v-night2);
+border:1px solid color-mix(in srgb,var(--_v-white) 22%,transparent);
+border-radius:var(--_r-pill)}
+header[data-variant="night-market"] .act{background:var(--_v-night2);
+border-radius:var(--_r-md)}
+header[data-variant="night-market"] .bdg{background:var(--_v-magenta);
+color:var(--_v-white);box-shadow:0 0 0 2px var(--_v-night)}
+header[data-variant="night-market"] .loc-btn{color:var(--_primary-text);
+border-color:transparent}
+header[data-variant="night-market"] .loc-prefix{color:var(--_v-lilac)}
+header[data-variant="night-market"] .catrow{color:var(--_v-lilac);
+border-block-start:1px solid
+color-mix(in srgb,var(--_v-white) 16%,transparent)}
+header[data-variant="deal-machine"]{background:var(--_v-white);
+color:var(--_text);border-block-end:2px solid var(--_v-orange);
+border-radius:var(--_r-md)}
+header[data-variant="deal-machine"] .utility.has-util{display:block;
+background:linear-gradient(90deg,var(--_v-orange),var(--_v-orange2));
+color:var(--_v-white);border-block-end:0;font-weight:700;
+letter-spacing:.04em}
+header[data-variant="deal-machine"] .brand{color:var(--_v-orange);
+font-weight:900}
+header[data-variant="deal-machine"] .search{background:var(--_v-white);
+border-color:var(--_v-orange);border-radius:var(--_r-md)}
+header[data-variant="deal-machine"] .act{background:var(--_v-peach);
+border-radius:var(--_r-md)}
+header[data-variant="deal-machine"] .bdg{background:var(--_v-orange);
+color:var(--_v-white);box-shadow:0 0 0 2px var(--_v-white)}
+header[data-variant="deal-machine"] .loc-btn{color:var(--_v-orange);
+border-color:transparent}
+header[data-variant="deal-machine"] .catrow{background:var(--_v-cream2);
+border-radius:var(--_r-md)}
+header[data-variant="soft-clay"]{background:var(--_v-clay-bg);
+color:var(--_v-clay-ink);border-block-end:0;border-radius:32px;
+box-shadow:0 14px 30px
+color-mix(in srgb,var(--_v-clay) 18%,transparent)}
+header[data-variant="soft-clay"] .search{background:var(--_v-white);
+border-radius:var(--_r-pill);
+box-shadow:inset 0 2px 8px
+color-mix(in srgb,var(--_v-clay) 16%,transparent)}
+header[data-variant="soft-clay"] .act{background:var(--_v-white);
+box-shadow:0 8px 18px
+color-mix(in srgb,var(--_v-clay) 20%,transparent)}
+header[data-variant="soft-clay"] .bdg{background:var(--_v-clay);
+color:var(--_v-white);box-shadow:0 0 0 2px var(--_v-clay-bg)}
+header[data-variant="soft-clay"] .loc-btn{color:var(--_v-clay);
+border-color:transparent}
+header[data-variant="soft-clay"] .catrow{background:var(--_v-rose);
+border-radius:var(--_r-pill)}
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important}}
 :host([motion="reduce"]) *{animation:none!important;
@@ -538,6 +727,13 @@ color:CanvasText}
 .cat-trig:focus-visible,.error-x:focus-visible{
 outline:3px solid Highlight;outline-offset:-3px;box-shadow:none}}
 
+@media(forced-colors:active){
+header[data-variant]{background:Canvas;color:CanvasText;box-shadow:none;
+border:1px solid ButtonBorder}
+header[data-variant] .brand{background:none;color:CanvasText;
+-webkit-text-fill-color:CanvasText}
+header[data-variant] .catrow,header[data-variant] .utility{
+background:Canvas;color:CanvasText}}
 [data-bz-focus-ring]:focus{outline:3px solid currentColor;outline-offset:2px}
 @media(prefers-contrast:more){:focus-visible,[data-bz-focus-ring]:focus{outline-width:4px}}
 @media(forced-colors:active){[data-bz-focus-ring]:focus{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}}
@@ -703,6 +899,10 @@ class BzMarketHeader extends HTMLElement {
     return bzCount(n, sys);
   }
   _kind() { return this._a("kind") === "checkout" ? "checkout" : "default"; }
+  _variant() {
+    const v = this._a("variant");
+    return VARIANTS.includes(v) ? v : null;
+  }
   _mode() {
     const m = this._a("mode");
     return m === "contained" ? "contained"
@@ -722,7 +922,7 @@ class BzMarketHeader extends HTMLElement {
     return this._r.slots[name]?.assignedElements()[0] || null;
   }
   static {
-    const PROPS = { kind: "kind", mode: "mode", compactState: "compact-state",
+    const PROPS = { kind: "kind", variant: "variant", mode: "mode", compactState: "compact-state",
       value: "value", openPanel: "open-panel", brandName: "brand-name",
       homeHref: "home-href", wishlistLabel: "wishlist-label",
       cartLabel: "cart-label", notificationsLabel: "notifications-label",
@@ -1072,6 +1272,7 @@ class BzMarketHeader extends HTMLElement {
       || (r.slots.utility.assignedNodes()
         .some((n) => n.textContent?.trim()));
     r.hdr.classList.toggle("kind-checkout", kind === "checkout");
+    r.hdr.dataset.variant = this._variant() || "default";
     r.hdr.classList.toggle("is-disabled", disabled);
     r.hdr.classList.toggle("is-compact", this._compact);
     r.hdr.classList.toggle("loc-on", locOn);
