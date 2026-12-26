@@ -2193,7 +2193,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
     { slug: 'quantity-stepper', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-quantity-change" },
     { slug: 'seller-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-seller-follow" },
+      gesture: 'generic', event: "bz-seller-disclose" },
     { slug: 'review-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-review-helpful-vote" },
     { slug: 'qa-item', marker: '[data-variant]', preset: 'variant-loud-bazaar',
