@@ -4,15 +4,21 @@ All notable changes to BazaarUI are recorded here, newest first.
 Entries state user-visible changes in plain words. Counts are taken
 from the manifest records in `manifest/`, not typed from memory.
 
-## Unreleased
+## 0.2.0 - 2026-12-26
 
-The redesign described below is unreleased. The package version is
-still `0.1.0`, no release or tag has been created for the redesign,
-and the version number and date of the breaking release have not
-been decided. This section accumulates entries until that decision
-is made; it makes no version claim of its own.
+The redesign described below, released as `v0.2.0` on 2026-12-26.
+42 single-file components, 177 custom hand-built SVG icon keys,
+zero emoji, and zero external requests from components or showcase.
+The package version is `0.2.0` and the package stays private: the
+copy-a-file model is the distribution model, and the GitHub release
+of the same name carries the library and showcase as a zip.
+Known limits at release: Bangla strings are unreviewed everywhere
+(every catalogue is flagged unreviewed, with labelled English
+fallback), 99 declared interactions are not-run-bounded and 18
+browser-matrix items are not run, and design quality is the
+project owner's verdict, not a claim of this changelog.
 
-Breaking release in preparation. 212 counted breaking rows; the
+Breaking release. 212 counted breaking rows; the
 migration guide is `docs/migration-api.md`. No alias shims inside
 components and no dual event emission. Consumers who cannot migrate
 keep the previous component files.
@@ -190,7 +196,7 @@ keep the previous component files.
   those remain human work, and a page is not migrated because a
   codemod ran.
 
-### Known limits in this unreleased state
+### Known limits in this release
 
 - Some replacement surfaces named in the migration guide belong to
   proposed components that have not landed, including
@@ -202,5 +208,4 @@ keep the previous component files.
   standalone body by design; used alone they render the generic
   fallback, as their manifest notes state.
 - Runtime behaviour, visual quality, and real-device behaviour are
-  proven by CI and by use, not by this changelog. Nothing here
-  claims a release, a version, or a date.
+  proven by CI and by use, not by this changelog.

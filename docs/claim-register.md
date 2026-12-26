@@ -54,7 +54,7 @@ property.
 | DOC-C32 | Repository layout tree | Generated | Directory listing of the tree at generation, filtered to the layout the README names |
 | DOC-C33 | Showcase URL and CI runs URL | Authored, link-checked | The two allowlisted external URLs at the top of the README; liveness is a scheduled check, not a README claim |
 | DOC-C34 | MIT licence, copyright 2026 turjaun985123 | Generated | First lines of `LICENSE` |
-| DOC-C35 | Package version is `0.1.0`, private, redesign unreleased, no release tag for the redesign | Generated | `package.json` version and private fields; `CHANGELOG.md` Unreleased section |
+| DOC-C35 | Package version is `0.2.0`, private, redesign released as `v0.2.0` on 2026-12-26 | Generated | `package.json` version and private fields; `CHANGELOG.md` 0.2.0 section |
 | DOC-C36 | Proposed components have no file, no import snippet, and no live demo | Generated | `manifest/proposed.json` entries carry no file; showcase routes carry no proposed detail route |
 | DOC-C37 | No data defaults; absent or invalid data renders the declared empty, unavailable, or degraded state | CI-proven | Validator default-kind checks over manifest defaults; per-component invalidBehaviour declarations |
 | DOC-C38 | Controlled state is host-owned; intent events are cancelable where the manifest marks them | Generated | `controlledBindings` and event `cancelable` flags in `manifest/components/*.json` |

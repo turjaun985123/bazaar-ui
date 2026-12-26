@@ -26,10 +26,12 @@ elements, shadow DOM, and ES modules.
 It is not a framework, a storefront theme, or a hosted service.
 There is no account and no package to install.
 
-Status, stated plainly: the redesign recorded in `CHANGELOG.md` is
-unreleased. The package version in `package.json` is `0.1.0`, the
-package is private, and no release tag exists for the redesign.
-This README shows no version claim beyond that sentence.
+Status, stated plainly: released as `v0.2.0` on 2026-12-26; see
+`CHANGELOG.md` and the GitHub release of the same name. The package
+version in `package.json` is `0.2.0` and the package stays private:
+there is still no package to install, and the copy-a-file model
+above is the distribution model. This README shows no version claim
+beyond that sentence.
 
 ## Quick start
 

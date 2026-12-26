@@ -12,7 +12,7 @@
  * draft-review sentence instead of a name. Registration is lazy:
  * ensureComponent() dynamic-imports the single self-contained
  * component file exactly as a consumer would. */
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const GROUPS = [
   { slug: 'navigation', name: { en: 'Navigation and layout', bn: 'নেভিগেশন ও লেআউট', bnReview: 'unreviewed' } },
   { slug: 'discovery', name: { en: 'Discovery and listing', bn: 'খোঁজ ও তালিকা', bnReview: 'unreviewed' } },

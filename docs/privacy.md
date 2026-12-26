@@ -236,9 +236,10 @@ Banned claim shapes in README, showcase, and component copy: "anonymous" for ID 
 
 ## Known deviations in the current tree
 
-This contract describes the redesigned library. The current tree is unreleased, and the following deviations are recorded rather than hidden:
+This contract describes the redesigned library, released as
+`v0.2.0` on 2026-12-26. The following deviations are recorded
+rather than hidden:
 
-- `bz-image-gallery` still ships its pre-redesign file and has no manifest entry, so its sensitivity declarations do not exist yet. It renders host-fed media only and stores nothing, but it is not covered by the manifest checks until its replacement lands.
 - Search query events (`bz-search-change`, `bz-search-submit`) are declared never-log in the event manifest; the legacy `bz-search-input` name is not dispatched.
 - The event manifest records one never-log flag drift entry, in the price-summary manifest: `bz-price-summary-acknowledge` is marked never-log while its declared detail keys include no Class D key. The drift fails safe (it over-marks rather than under-marks), but the equality between never-log and the presence of a Class D key does not yet hold in both directions.
 - Proposed components named in the Class D table (`bz-newsletter-signup` and the return flow) are not shipped, so their rows describe the contract they must meet, not landed behaviour.

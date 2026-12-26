@@ -2,7 +2,7 @@
 
 This guide is the permanent consumer record for the BazaarUI redesign breaking change. It lists every counted breaking row: what the old API was, what replaces it, and the edit a host makes. There are no alias shims inside components and no dual event emission: an old attribute name is not observed, an old event name is not dispatched, and a renamed token or icon key does not fall back silently. A consumer who cannot migrate yet keeps the previous component files; the single-file model makes pinning trivial and is the rollback story.
 
-Status at the time of writing: the redesign is unreleased. The package version in `package.json` is still `0.1.0`, no release or tag has been created for the redesign, and the version number for the breaking release is a decision for the project owner. A recommendation of `0.2.0`, with `1.0.0` reserved for a later explicit stability commitment, is recorded in the design record as input only; this guide does not enact it. Dates and version numbers for the breaking release belong in `CHANGELOG.md` when that decision is made.
+Status: the redesign was released as `v0.2.0` on 2026-12-26 by decision of the project owner. The package version in `package.json` is `0.2.0`, the package stays private, and `1.0.0` remains reserved for a later explicit stability commitment. The release entry is in `CHANGELOG.md`.
 
 ## How to read this guide
 
