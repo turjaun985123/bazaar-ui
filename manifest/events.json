@@ -370,7 +370,7 @@
    },
    {
     "file": "components/filter-chips.js",
-    "line": 535,
+    "line": 534,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -382,7 +382,7 @@
    },
    {
     "file": "components/flash-sale-countdown.js",
-    "line": 488,
+    "line": 681,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -406,7 +406,7 @@
    },
    {
     "file": "components/promo-banner.js",
-    "line": 869,
+    "line": 1075,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -2085,7 +2085,7 @@
    "emitSites": [
     {
      "file": "components/promo-banner.js",
-     "line": 978,
+     "line": 1184,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -3836,7 +3836,7 @@
    "emitSites": [
     {
      "file": "components/flash-sale-countdown.js",
-     "line": 551,
+     "line": 759,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -3854,7 +3854,7 @@
     },
     {
      "file": "components/flash-sale-countdown.js",
-     "line": 560,
+     "line": 768,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -3872,7 +3872,7 @@
     },
     {
      "file": "components/flash-sale-countdown.js",
-     "line": 577,
+     "line": 785,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -3956,7 +3956,7 @@
    "emitSites": [
     {
      "file": "components/flash-sale-countdown.js",
-     "line": 570,
+     "line": 778,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -3971,7 +3971,7 @@
     },
     {
      "file": "components/flash-sale-countdown.js",
-     "line": 585,
+     "line": 793,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -5183,7 +5183,7 @@
    "emitSites": [
     {
      "file": "components/filter-chips.js",
-     "line": 816,
+     "line": 815,
      "detailKeys": [
       "scopeId",
       "value",
@@ -5614,7 +5614,7 @@
    "emitSites": [
     {
      "file": "components/results-toolbar.js",
-     "line": 733,
+     "line": 864,
      "detailKeys": [
       "scopeId",
       "origin",
@@ -5715,7 +5715,7 @@
    "emitSites": [
     {
      "file": "components/filter-chips.js",
-     "line": 799,
+     "line": 798,
      "detailKeys": [
       "scopeId",
       "groupId",
@@ -6326,7 +6326,7 @@
    "emitSites": [
     {
      "file": "components/load-more.js",
-     "line": 593,
+     "line": 743,
      "detailKeys": [
       "nextPage",
       "loadedCount",
@@ -8305,7 +8305,7 @@
    "emitSites": [
     {
      "file": "components/pagination-bar.js",
-     "line": 706,
+     "line": 877,
      "detailKeys": [
       "page",
       "previousPage",
@@ -9758,7 +9758,7 @@
    "emitSites": [
     {
      "file": "components/promo-banner.js",
-     "line": 1266,
+     "line": 1476,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -9854,7 +9854,7 @@
    "emitSites": [
     {
      "file": "components/promo-banner.js",
-     "line": 1277,
+     "line": 1487,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -9932,7 +9932,7 @@
    "emitSites": [
     {
      "file": "components/promo-banner.js",
-     "line": 1289,
+     "line": 1499,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -10026,7 +10026,7 @@
    "emitSites": [
     {
      "file": "components/promo-banner.js",
-     "line": 888,
+     "line": 1094,
      "detailKeys": [
       "campaignId",
       "campaignVersion",
@@ -13376,7 +13376,7 @@
    "emitSites": [
     {
      "file": "components/sort-select.js",
-     "line": 721,
+     "line": 851,
      "detailKeys": [
       "scopeId",
       "value",

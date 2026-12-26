@@ -652,14 +652,15 @@ parts contract.
 #### `bz-sort-select`
 
 File `components/sort-select.js`, manifest `manifest/components/sort-select.json`.
-26 attributes, 1 events.
+27 attributes, 1 events.
 
 Attributes:
 
 ```text
-value options label hint-placement name required disabled disabled-reason loading
-error scope-id unavailable-label disabled-option-label unavailable-reason-label error-label invalid-value-label invalid-options-label fetch-failed-label
-loading-label required-label fallback-note-label locale lang numerals theme motion
+value options label hint-placement name required disabled disabled-reason loading error scope-id
+unavailable-label disabled-option-label unavailable-reason-label error-label invalid-value-label
+invalid-options-label fetch-failed-label loading-label required-label fallback-note-label locale
+lang numerals variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -674,18 +675,35 @@ checkValidity
 reportValidity
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-sort-select variant="loud-bazaar" value="price-asc" options="[{"value": "relevance", "label": "Relevance", "description": "Best match for your search. Sponsored results may appear in this order and are labelled."}, {"value": "best-selling", "label": "Best selling, last 30 days", "description": "Units sold in the last 30 days. Paid placement is never counted as sales."}, {"value": "price-asc", "label": "Price: low to high", "description": "Item price only. Coupons and EMI are excluded.", "priceBasis": "item"}, {"value": "price-desc", "label": "Price: high to low", "description": "Item price only. Coupons and EMI are excluded.", "priceBasis": "item"}, {"value": "rating", "label": "Top rated, weighted", "description": "Weighted rating from verified delivered reviews, so one review cannot outrank a long history."}, {"value": "newest", "label": "Newest first", "description": "First published first. Edits and restocks do not change this order."}]"></bz-sort-select>
+```
+
 #### `bz-results-toolbar`
 
 File `components/results-toolbar.js`, manifest `manifest/components/results-toolbar.json`.
-37 attributes, 1 events.
+38 attributes, 1 events.
 
 Attributes:
 
 ```text
-count count-state scope active-filter-count filter-trigger filter-expanded filter-disabled filter-disabled-reason sponsored sponsored-count
-sponsored-scope stale scope-id toolbar-label count-label count-one-label count-zero-label count-approx-label count-pending-label
-count-unavailable-label filter-label filter-active-label filter-disabled-label sponsored-label sponsored-one-label sponsored-curated-label sponsored-curated-one-label sponsored-unknown-label
-sponsored-unknown-relevance-label sponsored-unknown-curated-label stale-label fallback-note-label locale lang numerals theme motion
+count count-state scope active-filter-count filter-trigger filter-expanded filter-disabled
+filter-disabled-reason sponsored sponsored-count sponsored-scope stale scope-id toolbar-label
+count-label count-one-label count-zero-label count-approx-label count-pending-label
+count-unavailable-label filter-label filter-active-label filter-disabled-label sponsored-label
+sponsored-one-label sponsored-curated-label sponsored-curated-one-label sponsored-unknown-label
+sponsored-unknown-relevance-label sponsored-unknown-curated-label stale-label fallback-note-label
+locale lang numerals variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -698,16 +716,31 @@ Slots:
 sort
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-results-toolbar variant="loud-bazaar" count="1240" count-state="exact"></bz-results-toolbar>
+```
+
 #### `bz-pagination-bar`
 
 File `components/pagination-bar.js`, manifest `manifest/components/pagination-bar.json`.
-22 attributes, 1 events.
+23 attributes, 1 events.
 
 Attributes:
 
 ```text
-page total-pages total-items page-size loaded-count has-next count-kind href-template label previous-label next-label
-page-label range-label loading disabled error stale locale lang numerals theme motion
+page total-pages total-items page-size loaded-count has-next count-kind href-template label
+previous-label next-label page-label range-label loading disabled error stale locale lang numerals
+variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -720,17 +753,32 @@ Slots:
 error-action
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-pagination-bar variant="loud-bazaar" page="3" total-pages="24"></bz-pagination-bar>
+```
+
 #### `bz-load-more`
 
 File `components/load-more.js`, manifest `manifest/components/load-more.json`.
-29 attributes, 1 events.
+30 attributes, 1 events.
 
 Attributes:
 
 ```text
 state loaded-count total-count count-kind batch-size next-page href label count-label status-label
-status-loaded-label status-approx-label progress-label end-label end-unknown-label error-heading-label error-message error-body-label error-generic-label retry-label
-retry-name-label stale-label disabled stale locale lang numerals theme motion
+status-loaded-label status-approx-label progress-label end-label end-unknown-label
+error-heading-label error-message error-body-label error-generic-label retry-label retry-name-label
+stale-label disabled stale locale lang numerals variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -743,6 +791,20 @@ Slots:
 end-actions
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-load-more variant="loud-bazaar" state="idle" loaded-count="48"></bz-load-more>
+```
+
 #### `bz-flash-sale-countdown`
 
 File `components/flash-sale-countdown.js`, manifest `manifest/components/flash-sale-countdown.json`.
@@ -751,14 +813,29 @@ File `components/flash-sale-countdown.js`, manifest `manifest/components/flash-s
 Attributes:
 
 ```text
-campaign-id campaign-version heading heading-level variant starts-at ends-at server-now sold-out sold-count allocated-count
-stock-updated-at terms-href terms-label locale numerals disabled loading error error-label motion theme
+campaign-id campaign-version heading heading-level variant starts-at ends-at server-now sold-out
+sold-count allocated-count stock-updated-at terms-href terms-label locale numerals disabled loading
+error error-label motion theme
 ```
 
 Events (detail keys in payload order; flags as declared):
 
 - `bz-countdown-change`: campaignId campaignVersion endsAt startsAt value previousValue previousCampaignVersion reason
 - `bz-countdown-complete`: campaignId campaignVersion endsAt startsAt reason
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-flash-sale-countdown variant="loud-bazaar" campaign-id="demo-campaign" campaign-version="v1"></bz-flash-sale-countdown>
+```
 
 #### `bz-promo-banner`
 
@@ -768,13 +845,16 @@ File `components/promo-banner.js`, manifest `manifest/components/promo-banner.js
 Attributes:
 
 ```text
-campaign-id campaign-version tier variant priority heading fallback-heading heading-level heading-size
-claim-kind claim-percent claim-amount-poisha claim-cap-poisha claim-cap-state claim-min-spend-poisha claim-min-state claim-eligibility claim-eligibility-label
-claim-scope claim-code-state claim-code claim-stacking claim-funder claim-reference-basis claim-up-to claim-eligible-count claim-at-max-count
-claim-duration starts-at ends-at server-now terms-href terms-label cta-label href dismissible
-dismissed sold-out retain-ended sponsored sponsor-name personalised personalisation-reason personalisation-label changed-note
-illustration illustration-label art-calm frequency-max-impressions frequency-cooldown-hours frequency-seen-count frequency-last-seen-at locale
-numerals disabled disabled-label loading error error-label motion theme
+campaign-id campaign-version tier variant priority heading fallback-heading heading-level
+heading-size claim-kind claim-percent claim-amount-poisha claim-cap-poisha claim-cap-state
+claim-min-spend-poisha claim-min-state claim-eligibility claim-eligibility-label claim-scope
+claim-code-state claim-code claim-stacking claim-funder claim-reference-basis claim-up-to
+claim-eligible-count claim-at-max-count claim-duration starts-at ends-at server-now terms-href
+terms-label cta-label href dismissible dismissed sold-out retain-ended sponsored sponsor-name
+personalised personalisation-reason personalisation-label changed-note illustration
+illustration-label art-calm frequency-max-impressions frequency-cooldown-hours frequency-seen-count
+frequency-last-seen-at locale numerals disabled disabled-label loading error error-label motion
+theme
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -793,6 +873,20 @@ voucher
 ```
 
 ### API: Product detail
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-promo-banner variant="loud-bazaar" campaign-id="demo-campaign" campaign-version="v1"></bz-promo-banner>
+```
 
 #### `bz-product-card`
 

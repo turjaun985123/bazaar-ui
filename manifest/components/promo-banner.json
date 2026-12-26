@@ -140,14 +140,22 @@
         "slim",
         "inline",
         "coupon",
-        "neutral"
+        "neutral",
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
       ],
       "constraints": null,
       "reflects": true,
       "sensitivity": "public",
       "controlGroup": "behaviour",
       "description": {
-        "en": "Presentation variant. Unknown renders inline geometry; sponsored hero or split coerces to slim. Variant never changes claim gating.",
+        "en": "Presentation variant. Unknown renders inline geometry; sponsored hero or split coerces to slim. Variant never changes claim gating. Also accepts eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using the default presentation; absent or unknown renders the default design unchanged.",
         "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
       },
       "example": "hero",
@@ -1685,7 +1693,15 @@
         "slim",
         "inline",
         "coupon",
-        "neutral"
+        "neutral",
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
       ],
       "schema": null,
       "default": {
@@ -4219,6 +4235,13 @@
         "en": "Semantic token --bz-text-muted via the private alias block; canonical seat-85 value.",
         "bn": "সিম্যান্টিক টোকেন।"
       }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -4427,6 +4450,96 @@
       "kind": "rtl",
       "scenarioId": "promo-banner-bangla-rtl",
       "presetId": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "promo-banner-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -4599,6 +4712,992 @@
           "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
         }
       }
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "promo-banner-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "campaign-id",
+          "value": "demo-campaign"
+        },
+        {
+          "name": "campaign-version",
+          "value": "v1"
+        },
+        {
+          "name": "tier",
+          "value": "marketplace"
+        },
+        {
+          "name": "heading",
+          "value": "Demo campaign"
+        },
+        {
+          "name": "claim-kind",
+          "value": "percent-off"
+        },
+        {
+          "name": "claim-percent",
+          "value": "20"
+        },
+        {
+          "name": "claim-cap-state",
+          "value": "capped"
+        },
+        {
+          "name": "claim-cap-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-min-state",
+          "value": "minimum"
+        },
+        {
+          "name": "claim-min-spend-poisha",
+          "value": "100000"
+        },
+        {
+          "name": "claim-eligibility",
+          "value": "all-customers"
+        },
+        {
+          "name": "claim-scope",
+          "value": "order"
+        },
+        {
+          "name": "claim-code-state",
+          "value": "auto-applied"
+        },
+        {
+          "name": "claim-stacking",
+          "value": "exclusive"
+        },
+        {
+          "name": "claim-funder",
+          "value": "marketplace"
+        },
+        {
+          "name": "claim-reference-basis",
+          "value": "lowest-30d"
+        },
+        {
+          "name": "claim-duration",
+          "value": "time-boxed"
+        },
+        {
+          "name": "ends-at",
+          "value": "2027-01-01T00:00:00+06:00"
+        },
+        {
+          "name": "terms-href",
+          "value": "/terms/demo-campaign"
+        },
+        {
+          "name": "terms-label",
+          "value": "Offer terms"
+        },
+        {
+          "name": "cta-label",
+          "value": "View demo campaign"
+        },
+        {
+          "name": "href",
+          "value": "/campaign/demo"
+        },
+        {
+          "name": "dismissible",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {

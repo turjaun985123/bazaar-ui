@@ -14,16 +14,16 @@
  * deferred bz-campaign-slot surface; this banner declares tier,
  * priority, and identity honestly and renders nothing when
  * dismissed, expired, or sold out.
- * Attributes/properties: see ATTRS below (camelCase mirrors), plus
- * claim (object), strings (whole-template overrides), read-only
- * phase and gate. Named slots: countdown, voucher (coupon only).
- * Events (literal, bubbles+composed): bz-promo-activate,
- * bz-promo-dismiss (cancelable), bz-promo-impression,
- * bz-promo-copy, bz-campaign-change (phase/gate transitions; the
- * event manifest deletes bz-promo-change as its synonym).
- * Bangla catalog below is draft, speaker-review-required: until
- * review is recorded bn renders labelled English fallback
- * (lang="en"); host strings render as supplied.
+ * Attributes/properties: see ATTRS (camelCase mirrors), plus claim,
+ * strings, read-only phase/gate. Slots: countdown, voucher (coupon).
+ * variant: hero|split|slim|inline|coupon|neutral, or design values
+ * loud-bazaar|premium-river|neo-brutal|rickshaw-art|swiss-grid|
+ * night-market|deal-machine|soft-clay (inline presentation;
+ * absent/unknown = inline default). Events (bubbles+composed):
+ * bz-promo-activate/-dismiss (cancelable)/-impression/-copy,
+ * bz-campaign-change (manifest deletes bz-promo-change synonym).
+ * Bangla catalog is draft, speaker-review-required: bn renders
+ * labelled English fallback (lang="en"); host strings as supplied.
  */
 const BN_REVIEWED = false;
 /* bz-strings:begin */
@@ -500,6 +500,202 @@ const CSS = `
 @media(prefers-contrast:more){:focus-visible,[data-bz-focus-ring]:focus{outline-width:4px}}
 @media(forced-colors:active){[data-bz-focus-ring]:focus{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}}
 h1,h2,h3,h4,p,li,button,a,label,legend{overflow-wrap:break-word}
+/* Design variants: .banner[data-variant] marker; design values use
+   inline presentation, existing variants unchanged above. Chrome
+   only; slotted countdown keeps its own design. */
+.banner{--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;--_v-ink:#111111;--_v-marigold:#F6B51E;--_v-gold-soft:#FFE9B8;--_v-pink:#FF3D71;--_v-yellow:#FFD23F;--_v-gold:#FFC300;--_v-green:#0A7A42;--_v-green-dark:#065C31;--_v-red:#C8102E;--_v-swiss:#E30613;--_v-grey:#F2F2F2;--_v-night:#0D0F1C;--_v-indigo:#1A1F42;--_v-violet:#7B2FF7;--_v-magenta:#F107A3;--_v-lilac:#B16CFF;--_v-orange:#F85606;--_v-orange-soft:#FF7A18;--_v-cream2:#FFF6EC;--_v-sand:#FFD9B8;--_v-clay-bg:#FDF1EC;--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;--_v-clay-soft:#FFAB8F;--_v-clay-pale:#FFE0CF;--_v-mint-soft:#BFE0D6;--_v-amber-dark:#E08A00;--_v-blue-soft:#A2D8FF;--_v-green-soft:#B8F1CC;--_v-pink-soft:#FFC7D6;--_v-lilac-soft:#E3D7FF;--_v-amber-soft:#FFE3B3;--_v-teal-soft:#C7F0EA;--_v-peach-soft:#FFD9C7;--_v-gold-pale:#FFF3CF;--_v-gold2:#FFE0A1;--_v-marigold-soft:#F7C65C;--_v-clay-sand:#FFE3CF;--_accent:var(--bz-accent,#F0A202);}
+.banner.dv{position:relative;overflow:hidden;padding:var(--_sp-6);gap:var(--_sp-6);border-radius:20px;box-shadow:0 20px 44px color-mix(in srgb,var(--_v-ink) 28%,transparent)}
+.banner.dv .head{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.banner.dv .head,.banner.dv .claim,.banner.dv .disc,.banner.dv .reason,.banner.dv .changed,.banner.dv .status{color:inherit}
+.banner.dv .claim{font-size:1rem}
+.banner.dv .disc{font-size:.8125rem}
+.banner.dv .chip{border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.banner.dv .cta{min-block-size:var(--_control-h);font-weight:800;transition:transform var(--_duration-1) var(--_ease-standard)}
+.banner.dv .cta:active:not([aria-disabled="true"]){transform:scale(.98)}
+.banner.dv .cta[aria-disabled="true"]{background:var(--_surface-muted);color:var(--_text-muted);box-shadow:none}
+.banner.dv .dismiss{transition:transform var(--_duration-1) var(--_ease-standard)}
+.banner.dv .dismiss:active{transform:scale(.95)}
+.banner.dv .art{align-self:center}
+.banner.dv .sk{background:color-mix(in srgb,var(--_v-ink) 12%,transparent)}
+.banner.dv .sk::after{background:color-mix(in srgb,var(--_v-ink) 8%,transparent)}
+.banner.dv :focus-visible{outline:3px solid var(--_v-ink);outline-offset:2px;box-shadow:none}
+.banner.dv-loud-bazaar{background:var(--_v-cream);color:var(--_text);border:2px solid var(--_primary);border-radius:44px 44px 20px 20px;box-shadow:0 18px 36px color-mix(in srgb,var(--_v-marigold) 42%,transparent)}
+.banner.dv-loud-bazaar .labels{padding-block-end:var(--_sp-4);border-bottom:2px dashed var(--_v-marigold)}
+.banner.dv-loud-bazaar .head{color:var(--_sale);text-transform:uppercase;letter-spacing:.01em}
+.banner.dv-loud-bazaar .chip{background:var(--_v-marigold);color:var(--_v-ink);transform:rotate(-2deg)}
+.banner.dv-loud-bazaar .sponsored{background:var(--_v-gold-soft);border-color:var(--_v-marigold);color:var(--_sale)}
+.banner.dv-loud-bazaar .pill{background:var(--_primary-soft);color:var(--_primary-text)}
+.banner.dv-loud-bazaar .dismiss{background:var(--_v-gold);color:var(--_sale)}
+.banner.dv-loud-bazaar .dismiss:hover{background:var(--_v-marigold-soft)}
+.banner.dv-loud-bazaar .cta{background:linear-gradient(135deg,var(--_primary),var(--_primary-text));color:var(--_v-cream);border-radius:999px;box-shadow:0 10px 22px color-mix(in srgb,var(--_v-marigold) 45%,transparent)}
+.banner.dv-loud-bazaar .cta:hover{background:linear-gradient(135deg,var(--_accent),var(--_v-amber-dark));color:var(--_v-ink)}
+.banner.dv-loud-bazaar .terms{color:var(--_sale)}
+.banner.dv-loud-bazaar .illabel{background:var(--_v-mint-soft);border-color:var(--_primary);color:var(--_primary-text)}
+.banner.dv-loud-bazaar .pa-stage{fill:var(--_v-mint-soft)}
+.banner.dv-loud-bazaar .pa-solid,.banner.dv-loud-bazaar .pa-awning,.banner.dv-loud-bazaar .pa-wallet{fill:var(--_primary)}
+.banner.dv-loud-bazaar .pa-wave{stroke:var(--_sale)}
+.banner.dv-loud-bazaar .pa-band{stroke:var(--_v-marigold)}
+.banner.dv-loud-bazaar .pa-seal{fill:var(--_v-gold-soft);stroke:var(--_sale)}
+.banner.dv-premium-river{background:color-mix(in srgb,var(--_primary) 76%,var(--_v-night));color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_accent) 44%,transparent);border-radius:8px}
+.banner.dv-premium-river .head{font-family:serif;font-weight:400;font-size:1.625rem;letter-spacing:0}
+.banner.dv-premium-river .claim{color:var(--_v-gold-soft)}
+.banner.dv-premium-river .chip{background:transparent;border:1px solid color-mix(in srgb,var(--_accent) 55%,transparent);border-radius:0;color:var(--_accent);letter-spacing:.14em}
+.banner.dv-premium-river .disc{color:color-mix(in srgb,var(--_v-cream) 78%,var(--_primary))}
+.banner.dv-premium-river .disc time{color:var(--_v-gold2)}
+.banner.dv-premium-river .sponsored,.banner.dv-premium-river .pill{background:transparent;border:1px solid color-mix(in srgb,var(--_accent) 48%,transparent);color:var(--_accent)}
+.banner.dv-premium-river .dismiss{background:transparent;border:1px solid color-mix(in srgb,var(--_accent) 55%,transparent);color:var(--_accent)}
+.banner.dv-premium-river .dismiss:hover{background:color-mix(in srgb,var(--_v-cream) 8%,transparent)}
+.banner.dv-premium-river .cta{background:var(--_accent);color:var(--_v-ink);border-radius:0;letter-spacing:.13em;text-transform:uppercase;font-size:.8125rem}
+.banner.dv-premium-river .cta:hover{background:var(--_v-gold-soft)}
+.banner.dv-premium-river .terms{color:var(--_accent)}
+.banner.dv-premium-river .illabel{background:transparent;border-color:color-mix(in srgb,var(--_accent) 48%,transparent);color:var(--_accent)}
+.banner.dv-premium-river .sk{background:color-mix(in srgb,var(--_v-cream) 14%,transparent)}
+.banner.dv-premium-river .pa-stage{fill:color-mix(in srgb,var(--_v-teal-soft) 18%,transparent)}
+.banner.dv-premium-river .pa-paper{fill:color-mix(in srgb,var(--_v-cream) 10%,transparent)}
+.banner.dv-premium-river .pa-solid,.banner.dv-premium-river .pa-awning,.banner.dv-premium-river .pa-wallet{fill:var(--_accent);stroke:var(--_v-cream)}
+.banner.dv-premium-river .pa-wave,.banner.dv-premium-river .pa-inner{stroke:var(--_accent)}
+.banner.dv-premium-river .pa-floor{stroke:var(--_v-gold2)}
+.banner.dv-premium-river .pa-ink5,.banner.dv-premium-river .pa-ink4,.banner.dv-premium-river .pa-detail{stroke:color-mix(in srgb,var(--_v-cream) 72%,var(--_primary))}
+.banner.dv-premium-river :focus-visible{outline:3px solid var(--_accent);outline-offset:2px;box-shadow:none}
+.banner.dv-neo-brutal{background:var(--_v-paper);color:var(--_v-ink);border:3px solid var(--_v-ink);border-radius:0;box-shadow:10px 10px 0 var(--_v-ink)}
+.banner.dv-neo-brutal .head{text-transform:uppercase;font-weight:900}
+.banner.dv-neo-brutal .chip{background:var(--_v-pink);color:var(--_v-ink);border:2px solid var(--_v-ink);border-radius:0;box-shadow:3px 3px 0 var(--_v-ink);transform:rotate(-3deg)}
+.banner.dv-neo-brutal .sponsored{background:var(--_v-blue-soft);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink)}
+.banner.dv-neo-brutal .pill{background:var(--_v-pink-soft);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink)}
+.banner.dv-neo-brutal .changed{background:var(--_v-amber-soft);border:2px solid var(--_v-ink);padding-block:var(--_sp-2);padding-inline:var(--_sp-4);font-weight:700}
+.banner.dv-neo-brutal .dismiss{background:var(--_v-yellow);border:3px solid var(--_v-ink);border-radius:0;box-shadow:3px 3px 0 var(--_v-ink);color:var(--_v-ink)}
+.banner.dv-neo-brutal .dismiss:hover{background:var(--_v-pink)}
+.banner.dv-neo-brutal .cta{background:var(--_v-pink);color:var(--_v-ink);border:3px solid var(--_v-ink);border-radius:0;box-shadow:5px 5px 0 var(--_v-ink);text-transform:uppercase;letter-spacing:.06em}
+.banner.dv-neo-brutal .cta:hover{background:var(--_v-ink);color:var(--_v-yellow)}
+.banner.dv-neo-brutal .terms{color:var(--_v-ink)}
+.banner.dv-neo-brutal .illabel{background:var(--_v-yellow);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink)}
+.banner.dv-neo-brutal .pa-stage{fill:var(--_v-yellow)}
+.banner.dv-neo-brutal .pa-solid,.banner.dv-neo-brutal .pa-awning,.banner.dv-neo-brutal .pa-wallet{fill:var(--_v-pink);stroke:var(--_v-ink)}
+.banner.dv-neo-brutal .pa-wave{stroke:var(--_v-ink)}
+.banner.dv-neo-brutal .pa-band{stroke:var(--_v-blue-soft)}
+.banner.dv-rickshaw-art{background:var(--_v-paper);color:var(--_text);border:2px solid color-mix(in srgb,var(--_v-green) 45%,transparent);border-radius:20px;padding-block-start:calc(var(--_sp-6) + var(--_sp-5))}
+.banner.dv-rickshaw-art::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:14px;background:repeating-linear-gradient(90deg,var(--_v-green) 0 26px,var(--_accent) 26px 52px,var(--_v-red) 52px 78px,var(--_primary) 78px 104px)}
+.banner.dv-rickshaw-art .head{color:var(--_v-green-dark)}
+.banner.dv-rickshaw-art .chip{background:var(--_v-red);color:var(--_v-cream);border:2px dashed var(--_v-gold)}
+.banner.dv-rickshaw-art .sponsored{background:var(--_v-gold-pale);border:2px dashed color-mix(in srgb,var(--_v-green) 55%,transparent);color:var(--_v-green-dark)}
+.banner.dv-rickshaw-art .pill{background:var(--_v-green-soft);color:var(--_v-green-dark)}
+.banner.dv-rickshaw-art .dismiss{background:var(--_v-green);border:2px dashed var(--_v-gold);color:var(--_v-cream)}
+.banner.dv-rickshaw-art .dismiss:hover{background:var(--_v-green-dark)}
+.banner.dv-rickshaw-art .cta{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));color:var(--_v-cream);border-radius:13px;box-shadow:0 5px 0 var(--_v-green-dark)}
+.banner.dv-rickshaw-art .cta:hover{background:linear-gradient(135deg,var(--_v-red),var(--_v-green-dark))}
+.banner.dv-rickshaw-art .terms{color:var(--_v-red)}
+.banner.dv-rickshaw-art .illabel{background:var(--_v-gold-pale);border:2px dashed color-mix(in srgb,var(--_v-red) 45%,transparent);color:var(--_v-red)}
+.banner.dv-rickshaw-art .pa-stage{fill:var(--_v-gold-pale)}
+.banner.dv-rickshaw-art .pa-solid,.banner.dv-rickshaw-art .pa-wallet{fill:var(--_v-green)}
+.banner.dv-rickshaw-art .pa-awning{fill:var(--_v-red)}
+.banner.dv-rickshaw-art .pa-wave{stroke:var(--_v-green)}
+.banner.dv-rickshaw-art .pa-band{stroke:var(--_v-gold)}
+.banner.dv-rickshaw-art .pa-seal{fill:var(--_v-green-soft);stroke:var(--_v-green)}
+.banner.dv-swiss-grid{background:var(--_v-paper);color:var(--_v-ink);border:2px solid var(--_v-ink);border-top:8px solid var(--_v-swiss);border-radius:0;box-shadow:none}
+.banner.dv-swiss-grid .head{font-size:1.5rem;font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.banner.dv-swiss-grid .chip{background:var(--_v-swiss);color:var(--_v-paper);border-radius:0}
+.banner.dv-swiss-grid .disc{border-top:2px solid var(--_v-ink);padding-block-start:var(--_sp-4);letter-spacing:.02em}
+.banner.dv-swiss-grid .sponsored{background:var(--_v-grey);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink)}
+.banner.dv-swiss-grid .pill{background:var(--_v-ink);border-radius:0;color:var(--_v-paper)}
+.banner.dv-swiss-grid .dismiss{background:var(--_v-grey);border-radius:0;color:var(--_v-ink)}
+.banner.dv-swiss-grid .dismiss:hover{background:var(--_v-swiss);color:var(--_v-paper)}
+.banner.dv-swiss-grid .cta{background:var(--_v-ink);color:var(--_v-paper);border-radius:0;text-transform:uppercase;letter-spacing:.08em}
+.banner.dv-swiss-grid .cta:hover{background:var(--_v-swiss)}
+.banner.dv-swiss-grid .terms{color:var(--_v-swiss)}
+.banner.dv-swiss-grid .illabel{background:var(--_v-grey);border:2px solid var(--_v-ink);border-radius:0;color:var(--_v-ink)}
+.banner.dv-swiss-grid .pa-stage{fill:var(--_v-grey)}
+.banner.dv-swiss-grid .pa-solid{fill:var(--_v-swiss)}
+.banner.dv-swiss-grid .pa-awning,.banner.dv-swiss-grid .pa-wallet{fill:var(--_v-ink)}
+.banner.dv-swiss-grid .pa-wave,.banner.dv-swiss-grid .pa-band{stroke:var(--_v-swiss)}
+.banner.dv-night-market{background:linear-gradient(150deg,var(--_v-night),var(--_v-indigo));color:var(--_v-cream);border:1px solid color-mix(in srgb,var(--_v-violet) 48%,transparent);border-radius:24px;box-shadow:0 0 0 1px color-mix(in srgb,var(--_v-violet) 36%,transparent),0 22px 48px color-mix(in srgb,var(--_v-magenta) 30%,transparent)}
+.banner.dv-night-market .head{background:linear-gradient(90deg,var(--_v-lilac),var(--_v-magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner.dv-night-market .chip{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));color:var(--_v-cream)}
+.banner.dv-night-market .disc{color:color-mix(in srgb,var(--_v-cream) 72%,var(--_v-violet))}
+.banner.dv-night-market .sponsored{background:color-mix(in srgb,var(--_v-lilac-soft) 14%,transparent);border:1px solid color-mix(in srgb,var(--_v-lilac) 48%,transparent);color:var(--_v-lilac)}
+.banner.dv-night-market .pill{background:color-mix(in srgb,var(--_v-cream) 9%,transparent);color:var(--_v-lilac)}
+.banner.dv-night-market .dismiss{background:color-mix(in srgb,var(--_v-cream) 9%,transparent);border:1px solid color-mix(in srgb,var(--_v-cream) 16%,transparent);border-radius:12px;color:var(--_v-lilac)}
+.banner.dv-night-market .dismiss:hover{background:color-mix(in srgb,var(--_v-magenta) 28%,transparent);color:var(--_v-cream)}
+.banner.dv-night-market .cta{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));color:var(--_v-cream);border-radius:15px;box-shadow:0 14px 28px color-mix(in srgb,var(--_v-magenta) 38%,transparent)}
+.banner.dv-night-market .cta:hover{background:linear-gradient(90deg,var(--_v-magenta),var(--_v-violet))}
+.banner.dv-night-market .terms{color:var(--_v-lilac)}
+.banner.dv-night-market .illabel{background:color-mix(in srgb,var(--_v-cream) 8%,transparent);border-color:color-mix(in srgb,var(--_v-violet) 48%,transparent);color:var(--_v-lilac)}
+.banner.dv-night-market .sk{background:color-mix(in srgb,var(--_v-violet) 34%,var(--_v-indigo))}
+.banner.dv-night-market .pa-stage{fill:color-mix(in srgb,var(--_v-violet) 24%,transparent)}
+.banner.dv-night-market .pa-paper{fill:var(--_v-indigo)}
+.banner.dv-night-market .pa-solid{fill:var(--_v-magenta)}
+.banner.dv-night-market .pa-awning,.banner.dv-night-market .pa-wallet{fill:var(--_v-violet);stroke:var(--_v-lilac)}
+.banner.dv-night-market .pa-wave,.banner.dv-night-market .pa-inner{stroke:var(--_v-lilac)}
+.banner.dv-night-market .pa-floor{stroke:var(--_v-magenta)}
+.banner.dv-night-market .pa-ink5,.banner.dv-night-market .pa-ink4,.banner.dv-night-market .pa-detail{stroke:color-mix(in srgb,var(--_v-cream) 72%,var(--_v-violet))}
+.banner.dv-night-market :focus-visible{outline:3px solid var(--_v-lilac);outline-offset:2px;box-shadow:none}
+.banner.dv-deal-machine{background:var(--_v-cream2);color:var(--_v-ink);border:1px solid var(--_v-sand);border-inline-start:8px solid var(--_v-orange);border-radius:12px;padding:var(--_sp-5);gap:var(--_sp-4)}
+.banner.dv-deal-machine .head{text-transform:uppercase;font-style:italic;font-weight:900;font-size:1.25rem}
+.banner.dv-deal-machine .claim{color:color-mix(in srgb,var(--_v-orange) 78%,var(--_v-ink))}
+.banner.dv-deal-machine .chip{background:var(--_v-yellow);color:var(--_v-ink);border-radius:6px;font-weight:900;transform:rotate(-2deg)}
+.banner.dv-deal-machine .sponsored{background:var(--_v-peach-soft);border-color:var(--_v-orange);color:color-mix(in srgb,var(--_v-orange) 78%,var(--_v-ink))}
+.banner.dv-deal-machine .pill{background:var(--_v-amber-soft);color:color-mix(in srgb,var(--_v-orange) 78%,var(--_v-ink))}
+.banner.dv-deal-machine .dismiss{background:var(--_v-sand);border-radius:10px;color:color-mix(in srgb,var(--_v-orange) 82%,var(--_v-ink))}
+.banner.dv-deal-machine .dismiss:hover{background:var(--_v-yellow)}
+.banner.dv-deal-machine .actions{margin-block-start:var(--_sp-5)}
+.banner.dv-deal-machine .cta{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));color:var(--_v-cream);border-radius:9px;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 10px 20px color-mix(in srgb,var(--_v-orange) 34%,transparent)}
+.banner.dv-deal-machine .cta:hover{background:linear-gradient(135deg,var(--_v-orange),var(--_v-amber-dark))}
+.banner.dv-deal-machine .terms{color:color-mix(in srgb,var(--_v-orange) 80%,var(--_v-ink))}
+.banner.dv-deal-machine .illabel{background:var(--_v-peach-soft);border-color:var(--_v-sand);color:color-mix(in srgb,var(--_v-orange) 80%,var(--_v-ink))}
+.banner.dv-deal-machine .pa-stage{fill:var(--_v-sand)}
+.banner.dv-deal-machine .pa-solid,.banner.dv-deal-machine .pa-awning,.banner.dv-deal-machine .pa-wallet{fill:var(--_v-orange)}
+.banner.dv-deal-machine .pa-wave{stroke:var(--_v-orange-soft)}
+.banner.dv-deal-machine .pa-band{stroke:var(--_v-yellow)}
+.banner.dv-soft-clay{background:var(--_v-clay-bg);color:var(--_v-clay-ink);border:1px solid var(--_v-clay-pale);border-radius:32px;box-shadow:0 20px 40px color-mix(in srgb,var(--_v-clay) 22%,transparent)}
+.banner.dv-soft-clay .chip{background:var(--_v-paper);color:color-mix(in srgb,var(--_v-clay) 84%,var(--_v-clay-ink));box-shadow:0 8px 18px color-mix(in srgb,var(--_v-clay) 24%,transparent)}
+.banner.dv-soft-clay .disc{color:color-mix(in srgb,var(--_v-clay-ink) 76%,var(--_v-clay-bg))}
+.banner.dv-soft-clay .sponsored{background:var(--_v-paper);border-color:var(--_v-clay-pale);color:color-mix(in srgb,var(--_v-clay) 84%,var(--_v-clay-ink))}
+.banner.dv-soft-clay .pill{background:var(--_v-clay-pale);color:var(--_v-clay-ink)}
+.banner.dv-soft-clay .dismiss{background:var(--_v-cream);color:color-mix(in srgb,var(--_v-clay) 84%,var(--_v-clay-ink));box-shadow:0 8px 18px color-mix(in srgb,var(--_v-clay) 24%,transparent)}
+.banner.dv-soft-clay .dismiss:hover{background:var(--_v-clay-pale)}
+.banner.dv-soft-clay .cta{background:var(--_v-clay-ink);color:var(--_v-clay-bg);border-radius:999px;box-shadow:0 14px 26px color-mix(in srgb,var(--_v-clay-ink) 34%,transparent)}
+.banner.dv-soft-clay .cta:hover{background:color-mix(in srgb,var(--_v-clay-ink) 78%,var(--_v-clay))}
+.banner.dv-soft-clay .terms{color:color-mix(in srgb,var(--_v-clay) 84%,var(--_v-clay-ink))}
+.banner.dv-soft-clay .illabel{background:var(--_v-clay-sand);border-color:var(--_v-clay-pale);color:var(--_v-clay-ink)}
+.banner.dv-soft-clay .sk{background:var(--_v-clay-pale)}
+.banner.dv-soft-clay .pa-stage{fill:var(--_v-clay-pale)}
+.banner.dv-soft-clay .pa-solid{fill:var(--_v-clay)}
+.banner.dv-soft-clay .pa-awning,.banner.dv-soft-clay .pa-wallet{fill:var(--_v-clay-soft);stroke:var(--_v-clay-ink)}
+.banner.dv-soft-clay .pa-wave{stroke:var(--_v-clay)}
+.banner.dv-soft-clay .pa-seal{fill:var(--_v-paper);stroke:var(--_v-clay)}
+.banner.dv.ended,.banner.dv.sold-out{background:var(--_surface-muted);color:var(--_text);border-color:var(--_border);box-shadow:none}
+.banner.dv.error{background:var(--_danger-tint);color:var(--_text);border-color:var(--_danger-text);box-shadow:none}
+.banner.dv.ended::before,.banner.dv.sold-out::before,.banner.dv.error::before{display:none}
+.banner.dv.ended .head,.banner.dv.sold-out .head,.banner.dv.error .head{background:none;color:var(--_text)}
+.banner.dv.ended .claim,.banner.dv.sold-out .claim,.banner.dv.ended .disc,.banner.dv.sold-out .disc,.banner.dv.ended .reason,.banner.dv.sold-out .reason,.banner.dv.ended .changed,.banner.dv.sold-out .changed,.banner.dv.ended .status,.banner.dv.sold-out .status{color:var(--_text)}
+.banner.dv.ended .chip,.banner.dv.sold-out .chip,.banner.dv.ended .sponsored,.banner.dv.sold-out .sponsored,.banner.dv.ended .pill,.banner.dv.sold-out .pill{background:var(--_surface);border-color:var(--_border-strong);color:var(--_text);box-shadow:none}
+.banner.dv.ended .dismiss,.banner.dv.sold-out .dismiss,.banner.dv.error .dismiss{background:transparent;border-color:transparent;color:var(--_text);box-shadow:none}
+.banner.dv.ended .terms,.banner.dv.sold-out .terms{color:var(--_primary-text)}
+@container bz-shell (min-width:768px){
+.banner.dv{padding:var(--_sp-8)}
+.banner.dv .head{font-size:1.625rem}
+.banner.dv-premium-river .head{font-size:1.875rem}
+.banner.dv-swiss-grid .head{font-size:1.75rem}
+.banner.dv-deal-machine{padding:var(--_sp-6)}
+.banner.dv-deal-machine .head{font-size:1.375rem}
+.banner.dv-rickshaw-art{padding-block-start:calc(var(--_sp-8) + var(--_sp-5))}
+.banner.dv.has-art{grid-template-columns:minmax(0,1fr) minmax(144px,200px);column-gap:var(--_sp-8)}
+}
+@media(prefers-reduced-motion:reduce){.banner.dv .cta,.banner.dv .dismiss{transition:none}}
+:host([motion="reduce"]) .banner.dv .cta,:host([motion="reduce"]) .banner.dv .dismiss{transition:none}
+@media(forced-colors:active){
+.banner.dv{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}
+.banner.dv::before{display:none}
+.banner.dv .head,.banner.dv .claim,.banner.dv .disc,.banner.dv .reason,.banner.dv .changed,.banner.dv .status,.banner.dv .errbody{background:none;color:CanvasText}
+.banner.dv .errhead{color:CanvasText}
+.banner.dv .chip,.banner.dv .sponsored,.banner.dv .pill,.banner.dv .illabel{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}
+.banner.dv .cta{background:ButtonFace;color:ButtonText;border:1px solid ButtonBorder;box-shadow:none}
+.banner.dv .dismiss{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}
+.banner.dv .terms{color:LinkText}
+.banner.dv .sk{background:Canvas;border:1px dashed CanvasText}
+.banner.dv .pa-stage,.banner.dv .pa-paper,.banner.dv .pa-seal{fill:Canvas}
+.banner.dv .pa-solid,.banner.dv .pa-awning,.banner.dv .pa-wallet{fill:CanvasText}
+.banner.dv .pa-wave,.banner.dv .pa-inner,.banner.dv .pa-floor,.banner.dv .pa-band,.banner.dv .pa-ink5,.banner.dv .pa-ink4,.banner.dv .pa-detail{stroke:CanvasText}
+.banner.dv :focus-visible{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}}
 `;
 const ATTRS = ["campaign-id", "campaign-version", "tier", "variant", "priority",
   "heading", "fallback-heading", "heading-level", "heading-size",
@@ -523,6 +719,8 @@ const BOOL = new Set(["claimUpTo", "dismissible", "dismissed", "soldOut",
   "retainEnded", "sponsored", "personalised", "illustrationLabel",
   "artCalm", "disabled", "loading", "error"]);
 const VARIANTS = ["hero", "split", "slim", "inline", "coupon", "neutral"];
+const DESIGN_VARIANTS = ["loud-bazaar", "premium-river", "neo-brutal",
+  "rickshaw-art", "swiss-grid", "night-market", "deal-machine", "soft-clay"];
 const TIERS = ["service", "owned", "marketplace", "category", "seller", "sponsored"];
 const KINDS = ["percent-off", "amount-off", "free-delivery", "cashback",
   "voucher-collect", "new-arrival", "seller-shop", "service", "neutral"];
@@ -598,6 +796,7 @@ class BzPromoBanner extends HTMLElement {
     const style = document.createElement("style");
     style.textContent = CSS;
     this._panel = document.createElement("div");
+    this._panel.dataset.variant = "default";
     this._live = document.createElement("p");
     this._live.className = "sr";
     this._live.setAttribute("aria-live", "polite");
@@ -851,11 +1050,18 @@ class BzPromoBanner extends HTMLElement {
   }
   _variant() {
     let v = this._a("variant");
+    if (DESIGN_VARIANTS.includes(v)) return v;
     if (!VARIANTS.includes(v)) v = "inline";
     if (this.hasAttribute("sponsored") && (v === "hero" || v === "split"))
       v = "slim"; // sponsored never mimics the marketplace hero
     return v;
   }
+  _design() {
+    const v = this._a("variant");
+    return DESIGN_VARIANTS.includes(v) ? v : null;
+  }
+  /* Design values render the default (inline) presentation. */
+  _presentation() { return this._design() ? "inline" : this._variant(); }
   _dismissible(tier) {
     if (tier === "marketplace" || tier === "sponsored"
       || this.hasAttribute("sponsored")) return true;
@@ -998,7 +1204,7 @@ class BzPromoBanner extends HTMLElement {
     this._timer = setTimeout(() => this._render(false), delay);
   }
   _sceneKey(phase, d) {
-    const variant = this._variant();
+    const variant = this._presentation();
     if (variant === "coupon" || variant === "neutral") return null;
     if (!["live", "scheduled", "degraded"].includes(phase)) return null;
     let derived = SCENE_FOR[d.kind] || null;
@@ -1089,7 +1295,10 @@ class BzPromoBanner extends HTMLElement {
     return `<div class="disc">${items.join('<span class="sep" aria-hidden="true">·</span>')}</div>`;
   }
   _paint(phase, gate, heading, fallback, tier) {
-    const d = gate.data, variant = this._variant();
+    const d = gate.data, variant = this._presentation();
+    const dv = this._design();
+    const dvCls = (dv ? ` dv dv-${dv}` : "")
+      + (this._panel.classList.contains("paused") ? " paused" : "");
     const struct = JSON.stringify([phase, ATTRS.map((a) => this.getAttribute(a)),
       bzLocale(this), this._status,
       this._strings ? JSON.stringify(this._strings) : ""]);
@@ -1097,12 +1306,13 @@ class BzPromoBanner extends HTMLElement {
     this._struct = struct;
     const focusKey = this.shadowRoot.activeElement?.dataset?.focus;
     this._panel.removeAttribute("aria-busy");
+    this._panel.dataset.variant = dv ?? "default";
     if (phase === "empty" || phase === "dismissed") {
-      this._panel.className = ""; this._panel.innerHTML = ""; return;
+      this._panel.className = dvCls.trim(); this._panel.innerHTML = ""; return;
     }
     if (phase === "loading") {
       const [status, lang] = this._t("loading");
-      this._panel.className = "banner " + variant;
+      this._panel.className = "banner " + variant + dvCls;
       this._panel.setAttribute("aria-busy", "true");
       this._panel.innerHTML = `<div class="skel" aria-hidden="true">`
         + `<div class="sk sk-h"></div><div class="sk sk-c"></div>`
@@ -1113,7 +1323,7 @@ class BzPromoBanner extends HTMLElement {
       const [head, lang] = this._t("error.unavailable");
       const body = cleanText(this._a("error-label"), d.kind)
         || this._t("error.body")[0];
-      this._panel.className = "banner error " + variant;
+      this._panel.className = "banner error " + variant + dvCls;
       this._panel.lang = lang;
       this._panel.innerHTML = `<div class="copy"><p class="errhead">`
         + `${icon("error-cross", 18)}<span>${esc(head)}</span></p>`
@@ -1242,7 +1452,7 @@ class BzPromoBanner extends HTMLElement {
     const copyHtml = `${labelRow}`
       + `<${headTag} class="head${display}" id="bz-pb-head" lang="${locale}">${esc(shownHeading)}</${headTag}>`
       + claimHtml + discHtml + cdHtml + codeHtml + actionsHtml + statusHtml;
-    this._panel.className = "banner " + variant
+    this._panel.className = "banner " + variant + dvCls
       + (artHtml ? " has-art" : "")
       + (phase === "expired" ? " ended" : phase === "sold-out" ? " sold-out" : "");
     this._panel.lang = locale;

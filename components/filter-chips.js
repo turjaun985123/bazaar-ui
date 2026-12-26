@@ -398,7 +398,6 @@ h1,h2,h3,h4,p,li,button,a,label,legend{overflow-wrap:break-word}
 .region.dv-soft-clay .chip.unknown .disc{background:transparent;border:1px dashed var(--_v-clay);color:var(--_v-clay)}
 .region.dv-soft-clay .clear{background:var(--_v-clay-ink);color:var(--_v-clay-bg);border-radius:999px}
 .region.dv-soft-clay .clear:hover{background:var(--_v-clay)}
-@container bz-results (max-width:400px){.region.dv{padding:var(--_sp4)}.region.dv .chip{font-size:.875rem}.region.dv-soft-clay{padding:var(--_sp5)}.region.dv-rickshaw-art{padding-block-start:calc(var(--_sp6) + var(--_sp4))}}
 @container bz-results (min-width:1024px){.region.dv{padding:var(--_sp6)}.region.dv-deal-machine{padding:var(--_sp5)}.region.dv-rickshaw-art{padding-block-start:calc(var(--_sp6) + var(--_sp6))}}
 @media(prefers-reduced-motion:reduce){.region.dv .chip,.region.dv .clear{transition:none}.region.dv .chip:active,.region.dv .clear:active{transform:none}}
 :host([motion="reduce"]) .region.dv .chip,:host([motion="reduce"]) .region.dv .clear{transition:none}

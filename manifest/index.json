@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "8e24bea9a319caefe49b467215f3c1292cbbfafef8d9d52125ab66d68bedad98"
+    "sha256": "8bf33f12c62407ca61f4d9a6d3a2ac4b64ad086b73cc4eea3bc8feb1cc47e44c"
   },
   "counts": {
     "shipped": 42,
@@ -1401,8 +1401,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 51432,
-        "gzip": 14014
+        "raw": 51207,
+        "gzip": 13981
       },
       "manifest": "manifest/components/filter-chips.json",
       "manifestMissing": false
@@ -1470,6 +1470,7 @@
         "locale",
         "lang",
         "numerals",
+        "variant",
         "theme",
         "motion"
       ],
@@ -1508,7 +1509,8 @@
         "--bz-period-spinner",
         "--bz-space-1",
         "--bz-space-6",
-        "--bz-space-7"
+        "--bz-space-7",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "sort-select-field",
@@ -1517,8 +1519,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 33735,
-        "gzip": 11032
+        "raw": 50693,
+        "gzip": 14146
       },
       "manifest": "manifest/components/sort-select.json",
       "manifestMissing": false
@@ -1598,6 +1600,7 @@
         "locale",
         "lang",
         "numerals",
+        "variant",
         "theme",
         "motion"
       ],
@@ -1643,7 +1646,8 @@
         "--bz-ease-standard",
         "--bz-ease-linear",
         "--bz-period-spinner",
-        "--bz-space-1"
+        "--bz-space-1",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "toolbar-row",
@@ -1652,8 +1656,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 36879,
-        "gzip": 11299
+        "raw": 52121,
+        "gzip": 14019
       },
       "manifest": "manifest/components/results-toolbar.json",
       "manifestMissing": false
@@ -1717,6 +1721,7 @@
         "locale",
         "lang",
         "numerals",
+        "variant",
         "theme",
         "motion"
       ],
@@ -1761,7 +1766,8 @@
         "--bz-period-spinner",
         "--bz-space-1",
         "--bz-space-2",
-        "--bz-z-base"
+        "--bz-z-base",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "pagination-strip",
@@ -1770,8 +1776,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 37368,
-        "gzip": 11905
+        "raw": 57736,
+        "gzip": 15499
       },
       "manifest": "manifest/components/pagination-bar.json",
       "manifestMissing": false
@@ -1842,6 +1848,7 @@
         "locale",
         "lang",
         "numerals",
+        "variant",
         "theme",
         "motion"
       ],
@@ -1888,7 +1895,8 @@
         "--bz-ease-linear",
         "--bz-period-spinner",
         "--bz-duration-3",
-        "--bz-space-1"
+        "--bz-space-1",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "load-more-button",
@@ -1897,8 +1905,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 32699,
-        "gzip": 10561
+        "raw": 54007,
+        "gzip": 14362
       },
       "manifest": "manifest/components/load-more.json",
       "manifestMissing": false
@@ -2003,7 +2011,8 @@
         "--bz-surface-inset",
         "--bz-surface-muted",
         "--bz-text",
-        "--bz-text-muted"
+        "--bz-text-muted",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "countdown-tiles",
@@ -2012,8 +2021,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 43020,
-        "gzip": 13215
+        "raw": 61540,
+        "gzip": 16606
       },
       "manifest": "manifest/components/flash-sale-countdown.json",
       "manifestMissing": false
@@ -2179,7 +2188,8 @@
         "--bz-surface-muted",
         "--bz-surface-raised",
         "--bz-text",
-        "--bz-text-muted"
+        "--bz-text-muted",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "promo-banner",
@@ -2188,8 +2198,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 81062,
-        "gzip": 22679
+        "raw": 103502,
+        "gzip": 26398
       },
       "manifest": "manifest/components/promo-banner.json",
       "manifestMissing": false
