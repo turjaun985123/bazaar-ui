@@ -3139,7 +3139,7 @@
     },
     {
      "file": "components/category-rail.js",
-     "line": 544,
+     "line": 657,
      "detailKeys": [
       "origin"
      ],
@@ -3195,7 +3195,7 @@
    "emitSites": [
     {
      "file": "components/category-rail.js",
-     "line": 566,
+     "line": 679,
      "detailKeys": [
       "id",
       "previousValue"

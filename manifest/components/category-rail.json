@@ -56,15 +56,23 @@
       "enumValues": [
         "tile",
         "chip",
-        "list"
+        "list",
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
       ],
       "constraints": null,
       "reflects": true,
       "sensitivity": "public",
       "controlGroup": "behaviour",
       "description": {
-        "en": "Presentation: tile, chip, or list. Invalid values fall back to tile.",
-        "bn": "উপস্থাপনা: টাইল, চিপ বা তালিকা।"
+        "en": "Presentation tile, chip, or list, or one of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using tile presentation. Absent or invalid values fall back to tile.",
+        "bn": "উপস্থাপনা বা আটটি ডিজাইন পরিচয়ের একটি; অবৈধ মানে টাইল।"
       },
       "example": "chip",
       "invalidBehaviour": "ignore",
@@ -598,7 +606,15 @@
       "enumValues": [
         "tile",
         "chip",
-        "list"
+        "list",
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
       ],
       "schema": null,
       "default": {
@@ -608,8 +624,8 @@
       },
       "sensitivity": "public",
       "description": {
-        "en": "Presentation: tile, chip, or list. Invalid values fall back to tile.",
-        "bn": "উপস্থাপনা: টাইল, চিপ বা তালিকা।"
+        "en": "Presentation tile, chip, or list, or one of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using tile presentation. Absent or invalid values fall back to tile.",
+        "bn": "উপস্থাপনা বা আটটি ডিজাইন পরিচয়ের একটি; অবৈধ মানে টাইল।"
       }
     },
     {
@@ -1083,6 +1099,28 @@
               "en": "Decorative tint recipe slot override, 1 to 6. Default is the per-key family recipe. Tint never encodes state, rank, or selection.",
               "bn": "সাজসজ্জার রঙের স্লট; অবস্থা বোঝায় না।"
             }
+          },
+          {
+            "name": "discountPercent",
+            "type": "integer",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Host-asserted category discount percent, 1 to 99. Renders only in the deal-machine design variant and only with discountAsOf; absent or invalid omits the badge.",
+              "bn": "হোস্টের দেওয়া ছাড়ের শতাংশ; তারিখ ছাড়া দেখানো হয় না।"
+            }
+          },
+          {
+            "name": "discountAsOf",
+            "type": "string",
+            "required": false,
+            "enumValues": null,
+            "sensitivity": "public",
+            "description": {
+              "en": "Date the discount percent was asserted, required companion for discountPercent and included in the accessible name.",
+              "bn": "ছাড়ের শতাংশের তারিখ।"
+            }
           }
         ]
       },
@@ -1316,6 +1354,25 @@
         "en": "Accessible-name count template; the host supplies the noun, otherwise the bare number follows the label.",
         "bn": "সংখ্যার নামের টেমপ্লেট।"
       }
+    },
+    {
+      "key": "itemsSuffix",
+      "placeholders": [],
+      "description": {
+        "en": "Count noun shown after exact counts in design variants.",
+        "bn": "সংখ্যার পরের শব্দ।"
+      }
+    },
+    {
+      "key": "discount",
+      "placeholders": [
+        "percent",
+        "date"
+      ],
+      "description": {
+        "en": "Accessible-name discount template with its as-of date.",
+        "bn": "ছাড়ের নামের টেমপ্লেট।"
+      }
     }
   ],
   "errorCodes": [],
@@ -1508,6 +1565,27 @@
         "en": "Local stacking base for badge and focus layers",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
       }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Marigold accent in design variants",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-duration-2",
+      "role": {
+        "en": "Design variant hover transition duration",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Design variant hover easing",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -1615,6 +1693,27 @@
         "en": "Missing or unembedded icon-key fallback",
         "bn": "ফলব্যাক আইকন"
       }
+    },
+    {
+      "key": "cat-health",
+      "usage": {
+        "en": "Health and pharmacy category glyph",
+        "bn": "স্বাস্থ্য ক্যাটাগরির আইকন"
+      }
+    },
+    {
+      "key": "cat-sports",
+      "usage": {
+        "en": "Sports category glyph",
+        "bn": "খেলাধুলার আইকন"
+      }
+    },
+    {
+      "key": "cat-toys",
+      "usage": {
+        "en": "Toys and kids category glyph",
+        "bn": "খেলনা ক্যাটাগরির আইকন"
+      }
     }
   ],
   "states": [
@@ -1697,6 +1796,96 @@
       "kind": "rtl",
       "scenarioId": "category-rail-rtl",
       "presetId": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default (tile)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "category-rail-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -1766,6 +1955,1010 @@
           "bn": "সিমুলেটেড উত্তর ১২০০ মিলিসেকেন্ডে আসে।"
         }
       }
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default (tile)",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "category-rail-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "heading",
+          "value": "Shop by category"
+        },
+        {
+          "name": "view-all-href",
+          "value": "/categories"
+        },
+        {
+          "name": "view-all-label",
+          "value": "See all"
+        },
+        {
+          "name": "value",
+          "value": "electronics"
+        }
+      ],
+      "properties": [
+        {
+          "name": "items",
+          "value": [
+            {
+              "id": "electronics",
+              "label": "Electronics",
+              "iconKey": "cat-electronics",
+              "href": "/categories/electronics",
+              "count": 12400,
+              "discountPercent": 38,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "iconKey": "cat-fashion",
+              "href": "/categories/fashion",
+              "count": 9100,
+              "discountPercent": 50,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "grocery",
+              "label": "Grocery",
+              "iconKey": "cat-grocery",
+              "href": "/categories/grocery",
+              "count": 6800,
+              "discountPercent": 20,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "home-living",
+              "label": "Home & Living",
+              "iconKey": "cat-home-living",
+              "href": "/categories/home-living",
+              "count": 7300,
+              "discountPercent": 35,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "beauty",
+              "label": "Beauty",
+              "iconKey": "cat-beauty",
+              "href": "/categories/beauty",
+              "count": 4900,
+              "discountPercent": 45,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "sports",
+              "label": "Sports",
+              "iconKey": "cat-sports",
+              "href": "/categories/sports",
+              "count": 3600,
+              "discountPercent": 30,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "toys-kids",
+              "label": "Toys & Kids",
+              "iconKey": "cat-toys",
+              "href": "/categories/toys-kids",
+              "count": 2800,
+              "discountPercent": 25,
+              "discountAsOf": "2026-12-24"
+            },
+            {
+              "id": "pharmacy",
+              "label": "Pharmacy",
+              "iconKey": "cat-health",
+              "href": "/categories/pharmacy",
+              "count": 1900,
+              "discountPercent": 15,
+              "discountAsOf": "2026-12-24"
+            }
+          ]
+        }
+      ],
+      "slots": []
     }
   ],
   "example": {
@@ -1912,6 +3105,15 @@
       "gate": [
         "items"
       ]
+    },
+    {
+      "claim": {
+        "en": "A category discount badge renders only from a host discountPercent with its discountAsOf date, and only in the deal-machine design variant.",
+        "bn": "ছাড়ের ব্যাজ শুধু তারিখসহ হোস্টের শতাংশ থেকে।"
+      },
+      "gate": [
+        "items"
+      ]
     }
   ],
   "accessibility": [
@@ -1975,8 +3177,8 @@
   "knownLimits": [
     {
       "limit": {
-        "en": "Only the nine slice-A cat- icon keys are embedded at size tier m; the other twelve known cat- keys render the generic glyph with their family tint and label.",
-        "bn": "শুধু নয়টি ক্যাটাগরি আইকন এমবেড করা।"
+        "en": "Twelve cat- icon keys are embedded at size tier m; the other known cat- keys render the generic glyph with their family tint and label.",
+        "bn": "বারোটি ক্যাটাগরি আইকন এমবেড করা।"
       },
       "workaround": {
         "en": "Choose embedded keys from the icons list, or accept the generic glyph; identity is carried by the label.",

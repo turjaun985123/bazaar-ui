@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "312bb81efc75d7e4e5e40a600f8d291b9e3f5a0fde263a46ccaa593623cce3c2"
+    "sha256": "3a07b9af120c8bb2a30aeddb31aad03dc83ab6b890ed1d58b1b9140ed4bdd383"
   },
   "counts": {
     "shipped": 42,
@@ -513,7 +513,10 @@
         "chevron-left",
         "chevron-right",
         "error-cross",
-        "generic"
+        "generic",
+        "cat-health",
+        "cat-sports",
+        "cat-toys"
       ],
       "tokens": [
         "--bz-border-strong",
@@ -542,7 +545,10 @@
         "--bz-space-5",
         "--bz-space-6",
         "--bz-space-8",
-        "--bz-z-base"
+        "--bz-z-base",
+        "--bz-accent",
+        "--bz-duration-2",
+        "--bz-ease-enter"
       ],
       "preview": {
         "schematic": "rail-chips",
@@ -551,8 +557,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 40734,
-        "gzip": 12378
+        "raw": 51660,
+        "gzip": 14981
       },
       "manifest": "manifest/components/category-rail.json",
       "manifestMissing": false

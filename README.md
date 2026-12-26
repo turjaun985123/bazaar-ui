@@ -101,7 +101,7 @@ catalogue without a manifest change showing in both.
 | --- | --- | --- | --- |
 | `bz-market-header` | `components/market-header.js` | shipped | Sticky marketplace chrome with logo, location, search slot, wishlist, notifications, account and cart actions under one badge grammar. |
 | `bz-category-menu` | `components/category-menu.js` | shipped | Header category mega-menu: disclosure navigation with a category column and child links, or a modal accordion sheet on narrow containers. |
-| `bz-category-rail` | `components/category-rail.js` | shipped | Category destinations or a single-select category filter in tile, chip, or list form. |
+| `bz-category-rail` | `components/category-rail.js` | shipped | Category destinations or a single-select category filter in tile, chip, list, or eight design-variant forms. |
 | `bz-breadcrumb-trail` | `components/breadcrumb-trail.js` | shipped | Shows the shopper where the current page sits in the catalogue hierarchy. |
 | `bz-mobile-bottom-nav` | `components/mobile-bottom-nav.js` | shipped | Keeps the five main destinations one thumb tap away on mobile, labels always visible. |
 | `bz-market-footer` | `components/market-footer.js` | shipped | Shows who the shop is, what exactly is promised, how to pay, and which policies govern, only from complete host data. |
@@ -349,6 +349,34 @@ Slots:
 
 ```text
 action
+```
+
+Design variants: `variant` also accepts these eight design
+identities, each using tile presentation:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+The presentation values `tile`, `chip` and `list` keep their
+existing designs; absent or unknown values render tile. Every
+variant keeps the same attributes, events and slots contract.
+A category discount badge renders only in `deal-machine`, and
+only when the item carries both `discountPercent` and its
+`discountAsOf` date.
+
+```html
+<bz-category-rail variant="loud-bazaar" heading="Shop by category"
+  view-all-href="/categories" view-all-label="See all"
+  value="electronics"></bz-category-rail>
+<script type="module">
+  document.querySelector('bz-category-rail').items = [
+    { id: 'electronics', label: 'Electronics',
+      iconKey: 'cat-electronics', href: '/categories/electronics',
+      count: 12400, discountPercent: 38,
+      discountAsOf: '2026-12-24' },
+  ];
+</script>
 ```
 
 #### `bz-breadcrumb-trail`

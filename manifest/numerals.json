@@ -152,8 +152,8 @@
     "bz-num": {
      "status": "match",
      "marker": "canonical",
-     "openLine": 43,
-     "closeLine": 88,
+     "openLine": 50,
+     "closeLine": 95,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -787,7 +787,7 @@
   },
   {
    "file": "components/category-rail.js",
-   "line": 64,
+   "line": 71,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",

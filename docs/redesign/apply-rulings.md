@@ -457,3 +457,24 @@ percent only derived from sold over allocated, sale end only as
 an absolute instant read against server-now. Copy stays inside
 the existing banned-phrase and review-word law; no predicate is
 weakened.
+
+## R-31 Category-rail design variants (2026-12-26)
+
+Owner order: the same eight design-lab identities become
+selectable on category-rail, one place at a time. Category rail
+already spends `variant` on presentation (tile, chip, list), so
+the eight design values extend that enum and use tile
+presentation; tile, chip and list keep their existing designs,
+and absent or unknown values still render tile. No orthogonal
+design attribute is added, so a design identity cannot combine
+with chip or list presentation.
+
+Palette law extends R-30 to components/category-rail.js: variant
+colour lives only in private `--_v-*` literal aliases enumerated
+in DESIGN_VARIANT_VALUES in tools/token-audit.mjs. A category
+discount badge is a claim: it renders only in deal-machine,
+only from an integer item `discountPercent` with its
+`discountAsOf` date companion, and the accessible name carries
+both. Counts stay exact host integers, never compacted; the
+design-variant count noun is a catalog string. No predicate is
+weakened.

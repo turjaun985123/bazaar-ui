@@ -656,14 +656,18 @@ function tokTables(text) {
 
 const RECIPE_VALUES = new Set(CATEGORY_RECIPES.flatMap((r) => [r.light, r.dark]));
 // R-30 design-variant palettes: exact literal values allowed only
-// for --_v-* aliases in components/product-card.js and
-// components/market-header.js. Any other novel hex still drifts.
+// for --_v-* aliases in components/product-card.js,
+// components/market-header.js and components/category-rail.js
+// (R-31). Any other novel hex still drifts.
 const DESIGN_VARIANT_VALUES = new Set([
   '#FFF8EC', '#FFFDF4', '#111111', '#F6B51E', '#FFE9B8', '#FF3D71',
   '#FFD23F', '#FFC300', '#0A7A42', '#065C31', '#C8102E', '#E30613',
   '#F2F2F2', '#0D0F1C', '#1A1F42', '#7B2FF7', '#F107A3', '#B16CFF',
   '#F85606', '#FF7A18', '#FFF6EC', '#FFD9B8', '#FDF1EC', '#D9481C',
   '#3D2C29', '#FFAB8F', '#FFE0CF', '#FFE3CF', '#E8F7EE', '#FDE8EC',
+  '#BFE0D6', '#E08A00', '#A2D8FF', '#B8F1CC', '#FFC7D6', '#E3D7FF',
+  '#FFE3B3', '#C7F0EA', '#FFD9C7', '#FFF3CF', '#FFE0A1', '#F7C65C',
+  '#FFE7CF',
 ]);
 const CANONICAL_HEX = new Set(COLOUR_ROWS.flatMap(([, , l, d]) => [l, d])
   .filter((v) => v.startsWith('#')));
@@ -760,7 +764,8 @@ function auditFileTokens(file, rawText, drift, stats, registry) {
           } else stats.aliasValuesOk += 1;
         } else if (hexes.every((h) => RECIPE_VALUES.has(h))) {
           stats.recipeAliases += 1;
-        } else if (['components/product-card.js', 'components/market-header.js'].includes(file)
+        } else if (['components/product-card.js', 'components/market-header.js',
+              'components/category-rail.js'].includes(file)
             && decl.name.startsWith('--_v-')
             && hexes.every((h) => DESIGN_VARIANT_VALUES.has(h)
               || CANONICAL_HEX.has(h) || RECIPE_VALUES.has(h))) {

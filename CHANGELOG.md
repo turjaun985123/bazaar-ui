@@ -6,6 +6,14 @@ from the manifest records in `manifest/`, not typed from memory.
 
 ## Unreleased
 
+- Category rail design variants: `variant` also selects one of
+  eight design identities (loud-bazaar, premium-river,
+  neo-brutal, rickshaw-art, swiss-grid, night-market,
+  deal-machine, soft-clay) using tile presentation; the existing
+  tile, chip and list values are unchanged. A category discount
+  badge renders only in deal-machine from `discountPercent` with
+  its `discountAsOf` date, under ruling R-31.
+
 - Product card design variants: `variant` selects one of eight
   design identities (loud-bazaar, premium-river, neo-brutal,
   rickshaw-art, swiss-grid, night-market, deal-machine,

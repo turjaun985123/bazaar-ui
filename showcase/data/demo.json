@@ -11454,6 +11454,141 @@
    ],
    "captionKey": "variant-picker-unknown-stock",
    "resolution": "entity"
+  },
+  {
+   "id": "category-rail-variant-default",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-loud-bazaar",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-premium-river",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-neo-brutal",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-rickshaw-art",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-swiss-grid",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-night-market",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-deal-machine",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "category-rail-variant-soft-clay",
+   "family": "discovery",
+   "components": [
+    "category-rail"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "category-rail-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
   }
  ],
  "unresolvedScenarioIds": [
@@ -11596,7 +11731,16 @@
   "sticky-buy-bar-two-bars",
   "variant-picker-faked-matrix",
   "variant-picker-hex-only",
-  "variant-picker-required-error"
+  "variant-picker-required-error",
+  "category-rail-variant-default",
+  "category-rail-variant-loud-bazaar",
+  "category-rail-variant-premium-river",
+  "category-rail-variant-neo-brutal",
+  "category-rail-variant-rickshaw-art",
+  "category-rail-variant-swiss-grid",
+  "category-rail-variant-night-market",
+  "category-rail-variant-deal-machine",
+  "category-rail-variant-soft-clay"
  ],
  "unresolvedNote": "host-fixture scenarios resolve to entityRefs plus a component-specific host or invalid-data payload owned by the detail-page seat; they are not fully resolved by this dataset alone.",
  "knownDeviations": [

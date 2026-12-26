@@ -57,6 +57,7 @@ property.
 | DOC-C35 | Package version is `0.2.0`, private, redesign released as `v0.2.0` on 2026-12-26 | Generated | `package.json` version and private fields; `CHANGELOG.md` 0.2.0 section |
 | DOC-C36 | Proposed components have no file, no import snippet, and no live demo | Generated | `manifest/proposed.json` entries carry no file; showcase routes carry no proposed detail route |
 | DOC-C37 | No data defaults; absent or invalid data renders the declared empty, unavailable, or degraded state | CI-proven | Validator default-kind checks over manifest defaults; per-component invalidBehaviour declarations |
+| DOC-C39 | Category rail design variants keep the tile, chip and list contract; a discount badge renders only in deal-machine with percent and as-of date | CI-proven | Browser-check design-variant phase in `tools/browser-check.mjs`; manifest variant enum and items schema in `manifest/components/category-rail.json`; ruling R-31 |
 | DOC-C38 | Controlled state is host-owned; intent events are cancelable where the manifest marks them | Generated | `controlledBindings` and event `cancelable` flags in `manifest/components/*.json` |
 
 Claims deliberately absent from the README, because no gate backs

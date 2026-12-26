@@ -2126,7 +2126,8 @@ async function verifyLive(browser, ctx) {
 /* ------------------------------------------------------------------ */
 /* Main                                                                */
 /* ------------------------------------------------------------------ */
-/* Design variants (R-30): product-card and market-header each carry
+/* Design variants (R-30, R-31): product-card, market-header and
+   category-rail each carry
    eight selectable design identities. The enum is read from each
    manifest, never typed here; every value must render its shadow
    marker with no console error and no horizontal overflow at both
@@ -2138,6 +2139,8 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'cart-add' },
     { slug: 'market-header', marker: 'header', preset: 'variant-loud-bazaar',
       gesture: 'search' },
+    { slug: 'category-rail', marker: '.wrap', preset: 'variant-loud-bazaar',
+      gesture: 'category-select' },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {
@@ -2170,7 +2173,8 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
   for (const config of configs) {
     const component = components.find((c) => c.slug === config.slug);
     const variantAttr = component?.attributes?.find((a) => a.name === 'variant');
-    const values = variantAttr?.enumValues ?? [];
+    const values = (variantAttr?.enumValues ?? [])
+      .filter((v) => !['tile', 'chip', 'list'].includes(v));
     if (!component || values.length !== 8) {
       results.fail('BZC-CTL-000', `variants/${config.slug}`,
         `variant enum must declare exactly 8 values, found ${values.length}`);
@@ -2288,6 +2292,13 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
         const outcome = await page.evaluate(({ tag, gesture }) => {
           const host = document.querySelector(`[data-stage-box] ${tag}`);
           const root = host.shadowRoot;
+          if (gesture === 'category-select') {
+            host.setAttribute('mode', 'filter');
+            const item = root.querySelector('.item[data-id="fashion"]');
+            if (!item) return { ok: false, why: 'no fashion category item' };
+            item.click();
+            return { ok: true };
+          }
           if (gesture === 'cart-add') {
             const button = root.querySelector('button.cta');
             if (!button) return { ok: false, why: 'no cta button' };
@@ -2313,7 +2324,9 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
           results.fail('BZC-CTL-000', cellId, `gesture target missing: ${outcome.why}`);
         } else {
           const events = await page.evaluate(() => window.__bzcVariantEvents);
-          const wanted = config.gesture === 'cart-add' ? 'bz-cart-add' : 'bz-search-submit';
+          const wanted = config.gesture === 'cart-add' ? 'bz-cart-add'
+            : config.gesture === 'category-select' ? 'bz-category-select'
+            : 'bz-search-submit';
           const fired = events.filter((e) => e.type === wanted);
           results.counts.designVariantGestures += 1;
           if (fired.length !== 1) {
