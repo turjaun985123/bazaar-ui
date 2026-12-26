@@ -254,12 +254,12 @@ const PROPS=("headingLabel headingLevel items loading error errorLabel emptyLabe
 const BOOLS=new Set("loading error disabled ".split(" ").filter(Boolean));
 class BzSellerStatCards extends HTMLElement{
 static get observedAttributes(){return ATTRS}
-constructor(){super();this.attachShadow({mode:"open"});this._built=false;this._items=null;this._strings=null;
+constructor(){super();this.attachShadow({mode:"open"});this._built=false;this._itemsData=null;this._strings=null;
 for(const p of PROPS)if(Object.prototype.hasOwnProperty.call(this,p)){const v=this[p];delete this[p];this[p]=v}}
 connectedCallback(){if(!this._built)this._build();this._render()}
 attributeChangedCallback(){if(this._built)this._render()}
-get items(){return this._items}
-set items(v){this._items=Array.isArray(v)?v:null;if(this._built)this._render()}
+get items(){return this._itemsData}
+set items(v){this._itemsData=Array.isArray(v)?v:null;if(this._built)this._render()}
 get strings(){return this._strings}
 set strings(v){this._strings=v&&typeof v==="object"?v:null;if(this._built)this._render()}
 _build(){this._built=true;this.shadowRoot.innerHTML=`<style>${CSS}</style><section class="panel" id="panel"></section>`;
@@ -304,7 +304,7 @@ _input(e){if(this._field)this._field(e)}
 _submit(e){if(this._form)this._form(e)}
 
 _body(){const st=this._state();if(st)return this._head("sub")+st;
-const items=this._items().filter(it=>typeof it.label==="string"&&it.label);
+const items=this._rows().filter(it=>typeof it.label==="string"&&it.label);
 if(!items.length)return this._head("sub")+this._empty();
 const cards=items.map(it=>{const money=this._i(it.valuePoisha),count=this._i(it.count);
 const value=money!==null?this._m(money):count!==null?this._n(count):null;
