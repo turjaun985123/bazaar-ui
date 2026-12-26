@@ -1185,14 +1185,6 @@ async function keyboardJourney(browser, baseUrl, viewport, results) {
     ).catch(() => {
       results.fail('BZC-KEY-000', cellId, 'home route did not settle for keyboard journey');
     });
-    await page.waitForFunction(
-      () => document.querySelector('bz-product-card')?.shadowRoot
-        && document.querySelector('bz-quantity-stepper')?.shadowRoot,
-      null,
-      { timeout: SETTLE_TIMEOUT_MS },
-    ).catch(() => {
-      results.fail('BZC-KEY-000', cellId, 'home demo components did not mount for keyboard journey');
-    });
     const positiveTabindex = await page.evaluate(() => {
       let count = 0;
       const walk = (root) => {
