@@ -1,5 +1,4 @@
-/* bz-cart-drawer: modal cart review; host owns open + integer-poisha
-figures; parcel subtotals host-supplied, never pooled/derived. */
+/* bz-cart-drawer: modal cart review; host owns open + integer-poisha figures; parcel subtotals host-supplied, never pooled/derived. variant: loud-bazaar|premium-river|neo-brutal|rickshaw-art|swiss-grid|night-market|deal-machine|soft-clay; absent/unknown = default design. Slotted line items keep their own design. */
 /* bz-num v1: numerals/locale pattern, copy verbatim, hash-checked. */
 const BZ_BENG = "০১২৩৪৫৬৭৮৯";
 const bzDig = (s, sys) => sys === "beng"
@@ -101,7 +100,9 @@ const BN_REVIEWED=false;/* draft Bangla never renders: labelled English fallback
 const LABELS={"label-heading":"heading-label","label-close":"close-label",
 "label-checkout":"checkout-label","label-continue":"continue-label",
 "label-empty-heading":"empty-heading-label"};
-const ATTRS=["open","item-count","subtotal-poisha","savings-poisha","delivery-poisha",
+const DESIGN_VARIANTS=["loud-bazaar","premium-river","neo-brutal",
+"rickshaw-art","swiss-grid","night-market","deal-machine","soft-clay"];
+const ATTRS=["open","variant","item-count","subtotal-poisha","savings-poisha","delivery-poisha",
 "total-poisha","checkout-state","blocked-reason","empty-reason","has-wishlist",
 "hide-single-parcel-header","loading","stale","checked-at","heading-level","locale",
 "numerals","motion","theme","parcels","heading-label","close-label","checkout-label",
@@ -153,7 +154,7 @@ class BzCartDrawer extends HTMLElement{
   const P={itemCount:"item-count",subtotalPoisha:"subtotal-poisha",savingsPoisha:"savings-poisha",
    deliveryPoisha:"delivery-poisha",totalPoisha:"total-poisha",checkoutState:"checkout-state",
    blockedReason:"blocked-reason",emptyReason:"empty-reason",checkedAt:"checked-at",
-   headingLevel:"heading-level",locale:"locale",numerals:"numerals",motion:"motion",theme:"theme",
+   headingLevel:"heading-level",locale:"locale",numerals:"numerals",motion:"motion",theme:"theme",variant:"variant",
    headingLabel:"heading-label",closeLabel:"close-label",checkoutLabel:"checkout-label",
    continueLabel:"continue-label",emptyHeadingLabel:"empty-heading-label"};
   for(const[p,a]of Object.entries(P))Object.defineProperty(s,p,{
@@ -254,7 +255,11 @@ class BzCartDrawer extends HTMLElement{
   else if(d.sub==null&&!d.empty)d.blocked="total-unavailable";
   else if(d.delivery==="unavailable")d.blocked="delivery-unavailable";
   return d}
+ _design(){const v=this.getAttribute("variant");
+  return DESIGN_VARIANTS.includes(v)?v:null}
  _patch(){const s=this;if(!s._dlg)return;
+  const dv=s._design();s._dlg.dataset.variant=dv??"default";
+  s._dlg.className=(dv?`dv dv-${dv}`:"")+(s._dlg.classList.contains("on")?" on":"");
   const d=s._derive(),loc=s._loc(),loading=s.hasAttribute("loading");
   s._dlg.lang=loc==="bn"&&(BN_REVIEWED||(s._S&&Object.keys(s._S).length))?"bn":"en";
   const lvl=s.getAttribute("heading-level"),
@@ -469,7 +474,14 @@ const CSS=`:host{color-scheme:light;--_dir:1;container-type:inline-size;containe
 --_period-spinner:var(--bz-period-spinner,900ms);--_ease-enter:var(--bz-ease-enter,cubic-bezier(0.2,0,0,1));--_ease-exit:var(--bz-ease-exit,cubic-bezier(0.4,0,1,1));
 --_sh:var(--bz-shadow-4,0 8px 16px rgb(23 32 28/.1),0 24px 64px rgb(23 32 28/.2));
 --_f:var(--bz-font,system-ui,-apple-system,"Segoe UI",Roboto),"Noto Sans Bengali","Hind Siliguri",sans-serif;
---_ctl:var(--bz-control-h-primary,max(44px,3.5rem));--_sp2:var(--bz-space-2,0.25rem);--_sp3:var(--bz-space-3,0.375rem);--_sp4:var(--bz-space-4,0.5rem);--_sp5:var(--bz-space-5,0.75rem);--_sp6:var(--bz-space-6,1rem);--_sp7:var(--bz-space-7,1.25rem);--_sp8:var(--bz-space-8,1.5rem);--_sp10:var(--bz-space-10,2.5rem);--_tk-gap:.06em}
+--_ctl:var(--bz-control-h-primary,max(44px,3.5rem));--_sp2:var(--bz-space-2,0.25rem);--_sp3:var(--bz-space-3,0.375rem);--_sp4:var(--bz-space-4,0.5rem);--_sp5:var(--bz-space-5,0.75rem);--_sp6:var(--bz-space-6,1rem);--_sp7:var(--bz-space-7,1.25rem);--_sp8:var(--bz-space-8,1.5rem);--_sp10:var(--bz-space-10,2.5rem);--_tk-gap:.06em;--_v-white:#FFFFFF;--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;--_v-ink:#111111;
+--_v-pink:#FF3D71;--_v-yellow:#FFD23F;
+--_v-blue-soft:#A2D8FF;--_v-green:#0A7A42;--_v-green-dark:#065C31;--_v-red:#C8102E;
+--_v-gold-pale:#FFF3CF;--_v-swiss:#E30613;--_v-grey:#F2F2F2;
+--_v-night:#0D0F1C;--_v-violet:#7B2FF7;--_v-magenta:#F107A3;--_v-lilac:#B16CFF;
+--_v-orange:#F85606;--_v-orange-soft:#FF7A18;--_v-cream2:#FFF6EC;--_v-sand:#FFE7CF;
+--_v-clay-bg:#FDF1EC;--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;--_v-clay-soft:#FFAB8F;
+--_v-clay-pale:#FFE0CF;;--_accent:var(--bz-accent,#F0A202)}
 :host(:dir(rtl)){--_dir:-1}
 @media(prefers-color-scheme:dark){:host{color-scheme:dark;--_sh:none}}
 :host([theme=dark]){color-scheme:dark;--_sh:none}:host([theme=light]){color-scheme:light}
@@ -533,6 +545,73 @@ border-radius:999px;background:var(--_u);transform:translateY(-50%)}
 @media(forced-colors:active){dialog{background:Canvas;color:CanvasText;border-inline-start:2px solid CanvasText}
 dialog::backdrop{background:transparent}.cta,.x{border:1px solid ButtonText}.cont{color:LinkText}
 .blocked,.serr,.already{border:1px solid CanvasText;background:Canvas;color:CanvasText}
-.handle{background:CanvasText}:focus-visible,[data-bz-focus-ring]:focus{outline:3px solid Highlight;box-shadow:none}}`;
+.handle{background:CanvasText}:focus-visible,[data-bz-focus-ring]:focus{outline:3px solid Highlight;box-shadow:none}}
+/* Design variants: dialog[data-variant] marker; default design
+   above is unchanged. Variant rules restyle drawer chrome,
+   header, parcels, summary footer, checkout and empty state;
+   slotted line items keep their own component design. */
+dialog.dv .hd{letter-spacing:-.02em}
+dialog.dv .cta:hover{filter:brightness(1.08)}
+dialog.dv-loud-bazaar{background:var(--_v-cream);border-start-start-radius:34px;border-end-start-radius:24px}
+dialog.dv-loud-bazaar header{background:linear-gradient(120deg,var(--_p),var(--_pt));color:var(--_v-white);border-end-start-radius:28px;border-end-end-radius:28px}
+dialog.dv-loud-bazaar .x{background:color-mix(in srgb,var(--_v-white) 16%,transparent);color:var(--_v-white)}
+dialog.dv-loud-bazaar .parcel{border-radius:16px}
+dialog.dv-loud-bazaar footer{background:var(--_v-white);border-block-start:2px dashed var(--_b)}
+dialog.dv-loud-bazaar .r.tot{color:var(--_dt);font-size:1.1875rem}
+dialog.dv-loud-bazaar .cta{border-radius:999px;background:linear-gradient(135deg,var(--_p),var(--_pt));color:var(--_v-white);box-shadow:0 12px 24px color-mix(in srgb,var(--_p) 38%,transparent)}
+dialog.dv-premium-river{background:color-mix(in srgb,var(--_p) 72%,var(--_v-night));color:var(--_v-cream);border-radius:8px}
+dialog.dv-premium-river .hd{font-family:serif;font-weight:400;font-size:1.5rem}
+dialog.dv-premium-river .x{background:transparent;border:1px solid color-mix(in srgb,var(--_accent) 48%,transparent);color:var(--_accent)}
+dialog.dv-premium-river .parcel{border:1px solid color-mix(in srgb,var(--_accent) 30%,transparent);padding:var(--_sp5)}
+dialog.dv-premium-river .seller,dialog.dv-premium-river .pcount,dialog.dv-premium-river .pdel{color:color-mix(in srgb,var(--_v-cream) 78%,var(--_p))}
+dialog.dv-premium-river footer{border-block-start:1px solid color-mix(in srgb,var(--_accent) 36%,transparent)}
+dialog.dv-premium-river .r.tot{font-family:serif;font-weight:400;font-size:1.5rem;color:var(--_accent)}
+dialog.dv-premium-river .cta{background:var(--_accent);color:var(--_v-ink);border-radius:0;letter-spacing:.13em;text-transform:uppercase;font-size:.8125rem}
+dialog.dv-premium-river .cont{color:var(--_accent)}
+dialog.dv-neo-brutal{background:var(--_v-white);color:var(--_v-ink);border-inline-start:3px solid var(--_v-ink);border-radius:0;box-shadow:-10px 0 0 var(--_v-ink)}
+dialog.dv-neo-brutal header{background:var(--_v-yellow);border-block-end:3px solid var(--_v-ink)}
+dialog.dv-neo-brutal .hd{text-transform:uppercase;font-weight:900}
+dialog.dv-neo-brutal .x{background:var(--_v-pink);color:var(--_v-white);border:3px solid var(--_v-ink);border-radius:0;box-shadow:3px 3px 0 var(--_v-ink)}
+dialog.dv-neo-brutal .parcel{border:3px solid var(--_v-ink);box-shadow:5px 5px 0 var(--_v-ink);padding:var(--_sp5);background:var(--_v-blue-soft)}
+dialog.dv-neo-brutal footer{border-block-start:3px solid var(--_v-ink)}
+dialog.dv-neo-brutal .cta{background:var(--_v-ink);color:var(--_v-yellow);border-radius:0;text-transform:uppercase;letter-spacing:.07em}
+dialog.dv-rickshaw-art{background:var(--_v-paper);border-radius:20px}
+dialog.dv-rickshaw-art .w::before{content:"";flex:none;block-size:14px;background:repeating-linear-gradient(90deg,var(--_v-green) 0 26px,var(--_accent) 26px 52px,var(--_v-red) 52px 78px,var(--_p) 78px 104px)}
+dialog.dv-rickshaw-art .x{background:color-mix(in srgb,var(--_v-green) 12%,var(--_v-white));color:var(--_v-green)}
+dialog.dv-rickshaw-art .parcel{border:3px dashed color-mix(in srgb,var(--_v-green) 45%,transparent);border-radius:20px;padding:var(--_sp5);background:radial-gradient(circle at 50% 0,var(--_v-gold-pale),transparent 70%)}
+dialog.dv-rickshaw-art footer{border-block-start:3px dashed var(--_b)}
+dialog.dv-rickshaw-art .r.tot{color:var(--_v-red);font-size:1.1875rem}
+dialog.dv-rickshaw-art .cta{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));color:var(--_v-white);border-radius:13px;box-shadow:0 5px 0 var(--_v-green-dark)}
+dialog.dv-swiss-grid{background:var(--_v-white);color:var(--_v-ink);border-radius:0}
+dialog.dv-swiss-grid header{border-block-end:4px solid var(--_v-ink)}
+dialog.dv-swiss-grid .hd{font-size:1.375rem;letter-spacing:-.03em}
+dialog.dv-swiss-grid .x{background:var(--_v-grey);border-radius:0;color:var(--_v-ink)}
+dialog.dv-swiss-grid .parcel{border-block-end:2px solid var(--_v-grey);padding-block-end:var(--_sp5)}
+dialog.dv-swiss-grid footer{border-block-start:2px solid var(--_v-ink)}
+dialog.dv-swiss-grid .cta{background:var(--_v-swiss);color:var(--_v-white);border-radius:0}
+dialog.dv-night-market{background:var(--_v-night);color:var(--_v-cream);border-radius:26px;box-shadow:0 0 0 1px color-mix(in srgb,var(--_v-violet) 42%,transparent),0 24px 52px color-mix(in srgb,var(--_v-ink) 72%,transparent)}
+dialog.dv-night-market .hd{background:linear-gradient(90deg,var(--_pt),var(--_v-lilac),var(--_v-magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+dialog.dv-night-market .x{background:color-mix(in srgb,var(--_v-white) 9%,transparent);border-radius:12px;color:var(--_v-white)}
+dialog.dv-night-market .parcel{border:1px solid color-mix(in srgb,var(--_v-white) 13%,transparent);border-radius:18px;padding:var(--_sp5);background:color-mix(in srgb,var(--_v-white) 5%,transparent)}
+dialog.dv-night-market .pcount,dialog.dv-night-market .pdel,dialog.dv-night-market .stale{color:color-mix(in srgb,var(--_v-cream) 68%,var(--_v-violet))}
+dialog.dv-night-market footer{border-block-start:1px solid color-mix(in srgb,var(--_v-white) 13%,transparent)}
+dialog.dv-night-market .r.tot{background:linear-gradient(90deg,var(--_pt),var(--_v-magenta));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.1875rem}
+dialog.dv-night-market .cta{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));color:var(--_v-white);border-radius:15px;box-shadow:0 14px 28px color-mix(in srgb,var(--_v-magenta) 34%,transparent)}
+dialog.dv-night-market .cont{color:var(--_pt)}
+dialog.dv-deal-machine{background:var(--_v-white);color:var(--_v-ink);border-radius:12px}
+dialog.dv-deal-machine header{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));color:var(--_v-white)}
+dialog.dv-deal-machine .x{background:color-mix(in srgb,var(--_v-white) 20%,transparent);border-radius:10px;color:var(--_v-white)}
+dialog.dv-deal-machine .parcel{border-radius:14px;background:linear-gradient(160deg,var(--_v-cream2),var(--_v-sand));padding:var(--_sp5)}
+dialog.dv-deal-machine footer{background:var(--_v-cream2);border-block-start:1px solid var(--_v-sand)}
+dialog.dv-deal-machine .r.tot{color:var(--_v-orange);font-size:1.1875rem}
+dialog.dv-deal-machine .cta{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));color:var(--_v-white);border-radius:9px}
+dialog.dv-soft-clay{background:var(--_v-clay-bg);color:var(--_v-clay-ink);border-radius:34px}
+dialog.dv-soft-clay .x{background:var(--_v-white);color:var(--_v-clay);box-shadow:0 8px 18px color-mix(in srgb,var(--_v-clay) 20%,transparent)}
+dialog.dv-soft-clay .parcel{border-radius:24px;background:linear-gradient(150deg,var(--_v-clay-pale),color-mix(in srgb,var(--_v-clay-soft) 55%,var(--_v-white)));padding:var(--_sp5);box-shadow:inset 0 8px 16px color-mix(in srgb,var(--_v-white) 62%,transparent)}
+dialog.dv-soft-clay footer{background:var(--_v-white);border-block-start:0;border-start-start-radius:28px;border-start-end-radius:28px}
+dialog.dv-soft-clay .r.tot{color:var(--_v-clay);font-size:1.1875rem}
+dialog.dv-soft-clay .cta{background:var(--_v-clay-ink);color:var(--_v-clay-bg);border-radius:999px;box-shadow:0 14px 26px color-mix(in srgb,var(--_v-clay-ink) 34%,transparent)}
+@media(forced-colors:active){dialog.dv{background:Canvas;color:CanvasText}dialog.dv header,dialog.dv footer,dialog.dv .parcel{background:Canvas;color:CanvasText;border-color:CanvasText}dialog.dv .hd,dialog.dv .r.tot{background:none;color:CanvasText}dialog.dv .cta{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
+`;
 if(!customElements.get("bz-cart-drawer"))customElements.define("bz-cart-drawer",BzCartDrawer);
 export{BzCartDrawer};

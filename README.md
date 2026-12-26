@@ -200,7 +200,7 @@ bz-progress bz-loading-region bz-alert bz-trust-badge bz-assurance-list
 ## API reference
 
 This section is generated from `manifest/components/*.json`.
-It names 2293 declared attributes and 139 declared
+It names 2299 declared attributes and 139 declared
 events across 42 tags. Attribute types, defaults with their kinds,
 enum values, property mirrors, string keys, states, presets, and
 the canonical example for each component live in its manifest file;
@@ -1229,19 +1229,19 @@ rail
 #### `bz-cart-line-item`
 
 File `components/cart-line-item.js`, manifest `manifest/components/cart-line-item.json`.
-68 attributes, 6 events.
+69 attributes, 6 events.
 
 Attributes:
 
 ```text
-entity-id product-id variant-id seller-id parcel-id title href variant-label variant-swatch
-sku seller-name node-label grouped surface heading-level image art-key unit-poisha
-previous-unit-poisha price-changed-at acknowledged reference-poisha reference-kind price-state free-reason line-total-poisha line-discount-poisha
-quantity quantity-min quantity-max quantity-step quantity-min-reason quantity-max-reason quantity-readonly confirm quantity-pending
-quantity-pending-value quantity-pending-seq quantity-error stock-mode stock-count stock-count-kind stock-checked-at server-now
-stock-previous-count stock-previous-mode low-stock-threshold ships-at money-timing-label slip-rights-label hold-state hold-expires-at
-hold-scope-label show-stock-confirmation delivery-exception delivery-label identity-state payable payable-reason actions
-pending-action action-error disabled loading numerals locale theme motion
+entity-id product-id variant-id seller-id parcel-id title href variant-label variant-swatch sku seller-name node-label
+grouped surface heading-level image art-key unit-poisha previous-unit-poisha price-changed-at acknowledged
+reference-poisha reference-kind price-state free-reason line-total-poisha line-discount-poisha quantity quantity-min
+quantity-max quantity-step quantity-min-reason quantity-max-reason quantity-readonly confirm quantity-pending
+quantity-pending-value quantity-pending-seq quantity-error stock-mode stock-count stock-count-kind stock-checked-at
+server-now stock-previous-count stock-previous-mode low-stock-threshold ships-at money-timing-label slip-rights-label
+hold-state hold-expires-at hold-scope-label show-stock-confirmation delivery-exception delivery-label identity-state
+payable payable-reason actions pending-action action-error disabled loading numerals locale variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1280,17 +1280,31 @@ remove
 total
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-cart-line-item variant="loud-bazaar" entity-id="line-1" product-id="prod-1" variant-id="var-1" seller-id="seller-1"></bz-cart-line-item>
+```
+
 #### `bz-cart-drawer`
 
 File `components/cart-drawer.js`, manifest `manifest/components/cart-drawer.json`.
-25 attributes, 6 events.
+26 attributes, 6 events.
 
 Attributes:
 
 ```text
 open item-count subtotal-poisha savings-poisha delivery-poisha total-poisha checkout-state blocked-reason empty-reason
-has-wishlist hide-single-parcel-header loading stale checked-at heading-level locale numerals
-motion theme parcels heading-label close-label checkout-label continue-label empty-heading-label
+has-wishlist hide-single-parcel-header loading stale checked-at heading-level locale numerals motion variant theme
+parcels heading-label close-label checkout-label continue-label empty-heading-label
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1321,20 +1335,35 @@ close
 toggle
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-cart-drawer variant="loud-bazaar" item-count="3" subtotal-poisha="258000"></bz-cart-drawer>
+```
+
 #### `bz-coupon-box`
 
 File `components/coupon-box.js`, manifest `manifest/components/coupon-box.json`.
-46 attributes, 4 events.
+47 attributes, 4 events.
 
 Attributes:
 
 ```text
-cart-context-id applied-saving-poisha applied-cashback-poisha applied-cashback-credit-label applied-count usable-count ineligible-count has-applied has-picker
-has-suggestion suggested-voucher-id suggestion-ranked-best auto-apply-mode expanded applied-state applied-voucher-id previous-saving-poisha change-reason
-invalidation-gap-poisha invalidation-scope-label total-delta-poisha acknowledgement-required code-state code-reason code-severity code-format-label code-case
-code-format code-gap-poisha code-minimum-poisha code-scope-label code-method-label code-applied-title code-saving-poisha code-expired-at
-unlock-at
-heading-level disabled disabled-label loading error error-label locale numerals motion theme
+cart-context-id applied-saving-poisha applied-cashback-poisha applied-cashback-credit-label applied-count usable-count
+ineligible-count has-applied has-picker has-suggestion suggested-voucher-id suggestion-ranked-best auto-apply-mode
+expanded applied-state applied-voucher-id previous-saving-poisha change-reason invalidation-gap-poisha
+invalidation-scope-label total-delta-poisha acknowledgement-required code-state code-reason code-severity
+code-format-label code-case code-format code-gap-poisha code-minimum-poisha code-scope-label code-method-label
+code-applied-title code-saving-poisha code-expired-at unlock-at heading-level disabled disabled-label loading error
+error-label locale numerals motion variant theme
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1352,6 +1381,20 @@ suggestion
 picker
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-coupon-box variant="loud-bazaar" cart-context-id="demo-cart" expanded="" has-picker="" usable-count="2"></bz-coupon-box>
+```
+
 #### `bz-price-summary`
 
 File `components/price-summary.js`, manifest `manifest/components/price-summary.json`.
@@ -1360,10 +1403,11 @@ File `components/price-summary.js`, manifest `manifest/components/price-summary.
 Attributes:
 
 ```text
-variant heading-level heading-label total-poisha previous-total-poisha change-reason change-requires-acknowledgement change-acknowledged payment-kind pay-now-poisha
-due-on-delivery-poisha advance-reason advance-refund-terms inspection-terms paid-method-label tax-state tax-poisha tax-basis-label savings-poisha
-savings-basis-label cashback-poisha cashback-label cashback-credit-label refund-pending-poisha refund-timeline-label collapsible open column-decimals
-loading error locale numerals strings parcels discounts fees theme
+variant heading-level heading-label total-poisha previous-total-poisha change-reason change-requires-acknowledgement
+change-acknowledged payment-kind pay-now-poisha due-on-delivery-poisha advance-reason advance-refund-terms
+inspection-terms paid-method-label tax-state tax-poisha tax-basis-label savings-poisha savings-basis-label
+cashback-poisha cashback-label cashback-credit-label refund-pending-poisha refund-timeline-label collapsible open
+column-decimals loading error locale numerals strings parcels discounts fees theme
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1379,23 +1423,40 @@ actions
 retry
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-price-summary variant="loud-bazaar" total-poisha="116000" payment-kind="cod" pay-now-poisha="6000" due-on-delivery-poisha="110000"></bz-price-summary>
+```
+
 ### API: Checkout and payment
 
 #### `bz-checkout-section`
 
 File `components/checkout-section.js`, manifest `manifest/components/checkout-section.json`.
-66 attributes, 2 events.
+67 attributes, 2 events.
 
 Attributes:
 
 ```text
-section-id kind step total-steps status open optional heading-label heading-level summary
-error-count attention-reason stale-reason blocked-reason blocked-label current-label show-continue next-label continue-label loading
-error error-label locale numerals theme motion label-kind-contact label-kind-delivery label-kind-payment label-kind-review
-label-kind-custom label-status-upcoming label-status-current label-status-complete label-status-attention label-status-stale label-status-skipped label-status-blocked label-status-error
-label-status-loading label-optional label-edit label-edit-aria label-step-of label-to-fix label-fix-line1 label-fix-line-n label-review-section
-label-stale-address label-stale-delivery label-stale-items label-stale-payment label-stale-price label-stale-stock label-blocked-service label-blocked-method label-blocked-region
-label-blocked-host label-error-heading label-error-generic label-loading-line label-updating label-continue-to label-continue-plain label-skipped-default label-fallback-note
+section-id kind step total-steps status open optional heading-label heading-level summary error-count attention-reason
+stale-reason blocked-reason blocked-label current-label show-continue next-label continue-label loading error
+error-label locale numerals variant theme motion label-kind-contact label-kind-delivery label-kind-payment
+label-kind-review label-kind-custom label-status-upcoming label-status-current label-status-complete
+label-status-attention label-status-stale label-status-skipped label-status-blocked label-status-error
+label-status-loading label-optional label-edit label-edit-aria label-step-of label-to-fix label-fix-line1
+label-fix-line-n label-review-section label-stale-address label-stale-delivery label-stale-items label-stale-payment
+label-stale-price label-stale-stock label-blocked-service label-blocked-method label-blocked-region label-blocked-host
+label-error-heading label-error-generic label-loading-line label-updating label-continue-to label-continue-plain
+label-skipped-default label-fallback-note
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1417,17 +1478,32 @@ Methods:
 focusHeading
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-checkout-section variant="loud-bazaar" section-id="contact" kind="contact-address" step="1" total-steps="4"></bz-checkout-section>
+```
+
 #### `bz-delivery-options`
 
 File `components/delivery-options.js`, manifest `manifest/components/delivery-options.json`.
-31 attributes, 3 events.
+32 attributes, 3 events.
 
 Attributes:
 
 ```text
-parcel-id parcel-label name value pickup-point-id zone-state zone-tier zone-label zone-id previous-zone-label previous-label
-now required error error-detail loading skeleton-count disabled disabled-reason readonly unavailable-detail
-address-href pickup-list-label heading-level numerals locale lang theme motion options disruption
+parcel-id parcel-label name value pickup-point-id zone-state zone-tier zone-label zone-id previous-zone-label
+previous-label now required error error-detail loading skeleton-count disabled disabled-reason readonly
+unavailable-detail address-href pickup-list-label heading-level numerals locale lang variant theme motion options
+disruption
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1443,17 +1519,31 @@ recovery
 help
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-delivery-options variant="loud-bazaar" parcel-id="parcel-1" zone-state="known" zone-tier="metro" zone-label="Inside Dhaka"></bz-delivery-options>
+```
+
 #### `bz-payment-picker`
 
 File `components/payment-picker.js`, manifest `manifest/components/payment-picker.json`.
-30 attributes, 5 events.
+31 attributes, 5 events.
 
 Attributes:
 
 ```text
-value name label required disabled loading loading-count invalid error-message error
-can-retry empty-message status checking attempt-ref last-checked-at money-state failure-reason refund-destination refund-expected-at
-can-cancel-attempt cancel-consequence support-href order-href locale numerals strings methods theme motion
+value name label required disabled loading loading-count invalid error-message error can-retry empty-message status
+checking attempt-ref last-checked-at money-state failure-reason refund-destination refund-expected-at
+can-cancel-attempt cancel-consequence support-href order-href locale numerals strings methods variant theme motion
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1475,6 +1565,20 @@ Methods:
 
 ```text
 focusFirst
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-payment-picker variant="loud-bazaar" required="" value="cod" methods="[{"value":"cod","kind":"cod","label":"Cash on delivery","feeState":"none","feePoisha":0,"baseTotalPoisha":137000,"totalPoisha":137000,"payNowPoisha":12000,"dueOnDeliveryPoisha":125000,"advanceReason":"delivery charge advance","advanceRefundTerms":"Advance refunded to your mobile banking account if the order is cancelled before dispatch.","inspectionTerms":"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.","advanceMethodLabel":"mobile banking"},{"value":"mobile-example","kind":"mobile-banking","label":"Mobile banking \u2014 ExamplePay","providerLabel":"ExamplePay","handoffKind":"redirect","feeState":"exact","feePoisha":2500,"feeChargedBy":"provider","baseTotalPoisha":137000,"totalPoisha":139500,"payNowPoisha":139500},{"value":"card","kind":"card","label":"Card","gatewayLabel":"Example Gateway","feeState":"none","feePoisha":0,"baseTotalPoisha":137000,"totalPoisha":137000,"payNowPoisha":137000},{"value":"bank","kind":"bank-transfer","label":"Bank transfer","disabled":true,"disabledReason":"Bank transfer is not available for delivery to your zone","disabledReasonKind":"not-offered-for-zone","feeState":"exact","feePoisha":1000,"feeChargedBy":"bank","baseTotalPoisha":137000,"totalPoisha":138000,"payNowPoisha":138000},{"value":"wallet","kind":"wallet","label":"Wallet","feeState":"none","feePoisha":0,"baseTotalPoisha":137000,"totalPoisha":137000,"payNowPoisha":137000,"balancePoisha":50000,"appliedPoisha":50000,"remainderPoisha":87000,"remainderMethodLabel":"cash on delivery"},{"value":"emi","kind":"emi","label":"EMI \u2014 Example Bank","feeState":"exact","feePoisha":1000,"feeChargedBy":"bank","baseTotalPoisha":137000,"totalPoisha":138000,"payNowPoisha":11500,"laterPoisha":126500,"instalmentPoisha":11500,"instalmentCount":12,"tenureMonths":12,"totalPayablePoisha":138000,"cashPricePoisha":137000,"extraCostPoisha":1000,"lenderLabel":"Example Bank","approvalNote":"Subject to bank approval. If not approved, no charge is made and you can choose another method."}]"></bz-payment-picker>
 ```
 
 ### API: Forms and verification

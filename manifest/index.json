@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "3a07b9af120c8bb2a30aeddb31aad03dc83ab6b890ed1d58b1b9140ed4bdd383"
+    "sha256": "787904fe6bca5e89608c680d6715a37bc23013ae73763528afada4319fa9f950"
   },
   "counts": {
     "shipped": 42,
@@ -4906,6 +4906,7 @@
         "loading",
         "numerals",
         "locale",
+        "variant",
         "theme",
         "motion"
       ],
@@ -4959,7 +4960,8 @@
         "--bz-space-3",
         "--bz-space-4",
         "--bz-space-5",
-        "--bz-space-6"
+        "--bz-space-6",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "stepper-row",
@@ -4968,8 +4970,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 51772,
-        "gzip": 16745
+        "raw": 74631,
+        "gzip": 20580
       },
       "manifest": "manifest/components/cart-line-item.json",
       "manifestMissing": false
@@ -5032,6 +5034,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "parcels",
         "heading-label",
@@ -5090,7 +5093,8 @@
         "--bz-space-5",
         "--bz-space-6",
         "--bz-space-7",
-        "--bz-space-8"
+        "--bz-space-8",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "message-stack",
@@ -5099,8 +5103,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 39345,
-        "gzip": 13355
+        "raw": 48469,
+        "gzip": 15396
       },
       "manifest": "manifest/components/cart-drawer.json",
       "manifestMissing": false
@@ -5218,6 +5222,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme"
       ],
       "events": [
@@ -5261,7 +5266,8 @@
         "--bz-space-3",
         "--bz-space-4",
         "--bz-space-5",
-        "--bz-space-6"
+        "--bz-space-6",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "form-fields",
@@ -5270,8 +5276,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 31074,
-        "gzip": 10813
+        "raw": 47955,
+        "gzip": 13801
       },
       "manifest": "manifest/components/coupon-box.json",
       "manifestMissing": false
@@ -5470,7 +5476,8 @@
         "--bz-text-muted",
         "--bz-warning-text",
         "--bz-warning-tint",
-        "--bz-space-4"
+        "--bz-space-4",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "price-line",
@@ -5479,8 +5486,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 58995,
-        "gzip": 16421
+        "raw": 83803,
+        "gzip": 20797
       },
       "manifest": "manifest/components/price-summary.json",
       "manifestMissing": false
@@ -5547,6 +5554,7 @@
         "error-label",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "motion",
         "label-kind-contact",
@@ -5636,7 +5644,8 @@
         "--bz-space-6",
         "--bz-space-7",
         "--bz-space-8",
-        "--bz-space-13"
+        "--bz-space-13",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "form-fields",
@@ -5645,8 +5654,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 27147,
-        "gzip": 9209
+        "raw": 49871,
+        "gzip": 13112
       },
       "manifest": "manifest/components/checkout-section.json",
       "manifestMissing": false
@@ -5749,6 +5758,7 @@
         "numerals",
         "locale",
         "lang",
+        "variant",
         "theme",
         "motion",
         "options",
@@ -5802,7 +5812,8 @@
         "--bz-space-5",
         "--bz-space-6",
         "--bz-period-shimmer",
-        "--bz-ease-standard"
+        "--bz-ease-standard",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "radio-cards",
@@ -5811,8 +5822,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 65835,
-        "gzip": 18244
+        "raw": 92899,
+        "gzip": 22912
       },
       "manifest": "manifest/components/delivery-options.json",
       "manifestMissing": false
@@ -5888,6 +5899,7 @@
         "numerals",
         "strings",
         "methods",
+        "variant",
         "theme",
         "motion"
       ],
@@ -5954,7 +5966,8 @@
         "--bz-space-7",
         "--bz-period-shimmer",
         "--bz-period-spinner",
-        "--bz-ease-linear"
+        "--bz-ease-linear",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "radio-cards",
@@ -5963,8 +5976,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 78821,
-        "gzip": 21706
+        "raw": 102784,
+        "gzip": 25883
       },
       "manifest": "manifest/components/payment-picker.json",
       "manifestMissing": false

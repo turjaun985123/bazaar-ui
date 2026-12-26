@@ -478,3 +478,23 @@ only from an integer item `discountPercent` with its
 both. Counts stay exact host integers, never compacted; the
 design-variant count noun is a catalog string. No predicate is
 weakened.
+
+## R-32 Design variants on every component (2026-12-26)
+
+Owner standing order: the same eight design-lab identities
+(loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid,
+night-market, deal-machine, soft-clay) become selectable on every
+component, without asking per component. R-30 palette law extends
+to every component file: variant colour lives only in private
+`--_v-*` literal aliases enumerated in DESIGN_VARIANT_VALUES in
+tools/token-audit.mjs, plus canonical tokens. Where `variant`
+already carries presentation values (category-rail, flash-sale-
+countdown, price-summary, promo-banner), the design values extend
+that enum and use the default presentation (R-31 pattern); a
+design identity cannot combine with a non-default presentation.
+Absent or unknown values render the current default design
+unchanged, and every variant keeps the same attributes, events,
+slots and parts contract. Slotted content keeps its own component
+design; variant rules frame slots and restyle the component's own
+chrome. No predicate is weakened. Program checklist:
+docs/redesign/variant-program.md.

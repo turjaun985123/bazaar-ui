@@ -28,7 +28,7 @@ property.
 | DOC-C06 | Prices in taka (BDT) by default; money is integer poisha with a `-poisha` or `Poisha` suffix | Generated | Money attribute types in `manifest/components/*.json`; `manifest/numerals.json` |
 | DOC-C07 | Percent and save figures derive only from a `lowest-30d` reference | CI-proven | Price claim-gating checks in the validator; canonical example in `manifest/components/product-card.json` |
 | DOC-C08 | Quick-start example values are fictional demo data | Generated | Example block emitted from `manifest/components/product-card.json` example entry, disclosure line adjacent |
-| DOC-C09 | API reference names 2,293 declared attributes and 139 declared events across 42 tags | Generated | Counted from `manifest/components/*.json` at generation, gallery included from its own manifest entry |
+| DOC-C09 | API reference names 2,299 declared attributes and 139 declared events across 42 tags | Generated | Counted from `manifest/components/*.json` at generation, gallery included from its own manifest entry |
 | DOC-C10 | Every declared attribute and event name appears verbatim in the README | CI-proven | Validator rule BZV-API-006 over `manifest/components/*.json` |
 | DOC-C11 | Themed through `--bz-*` CSS custom properties, including dark mode; `theme` attribute selects the standalone scheme | Generated | Token alias blocks in component files; `manifest/tokens.json`; validator token checks |
 | DOC-C12 | 41 colour tokens, 8 non-colour families, 49 of 52 semantic slots spent | Generated | `manifest/tokens.json` budget block and family member counts |
@@ -58,6 +58,7 @@ property.
 | DOC-C36 | Proposed components have no file, no import snippet, and no live demo | Generated | `manifest/proposed.json` entries carry no file; showcase routes carry no proposed detail route |
 | DOC-C37 | No data defaults; absent or invalid data renders the declared empty, unavailable, or degraded state | CI-proven | Validator default-kind checks over manifest defaults; per-component invalidBehaviour declarations |
 | DOC-C39 | Category rail design variants keep the tile, chip and list contract; a discount badge renders only in deal-machine with percent and as-of date | CI-proven | Browser-check design-variant phase in `tools/browser-check.mjs`; manifest variant enum and items schema in `manifest/components/category-rail.json`; ruling R-31 |
+| DOC-C40 | Design variants on every component keep the default design and the full API contract; variant colour lives only in private aliases under R-30/R-32 | CI-proven | Browser-check design-variant phase in `tools/browser-check.mjs`; manifest variant enums; `docs/redesign/variant-program.md` |
 | DOC-C38 | Controlled state is host-owned; intent events are cancelable where the manifest marks them | Generated | `controlledBindings` and event `cancelable` flags in `manifest/components/*.json` |
 
 Claims deliberately absent from the README, because no gate backs

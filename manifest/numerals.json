@@ -110,8 +110,8 @@
     "bz-num": {
      "status": "match",
      "marker": "canonical",
-     "openLine": 3,
-     "closeLine": 48,
+     "openLine": 2,
+     "closeLine": 47,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -724,7 +724,7 @@
   },
   {
    "file": "components/cart-drawer.js",
-   "line": 24,
+   "line": 23,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",

@@ -656,9 +656,8 @@ function tokTables(text) {
 
 const RECIPE_VALUES = new Set(CATEGORY_RECIPES.flatMap((r) => [r.light, r.dark]));
 // R-30 design-variant palettes: exact literal values allowed only
-// for --_v-* aliases in components/product-card.js,
-// components/market-header.js and components/category-rail.js
-// (R-31). Any other novel hex still drifts.
+// for --_v-* aliases in component files (R-31 category-rail,
+// R-32 every component). Any other novel hex still drifts.
 const DESIGN_VARIANT_VALUES = new Set([
   '#FFF8EC', '#FFFDF4', '#111111', '#F6B51E', '#FFE9B8', '#FF3D71',
   '#FFD23F', '#FFC300', '#0A7A42', '#065C31', '#C8102E', '#E30613',
@@ -764,8 +763,7 @@ function auditFileTokens(file, rawText, drift, stats, registry) {
           } else stats.aliasValuesOk += 1;
         } else if (hexes.every((h) => RECIPE_VALUES.has(h))) {
           stats.recipeAliases += 1;
-        } else if (['components/product-card.js', 'components/market-header.js',
-              'components/category-rail.js'].includes(file)
+        } else if (isComponent
             && decl.name.startsWith('--_v-')
             && hexes.every((h) => DESIGN_VARIANT_VALUES.has(h)
               || CANONICAL_HEX.has(h) || RECIPE_VALUES.has(h))) {

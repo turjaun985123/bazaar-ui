@@ -1,13 +1,13 @@
 /**
  * bz-payment-picker — choose how money leaves the buyer, honestly.
- * Controlled, form-associated, zero imports. Closed kinds only; the
- * icon is derived from kind, never host-supplied, so brand imitation
- * is unrepresentable. Fee and total sit on every card before handoff;
- * split amounts lead; no credential input of any kind exists in any
- * template branch (PIN is entered only with the provider); a
- * pending-unknown attempt offers check-status only, never pay-again.
- * Money is integer poisha, lakh grouping, reconciled never derived.
- * No default methods, selection, fee, terms or inspection claim.
+ * variant loud-bazaar|premium-river|neo-brutal|rickshaw-art|
+ * swiss-grid|night-market|deal-machine|soft-clay (absent/unknown
+ * = default). Controlled, form-associated, zero imports; closed kinds
+ * only, icon derived from kind, never host-supplied, so brand imitation
+ * is unrepresentable. Fee/total on every card pre-handoff; split leads;
+ * no credential input in any template branch (PIN only with provider);
+ * pending-unknown offers check-status only, never pay-again. Money
+ * integer poisha, lakh grouped, reconciled never derived; no defaults.
  * Bangla table absent (BN_REVIEWED=false): bn locale renders
  * labelled English fallback until a reviewed table is recorded.
  * Slots: hint, footnote-extra. Events: bz-payment-change,
@@ -183,7 +183,9 @@ generic:'<path d="M7.5 3.9h9a3.6 3.6 0 0 1 3.6 3.6v9a3.6 3.6 0 0 1-3.6 3.6h-9a3.
 const icon = (k, s) => `<svg class="${k === "spinner-arc" ? "spin" : ""}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="${k}">${ICONS[k] || ICONS.generic}</svg>`;
 const esc = (s) => String(s ?? "").replace(/[&<>\"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&#39;" }[c]));
-const ATTRS = ("value name label required disabled loading loading-count invalid error-message error can-retry empty-message status checking attempt-ref last-checked-at money-state failure-reason refund-destination refund-expected-at can-cancel-attempt cancel-consequence support-href order-href locale numerals strings methods theme motion").split(" ");
+const ATTRS = ("value name label required disabled loading loading-count invalid error-message error can-retry empty-message status checking attempt-ref last-checked-at money-state failure-reason refund-destination refund-expected-at can-cancel-attempt cancel-consequence support-href order-href locale numerals strings methods theme motion variant").split(" ");
+const DESIGN_VARIANTS = ["loud-bazaar", "premium-river", "neo-brutal",
+  "rickshaw-art", "swiss-grid", "night-market", "deal-machine", "soft-clay"];
 const KINDS = ["cod", "mobile-banking", "card", "bank-transfer", "wallet", "emi"];
 const KIND_ICON = { cod: "pay-cod", "mobile-banking": "pay-mobile-banking",
   card: "pay-card", "bank-transfer": "pay-bank-transfer",
@@ -220,6 +222,18 @@ const CSS = `:host{display:block;container-type:inline-size;container-name:bz-pa
 --_ease:var(--bz-ease-standard,cubic-bezier(0.4,0,0.2,1));
 --_scroll-pad-bottom:var(--bz-scroll-pad-bottom,88px);
 --_font:var(--bz-font,system-ui,-apple-system,"Segoe UI",Roboto),"Noto Sans Bengali","Hind Siliguri",sans-serif;
+--_accent:var(--bz-accent,#F0A202);--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;--_v-ink:#111111;
+--_v-marigold:#F6B51E;--_v-marigold-pale:#FFE9B8;--_v-pink:#FF3D71;--_v-yellow:#FFD23F;
+--_v-gold:#FFC300;--_v-green:#0A7A42;--_v-green-dark:#065C31;--_v-red:#C8102E;
+--_v-swiss:#E30613;--_v-grey:#F2F2F2;--_v-night:#0D0F1C;--_v-indigo:#1A1F42;
+--_v-violet:#7B2FF7;--_v-magenta:#F107A3;--_v-lilac:#B16CFF;--_v-orange:#F85606;
+--_v-orange2:#FF7A18;--_v-cream2:#FFF6EC;--_v-sand:#FFD9B8;--_v-clay-bg:#FDF1EC;
+--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;--_v-clay-soft:#FFAB8F;--_v-clay-pale:#FFE0CF;
+--_v-mint-pale:#E8F7EE;--_v-rose-pale:#FDE8EC;--_v-mint-soft:#BFE0D6;
+--_v-marigold-dark:#E08A00;--_v-blue-soft:#A2D8FF;--_v-green-soft:#B8F1CC;
+--_v-pink-soft:#FFC7D6;--_v-lilac-soft:#E3D7FF;--_v-amber-soft:#FFE3B3;
+--_v-teal-soft:#C7F0EA;--_v-peach-soft:#FFD9C7;--_v-gold-pale:#FFF3CF;
+--_v-gold-soft:#FFE0A1;--_v-gold2:#F7C65C;--_v-sand2:#FFE7CF;
 font-family:var(--_font)}
 :host([theme="dark"]){color-scheme:dark}:host([theme="light"]){color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}svg{flex:none}
@@ -334,12 +348,269 @@ box-shadow:0 0 0 2px var(--_focus-inner),0 0 0 5px var(--_focus-ring)}
 @container bz-panel (min-width:560px){
 .main{padding-inline:var(--_sp-7)}.lab{font-size:1rem}.amt .fig{font-size:1.125rem}}
 :host([data-bz-offscreen]) .skel::after,:host([data-bz-offscreen]) .spin{animation-play-state:paused}
+/* Design variants: marker fieldset#fs[data-variant]. Default above unchanged. */
+fieldset.dv{position:relative;overflow:hidden;padding:var(--_sp-6);border-radius:24px;
+box-shadow:0 20px 44px color-mix(in srgb,var(--_v-ink) 42%,transparent)}
+.dv legend{float:inline-start;inline-size:100%;position:relative;
+font-size:1.25rem;font-weight:900;letter-spacing:-.02em}
+.dv legend+*{clear:inline-start}
+.dv .list{gap:var(--_sp-5)}
+.dv .card{border-radius:18px;transition:transform var(--_duration-2) var(--_ease)}
+@media(hover:hover) and (pointer:fine){
+.dv .card:not([data-disabled="true"]):not([data-locked="true"]):hover{}}
+.dv .tile{inline-size:52px;block-size:52px;border-radius:16px}
+.dv .lab{font-size:1rem;font-weight:800}
+.dv .amt .fig{font-size:1.25rem;font-weight:900;letter-spacing:-.02em}
+.dv .panel,.dv .box,.dv .skel{border-radius:18px}
+.dv button{border-radius:999px}
+.dv .card[data-disabled="true"]{opacity:.78}
+.dv-loud-bazaar{background:var(--_v-cream);color:var(--_text);border:2px solid var(--_v-marigold-dark)}
+.dv-loud-bazaar::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:10px;
+background:repeating-linear-gradient(90deg,var(--_v-marigold) 0 34px,var(--_v-pink) 34px 68px,var(--_primary) 68px 102px,var(--_v-green) 102px 136px)}
+.dv-loud-bazaar legend{color:var(--_danger-text)}
+.dv-loud-bazaar .card{background:var(--_v-paper);border:2px solid var(--_v-marigold-dark)}
+.dv-loud-bazaar .tile{border-radius:26px 26px 10px 10px;background:linear-gradient(180deg,var(--_v-mint-pale),var(--_v-mint-soft));color:var(--_primary-text)}
+.dv-loud-bazaar .card[data-selected="true"]{background:linear-gradient(135deg,var(--_v-marigold),var(--_accent));
+border-color:var(--_danger-text);color:var(--_v-ink);box-shadow:0 14px 28px color-mix(in srgb,var(--_v-marigold) 46%,transparent)}
+.dv-loud-bazaar .card[data-selected="true"] .tile{background:var(--_danger-text);color:var(--_v-cream)}
+.dv-loud-bazaar .card[data-selected="true"] .desc,.dv-loud-bazaar .card[data-selected="true"] .feeline,
+.dv-loud-bazaar .card[data-selected="true"] .amt .alab,.dv-loud-bazaar .card[data-selected="true"] .amt .qual{color:color-mix(in srgb,var(--_v-ink) 76%,var(--_v-marigold))}
+.dv-loud-bazaar .amt .fig{color:var(--_danger-text)}
+.dv-loud-bazaar .dot{border-color:var(--_v-marigold-dark);background:var(--_v-paper)}
+.dv-loud-bazaar .card[data-selected="true"] .dot{border-color:var(--_danger-text);box-shadow:inset 0 0 0 1px var(--_danger-text)}
+.dv-loud-bazaar .card[data-selected="true"] .dot::after{background:var(--_danger-text)}
+.dv-loud-bazaar .detail{border-top:2px dashed var(--_danger-text)}
+.dv-loud-bazaar .panel,.dv-loud-bazaar .box{background:var(--_v-marigold-pale)}
+.dv-loud-bazaar .btn-primary{background:linear-gradient(135deg,var(--_primary),var(--_primary-text));
+border-color:var(--_primary);color:var(--_v-cream)}
+.dv-loud-bazaar .btn-secondary{background:var(--_v-paper);border-color:var(--_v-marigold-dark)}
+.dv-loud-bazaar a.link,.dv-loud-bazaar .btn-text{color:var(--_danger-text)}
+.dv-premium-river{background:linear-gradient(160deg,color-mix(in srgb,var(--_primary) 74%,var(--_v-night)),var(--_v-night));
+color:var(--_v-cream);border-radius:8px}
+.dv-premium-river legend,.dv-premium-river .lab,.dv-premium-river .amt .fig{font-family:serif;font-weight:400}
+.dv-premium-river legend{font-size:1.5rem}
+.dv-premium-river .lab{font-size:1.125rem}
+.dv-premium-river .note,.dv-premium-river .desc,.dv-premium-river .reason,.dv-premium-river .feeline,
+.dv-premium-river .amt .alab,.dv-premium-river .amt .qual,.dv-premium-river .foot{
+color:color-mix(in srgb,var(--_v-cream) 74%,var(--_primary))}
+.dv-premium-river .feeline .am{color:var(--_v-cream)}
+.dv-premium-river .card{background:color-mix(in srgb,var(--_v-cream) 6%,transparent);
+border:1px solid color-mix(in srgb,var(--_accent) 34%,transparent);border-radius:8px}
+.dv-premium-river .tile{border-radius:50%;background:transparent;
+border:1px solid color-mix(in srgb,var(--_v-gold) 55%,transparent);color:var(--_v-gold2)}
+.dv-premium-river .card[data-selected="true"]{background:color-mix(in srgb,var(--_accent) 16%,transparent);
+border-color:var(--_v-gold);box-shadow:inset 0 0 0 1px var(--_v-gold),0 16px 32px color-mix(in srgb,var(--_v-marigold) 26%,transparent)}
+.dv-premium-river .card[data-selected="true"] .tile{background:linear-gradient(150deg,var(--_v-gold2),var(--_accent));color:var(--_v-ink)}
+.dv-premium-river .amt .fig{color:var(--_v-gold)}
+.dv-premium-river .dot{background:transparent;border-color:color-mix(in srgb,var(--_accent) 60%,transparent)}
+.dv-premium-river .card[data-selected="true"] .dot{border-color:var(--_v-gold);box-shadow:inset 0 0 0 1px var(--_v-gold)}
+.dv-premium-river .card[data-selected="true"] .dot::after{background:var(--_v-gold)}
+.dv-premium-river .detail{border-top:1px dashed color-mix(in srgb,var(--_accent) 44%,transparent)}
+.dv-premium-river .detail .row svg{color:var(--_v-gold2)}
+.dv-premium-river .panel,.dv-premium-river .box{background:color-mix(in srgb,var(--_v-cream) 7%,transparent);
+border:1px solid color-mix(in srgb,var(--_accent) 36%,transparent);border-radius:8px}
+.dv-premium-river .panel h3,.dv-premium-river .errrow{color:var(--_v-gold-soft)}
+.dv-premium-river .skel{background:color-mix(in srgb,var(--_v-cream) 10%,transparent)}
+.dv-premium-river button{border-radius:4px;letter-spacing:.12em;text-transform:uppercase;font-size:.8125rem}
+.dv-premium-river .btn-primary{background:var(--_accent);border-color:var(--_accent);color:var(--_v-ink)}
+.dv-premium-river .btn-secondary{background:transparent;color:var(--_v-cream);border-color:color-mix(in srgb,var(--_accent) 55%,transparent)}
+.dv-premium-river a.link,.dv-premium-river .btn-text{color:var(--_v-gold2)}
+.dv-neo-brutal{background:var(--_v-paper);color:var(--_v-ink);border:3px solid var(--_v-ink);
+border-radius:0;box-shadow:10px 10px 0 var(--_v-ink)}
+.dv-neo-brutal legend{text-transform:uppercase;font-weight:900}
+.dv-neo-brutal .note,.dv-neo-brutal .desc,.dv-neo-brutal .reason,.dv-neo-brutal .feeline,
+.dv-neo-brutal .amt .alab,.dv-neo-brutal .amt .qual,.dv-neo-brutal .foot{color:color-mix(in srgb,var(--_v-ink) 72%,var(--_v-paper))}
+.dv-neo-brutal .card{background:var(--_v-paper);border:3px solid var(--_v-ink);border-radius:0;
+box-shadow:5px 5px 0 var(--_v-ink)}
+.dv-neo-brutal .tile{border:3px solid var(--_v-ink);border-radius:0;background:var(--_v-yellow);color:var(--_v-ink)}
+.dv-neo-brutal .card:nth-child(2) .tile{background:var(--_v-blue-soft)}
+.dv-neo-brutal .card:nth-child(3) .tile{background:var(--_v-green-soft)}
+.dv-neo-brutal .card:nth-child(4) .tile{background:var(--_v-pink-soft)}
+.dv-neo-brutal .card:nth-child(5) .tile{background:var(--_v-lilac-soft)}
+.dv-neo-brutal .card:nth-child(6) .tile{background:var(--_v-amber-soft)}
+.dv-neo-brutal .card:nth-child(7) .tile{background:var(--_v-teal-soft)}
+.dv-neo-brutal .card:nth-child(8) .tile{background:var(--_v-peach-soft)}
+.dv-neo-brutal .lab{text-transform:uppercase;font-size:.875rem;letter-spacing:.03em}
+.dv-neo-brutal .card[data-selected="true"]{background:var(--_v-yellow);border-color:var(--_v-ink);
+box-shadow:7px 7px 0 var(--_v-ink)}
+.dv-neo-brutal .card[data-selected="true"] .tile{background:var(--_v-pink);color:var(--_v-paper);transform:rotate(-3deg)}
+.dv-neo-brutal .amt .fig{text-transform:uppercase}
+.dv-neo-brutal .dot{border:3px solid var(--_v-ink);border-radius:0;background:var(--_v-paper)}
+.dv-neo-brutal .dot::after{border-radius:0;background:var(--_v-pink)}
+.dv-neo-brutal .card[data-selected="true"] .dot{border-color:var(--_v-ink);box-shadow:none}
+.dv-neo-brutal .detail{border-top:3px solid var(--_v-ink)}
+.dv-neo-brutal .detail .row svg{color:var(--_v-ink)}
+.dv-neo-brutal .panel,.dv-neo-brutal .box,.dv-neo-brutal .skel{background:var(--_v-rose-pale);
+border:3px solid var(--_v-ink);border-radius:0;box-shadow:5px 5px 0 var(--_v-ink)}
+.dv-neo-brutal button{border:3px solid var(--_v-ink);border-radius:0;box-shadow:4px 4px 0 var(--_v-ink);
+text-transform:uppercase;letter-spacing:.05em}
+.dv-neo-brutal .btn-primary{background:var(--_v-ink);color:var(--_v-yellow)}
+.dv-neo-brutal .btn-secondary{background:var(--_v-paper);color:var(--_v-ink)}
+.dv-neo-brutal a.link,.dv-neo-brutal .btn-text{color:var(--_v-pink)}
+.dv-rickshaw-art{background:var(--_v-paper);color:var(--_text);
+padding-block-start:calc(var(--_sp-6) + var(--_sp-5))}
+.dv-rickshaw-art::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:14px;
+background:repeating-linear-gradient(90deg,var(--_v-green) 0 26px,var(--_accent) 26px 52px,var(--_v-red) 52px 78px,var(--_primary) 78px 104px)}
+.dv-rickshaw-art legend{color:var(--_v-green-dark)}
+.dv-rickshaw-art .card{background:radial-gradient(circle at 50% 0,var(--_v-gold-pale),var(--_v-paper) 72%);
+border:3px dashed color-mix(in srgb,var(--_v-green) 52%,transparent);border-radius:20px}
+.dv-rickshaw-art .tile{border-radius:50%;border:3px dashed var(--_v-red);
+background:radial-gradient(circle at 50% 38%,var(--_v-gold-pale),var(--_v-gold-soft));color:var(--_v-green-dark)}
+.dv-rickshaw-art .card[data-selected="true"]{background:var(--_v-red);border:3px solid var(--_v-red);
+color:var(--_v-cream);box-shadow:0 16px 30px color-mix(in srgb,var(--_v-red) 36%,transparent)}
+.dv-rickshaw-art .card[data-selected="true"] .tile{background:var(--_v-cream);border-color:var(--_v-cream);color:var(--_v-red)}
+.dv-rickshaw-art .card[data-selected="true"] .desc,.dv-rickshaw-art .card[data-selected="true"] .feeline,
+.dv-rickshaw-art .card[data-selected="true"] .feeline .am,.dv-rickshaw-art .card[data-selected="true"] .amt .alab,
+.dv-rickshaw-art .card[data-selected="true"] .amt .qual{color:color-mix(in srgb,var(--_v-cream) 88%,var(--_v-red))}
+.dv-rickshaw-art .amt .fig{color:var(--_v-red)}
+.dv-rickshaw-art .card[data-selected="true"] .amt .fig{color:var(--_v-cream)}
+.dv-rickshaw-art .dot{border:2px dashed var(--_v-green);background:var(--_v-paper)}
+.dv-rickshaw-art .card[data-selected="true"] .dot{border-color:var(--_v-cream);box-shadow:none}
+.dv-rickshaw-art .card[data-selected="true"] .dot::after{background:var(--_v-cream)}
+.dv-rickshaw-art .detail{border-top:2px dashed color-mix(in srgb,var(--_v-cream) 70%,transparent)}
+.dv-rickshaw-art .detail .row svg{color:var(--_v-gold-soft)}
+.dv-rickshaw-art .panel,.dv-rickshaw-art .box{background:var(--_v-mint-pale);
+border:2px dashed color-mix(in srgb,var(--_v-green) 48%,transparent)}
+.dv-rickshaw-art .btn-primary{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));
+border-color:var(--_v-green-dark);color:var(--_v-cream);border-radius:13px;box-shadow:0 5px 0 var(--_v-green-dark)}
+.dv-rickshaw-art .btn-secondary{background:var(--_v-paper);border:2px dashed var(--_v-green);color:var(--_v-green-dark)}
+.dv-rickshaw-art a.link,.dv-rickshaw-art .btn-text{color:var(--_v-red)}
+.dv-swiss-grid{background:var(--_v-paper);color:var(--_v-ink);border-radius:0;
+border-block-start:6px solid var(--_v-ink);box-shadow:none}
+.dv-swiss-grid legend{font-size:1.5rem;letter-spacing:-.04em}
+.dv-swiss-grid .note,.dv-swiss-grid .desc,.dv-swiss-grid .reason,.dv-swiss-grid .feeline,
+.dv-swiss-grid .amt .qual,.dv-swiss-grid .foot{color:color-mix(in srgb,var(--_v-ink) 68%,var(--_v-paper))}
+.dv-swiss-grid .list{gap:var(--_sp-2)}
+.dv-swiss-grid .card{background:var(--_v-paper);border:0;border-block-end:2px solid var(--_v-grey);
+border-inline-start:4px solid var(--_v-ink);border-radius:0}
+.dv-swiss-grid .tile{border-radius:0;background:var(--_v-grey);color:var(--_v-ink)}
+.dv-swiss-grid .lab{font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase}
+.dv-swiss-grid .amt .alab{letter-spacing:.12em;text-transform:uppercase;font-size:.6875rem}
+.dv-swiss-grid .card[data-selected="true"]{background:var(--_v-grey);border-inline-start:8px solid var(--_v-swiss);
+box-shadow:none}
+.dv-swiss-grid .card[data-selected="true"] .tile{background:var(--_v-swiss);color:var(--_v-paper)}
+.dv-swiss-grid .card[data-selected="true"] .lab,.dv-swiss-grid .amt .fig{color:var(--_v-swiss)}
+.dv-swiss-grid .dot{border:2px solid var(--_v-ink);border-radius:0;background:var(--_v-paper)}
+.dv-swiss-grid .dot::after{border-radius:0;background:var(--_v-swiss)}
+.dv-swiss-grid .card[data-selected="true"] .dot{border-color:var(--_v-swiss);box-shadow:none}
+.dv-swiss-grid .detail{border-top:2px solid var(--_v-ink)}
+.dv-swiss-grid .detail .row svg{color:var(--_v-swiss)}
+.dv-swiss-grid .panel,.dv-swiss-grid .box,.dv-swiss-grid .skel{background:var(--_v-grey);
+border:0;border-block-start:4px solid var(--_v-swiss);border-radius:0}
+.dv-swiss-grid button{border-radius:0;letter-spacing:.1em;text-transform:uppercase;font-size:.8125rem}
+.dv-swiss-grid .btn-primary{background:var(--_v-swiss);border-color:var(--_v-swiss);color:var(--_v-paper)}
+.dv-swiss-grid .btn-secondary{background:var(--_v-paper);border:2px solid var(--_v-ink);color:var(--_v-ink)}
+.dv-swiss-grid a.link,.dv-swiss-grid .btn-text{color:var(--_v-swiss)}
+.dv-night-market{background:linear-gradient(165deg,var(--_v-indigo),var(--_v-night) 62%);
+color:var(--_v-cream);border-radius:26px;
+box-shadow:0 0 0 1px color-mix(in srgb,var(--_v-violet) 46%,transparent),0 24px 52px color-mix(in srgb,var(--_v-ink) 72%,transparent)}
+.dv-night-market legend{background:linear-gradient(90deg,var(--_v-lilac),var(--_v-magenta));
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.dv-night-market .note,.dv-night-market .desc,.dv-night-market .reason,.dv-night-market .feeline,
+.dv-night-market .amt .alab,.dv-night-market .amt .qual,.dv-night-market .foot{
+color:color-mix(in srgb,var(--_v-cream) 70%,var(--_v-violet))}
+.dv-night-market .feeline .am{color:var(--_v-cream)}
+.dv-night-market .card{background:color-mix(in srgb,var(--_v-paper) 6%,transparent);
+border:1px solid color-mix(in srgb,var(--_v-lilac) 34%,transparent);border-radius:20px}
+.dv-night-market .tile{border-radius:18px;background:var(--_v-indigo);color:var(--_v-lilac);
+border:1px solid color-mix(in srgb,var(--_v-lilac) 40%,transparent)}
+.dv-night-market .card[data-selected="true"]{background:linear-gradient(145deg,var(--_v-violet),var(--_v-magenta));
+border-color:transparent;color:var(--_v-cream);
+box-shadow:0 18px 36px color-mix(in srgb,var(--_v-magenta) 42%,transparent)}
+.dv-night-market .card[data-selected="true"] .tile{background:color-mix(in srgb,var(--_v-paper) 16%,transparent);
+border-color:transparent;color:var(--_v-cream)}
+.dv-night-market .card[data-selected="true"] .desc,.dv-night-market .card[data-selected="true"] .feeline,
+.dv-night-market .card[data-selected="true"] .amt .alab,.dv-night-market .card[data-selected="true"] .amt .qual{
+color:color-mix(in srgb,var(--_v-cream) 86%,var(--_v-violet))}
+.dv-night-market .amt .fig{color:var(--_v-pink-soft)}
+.dv-night-market .card[data-selected="true"] .amt .fig{color:var(--_v-cream)}
+.dv-night-market .dot{background:transparent;border-color:var(--_v-lilac)}
+.dv-night-market .card[data-selected="true"] .dot{border-color:var(--_v-cream);box-shadow:none}
+.dv-night-market .card[data-selected="true"] .dot::after{background:var(--_v-cream)}
+.dv-night-market .detail{border-top:1px dashed color-mix(in srgb,var(--_v-cream) 52%,transparent)}
+.dv-night-market .detail .row svg{color:var(--_v-pink-soft)}
+.dv-night-market .panel,.dv-night-market .box{background:var(--_v-indigo);
+border:1px solid color-mix(in srgb,var(--_v-violet) 44%,transparent)}
+.dv-night-market .panel h3,.dv-night-market .errrow{color:var(--_v-pink-soft)}
+.dv-night-market .skel{background:var(--_v-indigo)}
+.dv-night-market .btn-primary{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));
+border-color:transparent;color:var(--_v-cream);
+box-shadow:0 14px 30px color-mix(in srgb,var(--_v-magenta) 38%,transparent)}
+.dv-night-market .btn-secondary{background:transparent;color:var(--_v-cream);border-color:var(--_v-lilac)}
+.dv-night-market a.link,.dv-night-market .btn-text{color:var(--_v-lilac)}
+.dv-deal-machine{background:var(--_v-cream2);color:var(--_v-ink);border-radius:12px;
+border:2px solid var(--_v-sand)}
+.dv-deal-machine legend{color:var(--_v-orange);text-transform:uppercase;letter-spacing:.02em}
+.dv-deal-machine .note,.dv-deal-machine .desc,.dv-deal-machine .reason,.dv-deal-machine .feeline,
+.dv-deal-machine .amt .qual,.dv-deal-machine .foot{color:color-mix(in srgb,var(--_v-ink) 68%,var(--_v-cream2))}
+.dv-deal-machine .list{gap:var(--_sp-3)}
+.dv-deal-machine .main{padding:var(--_sp-4) var(--_sp-5)}
+.dv-deal-machine .card{background:linear-gradient(160deg,var(--_v-paper),var(--_v-sand2));
+border:2px solid var(--_v-sand);border-radius:14px}
+.dv-deal-machine .tile{inline-size:46px;block-size:46px;border-radius:14px;
+background:linear-gradient(150deg,var(--_v-sand),var(--_v-orange2));color:var(--_v-paper)}
+.dv-deal-machine .split{display:inline-block;inline-size:fit-content;padding:var(--_sp-1) var(--_sp-3);
+border-radius:999px;background:var(--_v-sand);color:var(--_v-ink)}
+.dv-deal-machine .amt .alab{color:var(--_v-orange);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dv-deal-machine .card[data-selected="true"]{border-color:var(--_v-orange);
+outline:3px solid var(--_v-orange);outline-offset:2px;
+box-shadow:0 12px 24px color-mix(in srgb,var(--_v-orange) 30%,transparent)}
+.dv-deal-machine .card[data-selected="true"] .tile{background:linear-gradient(150deg,var(--_v-orange2),var(--_v-orange))}
+.dv-deal-machine .amt .fig{color:var(--_v-orange);font-size:1.375rem}
+.dv-deal-machine .dot{border:2px solid var(--_v-orange);background:var(--_v-paper)}
+.dv-deal-machine .card[data-selected="true"] .dot{border-color:var(--_v-orange);box-shadow:inset 0 0 0 1px var(--_v-orange)}
+.dv-deal-machine .card[data-selected="true"] .dot::after{background:var(--_v-orange)}
+.dv-deal-machine .detail{border-top:2px dashed var(--_v-sand)}
+.dv-deal-machine .detail .row svg{color:var(--_v-orange)}
+.dv-deal-machine .panel,.dv-deal-machine .box{background:var(--_v-sand2);border:2px solid var(--_v-sand)}
+.dv-deal-machine .skel{background:var(--_v-sand2)}
+.dv-deal-machine button{border-radius:9px;text-transform:uppercase;letter-spacing:.04em}
+.dv-deal-machine .btn-primary{background:linear-gradient(135deg,var(--_v-orange2),var(--_v-orange));
+border-color:var(--_v-orange);color:var(--_v-paper)}
+.dv-deal-machine .btn-secondary{background:var(--_v-paper);border-color:var(--_v-orange);color:var(--_v-orange)}
+.dv-deal-machine a.link,.dv-deal-machine .btn-text{color:var(--_v-orange)}
+.dv-soft-clay{background:var(--_v-clay-bg);color:var(--_v-clay-ink);border-radius:32px}
+.dv-soft-clay legend{color:var(--_v-clay-ink)}
+.dv-soft-clay .note,.dv-soft-clay .desc,.dv-soft-clay .reason,.dv-soft-clay .feeline,
+.dv-soft-clay .amt .alab,.dv-soft-clay .amt .qual,.dv-soft-clay .foot{
+color:color-mix(in srgb,var(--_v-clay-ink) 70%,var(--_v-clay-bg))}
+.dv-soft-clay .feeline .am{color:var(--_v-clay-ink)}
+.dv-soft-clay .card{background:linear-gradient(150deg,var(--_v-paper),var(--_v-clay-pale));
+border:0;border-radius:26px;
+box-shadow:inset 0 8px 16px color-mix(in srgb,var(--_v-paper) 64%,transparent),inset 0 -10px 18px color-mix(in srgb,var(--_v-clay) 14%,transparent),0 14px 28px color-mix(in srgb,var(--_v-clay) 16%,transparent)}
+.dv-soft-clay .tile{border-radius:20px;background:linear-gradient(150deg,var(--_v-clay-pale),var(--_v-clay-soft));
+color:var(--_v-clay);
+box-shadow:inset 0 6px 12px color-mix(in srgb,var(--_v-paper) 60%,transparent),inset 0 -8px 14px color-mix(in srgb,var(--_v-clay) 18%,transparent)}
+.dv-soft-clay .card[data-selected="true"]{background:linear-gradient(150deg,var(--_v-clay-ink),color-mix(in srgb,var(--_v-clay-ink) 76%,var(--_v-clay)));
+color:var(--_v-clay-bg);box-shadow:0 18px 34px color-mix(in srgb,var(--_v-clay-ink) 34%,transparent)}
+.dv-soft-clay .card[data-selected="true"] .tile{background:var(--_v-clay);color:var(--_v-clay-bg);box-shadow:none}
+.dv-soft-clay .card[data-selected="true"] .desc,.dv-soft-clay .card[data-selected="true"] .feeline,
+.dv-soft-clay .card[data-selected="true"] .feeline .am,.dv-soft-clay .card[data-selected="true"] .amt .alab,
+.dv-soft-clay .card[data-selected="true"] .amt .qual{color:color-mix(in srgb,var(--_v-clay-bg) 82%,var(--_v-clay))}
+.dv-soft-clay .amt .fig{color:var(--_v-clay)}
+.dv-soft-clay .card[data-selected="true"] .amt .fig{color:var(--_v-clay-soft)}
+.dv-soft-clay .dot{border:2px solid var(--_v-clay-soft);background:var(--_v-paper)}
+.dv-soft-clay .card[data-selected="true"] .dot{border-color:var(--_v-clay-soft);box-shadow:none}
+.dv-soft-clay .card[data-selected="true"] .dot::after{background:var(--_v-clay)}
+.dv-soft-clay .detail{border-top:2px dashed color-mix(in srgb,var(--_v-clay-bg) 46%,transparent)}
+.dv-soft-clay .detail .row svg{color:var(--_v-clay-soft)}
+.dv-soft-clay .panel,.dv-soft-clay .box{background:var(--_v-clay-pale);border:0;border-radius:24px}
+.dv-soft-clay .skel{background:var(--_v-clay-pale);border-radius:24px}
+.dv-soft-clay .btn-primary{background:var(--_v-clay-ink);border-color:var(--_v-clay-ink);color:var(--_v-clay-bg);
+box-shadow:0 14px 28px color-mix(in srgb,var(--_v-clay-ink) 32%,transparent)}
+.dv-soft-clay .btn-secondary{background:var(--_v-paper);border-color:transparent;color:var(--_v-clay);
+box-shadow:0 10px 20px color-mix(in srgb,var(--_v-clay) 18%,transparent)}
+.dv-soft-clay a.link,.dv-soft-clay .btn-text{color:var(--_v-clay)}
 @media(prefers-reduced-motion:reduce){
 :host{--_duration-1:0ms;--_duration-2:0ms}
-.skel::after,.spin,.panel{animation:none}.dot::after{transition:none}}
+.skel::after,.spin,.panel{animation:none}.dot::after{transition:none}
+.dv .card{transition:none}.dv .card:hover{}
+.dv-neo-brutal .card[data-selected="true"] .tile{transform:none}}
 :host([motion="reduce"]){--_duration-1:0ms;--_duration-2:0ms}
 :host([motion="reduce"]) .skel::after,:host([motion="reduce"]) .spin,
 :host([motion="reduce"]) .panel{animation:none}
+:host([motion="reduce"]) .dv .card{transition:none}
+:host([motion="reduce"]) .dv .card:hover{}
 @media(forced-colors:active){
 .card,.panel,.box,.tile{background:Canvas;color:CanvasText;border:1.5px solid ButtonText}
 .card[data-selected="true"]{border:2px solid Highlight;box-shadow:none}
@@ -354,7 +625,23 @@ box-shadow:0 0 0 2px var(--_focus-inner),0 0 0 5px var(--_focus-ring)}
 a.link{color:LinkText}
 .card:has(>label>span>input:focus-visible),button:focus-visible,a.link:focus-visible{
 outline:3px solid Highlight;outline-offset:2px;box-shadow:none}
-.skel{background:Canvas;border:1px solid CanvasText}.skel::after{display:none}}
+.skel{background:Canvas;border:1px solid CanvasText}.skel::after{display:none}
+fieldset.dv{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}
+fieldset.dv::before{display:none}
+.dv .card,.dv .panel,.dv .box,.dv .tile,.dv .skel{background:Canvas;color:CanvasText;
+border:1.5px solid ButtonText;box-shadow:none}
+.dv .card[data-selected="true"]{border:2px solid Highlight;box-shadow:none;outline:1px solid CanvasText}
+.dv legend,.dv .lab,.dv .split,.dv .desc,.dv .reason,.dv .feeline,.dv .feeline .am,
+.dv .amt .fig,.dv .amt .alab,.dv .amt .qual,.dv .panel h3,.dv .panel p,.dv .foot,
+.dv .note,.dv .errrow{background:none;color:CanvasText}
+.dv .card[data-disabled="true"]{color:GrayText;border-color:GrayText;opacity:1}
+.dv .dot{background:Canvas;border-color:FieldText;box-shadow:none}
+.dv .card[data-selected="true"] .dot{border-color:Highlight;box-shadow:none}
+.dv .card[data-selected="true"] .dot::after{background:Highlight}
+.dv .btn-primary,.dv .btn-secondary{background:ButtonFace;color:ButtonText;
+border:1.5px solid ButtonText;box-shadow:none}
+.dv .btn-text{color:ButtonText}.dv a.link{color:LinkText}
+.dv .detail{border-top:1px solid CanvasText}.dv .detail .row svg{color:CanvasText}}
 [data-bz-focus-ring]:focus{outline:3px solid currentColor;outline-offset:2px}
 @media(prefers-contrast:more){:focus-visible,[data-bz-focus-ring]:focus{outline-width:4px}}
 @media(forced-colors:active){[data-bz-focus-ring]:focus{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}}
@@ -1105,6 +1392,10 @@ class BzPaymentPicker extends HTMLElement {
     const model = this._model();
     const locale = this._locale();
     this.$.fs.setAttribute("lang", locale);
+    const dv = DESIGN_VARIANTS.includes(this.getAttribute("variant"))
+      ? this.getAttribute("variant") : null;
+    this.$.fs.dataset.variant = dv ?? "default";
+    this.$.fs.className = dv ? `dv dv-${dv}` : "";
     const label = txt(this.getAttribute("label")) || this._t("legend");
     this.$.legend.textContent = this.hasAttribute("required")
       ? this._t("requiredLegend", { label }) : label;

@@ -505,6 +505,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged, or one of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using the default presentation. Absent or unknown values render the default.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -1029,6 +1062,33 @@
       "description": {
         "en": "Motion preference; reduce forces instant end states.",
         "bn": "মোশন পছন্দ।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged, or one of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using the default presentation. Absent or unknown values render the default.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
     {
@@ -2375,6 +2435,13 @@
     {
       "name": "--bz-space-8",
       "role": "semantic"
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -2521,6 +2588,96 @@
       "kind": "rtl",
       "scenarioId": "cart-bangla-rtl",
       "presetId": "bangla-rtl"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-drawer-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -2662,6 +2819,524 @@
       "scenarioId": "cart-bangla-rtl",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-drawer-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "open",
+          "value": ""
+        },
+        {
+          "name": "item-count",
+          "value": "2"
+        },
+        {
+          "name": "subtotal-poisha",
+          "value": "369900"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "150000"
+        },
+        {
+          "name": "delivery-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "total-poisha",
+          "value": "375900"
+        }
+      ],
+      "properties": [
+        {
+          "name": "parcels",
+          "value": [
+            {
+              "id": "p1",
+              "sellerId": "s1",
+              "sellerName": "Gadget Bazar",
+              "itemCount": 2,
+              "subtotalPoisha": 369900,
+              "savingsPoisha": 150000,
+              "deliveryState": "exact",
+              "deliveryPoisha": 6000
+            }
+          ]
+        }
+      ],
+      "slots": []
     }
   ],
   "example": {

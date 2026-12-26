@@ -1725,6 +1725,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -3045,6 +3078,33 @@
       "description": {
         "en": "Canonical locale attribute; ancestor lang is read only as a declaration. Post-spec addition per audit N-04.",
         "bn": "কার্ট লাইনের এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
     {
@@ -4794,6 +4854,13 @@
     {
       "name": "--bz-space-6",
       "role": "semantic"
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -4962,6 +5029,96 @@
       "kind": "rtl",
       "scenarioId": "cart-line-rtl",
       "presetId": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "cart-line-item-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -5223,6 +5380,740 @@
           "bn": "সিমুলেশন; ব্যর্থ হলে কারণসহ ফিরে আসে।"
         }
       }
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "cart-line-item-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "entity-id",
+          "value": "line-1"
+        },
+        {
+          "name": "product-id",
+          "value": "prod-1"
+        },
+        {
+          "name": "variant-id",
+          "value": "var-1"
+        },
+        {
+          "name": "seller-id",
+          "value": "seller-1"
+        },
+        {
+          "name": "parcel-id",
+          "value": "parcel-1"
+        },
+        {
+          "name": "title",
+          "value": "Cotton T-shirt"
+        },
+        {
+          "name": "variant-label",
+          "value": "Size L, Black"
+        },
+        {
+          "name": "seller-name",
+          "value": "Dhaka Store"
+        },
+        {
+          "name": "unit-poisha",
+          "value": "129000"
+        },
+        {
+          "name": "line-total-poisha",
+          "value": "258000"
+        },
+        {
+          "name": "quantity",
+          "value": "2"
+        },
+        {
+          "name": "quantity-min",
+          "value": "1"
+        },
+        {
+          "name": "stock-mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "stock-count",
+          "value": "9"
+        },
+        {
+          "name": "stock-checked-at",
+          "value": "2026-12-25T10:00:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T10:05:00+06:00"
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {

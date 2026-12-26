@@ -820,6 +820,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "state",
@@ -1397,6 +1430,33 @@
       "description": {
         "en": "Structured methods array; property preferred. Closed kinds, integer poisha, feeState required per method, reconciled never derived. No default methods exist.",
         "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
     {
@@ -3189,6 +3249,13 @@
         "en": "Token --bz-ease-linear used by this component.",
         "bn": "টোকেন --bz-ease-linear এই কাজে ব্যবহৃত হয়।"
       }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -3469,6 +3536,96 @@
       "kind": "edge",
       "scenarioId": "payment-picker-emi-zero-extra",
       "presetId": "emi-zero-extra"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "payment-picker-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -3621,6 +3778,272 @@
       "scenarioId": "payment-picker-emi-zero-extra",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "payment-picker-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "required",
+          "value": ""
+        },
+        {
+          "name": "value",
+          "value": "cod"
+        },
+        {
+          "name": "methods",
+          "value": "[{\"value\":\"cod\",\"kind\":\"cod\",\"label\":\"Cash on delivery\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":12000,\"dueOnDeliveryPoisha\":125000,\"advanceReason\":\"delivery charge advance\",\"advanceRefundTerms\":\"Advance refunded to your mobile banking account if the order is cancelled before dispatch.\",\"inspectionTerms\":\"You may inspect the parcel before paying. Opening the sealed inner pack counts as acceptance.\",\"advanceMethodLabel\":\"mobile banking\"},{\"value\":\"mobile-example\",\"kind\":\"mobile-banking\",\"label\":\"Mobile banking \\u2014 ExamplePay\",\"providerLabel\":\"ExamplePay\",\"handoffKind\":\"redirect\",\"feeState\":\"exact\",\"feePoisha\":2500,\"feeChargedBy\":\"provider\",\"baseTotalPoisha\":137000,\"totalPoisha\":139500,\"payNowPoisha\":139500},{\"value\":\"card\",\"kind\":\"card\",\"label\":\"Card\",\"gatewayLabel\":\"Example Gateway\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000},{\"value\":\"bank\",\"kind\":\"bank-transfer\",\"label\":\"Bank transfer\",\"disabled\":true,\"disabledReason\":\"Bank transfer is not available for delivery to your zone\",\"disabledReasonKind\":\"not-offered-for-zone\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":138000},{\"value\":\"wallet\",\"kind\":\"wallet\",\"label\":\"Wallet\",\"feeState\":\"none\",\"feePoisha\":0,\"baseTotalPoisha\":137000,\"totalPoisha\":137000,\"payNowPoisha\":137000,\"balancePoisha\":50000,\"appliedPoisha\":50000,\"remainderPoisha\":87000,\"remainderMethodLabel\":\"cash on delivery\"},{\"value\":\"emi\",\"kind\":\"emi\",\"label\":\"EMI \\u2014 Example Bank\",\"feeState\":\"exact\",\"feePoisha\":1000,\"feeChargedBy\":\"bank\",\"baseTotalPoisha\":137000,\"totalPoisha\":138000,\"payNowPoisha\":11500,\"laterPoisha\":126500,\"instalmentPoisha\":11500,\"instalmentCount\":12,\"tenureMonths\":12,\"totalPayablePoisha\":138000,\"cashPricePoisha\":137000,\"extraCostPoisha\":1000,\"lenderLabel\":\"Example Bank\",\"approvalNote\":\"Subject to bank approval. If not approved, no charge is made and you can choose another method.\"}]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {

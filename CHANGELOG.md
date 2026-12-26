@@ -6,6 +6,17 @@ from the manifest records in `manifest/`, not typed from memory.
 
 ## Unreleased
 
+- Cart/checkout design variants: cart-drawer, cart-line-item, coupon-box,
+  price-summary, checkout-section, delivery-options, payment-picker.
+- Cart drawer design variants: `variant` selects one of eight
+  design identities (loud-bazaar, premium-river, neo-brutal,
+  rickshaw-art, swiss-grid, night-market, deal-machine,
+  soft-clay); absent or unknown values keep the default design.
+  Slotted line items keep their own design, under ruling R-32.
+  The same eight identities are being added to every component
+  under the owner's standing order; progress is recorded in
+  `docs/redesign/variant-program.md`.
+
 - Category rail design variants: `variant` also selects one of
   eight design identities (loud-bazaar, premium-river,
   neo-brutal, rickshaw-art, swiss-grid, night-market,

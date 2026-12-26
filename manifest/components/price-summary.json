@@ -66,14 +66,22 @@
       "enumValues": [
         "cart",
         "checkout",
-        "confirmation"
+        "confirmation",
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
       ],
       "constraints": null,
       "reflects": true,
       "sensitivity": "public",
       "controlGroup": "presentation",
       "description": {
-        "en": "Surface variant; heading and tax-pending behaviour follow it.",
+        "en": "Surface variant; heading and tax-pending behaviour follow it, or one of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using the default presentation. Absent or unknown values render the default.",
         "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
       },
       "example": "checkout",
@@ -1115,7 +1123,15 @@
       "enumValues": [
         "cart",
         "checkout",
-        "confirmation"
+        "confirmation",
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
       ],
       "schema": null,
       "default": {
@@ -1125,7 +1141,7 @@
       },
       "sensitivity": "public",
       "description": {
-        "en": "Surface variant; heading and tax-pending behaviour follow it.",
+        "en": "Surface variant; heading and tax-pending behaviour follow it, or one of eight design identities (loud-bazaar, premium-river, neo-brutal, rickshaw-art, swiss-grid, night-market, deal-machine, soft-clay) using the default presentation. Absent or unknown values render the default.",
         "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবি দেখায় না।"
       }
     },
@@ -3293,6 +3309,13 @@
     {
       "name": "--bz-space-4",
       "role": "semantic"
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -3531,6 +3554,96 @@
       "kind": "edge",
       "scenarioId": "price-summary-loading",
       "presetId": "loading"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "price-summary-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -3803,6 +3916,560 @@
       "scenarioId": "price-summary-loading",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "price-summary-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "total-poisha",
+          "value": "116000"
+        },
+        {
+          "name": "payment-kind",
+          "value": "cod"
+        },
+        {
+          "name": "pay-now-poisha",
+          "value": "6000"
+        },
+        {
+          "name": "due-on-delivery-poisha",
+          "value": "110000"
+        },
+        {
+          "name": "advance-reason",
+          "value": "Delivery charge advance"
+        },
+        {
+          "name": "advance-refund-terms",
+          "value": "Refunded to your mobile banking account if cancelled before dispatch."
+        },
+        {
+          "name": "tax-state",
+          "value": "none"
+        },
+        {
+          "name": "savings-poisha",
+          "value": "15000"
+        },
+        {
+          "name": "parcels",
+          "value": "[{\"id\":\"parcel-1\",\"sellerName\":\"Example Store\",\"itemCount\":2,\"itemsSubtotalPoisha\":125000,\"delivery\":{\"state\":\"exact\",\"amountPoisha\":6000,\"zoneLabel\":\"Inside Dhaka\",\"methodLabel\":\"Standard\",\"etaLabel\":\"Arrives Thu 8 Jan\"},\"dueOnDeliveryPoisha\":110000}]"
+        },
+        {
+          "name": "discounts",
+          "value": "[{\"id\":\"discount-1\",\"kind\":\"coupon\",\"code\":\"EID10\",\"state\":\"applied\",\"realisedPoisha\":15000,\"percent\":10,\"capPoisha\":20000,\"scopeParcelId\":\"parcel-1\"}]"
+        },
+        {
+          "name": "fees",
+          "value": "[]"
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {

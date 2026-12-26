@@ -2126,8 +2126,7 @@ async function verifyLive(browser, ctx) {
 /* ------------------------------------------------------------------ */
 /* Main                                                                */
 /* ------------------------------------------------------------------ */
-/* Design variants (R-30, R-31): product-card, market-header and
-   category-rail each carry
+/* Design variants (R-30, R-31, R-32): every component carries
    eight selectable design identities. The enum is read from each
    manifest, never typed here; every value must render its shadow
    marker with no console error and no horizontal overflow at both
@@ -2141,6 +2140,20 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'search' },
     { slug: 'category-rail', marker: '.wrap', preset: 'variant-loud-bazaar',
       gesture: 'category-select' },
+    { slug: 'cart-drawer', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-cart-close-request" },
+    { slug: 'cart-line-item', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-quantity-change" },
+    { slug: 'coupon-box', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-coupon-toggle" },
+    { slug: 'price-summary', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-price-summary-acknowledge" },
+    { slug: 'checkout-section', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-checkout-section-toggle" },
+    { slug: 'delivery-options', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-delivery-change" },
+    { slug: 'payment-picker', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-payment-change" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {
@@ -2200,6 +2213,9 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
             && document.querySelectorAll('[aria-busy="true"]').length === 0;
         }, component.tag, { timeout: SETTLE_TIMEOUT_MS });
         if (config.slug === 'market-header') await composeHeader(page);
+        await page.evaluate(() => {
+          document.querySelector('[data-stage-box] [data-open-preview]')?.click();
+        });
         for (const value of values) {
           const errorsBefore = errors.length;
           await page.evaluate(({ tag, v }) => {
@@ -2289,6 +2305,10 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
         }, { tag: component.tag, marker: config.marker, v: value },
         { timeout: SETTLE_TIMEOUT_MS });
         if (config.slug === 'market-header') await composeHeader(page);
+        await page.evaluate(() => {
+          document.querySelector('[data-stage-box] [data-open-preview]')?.click();
+        });
+        await page.waitForTimeout(350);
         const outcome = await page.evaluate(({ tag, gesture }) => {
           const host = document.querySelector(`[data-stage-box] ${tag}`);
           const root = host.shadowRoot;
@@ -2304,6 +2324,38 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
             if (!button) return { ok: false, why: 'no cta button' };
             button.click();
             return { ok: true };
+          }
+          if (gesture === 'generic') {
+            host.addEventListener('click', (e) => {
+              const a = e.composedPath().find((n) => n.tagName === 'A');
+              if (a) e.preventDefault();
+            }, true);
+            const before = window.__bzcVariantEvents.length;
+            const cands = [...root.querySelectorAll(
+              'button.cta, button[type="submit"], [role="radio"], [role="tab"], '
+              + 'input, select, textarea, a[href], button')]
+              .filter((el) => !el.disabled && el.getClientRects().length
+                && el.getAttribute('aria-disabled') !== 'true');
+            let tried = 0;
+            for (const el of cands.slice(0, 14)) {
+              tried += 1;
+              try {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                  el.focus();
+                  if (el.type === 'checkbox' || el.type === 'radio') el.click();
+                  else {
+                    el.value = el.type === 'number' ? '2' : 'test';
+                    el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+                    el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+                  }
+                } else if (el.tagName === 'SELECT') {
+                  el.selectedIndex = Math.min(1, el.options.length - 1);
+                  el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+                } else el.click();
+              } catch { /* try next candidate */ }
+              if (window.__bzcVariantEvents.length > before) break;
+            }
+            return { ok: tried > 0, why: tried ? '' : 'no gesture candidate' };
           }
           const search = host.querySelector('[slot="search"]');
           const input = search?.shadowRoot?.querySelector('input');
@@ -2326,10 +2378,17 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
           const events = await page.evaluate(() => window.__bzcVariantEvents);
           const wanted = config.gesture === 'cart-add' ? 'bz-cart-add'
             : config.gesture === 'category-select' ? 'bz-category-select'
+            : config.gesture === 'generic' ? (config.event ?? null)
             : 'bz-search-submit';
-          const fired = events.filter((e) => e.type === wanted);
+          const fired = wanted ? events.filter((e) => e.type === wanted)
+            : events.filter((e) => e.type.startsWith('bz-'));
           results.counts.designVariantGestures += 1;
-          if (fired.length !== 1) {
+          if (config.gesture === 'generic') {
+            if (config.event && fired.length < 1) {
+              results.fail('BZC-CTL-001', cellId,
+                `${wanted} did not fire in variant gesture`);
+            }
+          } else if (fired.length !== 1) {
             results.fail('BZC-CTL-001', cellId,
               `${wanted} fired ${fired.length} times, expected exactly once`);
           }
