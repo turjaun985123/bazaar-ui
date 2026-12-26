@@ -7913,8 +7913,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 32461,
-        "gzip": 9392
+        "raw": 32464,
+        "gzip": 9393
       },
       "manifest": "manifest/components/seller-stat-cards.json",
       "manifestMissing": false

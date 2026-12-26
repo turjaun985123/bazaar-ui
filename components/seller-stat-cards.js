@@ -277,7 +277,7 @@ if(ph(o)===ph(tpl))tpl=o}
 return tpl.replace(/\{(\w+)\}/g,(_,x)=>vars[x]??"")}
 _m(p){return `৳${bzMoney(p,bzSys(this,"M",bzLocale(this)),false)}`}
 _n(n){return bzCount(n,bzSys(this,"P",bzLocale(this)))}
-_items(){let raw=this._items;
+_rows(){let raw=this._itemsData;
 if(raw===null){try{raw=JSON.parse(this.g("items")||"null")}catch{raw=null}}
 if(!Array.isArray(raw))return[];
 const seen=new Set(),out=[];
