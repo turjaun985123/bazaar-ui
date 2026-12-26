@@ -15099,6 +15099,816 @@
    "captionKey": "quantity-stepper-variant-soft-clay",
    "resolution": "host-fixture",
    "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-default",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-loud-bazaar",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-premium-river",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-neo-brutal",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-rickshaw-art",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-swiss-grid",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-night-market",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-deal-machine",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "seller-card-variant-soft-clay",
+   "family": "product",
+   "components": [
+    "seller-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "seller-card-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-default",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-loud-bazaar",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-premium-river",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-neo-brutal",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-rickshaw-art",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-swiss-grid",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-night-market",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-deal-machine",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "review-card-variant-soft-clay",
+   "family": "product",
+   "components": [
+    "review-card"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "review-card-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-default",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-loud-bazaar",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-premium-river",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-neo-brutal",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-rickshaw-art",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-swiss-grid",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-night-market",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-deal-machine",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "qa-item-variant-soft-clay",
+   "family": "product",
+   "components": [
+    "qa-item"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "qa-item-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-default",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-loud-bazaar",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-premium-river",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-neo-brutal",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-rickshaw-art",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-swiss-grid",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-night-market",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-deal-machine",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "sticky-buy-bar-variant-soft-clay",
+   "family": "product",
+   "components": [
+    "sticky-buy-bar"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "sticky-buy-bar-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-default",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-loud-bazaar",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-premium-river",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-neo-brutal",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-rickshaw-art",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-swiss-grid",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-night-market",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-deal-machine",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "address-form-variant-soft-clay",
+   "family": "checkout-order",
+   "components": [
+    "address-form"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "address-form-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-default",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-default",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-loud-bazaar",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-loud-bazaar",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-premium-river",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-premium-river",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-neo-brutal",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-neo-brutal",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-rickshaw-art",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-rickshaw-art",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-swiss-grid",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-swiss-grid",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-night-market",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-night-market",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-deal-machine",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-deal-machine",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
+  },
+  {
+   "id": "phone-field-variant-soft-clay",
+   "family": "checkout-order",
+   "components": [
+    "phone-field"
+   ],
+   "kind": "typical",
+   "entityRefs": [
+    "demo-p01",
+    "demo-p20"
+   ],
+   "captionKey": "phone-field-variant-soft-clay",
+   "resolution": "host-fixture",
+   "overrideNote": "Component-specific host payload is supplied by the detail-page preset; entityRefs name the demo world it stays consistent with."
   }
  ],
  "unresolvedScenarioIds": [
@@ -15484,7 +16294,61 @@
   "quantity-stepper-variant-swiss-grid",
   "quantity-stepper-variant-night-market",
   "quantity-stepper-variant-deal-machine",
-  "quantity-stepper-variant-soft-clay"
+  "quantity-stepper-variant-soft-clay",
+  "seller-card-variant-default",
+  "seller-card-variant-loud-bazaar",
+  "seller-card-variant-premium-river",
+  "seller-card-variant-neo-brutal",
+  "seller-card-variant-rickshaw-art",
+  "seller-card-variant-swiss-grid",
+  "seller-card-variant-night-market",
+  "seller-card-variant-deal-machine",
+  "seller-card-variant-soft-clay",
+  "review-card-variant-default",
+  "review-card-variant-loud-bazaar",
+  "review-card-variant-premium-river",
+  "review-card-variant-neo-brutal",
+  "review-card-variant-rickshaw-art",
+  "review-card-variant-swiss-grid",
+  "review-card-variant-night-market",
+  "review-card-variant-deal-machine",
+  "review-card-variant-soft-clay",
+  "qa-item-variant-default",
+  "qa-item-variant-loud-bazaar",
+  "qa-item-variant-premium-river",
+  "qa-item-variant-neo-brutal",
+  "qa-item-variant-rickshaw-art",
+  "qa-item-variant-swiss-grid",
+  "qa-item-variant-night-market",
+  "qa-item-variant-deal-machine",
+  "qa-item-variant-soft-clay",
+  "sticky-buy-bar-variant-default",
+  "sticky-buy-bar-variant-loud-bazaar",
+  "sticky-buy-bar-variant-premium-river",
+  "sticky-buy-bar-variant-neo-brutal",
+  "sticky-buy-bar-variant-rickshaw-art",
+  "sticky-buy-bar-variant-swiss-grid",
+  "sticky-buy-bar-variant-night-market",
+  "sticky-buy-bar-variant-deal-machine",
+  "sticky-buy-bar-variant-soft-clay",
+  "address-form-variant-default",
+  "address-form-variant-loud-bazaar",
+  "address-form-variant-premium-river",
+  "address-form-variant-neo-brutal",
+  "address-form-variant-rickshaw-art",
+  "address-form-variant-swiss-grid",
+  "address-form-variant-night-market",
+  "address-form-variant-deal-machine",
+  "address-form-variant-soft-clay",
+  "phone-field-variant-default",
+  "phone-field-variant-loud-bazaar",
+  "phone-field-variant-premium-river",
+  "phone-field-variant-neo-brutal",
+  "phone-field-variant-rickshaw-art",
+  "phone-field-variant-swiss-grid",
+  "phone-field-variant-night-market",
+  "phone-field-variant-deal-machine",
+  "phone-field-variant-soft-clay"
  ],
  "unresolvedNote": "host-fixture scenarios resolve to entityRefs plus a component-specific host or invalid-data payload owned by the detail-page seat; they are not fully resolved by this dataset alone.",
  "knownDeviations": [

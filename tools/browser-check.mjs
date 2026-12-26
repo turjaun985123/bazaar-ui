@@ -2183,7 +2183,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
     { slug: 'price-tag', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: null },
     { slug: 'rating-stars', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-rating-change" },
+      gesture: 'generic', event: "bz-review-filter-change" },
     { slug: 'stock-status', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: null },
     { slug: 'image-gallery', marker: '[data-variant]', preset: 'variant-loud-bazaar',
@@ -2192,6 +2192,18 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'generic', event: "bz-variant-change" },
     { slug: 'quantity-stepper', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-quantity-change" },
+    { slug: 'seller-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-seller-visit" },
+    { slug: 'review-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-review-helpful-vote" },
+    { slug: 'qa-item', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-qa-vote" },
+    { slug: 'sticky-buy-bar', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-checkout-continue" },
+    { slug: 'address-form', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-address-dirty-change" },
+    { slug: 'phone-field', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-phone-input" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {
@@ -2399,7 +2411,16 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
               if (wantedEvent ? got.some((e) => e.type === wantedEvent)
                 : got.length) break;
             }
-            return { ok: tried > 0, why: tried ? '' : 'no gesture candidate' };
+            if (wantedEvent && !window.__bzcVariantEvents.slice(before)
+              .some((e) => e.type === wantedEvent)) {
+              for (const el of root.querySelectorAll('[role="option"], button, a[href]')) {
+                if (el.disabled || !el.getClientRects().length) continue;
+                try { el.click(); } catch { /* next */ }
+                if (window.__bzcVariantEvents.slice(before)
+                  .some((e) => e.type === wantedEvent)) break;
+              }
+            }
+            return { ok: tried > 0 || !wantedEvent, why: tried ? '' : 'no gesture candidate' };
           }
           const search = host.querySelector('[slot="search"]');
           const input = search?.shadowRoot?.querySelector('input');

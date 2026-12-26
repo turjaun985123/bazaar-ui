@@ -16,58 +16,58 @@ being implemented; pending = not started.
 ## Navigation (6)
 
 - market-header: done
-- category-menu: pending
+- category-menu: done
 - category-rail: done
-- breadcrumb-trail: pending
-- mobile-bottom-nav: pending
-- market-footer: pending (priority: Nook need)
+- breadcrumb-trail: done
+- mobile-bottom-nav: done
+- market-footer: done (priority: Nook need)
 
 ## Discovery (9)
 
-- search-bar: pending
-- filter-panel: pending
-- filter-chips: pending
-- sort-select: pending
-- results-toolbar: pending
-- pagination-bar: pending
-- load-more: pending
-- flash-sale-countdown: pending (variant enum exists:
+- search-bar: done
+- filter-panel: done
+- filter-chips: done
+- sort-select: done
+- results-toolbar: done
+- pagination-bar: done
+- load-more: done
+- flash-sale-countdown: done (variant enum exists:
   standalone, banner)
-- promo-banner: pending (variant enum exists: hero, split, slim,
+- promo-banner: done (variant enum exists: hero, split, slim,
   inline, coupon, neutral)
 
 ## Product (11)
 
 - product-card: done
-- price-tag: pending
-- rating-stars: pending
-- stock-status: pending
-- image-gallery: pending
-- variant-picker: pending
-- quantity-stepper: pending
-- seller-card: pending
-- review-card: pending
-- qa-item: pending
-- sticky-buy-bar: pending
+- price-tag: done
+- rating-stars: done
+- stock-status: done
+- image-gallery: done
+- variant-picker: done
+- quantity-stepper: done
+- seller-card: done
+- review-card: done
+- qa-item: done
+- sticky-buy-bar: done
 
 ## Cart (4)
 
-- cart-line-item: pending
-- cart-drawer: in-progress
-- coupon-box: pending
-- price-summary: pending (variant enum exists: cart, checkout,
+- cart-line-item: done
+- cart-drawer: done
+- coupon-box: done
+- price-summary: done (variant enum exists: cart, checkout,
   confirmation)
 
 ## Checkout (3)
 
-- checkout-section: pending
-- delivery-options: pending
-- payment-picker: pending
+- checkout-section: done
+- delivery-options: done
+- payment-picker: done
 
 ## Forms (4)
 
-- address-form: pending
-- phone-field: pending
+- address-form: done
+- phone-field: done
 - otp-input: pending
 - error-summary: pending
 
@@ -82,7 +82,7 @@ being implemented; pending = not started.
 - skeleton-card: pending
 - empty-state: pending
 
-Total: 42 components. Done 3, in-progress 1, pending 38.
+Total: 42 components. Done 35, pending 7.
 Groups push in order: cart-drawer, navigation, discovery,
 product, cart and checkout, forms/orders/feedback. Each push is
 watched to CI and Pages verdicts before the next group starts.

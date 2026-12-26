@@ -354,6 +354,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -3598,6 +3631,33 @@
       }
     },
     {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
       "name": "theme",
       "type": "string",
       "access": "read-write",
@@ -5442,6 +5502,96 @@
       "kind": "edge",
       "scenarioId": "seller-card-loading",
       "presetId": "loading"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "seller-card-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -5534,6 +5684,1082 @@
       "scenarioId": "seller-card-loading",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "seller-card-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "entity-id",
+          "value": "demo-s01"
+        }
+      ],
+      "properties": [
+        {
+          "name": "seller",
+          "value": {
+            "name": "Demo Shop",
+            "location": {
+              "district": "Dhaka",
+              "division": "Dhaka"
+            },
+            "lifecycle": "established",
+            "rating": {
+              "value": 4.8,
+              "count": 9320,
+              "scope": "seller-verified-delivery"
+            },
+            "followerCount": 12400,
+            "following": false,
+            "identity": {
+              "tier": "business-checked",
+              "verifier": "Demo Verification Ltd",
+              "checkedAt": "2026-01-01T09:00:00+06:00",
+              "expiresAt": "2027-01-01T09:00:00+06:00",
+              "scope": "the trade licence and payout account name",
+              "limit": "product quality or future delivery",
+              "remedy": "report the seller from the order page for review and possible revocation",
+              "policyHref": "/policies/seller-identity",
+              "policyLabel": "Identity check policy"
+            },
+            "trustClaim": {
+              "id": "demo-protection",
+              "kind": "protection",
+              "guarantor": "Demo Marketplace",
+              "scope": "eligible orders that do not arrive",
+              "limit": "the order total",
+              "remedy": "open a case from the order page within 30 days of the delivery estimate",
+              "policyHref": "/policies/buyer-protection",
+              "policyLabel": "Buyer protection policy",
+              "validUntil": "2027-12-31T23:59:00+06:00",
+              "asOf": "2026-12-24T12:00:00+06:00"
+            },
+            "record": {
+              "asOf": "2026-12-24T12:00:00+06:00",
+              "epochStart": "2023-03-01T00:00:00+06:00",
+              "response": {
+                "numerator": 47,
+                "denominator": 50,
+                "excluded": 1,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-23T12:00:00+06:00",
+                "medianResponseMinutes": 42
+              },
+              "dispatch": {
+                "numerator": 1980,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-25T12:00:00+06:00",
+                "windowEnd": "2026-12-22T12:00:00+06:00"
+              },
+              "cancellation": {
+                "numerator": 26,
+                "denominator": 2000,
+                "excluded": 5,
+                "windowStart": "2026-09-11T12:00:00+06:00",
+                "windowEnd": "2026-12-10T12:00:00+06:00"
+              },
+              "disputes": {
+                "numerator": 3,
+                "denominator": 240,
+                "excluded": 2,
+                "windowStart": "2026-05-28T12:00:00+06:00",
+                "windowEnd": "2026-11-24T12:00:00+06:00",
+                "disputeOutcomes": {
+                  "buyer": 1,
+                  "seller": 1,
+                  "open": 1
+                }
+              },
+              "tenure": {
+                "firstSaleAt": "2023-03-15T10:00:00+06:00",
+                "activeMonths": 31,
+                "completedSales": 1240
+              }
+            },
+            "actions": {
+              "visit": {
+                "state": "enabled",
+                "href": "/shops/demo-s01"
+              },
+              "chat": {
+                "state": "enabled"
+              },
+              "follow": {
+                "state": "enabled"
+              }
+            },
+            "chatUnread": 0
+          }
+        }
+      ],
+      "slots": []
     }
   ],
   "example": {

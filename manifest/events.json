@@ -358,7 +358,7 @@
   "dynamicSites": [
    {
     "file": "components/address-form.js",
-    "line": 352,
+    "line": 623,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -400,7 +400,7 @@
    },
    {
     "file": "components/phone-field.js",
-    "line": 689,
+    "line": 892,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -412,7 +412,7 @@
    },
    {
     "file": "components/qa-item.js",
-    "line": 476,
+    "line": 717,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -430,7 +430,7 @@
    },
    {
     "file": "components/review-card.js",
-    "line": 773,
+    "line": 1026,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -442,7 +442,7 @@
    },
    {
     "file": "components/seller-card.js",
-    "line": 1249,
+    "line": 1501,
     "kind": "helper-definition",
     "argument": "type"
    }
@@ -1133,7 +1133,7 @@
    "emitSites": [
     {
      "file": "components/address-form.js",
-     "line": 513,
+     "line": 784,
      "detailKeys": [
       "divisionId",
       "districtId",
@@ -1234,7 +1234,7 @@
    "emitSites": [
     {
      "file": "components/address-form.js",
-     "line": 903,
+     "line": 1174,
      "detailKeys": [
       "dirty"
      ],
@@ -1284,7 +1284,7 @@
    "emitSites": [
     {
      "file": "components/address-form.js",
-     "line": 1065,
+     "line": 1336,
      "detailKeys": [
       "entityId"
      ],
@@ -1334,7 +1334,7 @@
    "emitSites": [
     {
      "file": "components/address-form.js",
-     "line": 737,
+     "line": 1008,
      "detailKeys": [
       "errors"
      ],
@@ -1473,7 +1473,7 @@
    "emitSites": [
     {
      "file": "components/address-form.js",
-     "line": 741,
+     "line": 1012,
      "detailKeys": [
       "entityId",
       "value",
@@ -1952,7 +1952,7 @@
    "emitSites": [
     {
      "file": "components/sticky-buy-bar.js",
-     "line": 738,
+     "line": 843,
      "detailKeys": [
       "productId",
       "variantId",
@@ -2338,7 +2338,7 @@
     },
     {
      "file": "components/sticky-buy-bar.js",
-     "line": 774,
+     "line": 879,
      "detailKeys": [
       "productId",
       "variantId",
@@ -3298,7 +3298,7 @@
    "emitSites": [
     {
      "file": "components/sticky-buy-bar.js",
-     "line": 761,
+     "line": 866,
      "detailKeys": [
       "productId",
       "variantId",
@@ -9092,7 +9092,7 @@
    "emitSites": [
     {
      "file": "components/phone-field.js",
-     "line": 709,
+     "line": 912,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -9196,7 +9196,7 @@
    "emitSites": [
     {
      "file": "components/phone-field.js",
-     "line": 841,
+     "line": 1044,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -9210,7 +9210,7 @@
     },
     {
      "file": "components/phone-field.js",
-     "line": 873,
+     "line": 1076,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -9224,7 +9224,7 @@
     },
     {
      "file": "components/phone-field.js",
-     "line": 963,
+     "line": 1166,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -9238,7 +9238,7 @@
     },
     {
      "file": "components/phone-field.js",
-     "line": 966,
+     "line": 1169,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -9252,7 +9252,7 @@
     },
     {
      "file": "components/phone-field.js",
-     "line": 981,
+     "line": 1184,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -9322,7 +9322,7 @@
    "emitSites": [
     {
      "file": "components/phone-field.js",
-     "line": 973,
+     "line": 1176,
      "detailKeys": [
       "entityId",
       "purpose"
@@ -9402,7 +9402,7 @@
    "emitSites": [
     {
      "file": "components/phone-field.js",
-     "line": 696,
+     "line": 899,
      "detailKeys": [
       "entityId",
       "purpose",
@@ -10138,7 +10138,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 835,
+     "line": 1078,
      "detailKeys": [
       "entityId"
      ],
@@ -10204,7 +10204,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 837,
+     "line": 1080,
      "detailKeys": [
       "entityId",
       "targetType",
@@ -10256,7 +10256,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 834,
+     "line": 1077,
      "detailKeys": [
       "entityId"
      ],
@@ -10326,7 +10326,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 843,
+     "line": 1086,
      "detailKeys": [
       "entityId",
       "value",
@@ -10394,7 +10394,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 832,
+     "line": 1075,
      "detailKeys": [
       "entityId",
       "targetType",
@@ -10458,7 +10458,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 851,
+     "line": 1094,
      "detailKeys": [
       "entityId",
       "answerId",
@@ -10538,7 +10538,7 @@
    "emitSites": [
     {
      "file": "components/qa-item.js",
-     "line": 829,
+     "line": 1072,
      "detailKeys": [
       "entityId",
       "answerId",
@@ -11309,7 +11309,7 @@
     },
     {
      "file": "components/sticky-buy-bar.js",
-     "line": 755,
+     "line": 860,
      "detailKeys": [
       "productId",
       "variantId",
@@ -11724,7 +11724,7 @@
    "emitSites": [
     {
      "file": "components/review-card.js",
-     "line": 1224,
+     "line": 1481,
      "detailKeys": [
       "entityId",
       "canonicalReviewId"
@@ -11775,7 +11775,7 @@
    "emitSites": [
     {
      "file": "components/review-card.js",
-     "line": 1222,
+     "line": 1479,
      "detailKeys": [
       "entityId"
      ],
@@ -11825,7 +11825,7 @@
    "emitSites": [
     {
      "file": "components/review-card.js",
-     "line": 1220,
+     "line": 1477,
      "detailKeys": [
       "entityId"
      ],
@@ -11909,7 +11909,7 @@
    "emitSites": [
     {
      "file": "components/review-card.js",
-     "line": 1216,
+     "line": 1473,
      "detailKeys": [
       "entityId",
       "expanded",
@@ -12072,7 +12072,7 @@
    "emitSites": [
     {
      "file": "components/review-card.js",
-     "line": 1196,
+     "line": 1453,
      "detailKeys": [
       "entityId",
       "vote",
@@ -12192,7 +12192,7 @@
     },
     {
      "file": "components/review-card.js",
-     "line": 1206,
+     "line": 1463,
      "detailKeys": [
       "entityId",
       "photoId"
@@ -12204,7 +12204,7 @@
     },
     {
      "file": "components/review-card.js",
-     "line": 1210,
+     "line": 1467,
      "detailKeys": [
       "entityId",
       "photoId",
@@ -12272,7 +12272,7 @@
    "emitSites": [
     {
      "file": "components/review-card.js",
-     "line": 1202,
+     "line": 1459,
      "detailKeys": [
       "entityId",
       "reported",
@@ -13091,7 +13091,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1282,
+     "line": 1534,
      "detailKeys": [
       "entityId"
      ],
@@ -13166,7 +13166,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1259,
+     "line": 1511,
      "detailKeys": [
       "entityId",
       "value",
@@ -13233,7 +13233,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1286,
+     "line": 1538,
      "detailKeys": [
       "entityId",
       "value",
@@ -13287,7 +13287,7 @@
    "emitSites": [
     {
      "file": "components/seller-card.js",
-     "line": 1281,
+     "line": 1533,
      "detailKeys": [
       "entityId"
      ],

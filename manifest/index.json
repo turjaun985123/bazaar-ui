@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "d08a4a21b110fc35a4db17f1bb3cdbc3a35d11608494a9fc922a2a4663998118"
+    "sha256": "de46031943df95191222eb34b247fad726eb751f6baf5747243b8a6a1e7be7a7"
   },
   "counts": {
     "shipped": 42,
@@ -3817,6 +3817,7 @@
         "error",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "motion",
         "seller",
@@ -4019,8 +4020,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 80827,
-        "gzip": 23231
+        "raw": 111126,
+        "gzip": 27802
       },
       "manifest": "manifest/components/seller-card.json",
       "manifestMissing": false
@@ -4123,6 +4124,7 @@
         "locale",
         "numerals",
         "server-now",
+        "variant",
         "theme",
         "motion",
         "verified-delivery-label",
@@ -4323,8 +4325,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 85106,
-        "gzip": 22104
+        "raw": 119038,
+        "gzip": 27349
       },
       "manifest": "manifest/components/review-card.json",
       "manifestMissing": false
@@ -4421,6 +4423,7 @@
         "numerals",
         "server-now",
         "timezone",
+        "variant",
         "theme",
         "motion",
         "question-label",
@@ -4591,7 +4594,8 @@
         "--bz-text",
         "--bz-text-muted",
         "--bz-warning-text",
-        "--bz-warning-tint"
+        "--bz-warning-tint",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "message-stack",
@@ -4600,8 +4604,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 59944,
-        "gzip": 17133
+        "raw": 91961,
+        "gzip": 21953
       },
       "manifest": "manifest/components/qa-item.json",
       "manifestMissing": false
@@ -4735,6 +4739,7 @@
         "label",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "motion",
         "label-region-label",
@@ -4824,7 +4829,8 @@
         "--bz-period-spinner",
         "--bz-space-1",
         "--bz-space-3",
-        "--bz-space-6"
+        "--bz-space-6",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "sticky-buy-bar",
@@ -4833,8 +4839,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 38743,
-        "gzip": 12171
+        "raw": 54548,
+        "gzip": 15009
       },
       "manifest": "manifest/components/sticky-buy-bar.json",
       "manifestMissing": false
@@ -6093,6 +6099,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "allow-save-choice",
         "save-scope",
@@ -6168,7 +6175,8 @@
         "--bz-space-14",
         "--bz-z-popover",
         "--bz-period-spinner",
-        "--bz-ease-linear"
+        "--bz-ease-linear",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "form-fields",
@@ -6177,8 +6185,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 89316,
-        "gzip": 24642
+        "raw": 123550,
+        "gzip": 29775
       },
       "manifest": "manifest/components/address-form.json",
       "manifestMissing": false
@@ -6276,6 +6284,7 @@
         "locale",
         "lang",
         "numerals",
+        "variant",
         "theme",
         "motion",
         "bn-fallback",
@@ -6401,7 +6410,8 @@
         "--bz-space-5",
         "--bz-space-6",
         "--bz-space-8",
-        "--bz-ease-linear"
+        "--bz-ease-linear",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "form-fields",
@@ -6410,8 +6420,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 58611,
-        "gzip": 16474
+        "raw": 80290,
+        "gzip": 20522
       },
       "manifest": "manifest/components/phone-field.json",
       "manifestMissing": false

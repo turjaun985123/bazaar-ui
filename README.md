@@ -1295,27 +1295,44 @@ parts contract.
 #### `bz-seller-card`
 
 File `components/seller-card.js`, manifest `manifest/components/seller-card.json`.
-137 attributes, 4 events.
+138 attributes, 4 events.
 
 Attributes:
 
 ```text
-entity-id name kind context heading-level lifecycle following follower-count loading error
-locale numerals theme motion seller strings label-metric-response-label label-metric-dispatch-label label-metric-cancellation-label
-label-metric-disputes-label label-metric-tenure-label label-fraction-chats label-fraction-orders label-median label-duration-minutes label-duration-hours label-median-minutes-name label-median-hours-name
-label-small-sample label-no-eligible-chats label-no-eligible-orders label-no-eligible-chats-evidence label-no-eligible-orders-evidence label-not-available label-no-data-supplied label-data-failed-validation label-record-too-old-rate
-label-window90 label-window180 label-window-since label-window-unknown label-percent label-percent-less-than-one label-fraction-percent label-per100 label-fraction-per100
-label-cell-sentence label-cell-unavailable-sentence label-tenure-years-months label-tenure-year-months label-tenure-years-month label-tenure-year-month label-tenure-years label-tenure-year label-tenure-months
-label-tenure-month label-tenure-under-month label-tenure-active label-completed-sales label-completed-sale label-tenure-no-sale label-tenure-no-sale-evidence label-tenure-no-sale-window label-record-updated
-label-record-how label-record-how-compact label-record-rounding label-definitions-heading label-metric-response-def label-metric-dispatch-def label-metric-cancellation-def label-metric-disputes-def label-metric-tenure-def
-label-excluded-line label-excluded-one-line label-small-sample-disclosure label-exclusion-cap-line label-disruption-line label-dispute-outcomes-line label-epoch-line label-seller-new label-seller-paused
-label-seller-paused-only label-seller-reopens label-seller-closed label-seller-closed-reason label-identity-contact label-identity-identity label-identity-business label-identity-line label-identity-expired
-label-identity-none label-identity-tier-contact label-identity-tier-identity label-identity-tier-business label-details-name label-claim-delivery label-claim-returns label-claim-cod label-claim-protection
+entity-id name kind context heading-level lifecycle following follower-count loading error locale
+numerals variant theme motion seller strings label-metric-response-label label-metric-dispatch-label
+label-metric-cancellation-label label-metric-disputes-label label-metric-tenure-label
+label-fraction-chats label-fraction-orders label-median label-duration-minutes label-duration-hours
+label-median-minutes-name label-median-hours-name label-small-sample label-no-eligible-chats
+label-no-eligible-orders label-no-eligible-chats-evidence label-no-eligible-orders-evidence
+label-not-available label-no-data-supplied label-data-failed-validation label-record-too-old-rate
+label-window90 label-window180 label-window-since label-window-unknown label-percent
+label-percent-less-than-one label-fraction-percent label-per100 label-fraction-per100
+label-cell-sentence label-cell-unavailable-sentence label-tenure-years-months
+label-tenure-year-months label-tenure-years-month label-tenure-year-month label-tenure-years
+label-tenure-year label-tenure-months label-tenure-month label-tenure-under-month
+label-tenure-active label-completed-sales label-completed-sale label-tenure-no-sale
+label-tenure-no-sale-evidence label-tenure-no-sale-window label-record-updated label-record-how
+label-record-how-compact label-record-rounding label-definitions-heading label-metric-response-def
+label-metric-dispatch-def label-metric-cancellation-def label-metric-disputes-def
+label-metric-tenure-def label-excluded-line label-excluded-one-line label-small-sample-disclosure
+label-exclusion-cap-line label-disruption-line label-dispute-outcomes-line label-epoch-line
+label-seller-new label-seller-paused label-seller-paused-only label-seller-reopens
+label-seller-closed label-seller-closed-reason label-identity-contact label-identity-identity
+label-identity-business label-identity-line label-identity-expired label-identity-none
+label-identity-tier-contact label-identity-tier-identity label-identity-tier-business
+label-details-name label-claim-delivery label-claim-returns label-claim-cod label-claim-protection
 label-claim-warranty
-label-claim-authenticity label-claim-line label-honour-line label-opens-new-tab label-policy-name label-action-visit label-action-chat label-action-follow label-action-following
-label-action-not-available label-visit-name label-chat-name label-chat-unread-name label-chat-unread-one-name label-follow-name label-following-name label-disabled-name label-disabled-reason-line
-label-still-working label-chat-available label-chat-away label-chat-away-only label-chat-offline label-rating-meta label-rating-meta-one label-rating-few label-rating-name
-label-rating-name-one label-followers label-follower-one label-record-unavailable label-record-unavailable-message label-record-stale label-loading-label label-follow-status-following label-follow-status-unfollowed
+label-claim-authenticity label-claim-line label-honour-line label-opens-new-tab
+label-policy-name label-action-visit label-action-chat label-action-follow label-action-following
+label-action-not-available label-visit-name label-chat-name label-chat-unread-name
+label-chat-unread-one-name label-follow-name label-following-name label-disabled-name
+label-disabled-reason-line label-still-working label-chat-available label-chat-away
+label-chat-away-only label-chat-offline label-rating-meta label-rating-meta-one label-rating-few
+label-rating-name label-rating-name-one label-followers label-follower-one label-record-unavailable
+label-record-unavailable-message label-record-stale label-loading-label
+label-follow-status-following label-follow-status-unfollowed
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1338,35 +1355,69 @@ Methods:
 focus
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-seller-card variant="loud-bazaar" entity-id="demo-s01"></bz-seller-card>
+```
+
 #### `bz-review-card`
 
 File `components/review-card.js`, manifest `manifest/components/review-card.json`.
-185 attributes, 7 events.
+186 attributes, 7 events.
 
 Attributes:
 
 ```text
 entity-id rating previous-rating title body author-name author-id author-anonymised author-avatar
-author-location language reviewed-at delivered-at edited-at verification incentive incentive-detail affiliation
-variant-id variant-label variant-seller variant-listing variant-context current-variant-id moderation moderation-at public-reason
-canonical-review-id queue-reason unmoderated viewer-role viewer-id voting vote helpful-count not-helpful-count
-count-basis counts-hidden vote-disabled-reason sign-in-href vote-pending vote-failed report-failed reported collapsible
-expanded response-expanded heading-level disabled disabled-reason loading error review photos
-response locale numerals server-now theme motion verified-delivery-label counted-label counted-delivered-label
-not-counted-label not-counted-delivered-label ordered-line-label none-line-label verification-not-stated-label incentive-discount-label incentive-gift-label incentive-free-product-label incentive-contest-label
-incentive-refund-offered-label incentive-other-label incentive-detail-label affiliation-seller-label affiliation-staff-label affiliation-family-label affiliation-paid-creator-label affiliation-brand-label name-withheld-label
-review-by-label rated-aria-label rating-word1-label rating-word2-label rating-word3-label rating-word4-label rating-word5-label no-written-review-label read-more-label
-show-less-label edited-label edited-rating-label variant-purchased-label variant-seller-label variant-listing-label variant-not-stated-label variant-mismatch-label photos-header-label
-photos-header-unverified-label photo-aria-label photo-aria-tier-label photo-aria-alt-label photo-aria-tier-alt-label photo-flag-edited-label photo-flag-ai-generated-label photo-flag-ai-enhanced-label photo-aria-flagged-label
-photo-aria-unavailable-label show-all-photos-label more-photos-label seller-response-label response-from-label response-edited-label response-after-edit-label response-pending-label response-removed-label
-helpful-label not-helpful-label vote-count-label vote-aria-helpful-label vote-aria-helpful-count-label vote-aria-helpful-pressed-label vote-aria-helpful-pressed-count-label vote-aria-not-helpful-label vote-aria-not-helpful-count-label
-vote-aria-not-helpful-pressed-label vote-aria-not-helpful-pressed-count-label saving-label vote-failed-label report-failed-label own-vote-label seller-vote-label sign-in-vote-label unpublished-vote-label
-report-label reported-label report-review-label withdraw-report-label report-response-label withdraw-report-response-label edit-review-label delete-review-label edit-review-aria-label
-delete-review-aria-label pending-banner-label held-banner-label moderator-banner-label moderator-banner-reason-label removed-tombstone-label removed-tombstone-plain-label removed-reason-label reason-spam-label
-reason-abuse-label reason-personal-information-label reason-off-topic-label reason-policy-label duplicate-tombstone-label superseded-tombstone-label superseded-plain-label canonical-action-label
-show-removed-label hide-removed-label unavailable-title-label unavailable-body-label loading-text-label announce-vote-saved-label announce-vote-saved-plain-label announce-vote-withdrawn-label
-announce-vote-withdrawn-plain-label announce-not-helpful-saved-label announce-not-helpful-saved-plain-label announce-not-helpful-withdrawn-label announce-not-helpful-withdrawn-plain-label announce-report-saved-label announce-report-withdrawn-label date-aria-label
-relative-date-label just-now-label minute-one-label minute-other-label hour-one-label hour-other-label day-one-label day-other-label
+author-location language reviewed-at delivered-at edited-at verification incentive incentive-detail
+affiliation variant-id variant-label variant-seller variant-listing variant-context
+current-variant-id moderation moderation-at public-reason canonical-review-id queue-reason
+unmoderated viewer-role viewer-id voting vote helpful-count not-helpful-count count-basis
+counts-hidden vote-disabled-reason sign-in-href vote-pending vote-failed report-failed reported
+collapsible expanded response-expanded heading-level disabled disabled-reason loading error review
+photos response locale numerals server-now variant theme motion verified-delivery-label
+counted-label counted-delivered-label not-counted-label not-counted-delivered-label
+ordered-line-label none-line-label verification-not-stated-label incentive-discount-label
+incentive-gift-label incentive-free-product-label incentive-contest-label
+incentive-refund-offered-label incentive-other-label incentive-detail-label affiliation-seller-label
+affiliation-staff-label affiliation-family-label affiliation-paid-creator-label
+affiliation-brand-label name-withheld-label review-by-label rated-aria-label rating-word1-label
+rating-word2-label rating-word3-label rating-word4-label rating-word5-label no-written-review-label
+read-more-label show-less-label edited-label edited-rating-label variant-purchased-label
+variant-seller-label variant-listing-label variant-not-stated-label variant-mismatch-label
+photos-header-label photos-header-unverified-label photo-aria-label photo-aria-tier-label
+photo-aria-alt-label photo-aria-tier-alt-label photo-flag-edited-label photo-flag-ai-generated-label
+photo-flag-ai-enhanced-label photo-aria-flagged-label photo-aria-unavailable-label
+show-all-photos-label more-photos-label seller-response-label response-from-label
+response-edited-label response-after-edit-label response-pending-label response-removed-label
+helpful-label not-helpful-label vote-count-label vote-aria-helpful-label
+vote-aria-helpful-count-label vote-aria-helpful-pressed-label vote-aria-helpful-pressed-count-label
+vote-aria-not-helpful-label vote-aria-not-helpful-count-label vote-aria-not-helpful-pressed-label
+vote-aria-not-helpful-pressed-count-label saving-label vote-failed-label report-failed-label
+own-vote-label seller-vote-label sign-in-vote-label unpublished-vote-label report-label
+reported-label report-review-label withdraw-report-label report-response-label
+withdraw-report-response-label edit-review-label delete-review-label edit-review-aria-label
+delete-review-aria-label pending-banner-label held-banner-label moderator-banner-label
+moderator-banner-reason-label removed-tombstone-label removed-tombstone-plain-label
+removed-reason-label reason-spam-label reason-abuse-label reason-personal-information-label
+reason-off-topic-label reason-policy-label duplicate-tombstone-label superseded-tombstone-label
+superseded-plain-label canonical-action-label show-removed-label hide-removed-label
+unavailable-title-label unavailable-body-label loading-text-label announce-vote-saved-label
+announce-vote-saved-plain-label announce-vote-withdrawn-label announce-vote-withdrawn-plain-label
+announce-not-helpful-saved-label announce-not-helpful-saved-plain-label
+announce-not-helpful-withdrawn-label announce-not-helpful-withdrawn-plain-label
+announce-report-saved-label announce-report-withdrawn-label date-aria-label relative-date-label
+just-now-label minute-one-label minute-other-label hour-one-label hour-other-label day-one-label
+day-other-label
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1387,32 +1438,59 @@ appeal
 author-actions
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-review-card variant="loud-bazaar" entity-id="r_8" viewer-role="public"></bz-review-card>
+```
+
 #### `bz-qa-item`
 
 File `components/qa-item.js`, manifest `manifest/components/qa-item.json`.
-158 attributes, 7 events.
+159 attributes, 7 events.
 
 Attributes:
 
 ```text
-entity-id question asker-name asker-id asked-at question-applies-to question-applies-to-label question-applies-to-id asker-role
-answers moderation-state body-visible moderation-note removed-by removed-at removal-reason reason-note canonical-href
-canonical-label canonical-external expected-answerer sla current-variant-id current-variant-label mixed-experience viewer-role viewer-id
-answer-eligibility answer-ineligibility-reason ask-href show-ask answer-href show-answer show-notify notify-state appeal-href
-show-appeal sign-in-href question-reported marketplace-name freshness-note surface last heading-level loading
-disabled disabled-reason error locale numerals server-now timezone theme motion
-question-label asked-by-label asked-by-you-label role-seller-label role-brand-label role-marketplace-label role-buyer-label role-community-label role-asker-label
-interest-seller-label interest-brand-label interest-marketplace-label interest-asker-label interest-community-none-label scope-seller-label scope-seller-plain-label scope-brand-label scope-brand-plain-label
-scope-staff-label scope-none-label source-not-stated-label source-unknown-label verified-delivery-label ordered-line-label no-verified-purchase-label incentivised-label chosen-label
-reconfirmed-label reconfirmed-plain-label edited-label edited-note-label answered-on-label applies-to-label applies-all-label variant-note-label question-variant-label
-helpful-label not-helpful-label vote-count-label vote-aria-helpful-label vote-aria-helpful-count-label vote-aria-helpful-pressed-label vote-aria-helpful-pressed-count-label vote-aria-not-helpful-label vote-aria-not-helpful-count-label
-vote-aria-not-helpful-pressed-label vote-aria-not-helpful-pressed-count-label saving-label vote-closed-superseded-label own-vote-label sign-in-vote-label report-label reported-label report-question-label
-report-answer-label report-answer-plain-label answer-by-label answer-plain-label unanswered-label expected-seller-label expected-brand-label expected-marketplace-label expected-community-label
-sla-label answer-action-label ask-action-label notify-label notify-on-label appeal-label duplicate-label duplicate-link-label duplicate-answer-label
-superseded-label superseded-plain-label show-superseded-label hide-superseded-label under-review-label pending-author-label pending-public-label held-author-label
-removed-label removed-plain-label removed-by-marketplace-label removed-by-author-label removed-by-seller-label removed-by-brand-label reason-spam-label reason-abuse-label
-reason-personal-data-label reason-off-topic-label reason-legal-label reason-other-label reason-not-stated-label unavailable-question-label unavailable-answer-label unavailable-body-label
-date-aria-label just-now-label minute-one-label minute-other-label hour-one-label hour-other-label day-one-label day-other-label
+entity-id question asker-name asker-id asked-at question-applies-to question-applies-to-label
+question-applies-to-id asker-role answers moderation-state body-visible moderation-note removed-by
+removed-at removal-reason reason-note canonical-href canonical-label canonical-external
+expected-answerer sla current-variant-id current-variant-label mixed-experience viewer-role
+viewer-id answer-eligibility answer-ineligibility-reason ask-href show-ask answer-href show-answer
+show-notify notify-state appeal-href show-appeal sign-in-href question-reported marketplace-name
+freshness-note surface last heading-level loading disabled disabled-reason error locale numerals
+server-now timezone variant theme motion question-label asked-by-label asked-by-you-label
+role-seller-label role-brand-label role-marketplace-label role-buyer-label role-community-label
+role-asker-label interest-seller-label interest-brand-label interest-marketplace-label
+interest-asker-label interest-community-none-label scope-seller-label scope-seller-plain-label
+scope-brand-label scope-brand-plain-label scope-staff-label scope-none-label source-not-stated-label
+source-unknown-label verified-delivery-label ordered-line-label no-verified-purchase-label
+incentivised-label chosen-label reconfirmed-label reconfirmed-plain-label edited-label
+edited-note-label answered-on-label applies-to-label applies-all-label variant-note-label
+question-variant-label helpful-label not-helpful-label vote-count-label vote-aria-helpful-label
+vote-aria-helpful-count-label vote-aria-helpful-pressed-label vote-aria-helpful-pressed-count-label
+vote-aria-not-helpful-label vote-aria-not-helpful-count-label vote-aria-not-helpful-pressed-label
+vote-aria-not-helpful-pressed-count-label saving-label vote-closed-superseded-label own-vote-label
+sign-in-vote-label report-label reported-label report-question-label report-answer-label
+report-answer-plain-label answer-by-label answer-plain-label unanswered-label expected-seller-label
+expected-brand-label expected-marketplace-label expected-community-label sla-label
+answer-action-label ask-action-label notify-label notify-on-label appeal-label duplicate-label
+duplicate-link-label duplicate-answer-label superseded-label superseded-plain-label
+show-superseded-label hide-superseded-label under-review-label pending-author-label
+pending-public-label held-author-label removed-label removed-plain-label
+removed-by-marketplace-label removed-by-author-label removed-by-seller-label removed-by-brand-label
+reason-spam-label reason-abuse-label reason-personal-data-label reason-off-topic-label
+reason-legal-label reason-other-label reason-not-stated-label unavailable-question-label
+unavailable-answer-label unavailable-body-label date-aria-label just-now-label minute-one-label
+minute-other-label hour-one-label hour-other-label day-one-label day-other-label
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1433,22 +1511,42 @@ asker-actions
 empty-actions
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-qa-item variant="loud-bazaar" entity-id="q_8" question="Is it waterproof?"></bz-qa-item>
+```
+
 #### `bz-sticky-buy-bar`
 
 File `components/sticky-buy-bar.js`, manifest `manifest/components/sticky-buy-bar.json`.
-74 attributes, 4 events.
+75 attributes, 4 events.
 
 Attributes:
 
 ```text
-mode suppressed keyboard-open pending pending-action added subscribed loading disabled disabled-reason
-error error-label product-id product-name variant-id variant-label seller-id variant-kind-label price-basis price-poisha
-price-min-poisha price-max-poisha stock-state stock-label show-add-to-cart href label locale numerals
-theme motion label-region-label label-buy-now label-choose-options label-notify-me label-notify-subscribed label-added label-still-working
-label-price-exact label-price-from label-price-range label-price-unavailable label-price-words label-price-words-poisha label-price-from-words label-price-range-words label-delivery-later
-label-choose-variant label-choose-variant-no-kind label-depends-variant label-depends-no-kind label-out-of-stock label-not-made label-product-unavailable label-disabled-generic label-add-to-cart-name
-label-add-to-cart-no-name label-added-name label-added-no-name label-buy-name label-buy-name-variant label-buy-name-no-name label-choose-name label-choose-name-no-name label-notify-name
-label-notify-name-no-name label-subscribed-name label-subscribed-no-name label-disabled-name label-loading label-error-buy-failed label-error-add-failed label-error-notify-failed label-error-invalid-data
+mode suppressed keyboard-open pending pending-action added subscribed loading disabled
+disabled-reason error error-label product-id product-name variant-id variant-label seller-id
+variant-kind-label price-basis price-poisha price-min-poisha price-max-poisha stock-state
+stock-label show-add-to-cart href label locale numerals variant theme motion label-region-label
+label-buy-now label-choose-options label-notify-me label-notify-subscribed label-added
+label-still-working label-price-exact label-price-from label-price-range label-price-unavailable
+label-price-words label-price-words-poisha label-price-from-words label-price-range-words
+label-delivery-later label-choose-variant label-choose-variant-no-kind label-depends-variant
+label-depends-no-kind label-out-of-stock label-not-made label-product-unavailable
+label-disabled-generic label-add-to-cart-name label-add-to-cart-no-name label-added-name
+label-added-no-name label-buy-name label-buy-name-variant label-buy-name-no-name label-choose-name
+label-choose-name-no-name label-notify-name label-notify-name-no-name label-subscribed-name
+label-subscribed-no-name label-disabled-name label-loading label-error-buy-failed
+label-error-add-failed label-error-notify-failed label-error-invalid-data
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1474,6 +1572,20 @@ price
 qualifier
 add
 primary
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-sticky-buy-bar variant="loud-bazaar" mode="fixed" product-id="demo-p01"></bz-sticky-buy-bar>
 ```
 
 #### `bz-image-gallery`
@@ -1920,13 +2032,14 @@ parts contract.
 #### `bz-address-form`
 
 File `components/address-form.js`, manifest `manifest/components/address-form.json`.
-18 attributes, 5 events.
+19 attributes, 5 events.
 
 Attributes:
 
 ```text
-mode locale numerals motion theme allow-save-choice save-scope allow-default-choice default-label-kind
-require-upazila block-on-pending hide-actions disabled disabled-reason form-value-detail masking submit-pending submit-label
+mode locale numerals motion variant theme allow-save-choice save-scope allow-default-choice
+default-label-kind require-upazila block-on-pending hide-actions disabled disabled-reason
+form-value-detail masking submit-pending submit-label
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1956,25 +2069,44 @@ applyValue
 focus
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-address-form variant="loud-bazaar" allow-save-choice="" save-scope="device"></bz-address-form>
+```
+
 #### `bz-phone-field`
 
 File `components/phone-field.js`, manifest `manifest/components/phone-field.json`.
-98 attributes, 4 events.
+99 attributes, 4 events.
 
 Attributes:
 
 ```text
-purpose name required disabled readonly masked international country size
-label hint placeholder autocomplete check-state check-label external-error-code external-warning-code confirming
-confirm-label loading entity-id enterkeyhint locale lang numerals theme motion
-bn-fallback optional unavailable international-unavailable label-delivery label-otp label-account label-payout label-contact
-label-alternate label-lookup label-generic hint-delivery hint-otp hint-account hint-payout hint-contact hint-alternate
-hint-lookup hint-international select-country country-label confirm-heading confirm-body-otp confirm-body-account confirm-body-generic confirm-send
-confirm-edit paste-heading-one paste-heading-many paste-found-count paste-cancel paste-none paste-available paste-inserted paste-refused
-kind-mobile kind-landline kind-ip-phone kind-international kind-short-code check-matched check-mismatch error-required error-invalid-characters
-error-country-required error-trunk-after-country error-landline-delivery error-landline error-landline-payout error-ip-not-allowed ip-reason-sms ip-reason-calls ip-reason-payout
-error-short-code error-international-delivery error-international-not-allowed error-bad-third-digit error-wrong-length-short error-wrong-length-long error-wrong-length-range error-not-registered error-already-registered
-error-rate-limited error-name-mismatch warn-alternate-same warn-unverified-number warn-landline-contact announce-fixed announce-country masked-name
+purpose name required disabled readonly masked international country size label hint placeholder
+autocomplete check-state check-label external-error-code external-warning-code confirming
+confirm-label loading entity-id enterkeyhint locale lang numerals variant theme motion bn-fallback
+optional unavailable international-unavailable label-delivery label-otp label-account label-payout
+label-contact label-alternate label-lookup label-generic hint-delivery hint-otp hint-account
+hint-payout hint-contact hint-alternate hint-lookup hint-international select-country country-label
+confirm-heading confirm-body-otp confirm-body-account confirm-body-generic confirm-send confirm-edit
+paste-heading-one paste-heading-many paste-found-count paste-cancel paste-none paste-available
+paste-inserted paste-refused kind-mobile kind-landline kind-ip-phone kind-international
+kind-short-code check-matched check-mismatch error-required error-invalid-characters
+error-country-required error-trunk-after-country error-landline-delivery error-landline
+error-landline-payout error-ip-not-allowed ip-reason-sms ip-reason-calls ip-reason-payout
+error-short-code error-international-delivery error-international-not-allowed error-bad-third-digit
+error-wrong-length-short error-wrong-length-long error-wrong-length-range error-not-registered
+error-already-registered error-rate-limited error-name-mismatch warn-alternate-same
+warn-unverified-number warn-landline-contact announce-fixed announce-country masked-name
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1997,6 +2129,20 @@ focus
 validate
 reset
 select
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-phone-field variant="loud-bazaar" purpose="delivery" name="phone"></bz-phone-field>
 ```
 
 #### `bz-otp-input`
