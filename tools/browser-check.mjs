@@ -2402,9 +2402,9 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
               + 'input, select, textarea, a[href], button')]
               .filter((el) => !el.disabled && el.getClientRects().length
                 && el.getAttribute('aria-disabled') !== 'true'
-                && !(el.tagName === 'A' && el.getAttribute('href')
-                  && !el.getAttribute('href').startsWith('#')));
+);
             let tried = 0;
+            cands.sort((a, b) => (a.tagName === 'A') - (b.tagName === 'A'));
             for (const el of cands.slice(0, 24)) {
               tried += 1;
               try {
@@ -2412,7 +2412,10 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
                   el.focus();
                   if (el.type === 'checkbox' || el.type === 'radio') el.click();
                   else {
-                    el.value = el.type === 'number' ? '2' : el.maxLength === 1 ? '1' : 'test';
+                    if (el.maxLength === 1) {
+                      document.execCommand('selectAll', false, null);
+                      document.execCommand('insertText', false, '1');
+                    } else el.value = el.type === 'number' ? '2' : 'test';
                     el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
                     el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
                     el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
