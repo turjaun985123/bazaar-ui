@@ -68,21 +68,21 @@ being implemented; pending = not started.
 
 - address-form: done
 - phone-field: done
-- otp-input: pending
-- error-summary: pending
+- otp-input: done
+- error-summary: done
 
 ## Orders (2)
 
-- order-lookup: pending
-- order-timeline: pending
+- order-lookup: done
+- order-timeline: done
 
 ## Feedback (3)
 
-- toast-stack: pending
-- skeleton-card: pending
-- empty-state: pending
+- toast-stack: done
+- skeleton-card: done
+- empty-state: done
 
-Total: 42 components. Done 35, pending 7.
+Total: 42 components. Done 42, pending 0.
 Groups push in order: cart-drawer, navigation, discovery,
 product, cart and checkout, forms/orders/feedback. Each push is
 watched to CI and Pages verdicts before the next group starts.

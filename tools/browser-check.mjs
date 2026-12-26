@@ -2163,7 +2163,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
     { slug: 'mobile-bottom-nav', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-nav-select" },
     { slug: 'search-bar', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-search-suggestion-select" },
+      gesture: 'generic', event: "bz-search-submit" },
     { slug: 'filter-panel', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-filter-change" },
     { slug: 'filter-chips', marker: '[data-variant]', preset: 'variant-loud-bazaar',
@@ -2204,6 +2204,20 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
       gesture: 'generic', event: "bz-address-dirty-change" },
     { slug: 'phone-field', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-phone-input" },
+    { slug: 'otp-input', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-otp-change" },
+    { slug: 'error-summary', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-error-summary-activate" },
+    { slug: 'order-lookup', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-order-lookup-submit" },
+    { slug: 'order-timeline', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-parcel-tracking-copy" },
+    { slug: 'toast-stack', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-toast-action" },
+    { slug: 'skeleton-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: null },
+    { slug: 'empty-state', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-empty-action" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {
@@ -2413,7 +2427,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
             }
             if (wantedEvent && !window.__bzcVariantEvents.slice(before)
               .some((e) => e.type === wantedEvent)) {
-              for (const el of root.querySelectorAll('[role="option"], button, a[href]')) {
+              for (const el of root.querySelectorAll('[role="option"], button')) {
                 if (el.disabled || !el.getClientRects().length) continue;
                 try { el.click(); } catch { /* next */ }
                 if (window.__bzcVariantEvents.slice(before)

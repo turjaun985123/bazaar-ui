@@ -1,2490 +1,2877 @@
 {
- "schemaVersion": 1,
- "tag": "bz-order-lookup",
- "slug": "order-lookup",
- "name": {
-  "en": "Order Lookup",
-  "bn": "অর্ডার লুকআপ"
- },
- "group": "orders",
- "order": 5,
- "specFamily": "order-lookup-status",
- "familyRole": "primary",
- "status": "shipped",
- "statusNote": null,
- "file": "order-lookup.js",
- "spec": "docs/redesign/design/component-order-lookup-status.md",
- "since": "2026-12-25",
- "purpose": {
-  "summary": {
-   "en": "Guest lookup by order number plus checkout mobile, enumeration-proof generic failure.",
-   "bn": "অর্ডার নম্বর ও মোবাইল নম্বর দিয়ে অতিথি অনুসন্ধান।"
+  "schemaVersion": 1,
+  "tag": "bz-order-lookup",
+  "slug": "order-lookup",
+  "name": {
+    "en": "Order Lookup",
+    "bn": "অর্ডার লুকআপ"
   },
-  "body": {
-   "en": "Collects the credential pair, validates format locally with specific non-leaking errors, and hands the pair to the host exactly once per deliberate submit. The host owns verification, rate limiting and every verdict; no order data is invented or rendered here.",
-   "bn": "জোড়া তথ্য হোস্টকে দেওয়া হয়; যাচাই হোস্টের কাজ।"
-  }
- },
- "keywords": {
-  "en": [
-   "order tracking",
-   "guest lookup",
-   "track order",
-   "order number",
-   "phone verification"
-  ],
-  "bn": [
-   "অর্ডার ট্র্যাকিং",
-   "অতিথি অনুসন্ধান"
-  ],
-  "banglish": [
-   "order tracking",
-   "guest lookup"
-  ]
- },
- "formAssociated": true,
- "attributes": [
-  {
-   "name": "state",
-   "type": "enum",
-   "role": "state",
-   "required": false,
-   "default": {
-    "kind": "mechanical",
-    "value": "idle",
-    "rationale": "Absent state is idle; no data claim."
-   },
-   "enumValues": [
-    "idle",
-    "submitting",
-    "not-matched",
-    "rate-limited",
-    "locked",
-    "network-error",
-    "step-up-required"
-   ],
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Host verdict state. Absent or unknown renders idle with no alert; not-matched is the single generic credential failure for every cause.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "idle",
-   "invalidBehaviour": "idle-no-alert",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "slow",
-   "type": "boolean",
-   "role": "state",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Still-working line while submitting; host-driven, no internal timer.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "",
-   "invalidBehaviour": "ignored",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "retry-at",
-   "type": "datetime",
-   "role": "data",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Offset datetime required with rate-limited; absolute Asia/Dhaka retry time. Missing or invalid renders network-error shape, never an invented time.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "2025-12-25T15:30:00+06:00",
-   "invalidBehaviour": "network-error-shape",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "reference",
-   "type": "string",
-   "role": "data",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Cause-independent support correlation ID shown under generic failure or host error only.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "REF-0000",
-   "invalidBehaviour": "omitted",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "masked-destination",
-   "type": "string",
-   "role": "data",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Host-masked code destination for step-up-required, last 3 shown; component never derives it from the typed number.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "01X** ***678",
-   "invalidBehaviour": "omitted",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "order-id-shape",
-   "type": "string",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Placeholder shape and hint example, for example BZ-000000; absent renders empty placeholder. Never a plausible real order number.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "BZ-000000",
-   "invalidBehaviour": "empty-placeholder",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "order-id-min-length",
-   "type": "int",
-   "role": "validation",
-   "required": false,
-   "default": {
-    "kind": "mechanical",
-    "value": 4,
-    "rationale": "Mechanical floor."
-   },
-   "enumValues": null,
-   "constraints": {
-    "min": 4,
-    "max": 32
-   },
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Minimum significant order-number characters, 4-32; mechanical floor default 4.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "4",
-   "invalidBehaviour": "floor-4",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "order-id-charset",
-   "type": "enum",
-   "role": "validation",
-   "required": false,
-   "default": {
-    "kind": "mechanical",
-    "value": "alnum-hyphen",
-    "rationale": "Mechanical default grammar."
-   },
-   "enumValues": [
-    "alnum-hyphen",
-    "alnum",
-    "digits"
-   ],
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Host order-number grammar; absent is alnum-hyphen mechanical default.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "alnum-hyphen",
-   "invalidBehaviour": "alnum-hyphen",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "order-id-strip-hyphens",
-   "type": "boolean",
-   "role": "validation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Strip hyphens in the normalised emitted order number.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "",
-   "invalidBehaviour": "hyphens-preserved",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "support-href",
-   "type": "url",
-   "role": "action",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Allowlisted help-row link (https, tel, relative); invalid renders no help row.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "/support",
-   "invalidBehaviour": "omitted",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "support-action",
-   "type": "boolean",
-   "role": "action",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Help row emits bz-order-lookup-request {kind:support} instead of navigating.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "",
-   "invalidBehaviour": "omitted",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "offline",
-   "type": "boolean",
-   "role": "state",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Host connectivity fact; submit disabled-with-reason, typed values kept.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "",
-   "invalidBehaviour": "online",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "disabled",
-   "type": "boolean",
-   "role": "state",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Guest lookup disabled entirely; requires disabled-reason.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "",
-   "invalidBehaviour": "enabled",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "disabled-reason",
-   "type": "string",
-   "role": "data",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Rendered reason for disabled, described-by the submit.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "disabled-reason",
-   "invalidBehaviour": "fallback-reason",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "error",
-   "type": "string",
-   "role": "state",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Host error code; renders generic danger alert, raw code never shown.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "error",
-   "invalidBehaviour": "no-alert",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "heading-level",
-   "type": "int",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "mechanical",
-    "value": 2,
-    "rationale": "Mechanical default."
-   },
-   "enumValues": null,
-   "constraints": {
-    "min": 2,
-    "max": 4
-   },
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Heading level 2-4; mechanical default 2.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "2",
-   "invalidBehaviour": "level-2",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "locale",
-   "type": "string",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Locale; bn renders labelled English fallback while BN_REVIEWED=false.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "en",
-   "invalidBehaviour": "ancestor-lang",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "numerals",
-   "type": "enum",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": [
-    "latn",
-    "beng"
-   ],
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Numeral system; order number, phone and retry time always Latin digits.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "latn",
-   "invalidBehaviour": "locale-derived",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "lang",
-   "type": "string",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Language hint honoured by locale resolution.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "en",
-   "invalidBehaviour": "ancestor-lang",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "motion",
-   "type": "enum",
-   "role": "config",
-   "required": false,
-   "default": {
-    "kind": "mechanical",
-    "value": "system",
-    "rationale": null
-   },
-   "enumValues": [
-    "system",
-    "reduce"
-   ],
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "behaviour",
-   "description": {
-    "en": "Reduce collapses motion; can only add reduction over OS preference.",
-    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
-   },
-   "example": "system",
-   "invalidBehaviour": "ignore",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "theme",
-   "type": "enum",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": [
-    "light",
-    "dark"
-   ],
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "Explicit colour scheme; host --bz-* tokens still win per R-02.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "light",
-   "invalidBehaviour": "os-scheme",
-   "stringKey": null,
-   "legacyName": null
-  },
-  {
-   "name": "strings",
-   "type": "json",
-   "role": "presentation",
-   "required": false,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "enumValues": null,
-   "constraints": null,
-   "reflects": true,
-   "sensitivity": "public",
-   "controlGroup": "state",
-   "description": {
-    "en": "JSON catalog overriding every string per key including aria text; templates missing a required placeholder fall back per key.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   },
-   "example": "strings",
-   "invalidBehaviour": "built-in-catalog",
-   "stringKey": null,
-   "legacyName": null
-  }
- ],
- "properties": [
-  {
-   "name": "state",
-   "type": "enum",
-   "access": "read-write",
-   "attribute": "state",
-   "enumValues": [
-    "idle",
-    "submitting",
-    "not-matched",
-    "rate-limited",
-    "locked",
-    "network-error",
-    "step-up-required"
-   ],
-   "schema": null,
-   "default": {
-    "kind": "mechanical",
-    "value": "idle",
-    "rationale": "Absent state is idle; no data claim."
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for state. Host verdict state. Absent or unknown renders idle with no alert; not-matched is the single generic credential failure for every cause.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "slow",
-   "type": "boolean",
-   "access": "read-write",
-   "attribute": "slow",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for slow. Still-working line while submitting; host-driven, no internal timer.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "retryAt",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "retry-at",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for retry-at. Offset datetime required with rate-limited; absolute Asia/Dhaka retry time. Missing or invalid renders network-error shape, never an invented time.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "reference",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "reference",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for reference. Cause-independent support correlation ID shown under generic failure or host error only.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "maskedDestination",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "masked-destination",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for masked-destination. Host-masked code destination for step-up-required, last 3 shown; component never derives it from the typed number.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "orderIdShape",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "order-id-shape",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for order-id-shape. Placeholder shape and hint example, for example BZ-000000; absent renders empty placeholder. Never a plausible real order number.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "orderIdMinLength",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "order-id-min-length",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "mechanical",
-    "value": 4,
-    "rationale": "Mechanical floor."
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for order-id-min-length. Minimum significant order-number characters, 4-32; mechanical floor default 4.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "orderIdCharset",
-   "type": "enum",
-   "access": "read-write",
-   "attribute": "order-id-charset",
-   "enumValues": [
-    "alnum-hyphen",
-    "alnum",
-    "digits"
-   ],
-   "schema": null,
-   "default": {
-    "kind": "mechanical",
-    "value": "alnum-hyphen",
-    "rationale": "Mechanical default grammar."
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for order-id-charset. Host order-number grammar; absent is alnum-hyphen mechanical default.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "orderIdStripHyphens",
-   "type": "boolean",
-   "access": "read-write",
-   "attribute": "order-id-strip-hyphens",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for order-id-strip-hyphens. Strip hyphens in the normalised emitted order number.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "supportHref",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "support-href",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for support-href. Allowlisted help-row link (https, tel, relative); invalid renders no help row.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "supportAction",
-   "type": "boolean",
-   "access": "read-write",
-   "attribute": "support-action",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for support-action. Help row emits bz-order-lookup-request {kind:support} instead of navigating.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "offline",
-   "type": "boolean",
-   "access": "read-write",
-   "attribute": "offline",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for offline. Host connectivity fact; submit disabled-with-reason, typed values kept.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "disabled",
-   "type": "boolean",
-   "access": "read-write",
-   "attribute": "disabled",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for disabled. Guest lookup disabled entirely; requires disabled-reason.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "disabledReason",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "disabled-reason",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for disabled-reason. Rendered reason for disabled, described-by the submit.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "error",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "error",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for error. Host error code; renders generic danger alert, raw code never shown.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "headingLevel",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "heading-level",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "mechanical",
-    "value": 2,
-    "rationale": "Mechanical default."
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for heading-level. Heading level 2-4; mechanical default 2.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "locale",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "locale",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for locale. Locale; bn renders labelled English fallback while BN_REVIEWED=false.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "numerals",
-   "type": "enum",
-   "access": "read-write",
-   "attribute": "numerals",
-   "enumValues": [
-    "latn",
-    "beng"
-   ],
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for numerals. Numeral system; order number, phone and retry time always Latin digits.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "lang",
-   "type": "string",
-   "access": "read-write",
-   "attribute": "lang",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for lang. Language hint honoured by locale resolution.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "motion",
-   "type": "enum",
-   "access": "read-write",
-   "attribute": "motion",
-   "enumValues": [
-    "system",
-    "reduce"
-   ],
-   "schema": null,
-   "default": {
-    "kind": "mechanical",
-    "value": "system",
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Reduce collapses motion; can only add reduction over OS preference.",
-    "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
-   }
-  },
-  {
-   "name": "theme",
-   "type": "enum",
-   "access": "read-write",
-   "attribute": "theme",
-   "enumValues": [
-    "light",
-    "dark"
-   ],
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for theme. Explicit colour scheme; host --bz-* tokens still win per R-02.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  },
-  {
-   "name": "strings",
-   "type": "object",
-   "access": "read-write",
-   "attribute": "strings",
-   "enumValues": null,
-   "schema": null,
-   "default": {
-    "kind": "none",
-    "value": null,
-    "rationale": null
-   },
-   "sensitivity": "public",
-   "description": {
-    "en": "Camel-case property for strings. JSON catalog overriding every string per key including aria text; templates missing a required placeholder fall back per key.",
-    "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
-   }
-  }
- ],
- "methods": [],
- "slots": [
-  {
-   "name": "help-extra",
-   "required": false,
-   "fallback": "none",
-   "fallbackDescription": {
-    "en": "Nothing renders under the help row.",
-    "bn": "কিছুই দেখায় না।"
-   },
-   "contentKind": "text",
-   "description": {
-    "en": "Host help text under the help row, never inside the alert.",
-    "bn": "সাহায্যের লেখা।"
-   },
-   "keyboardNote": {
-    "en": "Slotted links join tab order after the help row.",
-    "bn": "ট্যাব ক্রম।"
-   }
-  }
- ],
- "events": [
-  {
-   "name": "bz-order-lookup-submit",
-   "description": {
-    "en": "Deliberate lookup intent carrying the normalised order number and canonical E.164 phone. Sensitive Class D payload: never log detail, never forward to analytics, never put in a URL. Host confirms by setting state; veto by preventDefault must be explained via state.",
-    "bn": "সংবেদনশীল তথ্য; লগ করা যাবে না।"
-   },
-   "cancelable": true,
-   "vetoMeaning": {
-    "en": "Host vetoes the attempt (bot challenge, offline queue) and must set state to explain.",
-    "bn": "হোস্ট বাতিল করতে পারে।"
-   },
-   "bubbles": true,
-   "composed": true,
-   "noOpSuppressed": false,
-   "ordering": {
-    "after": [],
-    "before": []
-   },
-   "neverLog": true,
-   "detail": [
-    {
-     "key": "orderId",
-     "type": "id",
-     "required": true,
-     "enumValues": null,
-     "sensitivity": "class-d",
-     "description": {
-      "en": "Normalised order number. Class D with the phone; never log.",
-      "bn": "ঘটনার মান।"
-     }
+  "group": "orders",
+  "order": 5,
+  "specFamily": "order-lookup-status",
+  "familyRole": "primary",
+  "status": "shipped",
+  "statusNote": null,
+  "file": "order-lookup.js",
+  "spec": "docs/redesign/design/component-order-lookup-status.md",
+  "since": "2026-12-25",
+  "purpose": {
+    "summary": {
+      "en": "Guest lookup by order number plus checkout mobile, enumeration-proof generic failure.",
+      "bn": "অর্ডার নম্বর ও মোবাইল নম্বর দিয়ে অতিথি অনুসন্ধান।"
     },
-    {
-     "key": "phone",
-     "type": "phone",
-     "required": true,
-     "enumValues": null,
-     "sensitivity": "class-d",
-     "description": {
-      "en": "Canonical E.164 +8801XXXXXXXXX. Class D credential; never log, persist or reflect.",
-      "bn": "ঘটনার মান।"
-     }
+    "body": {
+      "en": "Collects the credential pair, validates format locally with specific non-leaking errors, and hands the pair to the host exactly once per deliberate submit. The host owns verification, rate limiting and every verdict; no order data is invented or rendered here.",
+      "bn": "জোড়া তথ্য হোস্টকে দেওয়া হয়; যাচাই হোস্টের কাজ।"
     }
-   ]
   },
-  {
-   "name": "bz-order-lookup-step-up",
-   "description": {
-    "en": "Send-code intent from step-up-required; host mounts the verification panel. No identity: host already holds the pair from submit.",
-    "bn": "যাচাই শুরু করার অনুরোধ।"
-   },
-   "cancelable": false,
-   "vetoMeaning": null,
-   "bubbles": true,
-   "composed": true,
-   "noOpSuppressed": false,
-   "ordering": {
-    "after": [],
-    "before": []
-   },
-   "neverLog": false,
-   "detail": [
-    {
-     "key": "source",
-     "type": "enum",
-     "required": true,
-     "enumValues": [
-      "lookup",
-      "header"
-     ],
-     "sensitivity": "public",
-     "description": {
-      "en": "Canonical step-up source discriminator per event manifest.",
-      "bn": "ঘটনার মান।"
-     }
-    }
-   ]
-  },
-  {
-   "name": "bz-order-lookup-request",
-   "description": {
-    "en": "Help-row support intent when support-action is set; canonical name per event manifest rename of bz-order-lookup-support.",
-    "bn": "সাপোর্ট অনুরোধ।"
-   },
-   "cancelable": false,
-   "vetoMeaning": null,
-   "bubbles": true,
-   "composed": true,
-   "noOpSuppressed": false,
-   "ordering": {
-    "after": [],
-    "before": []
-   },
-   "neverLog": false,
-   "detail": [
-    {
-     "key": "kind",
-     "type": "enum",
-     "required": true,
-     "enumValues": [
-      "support"
-     ],
-     "sensitivity": "public",
-     "description": {
-      "en": "Request kind discriminator.",
-      "bn": "ঘটনার মান।"
-     }
-    }
-   ]
-  }
- ],
- "strings": [
-  {
-   "key": "fallbackNote",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string fallbackNote; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "heading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string heading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "intro",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string intro; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderLabel",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderLabel; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderHint",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderHint; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderHintShape",
-   "placeholders": [
-    "shape"
-   ],
-   "description": {
-    "en": "Catalog string orderHintShape; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneLabel",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneLabel; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneHint",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneHint; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phonePlaceholder",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phonePlaceholder; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "submit",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string submit; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "privacy",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string privacy; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "helpText",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string helpText; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "support",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string support; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "requiredNote",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string requiredNote; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderRequired",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderRequired; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderTooShort",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderTooShort; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderCharset",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderCharset; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderCharsetAlnum",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderCharsetAlnum; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "orderCharsetDigits",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string orderCharsetDigits; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneRequired",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneRequired; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneInvalidCharacters",
-   "placeholders": [
-    "label"
-   ],
-   "description": {
-    "en": "Catalog string phoneInvalidCharacters; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneTrunkAfterCountry",
-   "placeholders": [
-    "label"
-   ],
-   "description": {
-    "en": "Catalog string phoneTrunkAfterCountry; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneLandline",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneLandline; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneIp",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneIp; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneShortCode",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneShortCode; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneInternational",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneInternational; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneBadThirdDigit",
-   "placeholders": [
-    "label"
-   ],
-   "description": {
-    "en": "Catalog string phoneBadThirdDigit; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneWrongLengthShort",
-   "placeholders": [
-    "count",
-    "label"
-   ],
-   "description": {
-    "en": "Catalog string phoneWrongLengthShort; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneWrongLengthLong",
-   "placeholders": [
-    "label"
-   ],
-   "description": {
-    "en": "Catalog string phoneWrongLengthLong; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "phoneFormatOk",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string phoneFormatOk; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "submitting",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string submitting; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "slow",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string slow; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "notMatchedHeading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string notMatchedHeading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "notMatchedBody",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string notMatchedBody; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "reference",
-   "placeholders": [
-    "reference"
-   ],
-   "description": {
-    "en": "Catalog string reference; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "rateLimitedHeading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string rateLimitedHeading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "rateLimitedBody",
-   "placeholders": [
-    "time"
-   ],
-   "description": {
-    "en": "Catalog string rateLimitedBody; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "rateLimitedReason",
-   "placeholders": [
-    "time"
-   ],
-   "description": {
-    "en": "Catalog string rateLimitedReason; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "lockedHeading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string lockedHeading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "lockedBody",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string lockedBody; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "networkHeading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string networkHeading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "networkBody",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string networkBody; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "offlineLine",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string offlineLine; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "offlineReason",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string offlineReason; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "stepUpHeading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string stepUpHeading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "stepUpBody",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string stepUpBody; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "stepUpDestination",
-   "placeholders": [
-    "destination"
-   ],
-   "description": {
-    "en": "Catalog string stepUpDestination; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "sendCode",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string sendCode; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "disabledReasonFallback",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string disabledReasonFallback; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "errorHeading",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string errorHeading; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "errorBody",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string errorBody; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  },
-  {
-   "key": "zoneNote",
-   "placeholders": [],
-   "description": {
-    "en": "Catalog string zoneNote; overridable via strings attribute/property.",
-    "bn": "ক্যাটালগ লেখা।"
-   }
-  }
- ],
- "errorCodes": [
-  {
-   "code": "order_id_required",
-   "consequence": {
-    "en": "Empty order number on blur/submit; field message, focus to field on submit.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "order_id_too_short",
-   "consequence": {
-    "en": "Fewer than order-id-min-length significant characters; field message.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "order_id_charset",
-   "consequence": {
-    "en": "Characters outside host charset; field message naming the allowed set.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_required",
-   "consequence": {
-    "en": "Empty mobile number; field message.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_invalid_characters",
-   "consequence": {
-    "en": "Letters or stray symbols; digits-only field message.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_trunk_after_country",
-   "consequence": {
-    "en": "Trunk 0 kept after +880; specific fix message (validator inversion regression).",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_landline_not_allowed",
-   "consequence": {
-    "en": "Landline shape refused; mobile starting 01 requested.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_ip_not_allowed",
-   "consequence": {
-    "en": "096 IP-phone refused with explanation.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_short_code",
-   "consequence": {
-    "en": "Service or helpline number refused.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_international_not_allowed",
-   "consequence": {
-    "en": "Non-Bangladesh number refused; BD checkout mobile requested.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_bad_third_digit",
-   "consequence": {
-    "en": "013-019 third-digit rule; specific field message.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "phone_wrong_length",
-   "consequence": {
-    "en": "Wrong digit count; message states current count or asks to remove extras.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  },
-  {
-   "code": "not-matched",
-   "consequence": {
-    "en": "Every host credential failure renders the identical generic alert; neither field invalid.",
-    "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
-   }
-  }
- ],
- "tokens": [
-  {
-   "name": "--bz-border",
-   "role": {
-    "en": "Alias-block token --bz-border with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-border-strong",
-   "role": {
-    "en": "Alias-block token --bz-border-strong with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-danger-text",
-   "role": {
-    "en": "Alias-block token --bz-danger-text with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-danger-tint",
-   "role": {
-    "en": "Alias-block token --bz-danger-tint with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-duration-1",
-   "role": {
-    "en": "Alias-block token --bz-duration-1 with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-focus-inner",
-   "role": {
-    "en": "Alias-block token --bz-focus-inner with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-focus-ring",
-   "role": {
-    "en": "Alias-block token --bz-focus-ring with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-font",
-   "role": {
-    "en": "Alias-block token --bz-font with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-on-primary",
-   "role": {
-    "en": "Alias-block token --bz-on-primary with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-primary",
-   "role": {
-    "en": "Alias-block token --bz-primary with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-primary-text",
-   "role": {
-    "en": "Alias-block token --bz-primary-text with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-radius-md",
-   "role": {
-    "en": "Alias-block token --bz-radius with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-success",
-   "role": {
-    "en": "Alias-block token --bz-success with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-surface",
-   "role": {
-    "en": "Alias-block token --bz-surface with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-surface-muted",
-   "role": {
-    "en": "Alias-block token --bz-surface-muted with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-text",
-   "role": {
-    "en": "Alias-block token --bz-text with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-text-muted",
-   "role": {
-    "en": "Alias-block token --bz-text-muted with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-warning",
-   "role": {
-    "en": "Alias-block token --bz-warning with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-warning-text",
-   "role": {
-    "en": "Alias-block token --bz-warning-text with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-warning-tint",
-   "role": {
-    "en": "Alias-block token --bz-warning-tint with canonical light-dark fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-1",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-2",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-3",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-4",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-5",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-6",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-7",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-space-8",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-period-spinner",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-ease-linear",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  },
-  {
-   "name": "--bz-ease-enter",
-   "role": {
-    "en": "Alias-block token with canonical fallback.",
-    "bn": "টোকেন।"
-   }
-  }
- ],
- "icons": [
-  {
-   "key": "receipt",
-   "usage": {
-    "en": "Heading and order-number field",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "lock",
-   "usage": {
-    "en": "Privacy line, locked and step-up alerts, send-code action",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "check-disc",
-   "usage": {
-    "en": "Phone format-valid status zone",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "warning-triangle",
-   "usage": {
-    "en": "Rate-limited alert and field message shape",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "error-cross",
-   "usage": {
-    "en": "Generic failure, host error and field messages",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "info-circle",
-   "usage": {
-    "en": "Network-error and offline lines",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "spinner-arc",
-   "usage": {
-    "en": "Submitting pending submit",
-    "bn": "আইকন।"
-   }
-  },
-  {
-   "key": "generic",
-   "usage": {
-    "en": "Fallback for an unknown icon key; never a state carrier",
-    "bn": "আইকন।"
-   }
-  }
- ],
- "states": [
-  {
-   "id": "idle",
-   "label": {
-    "en": "Idle guest lookup form",
-    "bn": "অবস্থা।"
-   },
-   "kind": "typical",
-   "scenarioId": "order-lookup-idle",
-   "presetId": "idle"
-  },
-  {
-   "id": "local-invalid",
-   "label": {
-    "en": "Local format errors, specific and non-leaking",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-local-invalid",
-   "presetId": "local-invalid"
-  },
-  {
-   "id": "submitting-slow",
-   "label": {
-    "en": "Submitting with still-working line",
-    "bn": "অবস্থা।"
-   },
-   "kind": "typical",
-   "scenarioId": "order-lookup-submitting-slow",
-   "presetId": "submitting-slow"
-  },
-  {
-   "id": "not-matched",
-   "label": {
-    "en": "Generic failure, enumeration-proof",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-not-matched",
-   "presetId": "not-matched"
-  },
-  {
-   "id": "rate-limited",
-   "label": {
-    "en": "Rate limited with absolute retry time",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-rate-limited",
-   "presetId": "rate-limited"
-  },
-  {
-   "id": "locked",
-   "label": {
-    "en": "Lookup paused with support route",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-locked",
-   "presetId": "locked"
-  },
-  {
-   "id": "network-error",
-   "label": {
-    "en": "Network failure, retry safe",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-network-error",
-   "presetId": "network-error"
-  },
-  {
-   "id": "offline",
-   "label": {
-    "en": "Offline, values preserved",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-offline",
-   "presetId": "offline"
-  },
-  {
-   "id": "step-up-required",
-   "label": {
-    "en": "Step-up required with masked destination",
-    "bn": "অবস্থা।"
-   },
-   "kind": "typical",
-   "scenarioId": "order-lookup-step-up-required",
-   "presetId": "step-up-required"
-  },
-  {
-   "id": "disabled",
-   "label": {
-    "en": "Disabled with reason",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-disabled",
-   "presetId": "disabled"
-  },
-  {
-   "id": "host-error",
-   "label": {
-    "en": "Host error, generic alert",
-    "bn": "অবস্থা।"
-   },
-   "kind": "edge",
-   "scenarioId": "order-lookup-host-error",
-   "presetId": "host-error"
-  },
-  {
-   "id": "bangla-rtl-dark",
-   "label": {
-    "en": "Bangla fallback, RTL fields as LTR islands, dark",
-    "bn": "অবস্থা।"
-   },
-   "kind": "rtl",
-   "scenarioId": "order-lookup-bangla-rtl-dark",
-   "presetId": "bangla-rtl-dark"
-  }
- ],
- "presets": [
-  {
-   "id": "idle",
-   "label": {
-    "en": "Idle guest lookup form",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-idle",
-   "isDefault": true,
-   "simulated": null
-  },
-  {
-   "id": "local-invalid",
-   "label": {
-    "en": "Local format errors, specific and non-leaking",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-local-invalid",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "submitting-slow",
-   "label": {
-    "en": "Submitting with still-working line",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-submitting-slow",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "not-matched",
-   "label": {
-    "en": "Generic failure, enumeration-proof",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-not-matched",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "rate-limited",
-   "label": {
-    "en": "Rate limited with absolute retry time",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-rate-limited",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "locked",
-   "label": {
-    "en": "Lookup paused with support route",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-locked",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "network-error",
-   "label": {
-    "en": "Network failure, retry safe",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-network-error",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "offline",
-   "label": {
-    "en": "Offline, values preserved",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-offline",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "step-up-required",
-   "label": {
-    "en": "Step-up required with masked destination",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-step-up-required",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "disabled",
-   "label": {
-    "en": "Disabled with reason",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-disabled",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "host-error",
-   "label": {
-    "en": "Host error, generic alert",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-host-error",
-   "isDefault": false,
-   "simulated": null
-  },
-  {
-   "id": "bangla-rtl-dark",
-   "label": {
-    "en": "Bangla fallback, RTL fields as LTR islands, dark",
-    "bn": "দৃশ্য।"
-   },
-   "scenarioId": "order-lookup-bangla-rtl-dark",
-   "isDefault": false,
-   "simulated": null
-  }
- ],
- "example": {
-  "presetId": "idle",
+  "keywords": {
+    "en": [
+      "order tracking",
+      "guest lookup",
+      "track order",
+      "order number",
+      "phone verification"
+    ],
+    "bn": [
+      "অর্ডার ট্র্যাকিং",
+      "অতিথি অনুসন্ধান"
+    ],
+    "banglish": [
+      "order tracking",
+      "guest lookup"
+    ]
+  },
+  "formAssociated": true,
   "attributes": [
-   {
-    "name": "order-id-shape",
-    "value": "BZ-000000"
-   },
-   {
-    "name": "support-action",
-    "value": ""
-   }
-  ],
-  "slots": [],
-  "properties": []
- },
- "controlledBindings": [],
- "interactions": [
-  {
-   "id": "submit-valid-pair",
-   "presetId": "idle",
-   "action": "activate",
-   "target": "Track order",
-   "steps": [
     {
-     "action": "type",
-     "target": "Order number",
-     "value": "BZ-123456"
+      "name": "state",
+      "type": "enum",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": "Absent state is idle; no data claim."
+      },
+      "enumValues": [
+        "idle",
+        "submitting",
+        "not-matched",
+        "rate-limited",
+        "locked",
+        "network-error",
+        "step-up-required"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host verdict state. Absent or unknown renders idle with no alert; not-matched is the single generic credential failure for every cause.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "idle",
+      "invalidBehaviour": "idle-no-alert",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-     "action": "type",
-     "target": "Mobile number",
-     "value": "01300000000"
+      "name": "slow",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Still-working line while submitting; host-driven, no internal timer.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "ignored",
+      "stringKey": null,
+      "legacyName": null
     },
     {
-     "action": "activate",
-     "target": "Track order"
+      "name": "retry-at",
+      "type": "datetime",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Offset datetime required with rate-limited; absolute Asia/Dhaka retry time. Missing or invalid renders network-error shape, never an invented time.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "2025-12-25T15:30:00+06:00",
+      "invalidBehaviour": "network-error-shape",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Cause-independent support correlation ID shown under generic failure or host error only.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "REF-0000",
+      "invalidBehaviour": "omitted",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "masked-destination",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host-masked code destination for step-up-required, last 3 shown; component never derives it from the typed number.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "01X** ***678",
+      "invalidBehaviour": "omitted",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "order-id-shape",
+      "type": "string",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Placeholder shape and hint example, for example BZ-000000; absent renders empty placeholder. Never a plausible real order number.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "BZ-000000",
+      "invalidBehaviour": "empty-placeholder",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "order-id-min-length",
+      "type": "int",
+      "role": "validation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": 4,
+        "rationale": "Mechanical floor."
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 4,
+        "max": 32
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Minimum significant order-number characters, 4-32; mechanical floor default 4.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "4",
+      "invalidBehaviour": "floor-4",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "order-id-charset",
+      "type": "enum",
+      "role": "validation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "alnum-hyphen",
+        "rationale": "Mechanical default grammar."
+      },
+      "enumValues": [
+        "alnum-hyphen",
+        "alnum",
+        "digits"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host order-number grammar; absent is alnum-hyphen mechanical default.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "alnum-hyphen",
+      "invalidBehaviour": "alnum-hyphen",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "order-id-strip-hyphens",
+      "type": "boolean",
+      "role": "validation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Strip hyphens in the normalised emitted order number.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "hyphens-preserved",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "support-href",
+      "type": "url",
+      "role": "action",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Allowlisted help-row link (https, tel, relative); invalid renders no help row.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "/support",
+      "invalidBehaviour": "omitted",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "support-action",
+      "type": "boolean",
+      "role": "action",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Help row emits bz-order-lookup-request {kind:support} instead of navigating.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "omitted",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "offline",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host connectivity fact; submit disabled-with-reason, typed values kept.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "online",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Guest lookup disabled entirely; requires disabled-reason.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "",
+      "invalidBehaviour": "enabled",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "disabled-reason",
+      "type": "string",
+      "role": "data",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Rendered reason for disabled, described-by the submit.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "disabled-reason",
+      "invalidBehaviour": "fallback-reason",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "role": "state",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Host error code; renders generic danger alert, raw code never shown.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "error",
+      "invalidBehaviour": "no-alert",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "heading-level",
+      "type": "int",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": 2,
+        "rationale": "Mechanical default."
+      },
+      "enumValues": null,
+      "constraints": {
+        "min": 2,
+        "max": 4
+      },
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Heading level 2-4; mechanical default 2.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "2",
+      "invalidBehaviour": "level-2",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Locale; bn renders labelled English fallback while BN_REVIEWED=false.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ancestor-lang",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Numeral system; order number, phone and retry time always Latin digits.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "latn",
+      "invalidBehaviour": "locale-derived",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Language hint honoured by locale resolution.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "en",
+      "invalidBehaviour": "ancestor-lang",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "example": "system",
+      "invalidBehaviour": "ignore",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "Explicit colour scheme; host --bz-* tokens still win per R-02.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "light",
+      "invalidBehaviour": "os-scheme",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
+      "name": "strings",
+      "type": "json",
+      "role": "presentation",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": null,
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "state",
+      "description": {
+        "en": "JSON catalog overriding every string per key including aria text; templates missing a required placeholder fall back per key.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      },
+      "example": "strings",
+      "invalidBehaviour": "built-in-catalog",
+      "stringKey": null,
+      "legacyName": null
     }
-   ],
-   "expectEvent": "bz-order-lookup-submit",
-   "expectDetailKeys": [
-    "orderId",
-    "phone"
-   ]
+  ],
+  "properties": [
+    {
+      "name": "state",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "state",
+      "enumValues": [
+        "idle",
+        "submitting",
+        "not-matched",
+        "rate-limited",
+        "locked",
+        "network-error",
+        "step-up-required"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "idle",
+        "rationale": "Absent state is idle; no data claim."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for state. Host verdict state. Absent or unknown renders idle with no alert; not-matched is the single generic credential failure for every cause.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "slow",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "slow",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for slow. Still-working line while submitting; host-driven, no internal timer.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "retryAt",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "retry-at",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for retry-at. Offset datetime required with rate-limited; absolute Asia/Dhaka retry time. Missing or invalid renders network-error shape, never an invented time.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "reference",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for reference. Cause-independent support correlation ID shown under generic failure or host error only.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "maskedDestination",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "masked-destination",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for masked-destination. Host-masked code destination for step-up-required, last 3 shown; component never derives it from the typed number.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "orderIdShape",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "order-id-shape",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for order-id-shape. Placeholder shape and hint example, for example BZ-000000; absent renders empty placeholder. Never a plausible real order number.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "orderIdMinLength",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "order-id-min-length",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": 4,
+        "rationale": "Mechanical floor."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for order-id-min-length. Minimum significant order-number characters, 4-32; mechanical floor default 4.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "orderIdCharset",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "order-id-charset",
+      "enumValues": [
+        "alnum-hyphen",
+        "alnum",
+        "digits"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "alnum-hyphen",
+        "rationale": "Mechanical default grammar."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for order-id-charset. Host order-number grammar; absent is alnum-hyphen mechanical default.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "orderIdStripHyphens",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "order-id-strip-hyphens",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for order-id-strip-hyphens. Strip hyphens in the normalised emitted order number.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "supportHref",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "support-href",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for support-href. Allowlisted help-row link (https, tel, relative); invalid renders no help row.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "supportAction",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "support-action",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for support-action. Help row emits bz-order-lookup-request {kind:support} instead of navigating.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "offline",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "offline",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for offline. Host connectivity fact; submit disabled-with-reason, typed values kept.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "access": "read-write",
+      "attribute": "disabled",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for disabled. Guest lookup disabled entirely; requires disabled-reason.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "disabledReason",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "disabled-reason",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for disabled-reason. Rendered reason for disabled, described-by the submit.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "error",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for error. Host error code; renders generic danger alert, raw code never shown.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "headingLevel",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "heading-level",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": 2,
+        "rationale": "Mechanical default."
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for heading-level. Heading level 2-4; mechanical default 2.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "locale",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for locale. Locale; bn renders labelled English fallback while BN_REVIEWED=false.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "numerals",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "numerals",
+      "enumValues": [
+        "latn",
+        "beng"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for numerals. Numeral system; order number, phone and retry time always Latin digits.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "lang",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for lang. Language hint honoured by locale resolution.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "motion",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "motion",
+      "enumValues": [
+        "system",
+        "reduce"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "mechanical",
+        "value": "system",
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Reduce collapses motion; can only add reduction over OS preference.",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
+      "name": "theme",
+      "type": "enum",
+      "access": "read-write",
+      "attribute": "theme",
+      "enumValues": [
+        "light",
+        "dark"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for theme. Explicit colour scheme; host --bz-* tokens still win per R-02.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    },
+    {
+      "name": "strings",
+      "type": "object",
+      "access": "read-write",
+      "attribute": "strings",
+      "enumValues": null,
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Camel-case property for strings. JSON catalog overriding every string per key including aria text; templates missing a required placeholder fall back per key.",
+        "bn": "এই প্রপার্টি হোস্ট নিয়ন্ত্রণ করে; উপাদান নিজে মান বানায় না।"
+      }
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "help-extra",
+      "required": false,
+      "fallback": "none",
+      "fallbackDescription": {
+        "en": "Nothing renders under the help row.",
+        "bn": "কিছুই দেখায় না।"
+      },
+      "contentKind": "text",
+      "description": {
+        "en": "Host help text under the help row, never inside the alert.",
+        "bn": "সাহায্যের লেখা।"
+      },
+      "keyboardNote": {
+        "en": "Slotted links join tab order after the help row.",
+        "bn": "ট্যাব ক্রম।"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "bz-order-lookup-submit",
+      "description": {
+        "en": "Deliberate lookup intent carrying the normalised order number and canonical E.164 phone. Sensitive Class D payload: never log detail, never forward to analytics, never put in a URL. Host confirms by setting state; veto by preventDefault must be explained via state.",
+        "bn": "সংবেদনশীল তথ্য; লগ করা যাবে না।"
+      },
+      "cancelable": true,
+      "vetoMeaning": {
+        "en": "Host vetoes the attempt (bot challenge, offline queue) and must set state to explain.",
+        "bn": "হোস্ট বাতিল করতে পারে।"
+      },
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": true,
+      "detail": [
+        {
+          "key": "orderId",
+          "type": "id",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Normalised order number. Class D with the phone; never log.",
+            "bn": "ঘটনার মান।"
+          }
+        },
+        {
+          "key": "phone",
+          "type": "phone",
+          "required": true,
+          "enumValues": null,
+          "sensitivity": "class-d",
+          "description": {
+            "en": "Canonical E.164 +8801XXXXXXXXX. Class D credential; never log, persist or reflect.",
+            "bn": "ঘটনার মান।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-order-lookup-step-up",
+      "description": {
+        "en": "Send-code intent from step-up-required; host mounts the verification panel. No identity: host already holds the pair from submit.",
+        "bn": "যাচাই শুরু করার অনুরোধ।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "source",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "lookup",
+            "header"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Canonical step-up source discriminator per event manifest.",
+            "bn": "ঘটনার মান।"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bz-order-lookup-request",
+      "description": {
+        "en": "Help-row support intent when support-action is set; canonical name per event manifest rename of bz-order-lookup-support.",
+        "bn": "সাপোর্ট অনুরোধ।"
+      },
+      "cancelable": false,
+      "vetoMeaning": null,
+      "bubbles": true,
+      "composed": true,
+      "noOpSuppressed": false,
+      "ordering": {
+        "after": [],
+        "before": []
+      },
+      "neverLog": false,
+      "detail": [
+        {
+          "key": "kind",
+          "type": "enum",
+          "required": true,
+          "enumValues": [
+            "support"
+          ],
+          "sensitivity": "public",
+          "description": {
+            "en": "Request kind discriminator.",
+            "bn": "ঘটনার মান।"
+          }
+        }
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "key": "fallbackNote",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string fallbackNote; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "heading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string heading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "intro",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string intro; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderLabel; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderHint",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderHint; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderHintShape",
+      "placeholders": [
+        "shape"
+      ],
+      "description": {
+        "en": "Catalog string orderHintShape; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneLabel",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneLabel; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneHint",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneHint; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phonePlaceholder",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phonePlaceholder; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "submit",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string submit; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "privacy",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string privacy; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "helpText",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string helpText; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "support",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string support; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "requiredNote",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string requiredNote; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderRequired",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderRequired; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderTooShort",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderTooShort; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderCharset",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderCharset; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderCharsetAlnum",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderCharsetAlnum; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "orderCharsetDigits",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string orderCharsetDigits; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneRequired",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneRequired; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneInvalidCharacters",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog string phoneInvalidCharacters; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneTrunkAfterCountry",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog string phoneTrunkAfterCountry; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneLandline",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneLandline; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneIp",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneIp; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneShortCode",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneShortCode; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneInternational",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneInternational; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneBadThirdDigit",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog string phoneBadThirdDigit; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneWrongLengthShort",
+      "placeholders": [
+        "count",
+        "label"
+      ],
+      "description": {
+        "en": "Catalog string phoneWrongLengthShort; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneWrongLengthLong",
+      "placeholders": [
+        "label"
+      ],
+      "description": {
+        "en": "Catalog string phoneWrongLengthLong; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "phoneFormatOk",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string phoneFormatOk; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "submitting",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string submitting; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "slow",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string slow; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "notMatchedHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string notMatchedHeading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "notMatchedBody",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string notMatchedBody; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "reference",
+      "placeholders": [
+        "reference"
+      ],
+      "description": {
+        "en": "Catalog string reference; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "rateLimitedHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string rateLimitedHeading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "rateLimitedBody",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Catalog string rateLimitedBody; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "rateLimitedReason",
+      "placeholders": [
+        "time"
+      ],
+      "description": {
+        "en": "Catalog string rateLimitedReason; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "lockedHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string lockedHeading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "lockedBody",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string lockedBody; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "networkHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string networkHeading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "networkBody",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string networkBody; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "offlineLine",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string offlineLine; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "offlineReason",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string offlineReason; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "stepUpHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string stepUpHeading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "stepUpBody",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string stepUpBody; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "stepUpDestination",
+      "placeholders": [
+        "destination"
+      ],
+      "description": {
+        "en": "Catalog string stepUpDestination; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "sendCode",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string sendCode; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "disabledReasonFallback",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string disabledReasonFallback; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "errorHeading",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string errorHeading; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "errorBody",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string errorBody; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    },
+    {
+      "key": "zoneNote",
+      "placeholders": [],
+      "description": {
+        "en": "Catalog string zoneNote; overridable via strings attribute/property.",
+        "bn": "ক্যাটালগ লেখা।"
+      }
+    }
+  ],
+  "errorCodes": [
+    {
+      "code": "order_id_required",
+      "consequence": {
+        "en": "Empty order number on blur/submit; field message, focus to field on submit.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "order_id_too_short",
+      "consequence": {
+        "en": "Fewer than order-id-min-length significant characters; field message.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "order_id_charset",
+      "consequence": {
+        "en": "Characters outside host charset; field message naming the allowed set.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_required",
+      "consequence": {
+        "en": "Empty mobile number; field message.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_invalid_characters",
+      "consequence": {
+        "en": "Letters or stray symbols; digits-only field message.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_trunk_after_country",
+      "consequence": {
+        "en": "Trunk 0 kept after +880; specific fix message (validator inversion regression).",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_landline_not_allowed",
+      "consequence": {
+        "en": "Landline shape refused; mobile starting 01 requested.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_ip_not_allowed",
+      "consequence": {
+        "en": "096 IP-phone refused with explanation.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_short_code",
+      "consequence": {
+        "en": "Service or helpline number refused.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_international_not_allowed",
+      "consequence": {
+        "en": "Non-Bangladesh number refused; BD checkout mobile requested.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_bad_third_digit",
+      "consequence": {
+        "en": "013-019 third-digit rule; specific field message.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "phone_wrong_length",
+      "consequence": {
+        "en": "Wrong digit count; message states current count or asks to remove extras.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    },
+    {
+      "code": "not-matched",
+      "consequence": {
+        "en": "Every host credential failure renders the identical generic alert; neither field invalid.",
+        "bn": "হোস্ট এই তথ্য দেয়; না থাকলে বা ভুল হলে দাবিটি দেখানো হয় না।"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "--bz-border",
+      "role": {
+        "en": "Alias-block token --bz-border with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-border-strong",
+      "role": {
+        "en": "Alias-block token --bz-border-strong with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-danger-text",
+      "role": {
+        "en": "Alias-block token --bz-danger-text with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-danger-tint",
+      "role": {
+        "en": "Alias-block token --bz-danger-tint with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-duration-1",
+      "role": {
+        "en": "Alias-block token --bz-duration-1 with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-focus-inner",
+      "role": {
+        "en": "Alias-block token --bz-focus-inner with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-focus-ring",
+      "role": {
+        "en": "Alias-block token --bz-focus-ring with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-font",
+      "role": {
+        "en": "Alias-block token --bz-font with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-on-primary",
+      "role": {
+        "en": "Alias-block token --bz-on-primary with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary",
+      "role": {
+        "en": "Alias-block token --bz-primary with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-primary-text",
+      "role": {
+        "en": "Alias-block token --bz-primary-text with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-radius-md",
+      "role": {
+        "en": "Alias-block token --bz-radius with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-success",
+      "role": {
+        "en": "Alias-block token --bz-success with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface",
+      "role": {
+        "en": "Alias-block token --bz-surface with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-surface-muted",
+      "role": {
+        "en": "Alias-block token --bz-surface-muted with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-text",
+      "role": {
+        "en": "Alias-block token --bz-text with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-text-muted",
+      "role": {
+        "en": "Alias-block token --bz-text-muted with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-warning",
+      "role": {
+        "en": "Alias-block token --bz-warning with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-warning-text",
+      "role": {
+        "en": "Alias-block token --bz-warning-text with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-warning-tint",
+      "role": {
+        "en": "Alias-block token --bz-warning-tint with canonical light-dark fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-1",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-2",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-3",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-4",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-5",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-6",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-7",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-space-8",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-period-spinner",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-ease-linear",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-ease-enter",
+      "role": {
+        "en": "Alias-block token with canonical fallback.",
+        "bn": "টোকেন।"
+      }
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "key": "receipt",
+      "usage": {
+        "en": "Heading and order-number field",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "lock",
+      "usage": {
+        "en": "Privacy line, locked and step-up alerts, send-code action",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "check-disc",
+      "usage": {
+        "en": "Phone format-valid status zone",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "warning-triangle",
+      "usage": {
+        "en": "Rate-limited alert and field message shape",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "error-cross",
+      "usage": {
+        "en": "Generic failure, host error and field messages",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "info-circle",
+      "usage": {
+        "en": "Network-error and offline lines",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "spinner-arc",
+      "usage": {
+        "en": "Submitting pending submit",
+        "bn": "আইকন।"
+      }
+    },
+    {
+      "key": "generic",
+      "usage": {
+        "en": "Fallback for an unknown icon key; never a state carrier",
+        "bn": "আইকন।"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "label": {
+        "en": "Idle guest lookup form",
+        "bn": "অবস্থা।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-idle",
+      "presetId": "idle"
+    },
+    {
+      "id": "local-invalid",
+      "label": {
+        "en": "Local format errors, specific and non-leaking",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-local-invalid",
+      "presetId": "local-invalid"
+    },
+    {
+      "id": "submitting-slow",
+      "label": {
+        "en": "Submitting with still-working line",
+        "bn": "অবস্থা।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-submitting-slow",
+      "presetId": "submitting-slow"
+    },
+    {
+      "id": "not-matched",
+      "label": {
+        "en": "Generic failure, enumeration-proof",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-not-matched",
+      "presetId": "not-matched"
+    },
+    {
+      "id": "rate-limited",
+      "label": {
+        "en": "Rate limited with absolute retry time",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-rate-limited",
+      "presetId": "rate-limited"
+    },
+    {
+      "id": "locked",
+      "label": {
+        "en": "Lookup paused with support route",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-locked",
+      "presetId": "locked"
+    },
+    {
+      "id": "network-error",
+      "label": {
+        "en": "Network failure, retry safe",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-network-error",
+      "presetId": "network-error"
+    },
+    {
+      "id": "offline",
+      "label": {
+        "en": "Offline, values preserved",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-offline",
+      "presetId": "offline"
+    },
+    {
+      "id": "step-up-required",
+      "label": {
+        "en": "Step-up required with masked destination",
+        "bn": "অবস্থা।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-step-up-required",
+      "presetId": "step-up-required"
+    },
+    {
+      "id": "disabled",
+      "label": {
+        "en": "Disabled with reason",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-disabled",
+      "presetId": "disabled"
+    },
+    {
+      "id": "host-error",
+      "label": {
+        "en": "Host error, generic alert",
+        "bn": "অবস্থা।"
+      },
+      "kind": "edge",
+      "scenarioId": "order-lookup-host-error",
+      "presetId": "host-error"
+    },
+    {
+      "id": "bangla-rtl-dark",
+      "label": {
+        "en": "Bangla fallback, RTL fields as LTR islands, dark",
+        "bn": "অবস্থা।"
+      },
+      "kind": "rtl",
+      "scenarioId": "order-lookup-bangla-rtl-dark",
+      "presetId": "bangla-rtl-dark"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "order-lookup-variant-soft-clay",
+      "presetId": "variant-soft-clay"
+    }
+  ],
+  "presets": [
+    {
+      "id": "idle",
+      "label": {
+        "en": "Idle guest lookup form",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-idle",
+      "isDefault": true,
+      "simulated": null
+    },
+    {
+      "id": "local-invalid",
+      "label": {
+        "en": "Local format errors, specific and non-leaking",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-local-invalid",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "submitting-slow",
+      "label": {
+        "en": "Submitting with still-working line",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-submitting-slow",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "not-matched",
+      "label": {
+        "en": "Generic failure, enumeration-proof",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-not-matched",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "rate-limited",
+      "label": {
+        "en": "Rate limited with absolute retry time",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-rate-limited",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "locked",
+      "label": {
+        "en": "Lookup paused with support route",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-locked",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "network-error",
+      "label": {
+        "en": "Network failure, retry safe",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-network-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "offline",
+      "label": {
+        "en": "Offline, values preserved",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-offline",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "step-up-required",
+      "label": {
+        "en": "Step-up required with masked destination",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-step-up-required",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "disabled",
+      "label": {
+        "en": "Disabled with reason",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-disabled",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "host-error",
+      "label": {
+        "en": "Host error, generic alert",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-host-error",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "bangla-rtl-dark",
+      "label": {
+        "en": "Bangla fallback, RTL fields as LTR islands, dark",
+        "bn": "দৃশ্য।"
+      },
+      "scenarioId": "order-lookup-bangla-rtl-dark",
+      "isDefault": false,
+      "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "order-lookup-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "order-id-shape",
+          "value": "BZ-000000"
+        },
+        {
+          "name": "support-action",
+          "value": ""
+        }
+      ],
+      "properties": [],
+      "slots": []
+    }
+  ],
+  "example": {
+    "presetId": "idle",
+    "attributes": [
+      {
+        "name": "order-id-shape",
+        "value": "BZ-000000"
+      },
+      {
+        "name": "support-action",
+        "value": ""
+      }
+    ],
+    "slots": [],
+    "properties": []
   },
-  {
-   "id": "send-code",
-   "presetId": "step-up-required",
-   "action": "activate",
-   "target": "Send code",
-   "expectEvent": "bz-order-lookup-step-up",
-   "expectDetailKeys": [
-    "source"
-   ]
+  "controlledBindings": [],
+  "interactions": [
+    {
+      "id": "submit-valid-pair",
+      "presetId": "idle",
+      "action": "activate",
+      "target": "Track order",
+      "steps": [
+        {
+          "action": "type",
+          "target": "Order number",
+          "value": "BZ-123456"
+        },
+        {
+          "action": "type",
+          "target": "Mobile number",
+          "value": "01300000000"
+        },
+        {
+          "action": "activate",
+          "target": "Track order"
+        }
+      ],
+      "expectEvent": "bz-order-lookup-submit",
+      "expectDetailKeys": [
+        "orderId",
+        "phone"
+      ]
+    },
+    {
+      "id": "send-code",
+      "presetId": "step-up-required",
+      "action": "activate",
+      "target": "Send code",
+      "expectEvent": "bz-order-lookup-step-up",
+      "expectDetailKeys": [
+        "source"
+      ]
+    },
+    {
+      "id": "contact-support",
+      "presetId": "idle",
+      "action": "activate",
+      "target": "Contact support",
+      "expectEvent": "bz-order-lookup-request",
+      "expectDetailKeys": [
+        "kind"
+      ]
+    }
+  ],
+  "guidance": [
+    {
+      "id": "generic-failure-only",
+      "rule": {
+        "en": "Set state=not-matched for every credential failure; never distinguish unknown ID from wrong phone in copy, timing or response shape.",
+        "bn": "সব ব্যর্থতায় একই বার্তা।"
+      },
+      "doScenarioId": "order-lookup-not-matched",
+      "dontScenarioId": "order-lookup-local-invalid",
+      "consequence": {
+        "en": "Distinguishable failures are an enumeration oracle for the credential pair.",
+        "bn": "আলাদা বার্তা তথ্য ফাঁস করে।"
+      }
+    },
+    {
+      "id": "never-log-pair",
+      "rule": {
+        "en": "Never log, persist, analyse or URL-encode the submit detail; verify server-side with constant-shape padded responses and rate-limit per number, order ID, IP and device.",
+        "bn": "জোড়া তথ্য লগ নয়।"
+      },
+      "doScenarioId": "order-lookup-rate-limited",
+      "dontScenarioId": "order-lookup-idle",
+      "consequence": {
+        "en": "A logged or URL-carried pair hands the credential to anyone with log or link access.",
+        "bn": "লগে থাকলে তথ্য ফাঁস হয়।"
+      }
+    }
+  ],
+  "guidanceNone": null,
+  "honesty": [
+    {
+      "claim": {
+        "en": "Generic failure is byte-identical for unknown ID, wrong phone and non-guest-visible orders; neither field is marked invalid by a host verdict.",
+        "bn": "সব ব্যর্থতা একই।"
+      },
+      "gate": [
+        "state"
+      ]
+    },
+    {
+      "claim": {
+        "en": "No invented order data, attempts-remaining, retry time or limit; rate-limit copy is host-supplied state with absolute retry time.",
+        "bn": "বানানো তথ্য নেই।"
+      },
+      "gate": [
+        "state",
+        "retry-at"
+      ]
+    },
+    {
+      "claim": {
+        "en": "Phone and order number are Class D: event-only, never persisted, reflected, logged by the component, or contributed to an outer form.",
+        "bn": "সংবেদনশীল তথ্য সুরক্ষিত।"
+      },
+      "gate": []
+    },
+    {
+      "claim": {
+        "en": "Local format errors are specific (landline, 096, third digit, trunk-after-country) because they derive from the typed value alone.",
+        "bn": "ফরম্যাট ত্রুটি নির্দিষ্ট।"
+      },
+      "gate": []
+    },
+    {
+      "claim": {
+        "en": "Success renders nothing here; host navigates or replaces with the status header, so no found/not-found interstitial oracle exists.",
+        "bn": "সাফল্যে হোস্ট পরের ধাপ দেখায়।"
+      },
+      "gate": [
+        "state"
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "area": "structure",
+      "note": {
+        "en": "Real form, real labels, novalidate; Enter in either field submits; alert heading takes focus once on transition and is not also a live region.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    },
+    {
+      "area": "keyboard",
+      "note": {
+        "en": "Tab order equals DOM order; 52px fields and submit, 44px help target, double focus ring; blocked submit stays focusable with described-by reason.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    },
+    {
+      "area": "names",
+      "note": {
+        "en": "Required spoken beside asterisk; phone format-valid spoken as format only, never recognised; icons aria-hidden with adjacent words.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    },
+    {
+      "area": "announcements",
+      "note": {
+        "en": "Submitting announces politely once; alerts announce by focus move once; field errors via described-by message, never twice.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    },
+    {
+      "area": "forced-colors",
+      "note": {
+        "en": "Canvas/CanvasText surfaces, Highlight focus, GrayText blocked submit with reason words intact; states separable by icon shape and words.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    },
+    {
+      "area": "motion",
+      "note": {
+        "en": "Alert fade and spinner only; both instant/static under prefers-reduced-motion; no shake on failure.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    },
+    {
+      "area": "rtl",
+      "note": {
+        "en": "Logical properties; order and phone shells are LTR islands; no icon flips in this component.",
+        "bn": "প্রবেশযোগ্যতা।"
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "limit": {
+        "en": "Measured size 46387 bytes raw, 14078 gzip bytes exceeds the tier l target of 4500 gzip; per coordinator ruling R-01 completeness comes first, tiers are targets, caps re-ratified from the measured corpus (audit S-02 fields declared, no measurement exclusions). No golfing used.",
+        "bn": "আকার লক্ষ্যের বেশি; R-01 অনুযায়ী সম্পূর্ণতা আগে।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Bangla catalog is draft and unreviewed (BN_REVIEWED=false); bn locale renders labelled English fallback until native-speaker review is recorded.",
+        "bn": "বাংলা খসড়া; ইংরেজি বিকল্প দেখায়।"
+      },
+      "workaround": {
+        "en": "Host may supply reviewed templates through the strings attribute/property; the fallback note still shows for bn locale.",
+        "bn": "হোস্ট টেমপ্লেট দিতে পারে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (R-02 alias pattern).",
+        "bn": "থিম সীমাবদ্ধতা।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "No value property or prefill attribute for either field, stricter than the component spec prefill note: the credential pair is event-only and typed values live only in the shadow inputs.",
+        "bn": "মান আগে থেকে দেওয়া যায় না।"
+      },
+      "workaround": {
+        "en": "Host confirmation navigation may instruct the buyer; it must not prefill from URL, storage or shared links.",
+        "bn": "হোস্ট নির্দেশ দিতে পারে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Event names follow the event manifest canonical renames (bz-order-lookup-request kind=support; step-up carries source=lookup), superseding the component spec literal names.",
+        "bn": "ঘটনার নাম ম্যানিফেস্ট অনুযায়ী।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "After a non-vetoed submit the button stays pending until the host sets state; a host that neither vetoes nor sets state leaves it pending by design, since the component has no timer and never guesses the verdict.",
+        "bn": "হোস্ট অবস্থা না বদলালে অপেক্ষা থাকে।"
+      },
+      "workaround": {
+        "en": "Host sets submitting, a verdict state, or vetoes with preventDefault plus a state explanation.",
+        "bn": "হোস্ট অবস্থা বদলাবে।"
+      }
+    },
+    {
+      "limit": {
+        "en": "Paste extraction scanning from the phone-field spec is not replicated; pasted text is classified whole and rejected candidates stay only as the typed value the buyer can edit.",
+        "bn": "পেস্ট স্ক্যান নেই।"
+      },
+      "workaround": null
+    },
+    {
+      "limit": {
+        "en": "Static runtime unverified: no local build, test or server was run for this seat; CI and live browser exercise are the verification gate.",
+        "bn": "স্থানীয় পরীক্ষা হয়নি।"
+      },
+      "workaround": null
+    }
+  ],
+  "related": [
+    "bz-order-timeline",
+    "bz-empty-state",
+    "bz-otp-input",
+    "bz-toast-stack"
+  ],
+  "preview": {
+    "schematic": "form-fields",
+    "schematicVariant": null,
+    "liveEligible": true,
+    "stage": {
+      "defaultWidthPx": 520,
+      "fullBleed": false,
+      "sticky": false
+    }
   },
-  {
-   "id": "contact-support",
-   "presetId": "idle",
-   "action": "activate",
-   "target": "Contact support",
-   "expectEvent": "bz-order-lookup-request",
-   "expectDetailKeys": [
-    "kind"
-   ]
+  "sizeTier": "l",
+  "sizeSubCap": null,
+  "sizeGroup": null,
+  "sizePartCaps": null,
+  "legacyNames": {
+    "attributes": {},
+    "events": {
+      "bz-order-lookup-support": "bz-order-lookup-request"
+    },
+    "category": "Orders"
   }
- ],
- "guidance": [
-  {
-   "id": "generic-failure-only",
-   "rule": {
-    "en": "Set state=not-matched for every credential failure; never distinguish unknown ID from wrong phone in copy, timing or response shape.",
-    "bn": "সব ব্যর্থতায় একই বার্তা।"
-   },
-   "doScenarioId": "order-lookup-not-matched",
-   "dontScenarioId": "order-lookup-local-invalid",
-   "consequence": {
-    "en": "Distinguishable failures are an enumeration oracle for the credential pair.",
-    "bn": "আলাদা বার্তা তথ্য ফাঁস করে।"
-   }
-  },
-  {
-   "id": "never-log-pair",
-   "rule": {
-    "en": "Never log, persist, analyse or URL-encode the submit detail; verify server-side with constant-shape padded responses and rate-limit per number, order ID, IP and device.",
-    "bn": "জোড়া তথ্য লগ নয়।"
-   },
-   "doScenarioId": "order-lookup-rate-limited",
-   "dontScenarioId": "order-lookup-idle",
-   "consequence": {
-    "en": "A logged or URL-carried pair hands the credential to anyone with log or link access.",
-    "bn": "লগে থাকলে তথ্য ফাঁস হয়।"
-   }
-  }
- ],
- "guidanceNone": null,
- "honesty": [
-  {
-   "claim": {
-    "en": "Generic failure is byte-identical for unknown ID, wrong phone and non-guest-visible orders; neither field is marked invalid by a host verdict.",
-    "bn": "সব ব্যর্থতা একই।"
-   },
-   "gate": [
-    "state"
-   ]
-  },
-  {
-   "claim": {
-    "en": "No invented order data, attempts-remaining, retry time or limit; rate-limit copy is host-supplied state with absolute retry time.",
-    "bn": "বানানো তথ্য নেই।"
-   },
-   "gate": [
-    "state",
-    "retry-at"
-   ]
-  },
-  {
-   "claim": {
-    "en": "Phone and order number are Class D: event-only, never persisted, reflected, logged by the component, or contributed to an outer form.",
-    "bn": "সংবেদনশীল তথ্য সুরক্ষিত।"
-   },
-   "gate": []
-  },
-  {
-   "claim": {
-    "en": "Local format errors are specific (landline, 096, third digit, trunk-after-country) because they derive from the typed value alone.",
-    "bn": "ফরম্যাট ত্রুটি নির্দিষ্ট।"
-   },
-   "gate": []
-  },
-  {
-   "claim": {
-    "en": "Success renders nothing here; host navigates or replaces with the status header, so no found/not-found interstitial oracle exists.",
-    "bn": "সাফল্যে হোস্ট পরের ধাপ দেখায়।"
-   },
-   "gate": [
-    "state"
-   ]
-  }
- ],
- "accessibility": [
-  {
-   "area": "structure",
-   "note": {
-    "en": "Real form, real labels, novalidate; Enter in either field submits; alert heading takes focus once on transition and is not also a live region.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  },
-  {
-   "area": "keyboard",
-   "note": {
-    "en": "Tab order equals DOM order; 52px fields and submit, 44px help target, double focus ring; blocked submit stays focusable with described-by reason.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  },
-  {
-   "area": "names",
-   "note": {
-    "en": "Required spoken beside asterisk; phone format-valid spoken as format only, never recognised; icons aria-hidden with adjacent words.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  },
-  {
-   "area": "announcements",
-   "note": {
-    "en": "Submitting announces politely once; alerts announce by focus move once; field errors via described-by message, never twice.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  },
-  {
-   "area": "forced-colors",
-   "note": {
-    "en": "Canvas/CanvasText surfaces, Highlight focus, GrayText blocked submit with reason words intact; states separable by icon shape and words.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  },
-  {
-   "area": "motion",
-   "note": {
-    "en": "Alert fade and spinner only; both instant/static under prefers-reduced-motion; no shake on failure.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  },
-  {
-   "area": "rtl",
-   "note": {
-    "en": "Logical properties; order and phone shells are LTR islands; no icon flips in this component.",
-    "bn": "প্রবেশযোগ্যতা।"
-   }
-  }
- ],
- "knownLimits": [
-  {
-   "limit": {
-    "en": "Measured size 46387 bytes raw, 14078 gzip bytes exceeds the tier l target of 4500 gzip; per coordinator ruling R-01 completeness comes first, tiers are targets, caps re-ratified from the measured corpus (audit S-02 fields declared, no measurement exclusions). No golfing used.",
-    "bn": "আকার লক্ষ্যের বেশি; R-01 অনুযায়ী সম্পূর্ণতা আগে।"
-   },
-   "workaround": null
-  },
-  {
-   "limit": {
-    "en": "Bangla catalog is draft and unreviewed (BN_REVIEWED=false); bn locale renders labelled English fallback until native-speaker review is recorded.",
-    "bn": "বাংলা খসড়া; ইংরেজি বিকল্প দেখায়।"
-   },
-   "workaround": {
-    "en": "Host may supply reviewed templates through the strings attribute/property; the fallback note still shows for bn locale.",
-    "bn": "হোস্ট টেমপ্লেট দিতে পারে।"
-   }
-  },
-  {
-   "limit": {
-    "en": "Explicit theme attribute does not override host-set --bz-* tokens on ancestors (R-02 alias pattern).",
-    "bn": "থিম সীমাবদ্ধতা।"
-   },
-   "workaround": null
-  },
-  {
-   "limit": {
-    "en": "No value property or prefill attribute for either field, stricter than the component spec prefill note: the credential pair is event-only and typed values live only in the shadow inputs.",
-    "bn": "মান আগে থেকে দেওয়া যায় না।"
-   },
-   "workaround": {
-    "en": "Host confirmation navigation may instruct the buyer; it must not prefill from URL, storage or shared links.",
-    "bn": "হোস্ট নির্দেশ দিতে পারে।"
-   }
-  },
-  {
-   "limit": {
-    "en": "Event names follow the event manifest canonical renames (bz-order-lookup-request kind=support; step-up carries source=lookup), superseding the component spec literal names.",
-    "bn": "ঘটনার নাম ম্যানিফেস্ট অনুযায়ী।"
-   },
-   "workaround": null
-  },
-  {
-   "limit": {
-    "en": "After a non-vetoed submit the button stays pending until the host sets state; a host that neither vetoes nor sets state leaves it pending by design, since the component has no timer and never guesses the verdict.",
-    "bn": "হোস্ট অবস্থা না বদলালে অপেক্ষা থাকে।"
-   },
-   "workaround": {
-    "en": "Host sets submitting, a verdict state, or vetoes with preventDefault plus a state explanation.",
-    "bn": "হোস্ট অবস্থা বদলাবে।"
-   }
-  },
-  {
-   "limit": {
-    "en": "Paste extraction scanning from the phone-field spec is not replicated; pasted text is classified whole and rejected candidates stay only as the typed value the buyer can edit.",
-    "bn": "পেস্ট স্ক্যান নেই।"
-   },
-   "workaround": null
-  },
-  {
-   "limit": {
-    "en": "Static runtime unverified: no local build, test or server was run for this seat; CI and live browser exercise are the verification gate.",
-    "bn": "স্থানীয় পরীক্ষা হয়নি।"
-   },
-   "workaround": null
-  }
- ],
- "related": [
-  "bz-order-timeline",
-  "bz-empty-state",
-  "bz-otp-input",
-  "bz-toast-stack"
- ],
- "preview": {
-  "schematic": "form-fields",
-  "schematicVariant": null,
-  "liveEligible": true,
-  "stage": {
-   "defaultWidthPx": 520,
-   "fullBleed": false,
-   "sticky": false
-  }
- },
- "sizeTier": "l",
- "sizeSubCap": null,
- "sizeGroup": null,
- "sizePartCaps": null,
- "legacyNames": {
-  "attributes": {},
-  "events": {
-   "bz-order-lookup-support": "bz-order-lookup-request"
-  },
-  "category": "Orders"
- }
 }

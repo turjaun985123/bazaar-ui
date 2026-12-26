@@ -343,6 +343,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -595,6 +628,33 @@
       "description": {
         "en": "Host motion override; summary appearance and repair removal are instant cuts in both modes, no full mode exists.",
         "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       }
     },
     {
@@ -1133,6 +1193,13 @@
     {
       "name": "--bz-space-7",
       "role": "semantic"
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -1204,6 +1271,96 @@
       "kind": "rtl",
       "scenarioId": "error-summary-bangla-rtl",
       "presetId": "bangla-rtl"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "error-summary-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -1266,6 +1423,533 @@
       "scenarioId": "error-summary-bangla-rtl",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "error-summary-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "action-label",
+          "value": "Fix each one, then tap Place order again."
+        },
+        {
+          "name": "focus-on-render",
+          "value": ""
+        },
+        {
+          "name": "attempt",
+          "value": "1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "errors",
+          "value": [
+            {
+              "id": "mobile",
+              "targetKind": "field",
+              "fieldId": "mobile",
+              "sectionLabel": "Contact",
+              "code": "phone_length",
+              "message": "Mobile number must be 11 digits starting with 01."
+            },
+            {
+              "id": "district",
+              "targetKind": "field",
+              "fieldId": "district",
+              "sectionLabel": "Delivery address",
+              "code": "required",
+              "message": "District is required. Choose a district."
+            },
+            {
+              "id": "payment",
+              "targetKind": "section",
+              "sectionId": "payment",
+              "sectionLabel": "Payment",
+              "message": "Payment did not go through. No money was taken."
+            }
+          ]
+        }
+      ],
+      "slots": []
     }
   ],
   "example": {

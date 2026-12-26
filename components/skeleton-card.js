@@ -4,7 +4,7 @@
  * invalid chrome/motion render nothing (no box, no aria); there is
  * no generic/default shape. lines (int 1-8) is required for
  * line/text and banned on card kinds. chrome card|plain (default
- * card), motion auto|reduce (default auto), theme system|light|dark.
+ * card), motion auto|reduce (default auto), theme system|light|dark; variant: loud-bazaar|premium-river|neo-brutal|rickshaw-art|swiss-grid|night-market|deal-machine|soft-clay, absent/unknown=default.
  * Pure presentation: aria-hidden, non-interactive, no text, no
  * strings, no icons, no events, no slots, no badge/chip/star/price
  * shapes. Busy/status semantics and the 0/400/1000/3000ms
@@ -19,7 +19,9 @@
 const BN_REVIEWED = false;
 const KINDS = ["product", "list-row", "review", "seller", "order",
   "option", "line", "text"];
-const ATTRS = ["kind", "lines", "chrome", "motion", "theme"];
+const ATTRS = ["kind", "lines", "chrome", "motion", "theme", "variant"];
+const DESIGN_VARIANTS = ["loud-bazaar", "premium-river", "neo-brutal",
+  "rickshaw-art", "swiss-grid", "night-market", "deal-machine", "soft-clay"];
 const LINE_W = [88, 64, 76, 52];
 const TEXT_W = [96, 92, 88, 64, 94, 78, 90, 58];
 const bar = (w, h, r) =>
@@ -160,6 +162,82 @@ padding:var(--bpad)}
 .opt .blk:first-child{margin-block-start:calc(var(--_sp1) / 2)}
 .opt .col{flex:1;min-inline-size:0}
 .linerow{display:flex;align-items:center;gap:var(--_sp5);min-block-size:56px}
+/* Design variants: .card[data-variant] marker; default above is
+   unchanged, geometry/tracks identical in every identity (paint,
+   radius, border and shadow only). Plain chrome and line/text
+   kinds keep their transparent surface; blocks carry the design. */
+.card{--_v-cream:#FFF8EC;--_v-paper:#FFFDF4;--_v-ink:#111111;--_v-marigold:#F6B51E;--_v-gold-soft:#FFE9B8;--_v-pink:#FF3D71;--_v-yellow:#FFD23F;--_v-gold:#FFC300;--_v-green:#0A7A42;--_v-green-dark:#065C31;--_v-red:#C8102E;--_v-swiss:#E30613;--_v-grey:#F2F2F2;--_v-night:#0D0F1C;--_v-indigo:#1A1F42;--_v-violet:#7B2FF7;--_v-magenta:#F107A3;--_v-lilac:#B16CFF;--_v-orange:#F85606;--_v-orange-soft:#FF7A18;--_v-cream2:#FFF6EC;--_v-sand:#FFE7CF;--_v-clay-bg:#FDF1EC;--_v-clay:#D9481C;--_v-clay-ink:#3D2C29;--_v-clay-soft:#FFAB8F;--_v-clay-pale:#FFE0CF;--_v-mint:#E8F7EE;--_v-mint-soft:#BFE0D6;--_v-amber-dark:#E08A00;--_v-blue-soft:#A2D8FF;--_v-green-soft:#B8F1CC;--_v-pink-soft:#FFC7D6;--_v-lilac-soft:#E3D7FF;--_v-amber-soft:#FFE3B3;--_v-teal-soft:#C7F0EA;--_v-peach-soft:#FFD9C7;--_v-gold-pale:#FFF3CF;--_v-gold2:#FFE0A1;--_accent:var(--bz-accent,#F0A202)}
+.card.dv:focus-visible{outline:3px solid var(--_accent);outline-offset:2px}
+.card.dv-loud-bazaar{background:var(--_v-cream);border:2px solid var(--_v-red);border-radius:34px 34px 18px 18px;box-shadow:0 18px 36px color-mix(in srgb,var(--_v-marigold) 42%,transparent)}
+.card.dv-loud-bazaar .blk{background:linear-gradient(180deg,var(--_v-gold-soft),var(--_v-mint));border-radius:999px}
+.card.dv-loud-bazaar .media{background:linear-gradient(160deg,var(--_accent),var(--_v-marigold) 48%,var(--_v-pink));border-radius:44px 44px 16px 16px}
+.card.dv-loud-bazaar .rating .blk{background:linear-gradient(90deg,var(--_v-teal-soft),var(--_v-mint-soft))}
+.card.dv-loud-bazaar .price .blk{background:color-mix(in srgb,var(--_v-red) 52%,var(--_v-cream))}
+.card.dv-loud-bazaar .cta .blk{background:linear-gradient(120deg,var(--_v-green),var(--_v-green-dark));border-radius:999px}
+.card.dv-loud-bazaar .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-paper) 72%,transparent) 50%,transparent 70%)}
+.card.dv-premium-river{background:color-mix(in srgb,var(--_v-green-dark) 76%,var(--_v-night));border:1px solid color-mix(in srgb,var(--_accent) 48%,transparent);border-radius:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--_accent) 22%,transparent),0 22px 44px color-mix(in srgb,var(--_v-night) 46%,transparent)}
+.card.dv-premium-river .blk{background:color-mix(in srgb,var(--_v-cream) 17%,var(--_v-night));border-radius:2px}
+.card.dv-premium-river .media{background:linear-gradient(155deg,color-mix(in srgb,var(--_v-green) 62%,var(--_v-night)),var(--_v-night));border-radius:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--_accent) 55%,transparent)}
+.card.dv-premium-river .price .blk{background:color-mix(in srgb,var(--_accent) 68%,var(--_v-night))}
+.card.dv-premium-river .cta .blk{background:linear-gradient(120deg,var(--_accent),var(--_v-amber-dark));border-radius:2px}
+.card.dv-premium-river .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-cream) 24%,transparent) 50%,transparent 70%)}
+.card.dv-neo-brutal{background:var(--_v-paper);border:3px solid var(--_v-ink);border-radius:0;box-shadow:8px 8px 0 var(--_v-ink)}
+.card.dv-neo-brutal .blk{background:color-mix(in srgb,var(--_v-lilac-soft) 62%,var(--_v-paper));border:2px solid var(--_v-ink);border-radius:0}
+.card.dv-neo-brutal .media{background:linear-gradient(150deg,var(--_v-blue-soft),var(--_v-green-soft));border:3px solid var(--_v-ink);border-radius:0}
+.card.dv-neo-brutal .title .b1{background:var(--_v-yellow)}
+.card.dv-neo-brutal .title .b2{background:var(--_v-blue-soft)}
+.card.dv-neo-brutal .rating .blk{background:var(--_v-green-soft)}
+.card.dv-neo-brutal .price .blk{background:var(--_v-pink-soft)}
+.card.dv-neo-brutal .meta .blk{background:var(--_v-amber-soft)}
+.card.dv-neo-brutal .pair .blk{background:var(--_v-peach-soft)}
+.card.dv-neo-brutal .cta .blk{background:var(--_v-pink);border:3px solid var(--_v-ink);border-radius:0;box-shadow:4px 4px 0 var(--_v-ink)}
+.card.dv-neo-brutal .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-paper) 78%,transparent) 50%,transparent 70%)}
+.card.dv-rickshaw-art{background:radial-gradient(circle at 50% 0,var(--_v-gold-pale),var(--_v-paper) 72%);border:2px solid color-mix(in srgb,var(--_v-green) 48%,transparent);border-radius:20px;box-shadow:0 16px 34px color-mix(in srgb,var(--_v-green) 24%,transparent)}
+.card.dv-rickshaw-art:not([data-chrome="plain"]):not([data-kind="line"]):not([data-kind="text"])::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:14px;z-index:calc(var(--_z-base) + 1);pointer-events:none;background:repeating-linear-gradient(90deg,var(--_v-green) 0 26px,var(--_v-gold) 26px 52px,var(--_v-red) 52px 78px,var(--_v-green-dark) 78px 104px)}
+.card.dv-rickshaw-art .blk{background:linear-gradient(180deg,var(--_v-gold-pale),var(--_v-gold2));border:2px dashed color-mix(in srgb,var(--_v-green) 42%,transparent);border-radius:999px}
+.card.dv-rickshaw-art .media{background:radial-gradient(circle at 50% 38%,var(--_v-gold-pale),var(--_v-gold-soft));border:3px dashed var(--_v-green);border-radius:50% 50% 18px 18px}
+.card.dv-rickshaw-art .price .blk{background:color-mix(in srgb,var(--_v-red) 46%,var(--_v-gold-pale))}
+.card.dv-rickshaw-art .cta .blk{background:linear-gradient(135deg,var(--_v-green),var(--_v-green-dark));border:0;border-radius:13px;box-shadow:0 5px 0 var(--_v-green-dark)}
+.card.dv-rickshaw-art .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-cream) 74%,transparent) 50%,transparent 70%)}
+.card.dv-swiss-grid{background:var(--_v-paper);border:2px solid var(--_v-ink);border-top:8px solid var(--_v-swiss);border-radius:0;box-shadow:none}
+.card.dv-swiss-grid .blk{background:color-mix(in srgb,var(--_v-ink) 15%,var(--_v-grey));border-radius:0}
+.card.dv-swiss-grid .media{background:linear-gradient(135deg,var(--_v-swiss) 0 20%,var(--_v-grey) 20%);border-radius:0}
+.card.dv-swiss-grid .title .blk{border-inline-start:6px solid var(--_v-swiss)}
+.card.dv-swiss-grid .price .blk{background:color-mix(in srgb,var(--_v-ink) 72%,var(--_v-grey))}
+.card.dv-swiss-grid .cta .blk{background:var(--_v-swiss);border-radius:0}
+.card.dv-swiss-grid .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-paper) 80%,transparent) 50%,transparent 70%)}
+.card.dv-night-market{background:linear-gradient(150deg,var(--_v-night),var(--_v-indigo));border:1px solid color-mix(in srgb,var(--_v-violet) 52%,transparent);border-radius:24px;box-shadow:0 0 0 1px color-mix(in srgb,var(--_v-violet) 34%,transparent),0 22px 48px color-mix(in srgb,var(--_v-magenta) 30%,transparent)}
+.card.dv-night-market .blk{background:color-mix(in srgb,var(--_v-violet) 34%,var(--_v-indigo));border-radius:999px}
+.card.dv-night-market .media{background:linear-gradient(145deg,var(--_v-violet),var(--_v-magenta));border-radius:20px;box-shadow:0 16px 32px color-mix(in srgb,var(--_v-magenta) 38%,transparent)}
+.card.dv-night-market .price .blk{background:color-mix(in srgb,var(--_v-lilac) 72%,var(--_v-indigo))}
+.card.dv-night-market .cta .blk{background:linear-gradient(90deg,var(--_v-violet),var(--_v-magenta));border-radius:15px;box-shadow:0 14px 28px color-mix(in srgb,var(--_v-magenta) 38%,transparent)}
+.card.dv-night-market .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-lilac) 36%,transparent) 50%,transparent 70%)}
+.card.dv-deal-machine{background:var(--_v-cream2);border:1px solid var(--_v-sand);border-radius:12px;box-shadow:0 16px 34px color-mix(in srgb,var(--_v-orange) 26%,transparent)}
+.card.dv-deal-machine:not([data-chrome="plain"]):not([data-kind="line"]):not([data-kind="text"])::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:10px;z-index:calc(var(--_z-base) + 1);pointer-events:none;background:linear-gradient(90deg,var(--_v-orange-soft),var(--_v-orange))}
+.card.dv-deal-machine .blk{background:linear-gradient(160deg,var(--_v-cream2),var(--_v-sand));border-radius:6px}
+.card.dv-deal-machine .media{background:linear-gradient(150deg,var(--_v-yellow),var(--_v-orange-soft) 55%,var(--_v-orange));border-radius:12px}
+.card.dv-deal-machine .price .blk{background:var(--_v-yellow)}
+.card.dv-deal-machine .cta .blk{background:linear-gradient(135deg,var(--_v-orange-soft),var(--_v-orange));border-radius:9px;box-shadow:0 10px 20px color-mix(in srgb,var(--_v-orange) 34%,transparent)}
+.card.dv-deal-machine .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-cream2) 78%,transparent) 50%,transparent 70%)}
+.card.dv-soft-clay{background:var(--_v-clay-bg);border:1px solid var(--_v-clay-pale);border-radius:32px;box-shadow:0 20px 40px color-mix(in srgb,var(--_v-clay) 22%,transparent)}
+.card.dv-soft-clay .blk{background:linear-gradient(150deg,var(--_v-clay-pale),color-mix(in srgb,var(--_v-clay-soft) 58%,var(--_v-cream)));border-radius:999px;box-shadow:inset 0 6px 12px color-mix(in srgb,var(--_v-paper) 62%,transparent),inset 0 -8px 14px color-mix(in srgb,var(--_v-clay) 15%,transparent)}
+.card.dv-soft-clay .media{background:linear-gradient(150deg,var(--_v-clay-soft),var(--_v-clay-pale));border-radius:28px;box-shadow:inset 0 10px 20px color-mix(in srgb,var(--_v-paper) 58%,transparent),inset 0 -12px 22px color-mix(in srgb,var(--_v-clay) 18%,transparent)}
+.card.dv-soft-clay .price .blk{background:color-mix(in srgb,var(--_v-clay) 58%,var(--_v-clay-pale))}
+.card.dv-soft-clay .cta .blk{background:linear-gradient(150deg,var(--_v-clay-ink),color-mix(in srgb,var(--_v-clay-ink) 76%,var(--_v-clay)));border-radius:999px;box-shadow:0 14px 26px color-mix(in srgb,var(--_v-clay-ink) 32%,transparent)}
+.card.dv-soft-clay .sheen{background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--_v-paper) 70%,transparent) 50%,transparent 70%)}
+.card.dv[data-chrome="plain"]{background:transparent;border:1px solid transparent;box-shadow:none}
+.card.dv[data-kind="line"],.card.dv[data-kind="text"]{background:transparent;border:0;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.card.dv,.card.dv .blk{transition:none}.card.dv .sheen{animation:none;display:none}}
+:host([motion="reduce"]) .card.dv,:host([motion="reduce"]) .card.dv .blk{transition:none}
+:host([motion="reduce"]) .card.dv .sheen{animation:none;display:none}
+@media (forced-colors:active){
+.card.dv{background:Canvas;border-color:CanvasText;box-shadow:none}
+.card.dv[data-chrome="plain"],.card.dv[data-kind="line"],.card.dv[data-kind="text"]{background:transparent;border-color:transparent}
+.card.dv .blk,.card.dv .row .blk,.card.dv .pair .blk{background:Canvas;border:0;box-shadow:none}
+.card.dv .media,.card.dv .cta .blk{background:Canvas;box-shadow:none}
+.card.dv-rickshaw-art:not([data-chrome="plain"]):not([data-kind="line"]):not([data-kind="text"])::before,.card.dv-deal-machine:not([data-chrome="plain"]):not([data-kind="line"]):not([data-kind="text"])::before{display:none}
+.card.dv .sheen{display:none}
+.card.dv:focus-visible{outline:3px solid Highlight;outline-offset:2px}}
 /* Reduced motion replaces shimmer with flat blocks (dual trigger,
    identical sets); data-saver low is static the same way. */
 @media (prefers-reduced-motion:reduce){.sheen{animation:none;display:none}}
@@ -241,6 +319,10 @@ class BzSkeletonCard extends HTMLElement {
     return { ok, kind, chrome, lines };
   }
   _render() {
+    const dv = DESIGN_VARIANTS.includes(this.getAttribute("variant"))
+      ? this.getAttribute("variant") : null;
+    this._root.dataset.variant = dv ?? "default";
+    this._root.className = "card" + (dv ? ` dv dv-${dv}` : "");
     const st = this._state();
     const sig = st.ok ? `${st.kind}|${st.chrome}|${st.lines}` : "invalid";
     if (sig !== this._sig) {

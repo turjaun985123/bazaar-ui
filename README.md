@@ -2148,14 +2148,15 @@ parts contract.
 #### `bz-otp-input`
 
 File `components/otp-input.js`, manifest `manifest/components/otp-input.json`.
-31 attributes, 4 events.
+32 attributes, 4 events.
 
 Attributes:
 
 ```text
 purpose length label hint name disabled readonly masked auto-submit error-code status
-destination-label channel sender-label reason-code sent-at expires-at resend-available-at server-now attempts-remaining attempts-max
-attempts-consequence sends-remaining locked-until retry-at resend-pending heading-level locale numerals motion theme
+destination-label channel sender-label reason-code sent-at expires-at resend-available-at server-now
+attempts-remaining attempts-max attempts-consequence sends-remaining locked-until retry-at
+resend-pending heading-level locale numerals motion variant theme
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -2179,15 +2180,30 @@ clear
 focus
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-otp-input variant="loud-bazaar" purpose="phone-login" length="6"></bz-otp-input>
+```
+
 #### `bz-error-summary`
 
 File `components/error-summary.js`, manifest `manifest/components/error-summary.json`.
-13 attributes, 3 events.
+14 attributes, 3 events.
 
 Attributes:
 
 ```text
-action-label heading-one-label heading-many-label all-fixed-label field-section-label section-link-label heading-level attempt focus-on-render locale numerals motion theme
+action-label heading-one-label heading-many-label all-fixed-label field-section-label
+section-link-label heading-level attempt focus-on-render locale numerals motion variant theme
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -2204,16 +2220,31 @@ focusSummary
 
 ### API: Orders, delivery and returns
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-error-summary variant="loud-bazaar" action-label="Fix each one, then tap Place order again." focus-on-render=""></bz-error-summary>
+```
+
 #### `bz-order-lookup`
 
 File `components/order-lookup.js`, manifest `manifest/components/order-lookup.json`.
-22 attributes, 3 events.
+23 attributes, 3 events.
 
 Attributes:
 
 ```text
-state slow retry-at reference masked-destination order-id-shape order-id-min-length order-id-charset order-id-strip-hyphens support-href support-action
-offline disabled disabled-reason error heading-level locale numerals lang motion theme strings
+state slow retry-at reference masked-destination order-id-shape order-id-min-length order-id-charset
+order-id-strip-hyphens support-href support-action offline disabled disabled-reason error
+heading-level locale numerals lang motion variant theme strings
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -2228,20 +2259,36 @@ Slots:
 help-extra
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-order-lookup variant="loud-bazaar" order-id-shape="BZ-000000" support-action=""></bz-order-lookup>
+```
+
 #### `bz-order-timeline`
 
 File `components/order-timeline.js`, manifest `manifest/components/order-timeline.json`.
-55 attributes, 3 events.
+57 attributes, 3 events.
 
 Attributes:
 
 ```text
-entity-id journey status status-at status-source updated-at last-checked-at now eta-earliest eta-latest
-eta-updated-at eta-original-earliest eta-original-latest eta-basis slot-label next-attempt-date max-attempts attempt-count attempts-exhausted
-returning-to-seller hold-owner tracking-id tracking-url courier-name payment-method due-on-delivery-poisha paid-poisha advance-poisha
-collected-poisha collected-at due-remaining-poisha refund-pending-poisha total-poisha currency inspection inspection-terms-url refund-destination-label
-refund-clock-trigger refund-clock-at refund-expected-by stale-after-minutes offline loading readonly error announce
-heading-level locale numerals lang theme receipt-confirmable events actions strings
+entity-id journey status status-at status-source updated-at last-checked-at now eta-earliest
+eta-latest eta-updated-at eta-original-earliest eta-original-latest eta-basis slot-label
+next-attempt-date max-attempts attempt-count attempts-exhausted returning-to-seller hold-owner
+tracking-id tracking-url courier-name payment-method due-on-delivery-poisha paid-poisha
+advance-poisha collected-poisha collected-at due-remaining-poisha refund-pending-poisha total-poisha
+currency inspection inspection-terms-url refund-destination-label refund-clock-trigger
+refund-clock-at refund-expected-by stale-after-minutes offline loading readonly error announce
+heading-level locale numerals lang variant motion theme receipt-confirmable events actions strings
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -2258,16 +2305,31 @@ support-note
 
 ### API: Feedback and state
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-order-timeline variant="loud-bazaar" entity-id="parcel-1" journey="delivery"></bz-order-timeline>
+```
+
 #### `bz-toast-stack`
 
 File `components/toast-stack.js`, manifest `manifest/components/toast-stack.json`.
-19 attributes, 3 events.
+20 attributes, 3 events.
 
 Attributes:
 
 ```text
-placement surface locale numerals motion theme disabled label-kind-success label-kind-info label-kind-warning
-label-kind-error label-announce label-announce-title-only label-undo-available label-dismiss label-count label-undo-action label-region-label label-bn-fallback
+placement surface locale numerals motion variant theme disabled label-kind-success label-kind-info
+label-kind-warning label-kind-error label-announce label-announce-title-only label-undo-available
+label-dismiss label-count label-undo-action label-region-label label-bn-fallback
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -2285,30 +2347,59 @@ clear
 focusLatest
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-toast-stack variant="loud-bazaar" placement="page" surface="browse"></bz-toast-stack>
+```
+
 #### `bz-skeleton-card`
 
 File `components/skeleton-card.js`, manifest `manifest/components/skeleton-card.json`.
-5 attributes, 0 events.
+6 attributes, 0 events.
 
 Attributes:
 
 ```text
-kind lines chrome motion theme
+kind lines chrome motion variant theme
 ```
 
 Events: none. This component emits no event.
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-skeleton-card variant="loud-bazaar" kind="product"></bz-skeleton-card>
+```
+
 #### `bz-empty-state`
 
 File `components/empty-state.js`, manifest `manifest/components/empty-state.json`.
-28 attributes, 1 events.
+29 attributes, 1 events.
 
 Attributes:
 
 ```text
 kind reason query count reference primary-pending heading cause primary-label primary-href
-primary-action primary-icon secondary-label secondary-href secondary-action secondary-icon tertiary-label tertiary-href tertiary-action
-size layout surface heading-level announce locale numerals motion theme
+primary-action primary-icon secondary-label secondary-href secondary-action secondary-icon
+tertiary-label tertiary-href tertiary-action size layout surface heading-level announce locale
+numerals motion variant theme
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -2586,3 +2677,17 @@ The migration guide for the breaking redesign is
 ## Licence
 
 MIT, copyright 2026 turjaun985123. See [LICENSE](LICENSE).
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-empty-state variant="loud-bazaar" kind="cart" reason="first-run"></bz-empty-state>
+```
