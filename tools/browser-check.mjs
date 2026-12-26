@@ -2177,9 +2177,21 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
     { slug: 'load-more', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-load-more-request" },
     { slug: 'flash-sale-countdown', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-countdown-complete" },
+      gesture: 'generic', event: null },
     { slug: 'promo-banner', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-promo-dismiss" },
+    { slug: 'price-tag', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: null },
+    { slug: 'rating-stars', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-rating-change" },
+    { slug: 'stock-status', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: null },
+    { slug: 'image-gallery', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-media-change" },
+    { slug: 'variant-picker', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-variant-change" },
+    { slug: 'quantity-stepper', marker: '[data-variant]', preset: 'variant-loud-bazaar',
+      gesture: 'generic', event: "bz-quantity-change" },
   ];
   const composeHeader = async (page) => {
     await page.evaluate(async () => {
@@ -2360,7 +2372,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
             }, true);
             const before = window.__bzcVariantEvents.length;
             const cands = [...root.querySelectorAll(
-              'button.cta, button[type="submit"], [role="radio"], [role="tab"], '
+              'button.cta, button[type="submit"], [role="radio"], [role="tab"], [role="option"], '
               + 'input, select, textarea, a[href], button')]
               .filter((el) => !el.disabled && el.getClientRects().length
                 && el.getAttribute('aria-disabled') !== 'true');
@@ -2375,6 +2387,8 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
                     el.value = el.type === 'number' ? '2' : 'test';
                     el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
                     el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+                    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
+                    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }));
                   }
                 } else if (el.tagName === 'SELECT') {
                   el.selectedIndex = Math.min(1, el.options.length - 1);

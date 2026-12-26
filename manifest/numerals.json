@@ -663,8 +663,8 @@
     "bz-num": {
      "status": "match",
      "marker": "canonical",
-     "openLine": 98,
-     "closeLine": 143,
+     "openLine": 100,
+     "closeLine": 145,
      "lines": 44,
      "sha256": "3ec5fc3f1f113ca1aed0ea2cdeea2424440e8c7a34f02d892b30968050175daf"
     },
@@ -1522,7 +1522,7 @@
   },
   {
    "file": "components/variant-picker.js",
-   "line": 119,
+   "line": 121,
    "name": "bzFold",
    "ranges": [
     "U+09E6-U+09EF",

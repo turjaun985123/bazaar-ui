@@ -2598,7 +2598,7 @@
       "attributes": [
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -2666,7 +2666,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -2734,7 +2734,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -2802,7 +2802,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -2870,7 +2870,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -2938,7 +2938,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -3006,7 +3006,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -3074,7 +3074,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",
@@ -3142,7 +3142,7 @@
         },
         {
           "name": "presentation",
-          "value": "inline"
+          "value": "panel"
         },
         {
           "name": "label",

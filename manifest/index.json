@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "8bf33f12c62407ca61f4d9a6d3a2ac4b64ad086b73cc4eea3bc8feb1cc47e44c"
+    "sha256": "d08a4a21b110fc35a4db17f1bb3cdbc3a35d11608494a9fc922a2a4663998118"
   },
   "counts": {
     "shipped": 42,
@@ -2632,6 +2632,7 @@
         "emi-terms-href",
         "numerals",
         "locale",
+        "variant",
         "theme",
         "column-decimals",
         "sign",
@@ -2705,7 +2706,10 @@
         "--bz-space-3",
         "--bz-space-4",
         "--bz-space-5",
-        "--bz-radius-sm"
+        "--bz-radius-sm",
+        "--bz-accent",
+        "--bz-primary",
+        "--bz-space-6"
       ],
       "preview": {
         "schematic": "price-block",
@@ -2714,8 +2718,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 30867,
-        "gzip": 9391
+        "raw": 48079,
+        "gzip": 12704
       },
       "manifest": "manifest/components/price-tag.json",
       "manifestMissing": false
@@ -2786,6 +2790,7 @@
         "labelled-by-host",
         "locale",
         "numerals",
+        "variant",
         "theme",
         "motion",
         "label-bn-fallback",
@@ -2943,8 +2948,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 72319,
-        "gzip": 19394
+        "raw": 108079,
+        "gzip": 24859
       },
       "manifest": "manifest/components/rating-stars.json",
       "manifestMissing": false
@@ -3044,6 +3049,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "label-bn-fallback",
         "label-in-stock",
@@ -3110,7 +3116,8 @@
         "--bz-space-4",
         "--bz-space-5",
         "--bz-space-1",
-        "--bz-space-3"
+        "--bz-space-3",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "stock-statement",
@@ -3119,8 +3126,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 33776,
-        "gzip": 11129
+        "raw": 47784,
+        "gzip": 14037
       },
       "manifest": "manifest/components/stock-status.json",
       "manifestMissing": false
@@ -3182,6 +3189,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "label-bn-fallback",
         "label-label-region",
@@ -3370,7 +3378,8 @@
         "--bz-warning",
         "--bz-warning-text",
         "--bz-warning-tint",
-        "--bz-z-base"
+        "--bz-z-base",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "image-gallery",
@@ -3379,8 +3388,8 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 110769,
-        "gzip": 27565
+        "raw": 142926,
+        "gzip": 32037
       },
       "manifest": "manifest/components/image-gallery.json",
       "manifestMissing": false
@@ -3470,6 +3479,7 @@
         "locale",
         "numerals",
         "motion",
+        "variant",
         "theme",
         "label-bn-fallback",
         "label-group-unlabelled",
@@ -3557,7 +3567,8 @@
         "--bz-text-muted",
         "--bz-warning-text",
         "--bz-space-2",
-        "--bz-space-5"
+        "--bz-space-5",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "variant-picker",
@@ -3566,8 +3577,8 @@
       },
       "sizeTier": "m",
       "size": {
-        "raw": 47762,
-        "gzip": 14059
+        "raw": 67460,
+        "gzip": 17667
       },
       "manifest": "manifest/components/variant-picker.json",
       "manifestMissing": false
@@ -3632,6 +3643,7 @@
         "max-digits",
         "locale",
         "motion",
+        "variant",
         "theme",
         "label-quantity",
         "label-bn-fallback",
@@ -3738,7 +3750,8 @@
         "--bz-period-spinner",
         "--bz-space-1",
         "--bz-space-5",
-        "--bz-space-6"
+        "--bz-space-6",
+        "--bz-accent"
       ],
       "preview": {
         "schematic": "stepper-row",
@@ -3747,8 +3760,8 @@
       },
       "sizeTier": "s",
       "size": {
-        "raw": 49323,
-        "gzip": 13962
+        "raw": 64990,
+        "gzip": 16855
       },
       "manifest": "manifest/components/quantity-stepper.json",
       "manifestMissing": false

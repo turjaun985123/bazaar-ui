@@ -418,13 +418,13 @@
    },
    {
     "file": "components/quantity-stepper.js",
-    "line": 745,
+    "line": 890,
     "kind": "helper-definition",
     "argument": "name"
    },
    {
     "file": "components/rating-stars.js",
-    "line": 776,
+    "line": 1064,
     "kind": "helper-definition",
     "argument": "name"
    },
@@ -6563,7 +6563,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1454,
+     "line": 1756,
      "detailKeys": [
       "entityId",
       "value",
@@ -6579,7 +6579,7 @@
     },
     {
      "file": "components/image-gallery.js",
-     "line": 1506,
+     "line": 1808,
      "detailKeys": [
       "entityId",
       "value",
@@ -6660,7 +6660,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1414,
+     "line": 1716,
      "detailKeys": [
       "entityId",
       "value",
@@ -6742,7 +6742,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1493,
+     "line": 1795,
      "detailKeys": [
       "entityId",
       "value",
@@ -6829,7 +6829,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1533,
+     "line": 1835,
      "detailKeys": [
       "entityId",
       "value",
@@ -6907,7 +6907,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1645,
+     "line": 1947,
      "detailKeys": [
       "entityId",
       "value",
@@ -6920,7 +6920,7 @@
     },
     {
      "file": "components/image-gallery.js",
-     "line": 1655,
+     "line": 1957,
      "detailKeys": [
       "entityId",
       "value",
@@ -6933,7 +6933,7 @@
     },
     {
      "file": "components/image-gallery.js",
-     "line": 1665,
+     "line": 1967,
      "detailKeys": [
       "entityId",
       "value",
@@ -6946,7 +6946,7 @@
     },
     {
      "file": "components/image-gallery.js",
-     "line": 1702,
+     "line": 2004,
      "detailKeys": [
       "entityId",
       "value",
@@ -7004,7 +7004,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1635,
+     "line": 1937,
      "detailKeys": [
       "entityId",
       "value"
@@ -7088,7 +7088,7 @@
    "emitSites": [
     {
      "file": "components/image-gallery.js",
-     "line": 1766,
+     "line": 2068,
      "detailKeys": [
       "entityId",
       "value",
@@ -10726,7 +10726,7 @@
     },
     {
      "file": "components/quantity-stepper.js",
-     "line": 758,
+     "line": 903,
      "detailKeys": [
       "entityId",
       "value",
@@ -10827,7 +10827,7 @@
     },
     {
      "file": "components/quantity-stepper.js",
-     "line": 900,
+     "line": 1045,
      "detailKeys": [
       "entityId",
       "code",
@@ -10930,7 +10930,7 @@
     },
     {
      "file": "components/quantity-stepper.js",
-     "line": 781,
+     "line": 926,
      "detailKeys": [
       "entityId",
       "bound",
@@ -11001,7 +11001,7 @@
    "emitSites": [
     {
      "file": "components/quantity-stepper.js",
-     "line": 795,
+     "line": 940,
      "detailKeys": [
       "entityId",
       "previousValue",
@@ -11081,7 +11081,7 @@
    "emitSites": [
     {
      "file": "components/rating-stars.js",
-     "line": 784,
+     "line": 1072,
      "detailKeys": [
       "entityId",
       "value",
@@ -11976,7 +11976,7 @@
    "emitSites": [
     {
      "file": "components/rating-stars.js",
-     "line": 793,
+     "line": 1081,
      "detailKeys": [
       "entityId",
       "stars",
@@ -12167,7 +12167,7 @@
    "emitSites": [
     {
      "file": "components/rating-stars.js",
-     "line": 836,
+     "line": 1124,
      "detailKeys": [
       "entityId",
       "photoId",
@@ -12180,7 +12180,7 @@
     },
     {
      "file": "components/rating-stars.js",
-     "line": 839,
+     "line": 1127,
      "detailKeys": [
       "entityId",
       "photoId"
@@ -12350,7 +12350,7 @@
    "emitSites": [
     {
      "file": "components/rating-stars.js",
-     "line": 825,
+     "line": 1113,
      "detailKeys": [
       "entityId",
       "scope",
@@ -13852,7 +13852,7 @@
    "emitSites": [
     {
      "file": "components/variant-picker.js",
-     "line": 654,
+     "line": 818,
      "detailKeys": [
       "axisId",
       "value",
@@ -13944,7 +13944,7 @@
    "emitSites": [
     {
      "file": "components/variant-picker.js",
-     "line": 336,
+     "line": 496,
      "detailKeys": [
       "axisId",
       "value",

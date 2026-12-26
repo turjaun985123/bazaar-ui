@@ -986,46 +986,79 @@ derived from sold over allocated, and a sale end read against
 #### `bz-price-tag`
 
 File `components/price-tag.js`, manifest `manifest/components/price-tag.json`.
-82 attributes, 0 events.
+83 attributes, 0 events.
 
 Attributes:
 
 ```text
 context state amount-poisha amount-min-poisha amount-max-poisha from
 cheapest-purchasable
-reference-poisha reference-kind reference-at previous-amount-poisha free-reason unit-amount-poisha unit-denominator variable-weight delivery-state delivery-poisha
-delivery-min-poisha delivery-max-poisha delivery-free-reason tax-state emi-monthly-poisha emi-months emi-total-poisha emi-lender emi-terms-href numerals
-locale theme column-decimals sign label loading fallback-note-label pending-label unavailable-label free-label
-free-aria-label from-label from-aria-label range-label range-aria-label estimated-label estimated-aria-label off-label percent-aria-label
-save-label save-off-label save-aria-label save-amount-aria-label lowest-label lowest-aria-label mrp-label mrp-aria-label was-label
-was-aria-label unit-label unit-aria-label delivery-pending-label delivery-exact-label delivery-range-label delivery-range-aria-label delivery-free-label delivery-free-aria-label
-tax-included-label tax-added-label subtotal-label before-delivery-label row-aria-label row-before-aria-label minus-aria-label changed-label changed-up-aria-label
-changed-down-aria-label emi-label emi-total-label emi-zero-label emi-aria-label emi-zero-aria-label emi-terms-label taka-aria-label taka-poisha-aria-label
+reference-poisha reference-kind reference-at previous-amount-poisha free-reason unit-amount-poisha
+unit-denominator variable-weight delivery-state delivery-poisha delivery-min-poisha
+delivery-max-poisha delivery-free-reason tax-state emi-monthly-poisha emi-months emi-total-poisha
+emi-lender emi-terms-href numerals locale variant theme column-decimals sign label loading
+fallback-note-label pending-label unavailable-label free-label free-aria-label from-label
+from-aria-label range-label range-aria-label estimated-label estimated-aria-label off-label
+percent-aria-label save-label save-off-label save-aria-label save-amount-aria-label lowest-label
+lowest-aria-label mrp-label mrp-aria-label was-label was-aria-label unit-label unit-aria-label
+delivery-pending-label delivery-exact-label delivery-range-label delivery-range-aria-label
+delivery-free-label delivery-free-aria-label tax-included-label tax-added-label subtotal-label
+before-delivery-label row-aria-label row-before-aria-label minus-aria-label changed-label
+changed-up-aria-label changed-down-aria-label emi-label emi-total-label emi-zero-label
+emi-aria-label emi-zero-aria-label emi-terms-label taka-aria-label taka-poisha-aria-label
 ```
 
 Events: none. This component emits no event.
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-price-tag variant="loud-bazaar" amount-poisha="125000" reference-poisha="160000"></bz-price-tag>
+```
+
 #### `bz-rating-stars`
 
 File `components/rating-stars.js`, manifest `manifest/components/rating-stars.json`.
-121 attributes, 4 events.
+122 attributes, 4 events.
 
 Attributes:
 
 ```text
-kind size value count scope unanimous entity-id label name required
-no-clear disabled disabled-reason loading error hint heading heading-level distribution aspects
-photos filter showing complete pending filter-empty-allowed labelled-by-host locale numerals theme
-motion label-bn-fallback label-no-ratings label-rated-verified label-rated-plain label-rated-unverified label-rated-this-variant label-rated-all-variants label-rated-this-seller label-rated-all-sellers
-label-rated-pooled-listings label-rated-single label-count-paren label-heading label-scope-this-variant label-scope-all-variants label-scope-this-seller label-scope-all-sellers label-scope-pooled-listings
-label-scope-zero label-scope-zero-verified label-scope-label-this-variant label-scope-label-all-variants label-scope-label-this-seller label-scope-label-all-sellers label-scope-label-pooled-listings label-scope-switch-label label-scope-current
-label-average-count label-average-count-all-variants label-average-count-all-sellers label-average-count-pooled-listings label-caution-small label-caution-mid label-callout label-callout-bimodal label-callout-action
-label-row-show label-row-remove label-row-none label-row-show-no-pct label-row-remove-no-pct label-row-none-no-pct label-vh-row label-vh-row-no-pct label-filter-status
-label-clear-filter label-filter-announce label-filter-cleared label-scope-announce label-aspect-heading label-seller-aspect-heading label-aspect-name label-aspect-too-few label-aspect-too-few-name
-label-aspect-count label-photo-heading-verified label-photo-heading-all label-photo-name-verified label-photo-name-verified-no-stars label-photo-name-all label-photo-name-all-no-stars label-photo-name-verified-unavailable label-photo-name-verified-no-stars-unavailable
-label-photo-name-all-unavailable label-photo-name-all-no-stars-unavailable label-plus-tile label-photos-word label-plus-tile-name label-excluded-ordered label-excluded-incentivised label-excluded-affiliated label-excluded-ordered-incentivised
-label-excluded-ordered-affiliated label-excluded-incentivised-affiliated label-excluded-all label-complete-line label-summary-error-title label-summary-error-body label-word1 label-radio-name label-radio-name-one
-label-clear-rating label-required-error label-disabled-reason label-input-unavailable label-word2 label-word3 label-word4 label-word5 label-loading-label
+kind size value count scope unanimous entity-id label name required no-clear disabled
+disabled-reason loading error hint heading heading-level distribution aspects photos filter showing
+complete pending filter-empty-allowed labelled-by-host locale numerals variant theme motion
+label-bn-fallback label-no-ratings label-rated-verified label-rated-plain label-rated-unverified
+label-rated-this-variant label-rated-all-variants label-rated-this-seller label-rated-all-sellers
+label-rated-pooled-listings label-rated-single label-count-paren label-heading
+label-scope-this-variant label-scope-all-variants label-scope-this-seller label-scope-all-sellers
+label-scope-pooled-listings label-scope-zero label-scope-zero-verified
+label-scope-label-this-variant label-scope-label-all-variants label-scope-label-this-seller
+label-scope-label-all-sellers label-scope-label-pooled-listings label-scope-switch-label
+label-scope-current label-average-count label-average-count-all-variants
+label-average-count-all-sellers label-average-count-pooled-listings label-caution-small
+label-caution-mid label-callout label-callout-bimodal label-callout-action label-row-show
+label-row-remove label-row-none label-row-show-no-pct label-row-remove-no-pct label-row-none-no-pct
+label-vh-row label-vh-row-no-pct label-filter-status label-clear-filter label-filter-announce
+label-filter-cleared label-scope-announce label-aspect-heading label-seller-aspect-heading
+label-aspect-name label-aspect-too-few label-aspect-too-few-name label-aspect-count
+label-photo-heading-verified label-photo-heading-all label-photo-name-verified
+label-photo-name-verified-no-stars label-photo-name-all label-photo-name-all-no-stars
+label-photo-name-verified-unavailable label-photo-name-verified-no-stars-unavailable
+label-photo-name-all-unavailable label-photo-name-all-no-stars-unavailable label-plus-tile
+label-photos-word label-plus-tile-name label-excluded-ordered label-excluded-incentivised
+label-excluded-affiliated label-excluded-ordered-incentivised label-excluded-ordered-affiliated
+label-excluded-incentivised-affiliated label-excluded-all label-complete-line
+label-summary-error-title label-summary-error-body label-word1 label-radio-name label-radio-name-one
+label-clear-rating label-required-error label-disabled-reason label-input-unavailable label-word2
+label-word3 label-word4 label-word5 label-loading-label
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1051,21 +1084,40 @@ checkValidity
 reportValidity
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-rating-stars variant="loud-bazaar" kind="summary" entity-id="product-7"></bz-rating-stars>
+```
+
 #### `bz-stock-status`
 
 File `components/stock-status.js`, manifest `manifest/components/stock-status.json`.
-64 attributes, 0 events.
+65 attributes, 0 events.
 
 Attributes:
 
 ```text
-context mode count count-kind checked-at server-now low-stock-threshold scope-label seller-id variant-id
-entity-id ships-at money-timing-label slip-rights-label threshold-basis-label cart-quantity previous-count previous-mode hold-state
-hold-expires-at hold-scope-label show-confirmation locale numerals motion theme label-bn-fallback label-in-stock
-label-in-stock-count label-only-left label-only-one-left label-preorder label-backorder label-made-to-order label-preorder-ships label-backorder-expected label-made-to-order-ships
-label-allocation-low label-allocation-low-one label-allocation-full label-out-of-stock label-discontinued label-discontinued-note label-unknown label-unknown-note label-checked-at
-label-threshold-basis label-shipping-not-stated label-money-not-stated label-slip-not-stated label-reserved-until label-reservation-ended label-cart-not-reserved label-insufficient label-insufficient-one
-label-was-count label-was-mode label-aria-scope label-aria-basis label-aria-basis-label label-aria-checked label-aria-money label-aria-slip label-aria-hold-scope
+context mode count count-kind checked-at server-now low-stock-threshold scope-label seller-id
+variant-id entity-id ships-at money-timing-label slip-rights-label threshold-basis-label
+cart-quantity previous-count previous-mode hold-state hold-expires-at hold-scope-label
+show-confirmation locale numerals motion variant theme label-bn-fallback label-in-stock
+label-in-stock-count label-only-left label-only-one-left label-preorder label-backorder
+label-made-to-order label-preorder-ships label-backorder-expected label-made-to-order-ships
+label-allocation-low label-allocation-low-one label-allocation-full label-out-of-stock
+label-discontinued label-discontinued-note label-unknown label-unknown-note label-checked-at
+label-threshold-basis label-shipping-not-stated label-money-not-stated label-slip-not-stated
+label-reserved-until label-reservation-ended label-cart-not-reserved label-insufficient
+label-insufficient-one label-was-count label-was-mode label-aria-scope label-aria-basis
+label-aria-basis-label label-aria-checked label-aria-money label-aria-slip label-aria-hold-scope
 ```
 
 Events: none. This component emits no event.
@@ -1084,20 +1136,40 @@ qualification
 recovery
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-stock-status variant="loud-bazaar" context="detail" mode="in-stock"></bz-stock-status>
+```
+
 #### `bz-variant-picker`
 
 File `components/variant-picker.js`, manifest `manifest/components/variant-picker.json`.
-58 attributes, 2 events.
+59 attributes, 2 events.
 
 Attributes:
 
 ```text
-axis-id label kind value required show-error disabled disabled-reason hint options
-states low-stock-threshold mixed-systems locale numerals motion theme label-bn-fallback label-group-unlabelled label-required-legend
-label-required-word label-chosen-colour label-out-of-stock label-discontinued label-not-made label-not-made-in label-unknown-stock label-preorder label-backorder label-made-to-order
-label-orderable label-only-left label-price-unavailable label-price-with-unit label-delta-vs label-delta-name label-option-name label-option-name-sub label-colour-name label-colour-name-sub
-label-state-name label-state-name-reason label-notify-name label-announce-selected label-announce-selected-no-axis label-announce-cleared label-announce-cleared-no-axis label-announce-unavailable label-announce-unavailable-reason
-label-choose-error label-choose-error-generic label-options-unavailable label-data-error-heading label-data-error-body label-group-disabled label-approx-colour-hint label-free-size-warning label-age-warning
+axis-id label kind value required show-error disabled disabled-reason hint options states
+low-stock-threshold mixed-systems locale numerals motion variant theme label-bn-fallback
+label-group-unlabelled label-required-legend label-required-word label-chosen-colour
+label-out-of-stock label-discontinued label-not-made label-not-made-in label-unknown-stock
+label-preorder label-backorder label-made-to-order label-orderable label-only-left
+label-price-unavailable label-price-with-unit label-delta-vs label-delta-name label-option-name
+label-option-name-sub label-colour-name label-colour-name-sub label-state-name
+label-state-name-reason label-notify-name label-announce-selected label-announce-selected-no-axis
+label-announce-cleared label-announce-cleared-no-axis label-announce-unavailable
+label-announce-unavailable-reason label-choose-error label-choose-error-generic
+label-options-unavailable label-data-error-heading label-data-error-body label-group-disabled
+label-approx-colour-hint label-free-size-warning label-age-warning
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1133,23 +1205,45 @@ check-badge
 swatch
 ```
 
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-variant-picker variant="loud-bazaar" axis-id="size" label="Size"></bz-variant-picker>
+```
+
 #### `bz-quantity-stepper`
 
 File `components/quantity-stepper.js`, manifest `manifest/components/quantity-stepper.json`.
-84 attributes, 4 events.
+85 attributes, 4 events.
 
 Attributes:
 
 ```text
-entity-id label value min max step min-reason max-reason zero-action size
-unit-label confirm pending pending-value pending-seq error disabled readonly name numerals
-max-digits locale motion theme label-quantity label-bn-fallback label-group label-group-generic label-decrease label-decrease-generic
-label-increase label-increase-generic label-remove label-remove-generic label-input-unit label-input-unit-generic label-input-pending label-input-pending-generic label-unavailable
-label-unavailable-group label-unavailable-generic label-max-stock label-max-per-order label-max-per-customer label-max-seller label-max-promotion label-max-generic label-min-minimum-order
-label-min-pack label-min-seller label-min-generic label-err-not-number label-err-below-min label-err-below-minimum-order label-err-below-pack label-err-below-seller label-err-above-max
-label-err-above-stock label-err-above-per-order label-err-above-per-customer label-err-above-seller label-err-above-promotion label-err-off-grid label-err-off-grid-pack label-warn-above-stock label-warn-above-per-order
-label-warn-above-per-customer label-warn-above-seller label-warn-above-promotion label-warn-above-generic label-warn-below-minimum-order label-warn-below-pack label-warn-below-seller label-warn-below-generic label-warn-off-grid
-label-warn-off-grid-below label-warn-off-grid-above label-announce-qty label-announce-qty-bound label-updating label-updating-reason label-back-to label-rejected label-reject-generic
+entity-id label value min max step min-reason max-reason zero-action size unit-label confirm pending
+pending-value pending-seq error disabled readonly name numerals max-digits locale motion variant
+theme label-quantity label-bn-fallback label-group label-group-generic label-decrease
+label-decrease-generic label-increase label-increase-generic label-remove label-remove-generic
+label-input-unit label-input-unit-generic label-input-pending label-input-pending-generic
+label-unavailable label-unavailable-group label-unavailable-generic label-max-stock
+label-max-per-order label-max-per-customer label-max-seller label-max-promotion label-max-generic
+label-min-minimum-order label-min-pack label-min-seller label-min-generic label-err-not-number
+label-err-below-min label-err-below-minimum-order label-err-below-pack label-err-below-seller
+label-err-above-max label-err-above-stock label-err-above-per-order label-err-above-per-customer
+label-err-above-seller label-err-above-promotion label-err-off-grid label-err-off-grid-pack
+label-warn-above-stock label-warn-above-per-order label-warn-above-per-customer
+label-warn-above-seller label-warn-above-promotion label-warn-above-generic
+label-warn-below-minimum-order label-warn-below-pack label-warn-below-seller
+label-warn-below-generic label-warn-off-grid label-warn-off-grid-below label-warn-off-grid-above
+label-announce-qty label-announce-qty-bound label-updating label-updating-reason label-back-to
+label-rejected label-reject-generic
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1182,6 +1276,20 @@ input
 increment
 message
 hint
+```
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-quantity-stepper variant="loud-bazaar" entity-id="line-7" label="Cotton Panjabi"></bz-quantity-stepper>
 ```
 
 #### `bz-seller-card`
@@ -1371,28 +1479,41 @@ primary
 #### `bz-image-gallery`
 
 File `components/image-gallery.js`, manifest `manifest/components/image-gallery.json`.
-130 attributes, 7 events.
+131 attributes, 7 events.
 
 Attributes:
 
 ```text
-entity-id media value source-filter viewer label product-name selected-variant-id selected-variant-label art data-saver disabled disabled-reason loading error locale
-numerals motion theme label-bn-fallback label-label-region label-label-region-named label-label-stage label-label-stage-scope label-label-stage-browse-hint
-label-label-counter label-label-scope-seller label-label-scope-buyer label-label-previous label-label-next label-label-first label-label-last label-label-zoom
-label-label-fit label-label-zoom-in label-label-zoom-out label-label-full-resolution label-label-play label-label-play-duration label-label-expand label-label-spin-drag
-label-label-spin-open label-label-report label-label-retry label-label-thumb label-label-thumb-source label-label-thumb-disclosure label-label-thumb-full
-label-label-thumb-failed label-label-filter-all label-label-filter-seller label-label-filter-buyer label-label-group-buyer label-label-group-seller label-label-current
-label-chip-ai-generated label-chip-ai-enhanced label-chip-edited label-chip-buyer label-chip-brand label-chip-stock label-chip-render label-chip-illustration
-label-chip-illustration-scale label-chip-sample label-chip-representative label-chip-variant-mismatch label-marker-ai label-marker-edited label-sentence-ai-generated
-label-sentence-ai-enhanced label-sentence-edited label-sentence-buyer label-sentence-buyer-verified label-sentence-brand label-sentence-stock label-sentence-render
-label-sentence-illustration label-sentence-sample label-sentence-representative label-sentence-photo-shows label-sentence-synthetic-frames label-sentence-no-captions
-label-edit-cropped label-edit-colour-adjusted label-edit-background-removed label-edit-background-replaced label-edit-retouched label-edit-composited label-edit-other
-label-label-loading label-label-no-photo label-label-empty-buyer label-label-empty-seller label-label-unavailable label-label-selected-unavailable label-label-disabled
-label-sentence-load-failed label-sentence-illustration-instead label-sentence-invalid-item label-sentence-missing-poster label-label-description-missing
-label-quality-dimensions label-quality-duration label-quality-frames-full label-quality-frames-partial label-quality-captions label-announce-selection
-label-announce-selection-plain label-announce-filter label-announce-zoom label-announce-fit label-announce-video-play label-announce-video-pause
-label-announce-load-failed label-announce-retry-ok label-kind-photo label-kind-video label-kind-spin label-kind-illustration label-source-seller label-source-buyer
-label-source-brand label-source-stock label-source-render label-source-illustration label-view-front label-view-detail label-view-packaging label-view-scale
+entity-id media value source-filter viewer label product-name selected-variant-id
+selected-variant-label art data-saver disabled disabled-reason loading error locale numerals motion
+variant theme label-bn-fallback label-label-region label-label-region-named label-label-stage
+label-label-stage-scope label-label-stage-browse-hint label-label-counter label-label-scope-seller
+label-label-scope-buyer label-label-previous label-label-next label-label-first label-label-last
+label-label-zoom label-label-fit label-label-zoom-in label-label-zoom-out
+label-label-full-resolution label-label-play label-label-play-duration label-label-expand
+label-label-spin-drag label-label-spin-open label-label-report label-label-retry label-label-thumb
+label-label-thumb-source label-label-thumb-disclosure label-label-thumb-full
+label-label-thumb-failed label-label-filter-all label-label-filter-seller label-label-filter-buyer
+label-label-group-buyer label-label-group-seller label-label-current label-chip-ai-generated
+label-chip-ai-enhanced label-chip-edited label-chip-buyer label-chip-brand label-chip-stock
+label-chip-render label-chip-illustration label-chip-illustration-scale label-chip-sample
+label-chip-representative label-chip-variant-mismatch label-marker-ai label-marker-edited
+label-sentence-ai-generated label-sentence-ai-enhanced label-sentence-edited label-sentence-buyer
+label-sentence-buyer-verified label-sentence-brand label-sentence-stock label-sentence-render
+label-sentence-illustration label-sentence-sample label-sentence-representative
+label-sentence-photo-shows label-sentence-synthetic-frames label-sentence-no-captions
+label-edit-cropped label-edit-colour-adjusted label-edit-background-removed
+label-edit-background-replaced label-edit-retouched label-edit-composited label-edit-other
+label-label-loading label-label-no-photo label-label-empty-buyer label-label-empty-seller
+label-label-unavailable label-label-selected-unavailable label-label-disabled
+label-sentence-load-failed label-sentence-illustration-instead label-sentence-invalid-item
+label-sentence-missing-poster label-label-description-missing label-quality-dimensions
+label-quality-duration label-quality-frames-full label-quality-frames-partial label-quality-captions
+label-announce-selection label-announce-selection-plain label-announce-filter label-announce-zoom
+label-announce-fit label-announce-video-play label-announce-video-pause label-announce-load-failed
+label-announce-retry-ok label-kind-photo label-kind-video label-kind-spin label-kind-illustration
+label-source-seller label-source-buyer label-source-brand label-source-stock label-source-render
+label-source-illustration label-view-front label-view-detail label-view-packaging label-view-scale
 ```
 
 Events (detail keys in payload order; flags as declared):
@@ -1424,6 +1545,20 @@ rail
 ```
 
 ### API: Cart
+
+Design variants: set `variant` to one of these values:
+
+```text
+loud-bazaar premium-river neo-brutal rickshaw-art swiss-grid night-market deal-machine soft-clay
+```
+
+Absent or unknown values render the default design unchanged,
+and every variant keeps the same attributes, events, slots and
+parts contract.
+
+```html
+<bz-image-gallery variant="loud-bazaar" product-name="River Phone" media="[{"id":"m1","kind":"illustration","art":"prod-phone","view":"front","source":"illustration","alt":"Illustration of the River Phone, front view"},{"id":"m2","kind":"illustration","art":"prod-phone","view":"detail","source":"illustration","alt":"Illustration of the River Phone, detail view"}]"></bz-image-gallery>
+```
 
 #### `bz-cart-line-item`
 

@@ -707,6 +707,39 @@
       "legacyName": null
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "role": "config",
+      "required": false,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "constraints": null,
+      "reflects": true,
+      "sensitivity": "public",
+      "controlGroup": "behaviour",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      },
+      "example": "loud-bazaar",
+      "invalidBehaviour": "default",
+      "stringKey": null,
+      "legacyName": null
+    },
+    {
       "name": "theme",
       "type": "enum",
       "role": "config",
@@ -2146,6 +2179,33 @@
       }
     },
     {
+      "name": "variant",
+      "type": "string",
+      "access": "read-write",
+      "attribute": "variant",
+      "enumValues": [
+        "loud-bazaar",
+        "premium-river",
+        "neo-brutal",
+        "rickshaw-art",
+        "swiss-grid",
+        "night-market",
+        "deal-machine",
+        "soft-clay"
+      ],
+      "schema": null,
+      "default": {
+        "kind": "none",
+        "value": null,
+        "rationale": null
+      },
+      "sensitivity": "public",
+      "description": {
+        "en": "Design variant identity; absent or unknown renders the default design unchanged.",
+        "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
+      }
+    },
+    {
       "name": "theme",
       "type": "enum",
       "access": "read-write",
@@ -3458,6 +3518,13 @@
     {
       "name": "--bz-space-3",
       "role": "semantic"
+    },
+    {
+      "name": "--bz-accent",
+      "role": {
+        "en": "Design variant surface",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      }
     }
   ],
   "icons": [
@@ -3637,6 +3704,96 @@
       "kind": "edge",
       "scenarioId": "stock-status-card-silent",
       "presetId": "card-silent"
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-default",
+      "presetId": "variant-default"
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-loud-bazaar",
+      "presetId": "variant-loud-bazaar"
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-premium-river",
+      "presetId": "variant-premium-river"
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-neo-brutal",
+      "presetId": "variant-neo-brutal"
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-rickshaw-art",
+      "presetId": "variant-rickshaw-art"
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-swiss-grid",
+      "presetId": "variant-swiss-grid"
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-night-market",
+      "presetId": "variant-night-market"
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-deal-machine",
+      "presetId": "variant-deal-machine"
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "kind": "typical",
+      "scenarioId": "stock-status-variant-soft-clay",
+      "presetId": "variant-soft-clay"
     }
   ],
   "presets": [
@@ -3779,6 +3936,380 @@
       "scenarioId": "stock-status-card-silent",
       "isDefault": false,
       "simulated": null
+    },
+    {
+      "id": "variant-default",
+      "label": {
+        "en": "Variant: Default",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-default",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-loud-bazaar",
+      "label": {
+        "en": "Variant: Loud Bazaar",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-loud-bazaar",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "loud-bazaar"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-premium-river",
+      "label": {
+        "en": "Variant: Premium River",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-premium-river",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "premium-river"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-neo-brutal",
+      "label": {
+        "en": "Variant: Neo-brutal",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-neo-brutal",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "neo-brutal"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-rickshaw-art",
+      "label": {
+        "en": "Variant: Rickshaw Art",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-rickshaw-art",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "rickshaw-art"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-swiss-grid",
+      "label": {
+        "en": "Variant: Swiss Grid",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-swiss-grid",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "swiss-grid"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-night-market",
+      "label": {
+        "en": "Variant: Night Market",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-night-market",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "night-market"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-deal-machine",
+      "label": {
+        "en": "Variant: Deal Machine",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-deal-machine",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "deal-machine"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
+    },
+    {
+      "id": "variant-soft-clay",
+      "label": {
+        "en": "Variant: Soft Clay",
+        "bn": "খসড়া বাংলা, পর্যালোচনা বাকি।"
+      },
+      "scenarioId": "stock-status-variant-soft-clay",
+      "isDefault": false,
+      "simulated": null,
+      "attributes": [
+        {
+          "name": "variant",
+          "value": "soft-clay"
+        },
+        {
+          "name": "context",
+          "value": "detail"
+        },
+        {
+          "name": "mode",
+          "value": "in-stock"
+        },
+        {
+          "name": "count",
+          "value": "3"
+        },
+        {
+          "name": "checked-at",
+          "value": "2026-12-25T11:40:00+06:00"
+        },
+        {
+          "name": "server-now",
+          "value": "2026-12-25T12:00:00+06:00"
+        },
+        {
+          "name": "scope-label",
+          "value": "Sold by Demo Seller, ships from Dhaka"
+        }
+      ],
+      "properties": [],
+      "slots": []
     }
   ],
   "example": {
