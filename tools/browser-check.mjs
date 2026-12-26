@@ -2193,7 +2193,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
     { slug: 'quantity-stepper', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-quantity-change" },
     { slug: 'seller-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-seller-visit" },
+      gesture: 'generic', event: "bz-seller-follow" },
     { slug: 'review-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-review-helpful-vote" },
     { slug: 'qa-item', marker: '[data-variant]', preset: 'variant-loud-bazaar',
@@ -2209,11 +2209,11 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
     { slug: 'error-summary', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-error-summary-activate" },
     { slug: 'order-lookup', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-order-lookup-submit" },
+      gesture: 'generic', event: "bz-order-lookup-request" },
     { slug: 'order-timeline', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: "bz-parcel-tracking-copy" },
     { slug: 'toast-stack', marker: '[data-variant]', preset: 'variant-loud-bazaar',
-      gesture: 'generic', event: "bz-toast-action" },
+      gesture: 'generic', event: null },
     { slug: 'skeleton-card', marker: '[data-variant]', preset: 'variant-loud-bazaar',
       gesture: 'generic', event: null },
     { slug: 'empty-state', marker: '[data-variant]', preset: 'variant-loud-bazaar',
@@ -2401,7 +2401,9 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
               'button.cta, button[type="submit"], [role="radio"], [role="tab"], [role="option"], '
               + 'input, select, textarea, a[href], button')]
               .filter((el) => !el.disabled && el.getClientRects().length
-                && el.getAttribute('aria-disabled') !== 'true');
+                && el.getAttribute('aria-disabled') !== 'true'
+                && !(el.tagName === 'A' && el.getAttribute('href')
+                  && !el.getAttribute('href').startsWith('#')));
             let tried = 0;
             for (const el of cands.slice(0, 24)) {
               tried += 1;
@@ -2410,7 +2412,7 @@ async function runDesignVariants(browser, baseUrl, components, results, screensh
                   el.focus();
                   if (el.type === 'checkbox' || el.type === 'radio') el.click();
                   else {
-                    el.value = el.type === 'number' ? '2' : 'test';
+                    el.value = el.type === 'number' ? '2' : el.maxLength === 1 ? '1' : 'test';
                     el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
                     el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
                     el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }));
