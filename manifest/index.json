@@ -6,7 +6,7 @@
     "authoredEntries": 42,
     "proposedEntries": 29,
     "componentFiles": 42,
-    "sha256": "f79b02ab39f4210ecd5eb63723af914d425b17ee3554e53ba75150f5a3f8370b"
+    "sha256": "312bb81efc75d7e4e5e40a600f8d291b9e3f5a0fde263a46ccaa593623cce3c2"
   },
   "counts": {
     "shipped": 42,
@@ -2529,7 +2529,7 @@
       },
       "sizeTier": "l",
       "size": {
-        "raw": 89110,
+        "raw": 89194,
         "gzip": 23288
       },
       "manifest": "manifest/components/product-card.json",

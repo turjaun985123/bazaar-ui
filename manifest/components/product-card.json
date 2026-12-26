@@ -9532,7 +9532,7 @@
   "knownLimits": [
     {
       "limit": {
-        "en": "Size tier l breach per R-01 completeness-first: measured 89110 raw bytes, 23288 gzip against tier l caps 12000 raw and 4500 gzip; no golfing applied.",
+        "en": "Size tier l breach per R-01 completeness-first: measured 89194 raw bytes, 23288 gzip against tier l caps 12000 raw and 4500 gzip; no golfing applied.",
         "bn": "এই তথ্য হোস্ট থেকে আসে; অনুপস্থিত থাকলে কোনো বানানো মান দেখানো হয় না।"
       },
       "workaround": {

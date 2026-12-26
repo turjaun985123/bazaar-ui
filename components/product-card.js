@@ -285,7 +285,8 @@ font-size:var(--ctaf);font-weight:600;line-height:1.25rem;white-space:nowrap}
 .err{flex:1 1 100%;margin:0 var(--_sp5) var(--_sp5);padding:calc(var(--_sp4) + var(--_sp1)) var(--_sp5);border-radius:var(--_radius-md);background:var(--_danger-tint);
 color:var(--_danger-text);font-size:0.8125rem;line-height:1.125rem;display:flex;gap:var(--_sp3);align-items:flex-start}
 .err svg{margin-block-start:calc(var(--_sp1) / 2)}
-a.tt:focus-visible,button.tt:focus-visible,.wish:focus-visible,.cta:focus-visible{outline:none}
+a.tt:focus-visible,button.tt:focus-visible{outline:none;box-shadow:0 0 0 2px var(--_focus-inner),0 0 0 5px var(--_focus-ring)}
+.wish:focus-visible,.cta:focus-visible{outline:none}
 a.tt:focus-visible::after,button.tt:focus-visible::after{box-shadow:0 0 0 2px var(--_focus-inner),0 0 0 5px var(--_focus-ring);z-index:calc(var(--_z-base) + 4)}
 .wish:focus-visible,.cta:focus-visible{box-shadow:0 0 0 2px var(--_focus-inner),0 0 0 5px var(--_focus-ring)}
 @media(hover:hover) and (pointer:fine){article:hover{border-color:var(--_border-strong)}

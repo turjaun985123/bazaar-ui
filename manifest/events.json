@@ -2322,7 +2322,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 970,
+     "line": 971,
      "detailKeys": [
       "productId",
       "variantId",
@@ -9662,7 +9662,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 943,
+     "line": 944,
      "detailKeys": [
       "productId",
       "variantId",
@@ -11296,7 +11296,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 965,
+     "line": 966,
      "detailKeys": [
       "productId",
       "variantId",
@@ -14829,7 +14829,7 @@
    "emitSites": [
     {
      "file": "components/product-card.js",
-     "line": 951,
+     "line": 952,
      "detailKeys": [
       "productId",
       "variantId",
